@@ -97,7 +97,7 @@ function WarehouseLogin() {
             </Form.Item>
             <Form.Item>
               <Button type="primary" htmlType="submit" className="login-button" disabled={loading}>
-                LOGIN
+                LOGIN 
               </Button>
             </Form.Item>
           </Form>
