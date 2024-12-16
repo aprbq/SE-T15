@@ -32,10 +32,19 @@ func ConnectionDB() {
 func SetupDatabase() {
 
 	db.AutoMigrate(
+		&entity.ShipStatus{},
+		&entity.OrderStatus{},
 		&entity.Employee{},
 		&entity.Genders{},
 		&entity.Positions{},
-		&entity.Warehouses{},
+		&entity.LocationStatus{},
+		&entity.Location{},
+		&entity.ProductLocation{},
+		&entity.Zone{},
+		&entity.Shipment{},
+		&entity.Order{},
+		&entity.OrderItem{},
+		&entity.Bill{},
 	)
 
 	GenderMale := entity.Genders{Gender: "Male"}
@@ -43,12 +52,6 @@ func SetupDatabase() {
 
 	GenderFemale := entity.Genders{Gender: "Female"}
 	db.FirstOrCreate(&GenderFemale, &entity.Genders{Gender: "Female"})
-
-	Warehouse1 := entity.Warehouses{Warehouse_name: "F11"}
-	db.FirstOrCreate(&Warehouse1, &entity.Warehouses{Warehouse_name: "F11"})
-
-	Warehouse2 := entity.Warehouses{Warehouse_name: "F12"}
-	db.FirstOrCreate(&Warehouse2, &entity.Warehouses{Warehouse_name: "F12"})
 
 	positions := []string{"Manager", "A", "B", "C", "D"}
 	positionMap := make(map[string]uint)
@@ -92,7 +95,6 @@ func SetupDatabase() {
 			AccessLevel: "Manager",
 			GenderID:    GenderMale.ID,
 			PositionID:  positionMap["Manager"],
-			WarehouseID: Warehouse1.ID,
 		},
 		{
 			E_FirstName: "Jane",
@@ -106,7 +108,6 @@ func SetupDatabase() {
 			AccessLevel: "A",
 			GenderID:    GenderFemale.ID,
 			PositionID:  positionMap["A"],
-			WarehouseID: Warehouse1.ID,
 		},
 		{
 			E_FirstName: "Alice",
@@ -120,7 +121,6 @@ func SetupDatabase() {
 			AccessLevel: "B",
 			GenderID:    GenderFemale.ID,
 			PositionID:  positionMap["B"],
-			WarehouseID: Warehouse2.ID,
 		},
 		{
 			E_FirstName: "Bob",
@@ -134,7 +134,6 @@ func SetupDatabase() {
 			AccessLevel: "C",
 			GenderID:    GenderMale.ID,
 			PositionID:  positionMap["C"],
-			WarehouseID: Warehouse1.ID,
 		},
 		{
 			E_FirstName: "Eve",
@@ -148,7 +147,6 @@ func SetupDatabase() {
 			AccessLevel: "D",
 			GenderID:    GenderFemale.ID,
 			PositionID:  positionMap["D"],
-			WarehouseID: Warehouse2.ID,
 		},
 	}
 	for _, emp := range employee {

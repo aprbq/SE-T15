@@ -5,22 +5,19 @@ import "gorm.io/gorm"
 type Location struct {
 	gorm.Model
 
-	Shelf int 
-	Block int 
+	Shelf int
+	Block int
 
-	WarehouseID *uint     
-	Warehouse   Warehouses `gorm:"foreignKey:WarehouseID"`
+	ZoneID *uint
+	Zone   Zone `gorm:"foreignKey:ZoneID"`
 
-	ZoneID *uint 
-	Zone   Zone  `gorm:"foreignKey:ZoneID"`
-
-	LocationStatusID *uint          
+	LocationStatusID *uint
 	LocationStatus   LocationStatus `gorm:"foreignKey:LocationStatusID"`
 
-	// CreateByID *uint    
+	// CreateByID *uint
 	// CreateBy   Employee `gorm:"foreignKey:CreateByID"`
 
-	// UpdateByID *uint    
+	// UpdateByID *uint
 	// UpdateBy   Employee `gorm:"foreignKey:UpdateByID"`
 
 }
