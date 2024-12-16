@@ -1,4 +1,4 @@
-FROM golang:1.22-alpine
+FROM golang:1.23-alpine
 WORKDIR /go/src/github.com/sut67/team15
 COPY backend .
 RUN apk add build-base
