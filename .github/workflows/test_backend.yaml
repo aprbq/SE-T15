@@ -1,8 +1,7 @@
 name: test_backend
 
 on:
-  pull_request:
-  push:
+  push:     
     branches:
       - deploy
 
