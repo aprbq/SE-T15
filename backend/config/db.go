@@ -32,6 +32,11 @@ func ConnectionDB() {
 func SetupDatabase() {
 
 	db.AutoMigrate(
+		//--------warehouse-------//
+		&entity.WarehouseStatuses{},
+		&entity.Provinces{},
+		&entity.WarehouseTypes{},
+		&entity.Warehouses{},
 		&entity.ShipStatus{},
 		&entity.OrderStatus{},
 		&entity.Employee{},
@@ -45,11 +50,6 @@ func SetupDatabase() {
 		&entity.Order{},
 		&entity.OrderItem{},
 		&entity.Bill{},
-		//--------warehouse-------//
-		&entity.WarehouseStatuses{},
-		&entity.Provinces{},
-		&entity.WarehouseTypes{},
-		&entity.Warehouses{},
 	)
 
 	GenderMale := entity.Genders{Gender: "Male"}
