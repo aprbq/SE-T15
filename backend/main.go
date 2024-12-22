@@ -8,6 +8,7 @@ import (
 	"github.com/sut67/team15/config"
 	"github.com/sut67/team15/controller"
 	controllerwarehouse "github.com/sut67/team15/controller/controllerWarehouse"
+	"github.com/sut67/team15/controller/location"
 	"github.com/sut67/team15/middleware"
 )
 
@@ -36,6 +37,9 @@ func main() {
 		router.GET("/warehouses", controllerwarehouse.GetAllWarehouses)
 		router.GET("/warehouse/:id", controllerwarehouse.GetWarehouse)
 		router.DELETE("/warehouse/:id", controllerwarehouse.DeleteWarehouse)
+
+		router.GET("/location", location.GetAllLocation)
+		router.GET("/location/:id", location.GetLocation)
 	}
 
 	r.GET("/warehouseTypes", controllerwarehouse.GetAllWarehouseTypes)

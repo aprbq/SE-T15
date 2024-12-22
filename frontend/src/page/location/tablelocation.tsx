@@ -1,0 +1,220 @@
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { Spin, Button, message, Typography, Modal, Input, Form } from "antd";
+import { LocationInterface } from "../../interfaces/InterfaceFull";
+import { GetAllLocation } from "../../services/https/index";
+
+const { Title } = Typography;
+
+const TableLocation: React.FC = () => {
+  const { warehouseID } = useParams<{ warehouseID: string }>();
+  const [locations, setLocations] = useState<LocationInterface[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [currentShelf, setCurrentShelf] = useState<number | null>(null);
+  const [shelves, setShelves] = useState<number[]>([]);
+  const [messageApi, contextHolder] = message.useMessage();
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalType, setModalType] = useState<"add" | "edit">("add");
+  const [selectedCell, setSelectedCell] = useState<{ block: number; zone: number; location?: LocationInterface } | null>(null);
+
+  const [form] = Form.useForm();
+
+  const fetchLocations = async () => {
+    setLoading(true);
+    try {
+      const res: { status: number; data: LocationInterface[] } = await GetAllLocation();
+      if (res.status === 200) {
+        const filteredLocations = res.data.filter(
+          (location: LocationInterface) => location.WarehousesID === parseInt(warehouseID ?? "0")
+        );
+        setLocations(filteredLocations);
+
+        const uniqueShelves = [
+          ...new Set(filteredLocations.map((location) => location.Shelf ?? 0)),
+        ].sort((a, b) => a - b);
+        setShelves(uniqueShelves);
+
+        if (uniqueShelves.length > 0) {
+          setCurrentShelf(uniqueShelves[0] ?? null);
+        }
+      } else {
+        messageApi.error("Failed to fetch locations");
+      }
+    } catch (error) {
+      messageApi.error("An error occurred while fetching locations");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchLocations();
+  }, [warehouseID]);
+
+  const filteredLocations = locations.filter(
+    (location) => location.Shelf === currentShelf
+  );
+
+  const maxZones = 10;
+  const maxBlocks = 10;
+
+  const grid: (LocationInterface | null)[][] = Array.from(
+    { length: maxBlocks },
+    () => Array(maxZones).fill(null)
+  );
+
+  filteredLocations.forEach((location) => {
+    const zoneIndex = (location.ZoneID ?? 1) - 1;
+    const blockIndex = (location.Block ?? 1) - 1;
+    if (zoneIndex < maxZones && blockIndex < maxBlocks) {
+      grid[blockIndex][zoneIndex] = location;
+    }
+  });
+
+  const handleCellClick = (block: number, zone: number) => {
+    const location = grid[block][zone];
+    if (location) {
+      setSelectedCell({ block, zone, location });
+      setModalType("edit");
+      setIsModalOpen(true);
+    } else {
+      setSelectedCell({ block, zone });
+      setModalType("add");
+      setIsModalOpen(true);
+    }
+  };
+
+  const handleAddLocation = async (values: { locationName: string }) => {
+    if (selectedCell && currentShelf !== null) {
+      const newLocation: LocationInterface = {
+        ID: Math.random(), // Temporary unique ID
+        WarehousesID: parseInt(warehouseID ?? "0"),
+        Shelf: currentShelf,
+        ZoneID: selectedCell.zone + 1,
+        Block: selectedCell.block + 1,
+        Name: values.locationName,
+      };
+      setLocations([...locations, newLocation]);
+      messageApi.success("Location added successfully!");
+      setIsModalOpen(false);
+      form.resetFields();
+    }
+  };
+
+  const handleEditLocation = async (values: { locationName: string }) => {
+    if (selectedCell?.location) {
+      const updatedLocations = locations.map((loc) =>
+        loc.ID === selectedCell.location?.ID ? { ...loc, Name: values.locationName } : loc
+      );
+      setLocations(updatedLocations);
+      messageApi.success("Location updated successfully!");
+      setIsModalOpen(false);
+      form.resetFields();
+    }
+  };
+
+  const handleDeleteLocation = () => {
+    if (selectedCell?.location) {
+      const updatedLocations = locations.filter((loc) => loc.ID !== selectedCell.location?.ID);
+      setLocations(updatedLocations);
+      messageApi.success("Location deleted successfully!");
+      setIsModalOpen(false);
+    }
+  };
+
+  return (
+    <div>
+      {contextHolder}
+      {loading ? (
+        <Spin tip="Loading..." />
+      ) : (
+        <div style={{ padding: "10px" }}>
+          <Title level={3} style={{ textAlign: "center", margin: "10px" }}>
+            Warehouses ID: {warehouseID} - Shelf {currentShelf}
+          </Title>
+          <div style={{ marginBottom: "10px", borderBottom: "0.5px solid gray" }}>
+            {shelves.map((shelf) => (
+              <Button
+                className="btn-1"
+                key={shelf}
+                type="primary"
+                onClick={() => setCurrentShelf(shelf)}
+                disabled={currentShelf === shelf}
+              >
+                Shelf {shelf}
+              </Button>
+            ))}
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: `repeat(${maxZones + 1}, 1fr)` }}>
+            <div></div>
+            {Array.from({ length: maxZones }).map((_, zone) => (
+              <div key={`zone-header-${zone}`} style={{ fontWeight: "bold", textAlign: "center", margin: "5px" }}>
+                Zone {zone + 1}
+              </div>
+            ))}
+            {grid.map((row, block) => (
+              <React.Fragment key={`block-row-${block}`}>
+                <div style={{ fontWeight: "bold", textAlign: "center", margin: "10px" }}>
+                  Block {block + 1}
+                </div>
+                {row.map((location, zone) => (
+                  <div
+                    key={`cell-${block}-${zone}`}
+                    onClick={() => handleCellClick(block, zone)}
+                    style={{
+                      border: "1px solid #ddd",
+                      padding: "8px",
+                      textAlign: "center",
+                      backgroundColor: location ? "#e6f7ff" : "#fff",
+                      cursor: "pointer",
+                    }}
+                  >
+                    {location ? `ID: ${location.ID}` : "Empty"}
+                  </div>
+                ))}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <Modal
+        title={modalType === "add" ? "Add Location" : "Edit Location"}
+        open={isModalOpen}
+        onCancel={() => setIsModalOpen(false)}
+        onOk={() => form.submit()}
+        footer={
+          modalType === "edit"
+            ? [
+                <Button key="delete" danger onClick={handleDeleteLocation}>
+                  Delete
+                </Button>,
+                <Button key="cancel" onClick={() => setIsModalOpen(false)}>
+                  Cancel
+                </Button>,
+                <Button key="submit" type="primary" onClick={() => form.submit()}>
+                  Save
+                </Button>,
+              ]
+            : undefined
+        }
+      >
+        <Form
+          form={form}
+          onFinish={modalType === "add" ? handleAddLocation : handleEditLocation}
+          initialValues={modalType === "edit" ? { locationName: selectedCell?.location?.Name } : {}}
+        >
+          <Form.Item
+            name="locationName"
+            label="Location Name"
+            rules={[{ required: true, message: "Please enter a location name!" }]}
+          >
+            <Input />
+          </Form.Item>
+        </Form>
+      </Modal>
+    </div>
+  );
+};
+
+export default TableLocation;

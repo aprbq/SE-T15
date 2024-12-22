@@ -11,7 +11,7 @@ import (
 func GetAllLocation(c *gin.Context) {
 	var location []entity.Location
 	db := config.DB()
-	results := db.Preload("LocationStatus").Preload("Zone").Preload("Warehouse").Find(&location)
+	results := db.Preload("LocationStatus").Preload("Zone").Preload("Warehouses").Find(&location)
 
 	if results.Error != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": results.Error.Error()})
@@ -24,7 +24,7 @@ func GetLocation(c *gin.Context) {
 	ID := c.Param("id")
 	var location entity.Location
 	db := config.DB()
-	results := db.Preload("LocationStatus").Preload("Zone").Preload("Warehouse").First(&location, ID)
+	results := db.Preload("LocationStatus").Preload("Zone").Preload("Warehouses").First(&location, ID)
 
 	if results.Error != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": results.Error.Error()})
