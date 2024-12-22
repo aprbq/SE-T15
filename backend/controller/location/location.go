@@ -1,0 +1,115 @@
+package location
+
+import (
+	"net/http"
+
+	"github.com/sut67/team15/config"
+	"github.com/sut67/team15/entity"
+	"github.com/gin-gonic/gin"
+)
+
+func GetAllLocation(c *gin.Context) {
+	var location []entity.Location
+	db := config.DB()
+	results := db.Preload("LocationStatus").Preload("Zone").Preload("Warehouse").Find(&location)
+
+	if results.Error != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": results.Error.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, location)
+}
+
+func GetLocation(c *gin.Context) {
+	ID := c.Param("id")
+	var location entity.Location
+	db := config.DB()
+	results := db.Preload("LocationStatus").Preload("Zone").Preload("Warehouse").First(&location, ID)
+
+	if results.Error != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": results.Error.Error()})
+		return
+	}
+	if location.ID == 0 {
+		c.JSON(http.StatusNoContent, gin.H{})
+		return
+	}
+	c.JSON(http.StatusOK, location)
+}
+
+func CreateLocation(c *gin.Context) {
+	var location entity.Location
+
+	// Bind JSON to promotion struct
+	if err := c.ShouldBindJSON(&location); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	db := config.DB()
+
+	var zone entity.Zone
+	if err := db.First(&zone, location.ZoneID).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "zone not found"})
+		return
+	}
+
+	var status entity.LocationStatus
+	if err := db.First(&status, location.LocationStatusID).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "status not found"})
+		return
+	}
+
+	newLocation := entity.Location{
+		Shelf:            location.Shelf,
+		Block:            location.Block,
+		ZoneID:           location.ZoneID,
+		Zone:             zone,
+		LocationStatusID: location.LocationStatusID,
+		LocationStatus:   status,
+	}
+
+	if err := db.Create(&newLocation).Error; err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusCreated, gin.H{"message": "Created success", "data": newLocation.ID})
+}
+
+func DeleteFK(promotionID uint) error {
+	db := config.DB()
+	
+	if err := db.Where("promotion_id = ?", promotionID).Delete(&entity.ProductLocation{}).Error; err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func DeleteLocation(c *gin.Context) {
+    var location entity.Location
+	locationID := c.Param("id")
+
+	// ค้นหาข้อมูล
+	db := config.DB()
+	db.First(&location, locationID)
+	if location.ID == 0 {
+		c.JSON(http.StatusNotFound, gin.H{"error": "location not found"})
+		return
+	}
+
+	// ลบเงื่อนไขที่เกี่ยวข้อง
+	if err := DeleteFK(location.ID); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to delete product location"})
+		return
+	}
+
+	// ลบ location
+	if err := db.Delete(&location).Error; err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "Location deleted successfully"})
+}
