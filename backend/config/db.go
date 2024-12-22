@@ -206,4 +206,23 @@ func SetupDatabase() {
 	db.FirstOrCreate(Warehouse, &entity.Warehouses{
 		WarehouseName: "Warehouse A",
 	})
+
+	category := []entity.Category{
+		{NameCategory: "AAA"},
+		{NameCategory: "CCC"},
+		{NameCategory: "DDD"},
+	}
+	for _, category := range category {
+		db.FirstOrCreate(&category, &entity.Category{
+			NameCategory: category.NameCategory,
+		})
+	}
+
+	Product := &entity.Product{
+		ProductName:     "Anya",
+	}
+	db.FirstOrCreate(Product, &entity.Product{
+		ProductName: "Anya",
+
+	})
 }
