@@ -18,5 +18,5 @@ type Warehouses struct {
 	WarehouseStatus   *WarehouseStatuses `gorm:"foreignKey: WarehouseStatusID" json:"warehouse_status"`
 
 	//Employees []Employee `gorm:"foreignKey:WarehouseID"`
-	//Location  []Location `gorm:"foreignKey:WarehouseID"`
+	Location  []Location `gorm:"foreignKey:WarehousesID"`
 }

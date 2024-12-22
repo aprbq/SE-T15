@@ -8,6 +8,9 @@ type Location struct {
 	Shelf int
 	Block int
 
+	WarehousesID *uint     
+	Warehouses   Warehouses `gorm:"foreignKey:WarehousesID"`
+
 	ZoneID *uint
 	Zone   Zone `gorm:"foreignKey:ZoneID"`
 
