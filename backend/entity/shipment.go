@@ -9,7 +9,6 @@ import (
 type Shipment struct {
 	gorm.Model
 	Number       string    `gorm:"varchar(10)" json:"shipment_number"`
-	ShipDate     time.Time `json:"ship_date"`
 	DeliveryDate time.Time `json:"delivery_date"`
 	Quantity     int       `json:"quantity"`
 
