@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { Spin, Button, message, Typography, Modal, Input, Form } from "antd";
-import { LocationInterface } from "../../interfaces/InterfaceFull";
-import { GetAllLocation } from "../../services/https/index";
+import { Spin, Button, message, Typography, Modal, Select, Form } from "antd";
+import { LocationInterface,LocationStatusInterface } from "../../interfaces/InterfaceFull";
+import { GetAllLocation,GetAllLocationStatus } from "../../services/https/index";
 
 const { Title } = Typography;
 
 const TableLocation: React.FC = () => {
   const { warehouseID } = useParams<{ warehouseID: string }>();
   const [locations, setLocations] = useState<LocationInterface[]>([]);
+  const [locationstatus, setLocationStatus] = useState<LocationStatusInterface[]>([]);
   const [loading, setLoading] = useState(false);
   const [currentShelf, setCurrentShelf] = useState<number | null>(null);
   const [shelves, setShelves] = useState<number[]>([]);
@@ -16,7 +17,7 @@ const TableLocation: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalType, setModalType] = useState<"add" | "edit">("add");
   const [selectedCell, setSelectedCell] = useState<{ block: number; zone: number; location?: LocationInterface } | null>(null);
-
+  const { Option } = Select;
   const [form] = Form.useForm();
 
   const fetchLocations = async () => {
@@ -47,8 +48,23 @@ const TableLocation: React.FC = () => {
     }
   };
 
+  const getLocationStatus = async () => {
+    let res = await GetAllLocationStatus();
+    if (res.status === 200) {
+      setLocationStatus(res.data);
+    } else {
+      setLocationStatus([]);
+      messageApi.open({
+        type: "error",
+        content: res.data.error,
+      });
+    }
+  };
+  console.log("status :" ,locationstatus)
+
   useEffect(() => {
     fetchLocations();
+    getLocationStatus();
   }, [warehouseID]);
 
   const filteredLocations = locations.filter(
@@ -84,7 +100,7 @@ const TableLocation: React.FC = () => {
     }
   };
 
-  const handleAddLocation = async (values: { locationName: string }) => {
+  const handleAddLocation = async () => {
     if (selectedCell && currentShelf !== null) {
       const newLocation: LocationInterface = {
         ID: Math.random(), // Temporary unique ID
@@ -92,7 +108,6 @@ const TableLocation: React.FC = () => {
         Shelf: currentShelf,
         ZoneID: selectedCell.zone + 1,
         Block: selectedCell.block + 1,
-        Name: values.locationName,
       };
       setLocations([...locations, newLocation]);
       messageApi.success("Location added successfully!");
@@ -178,41 +193,55 @@ const TableLocation: React.FC = () => {
         </div>
       )}
 
-      <Modal
-        title={modalType === "add" ? "Add Location" : "Edit Location"}
-        open={isModalOpen}
-        onCancel={() => setIsModalOpen(false)}
-        onOk={() => form.submit()}
-        footer={
-          modalType === "edit"
-            ? [
-                <Button key="delete" danger onClick={handleDeleteLocation}>
-                  Delete
-                </Button>,
-                <Button key="cancel" onClick={() => setIsModalOpen(false)}>
-                  Cancel
-                </Button>,
-                <Button key="submit" type="primary" onClick={() => form.submit()}>
-                  Save
-                </Button>,
-              ]
-            : undefined
-        }
+<Modal
+  title={modalType === "add" ? "Add Location" : "Edit Location"}
+  open={isModalOpen}
+  onCancel={() => setIsModalOpen(false)}
+  onOk={() => form.submit()}
+  footer={
+    modalType === "edit"
+      ? [
+          <Button key="delete" danger onClick={handleDeleteLocation}>
+            Delete
+          </Button>,
+          <Button key="cancel" onClick={() => setIsModalOpen(false)}>
+            Cancel
+          </Button>,
+          <Button key="submit" type="primary" onClick={() => form.submit()}>
+            Save
+          </Button>,
+        ]
+      : undefined
+  }
+>
+  {modalType === "add" ? (
+    <Form
+      form={form}
+      onFinish={handleAddLocation}
+    >
+      <Form.Item
+        name="StatusID"
+        label={<span className="front-1">สถานะ</span>}
+        rules={[{ required: true, message: <span className="error-front">กรุณากรอกสถานะ !</span> }]}
       >
-        <Form
-          form={form}
-          onFinish={modalType === "add" ? handleAddLocation : handleEditLocation}
-          initialValues={modalType === "edit" ? { locationName: selectedCell?.location?.Name } : {}}
-        >
-          <Form.Item
-            name="locationName"
-            label="Location Name"
-            rules={[{ required: true, message: "Please enter a location name!" }]}
-          >
-            <Input />
-          </Form.Item>
-        </Form>
-      </Modal>
+        <Select allowClear className="front-1" placeholder="Select status">
+          {locationstatus.map((item) => (
+            <Option value={item.ID} key={item.StatusName} >
+              {item.StatusName}
+            </Option>
+          ))}
+        </Select>
+      </Form.Item>
+    </Form>
+  ) : (
+    <div>
+      <p><strong>Status:</strong> {selectedCell?.location?.LocationStatusID}</p>
+      <p><strong>Shelf:</strong> {selectedCell?.location?.Shelf}</p>
+      <p><strong>Zone:</strong> {selectedCell?.location?.ZoneID}</p>
+      <p><strong>Block:</strong> {selectedCell?.location?.Block}</p>
+    </div>
+  )}
+</Modal>
     </div>
   );
 };
