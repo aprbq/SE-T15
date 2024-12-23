@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Spin, Button, message, Typography, Modal, Select, Form } from "antd";
 import { LocationInterface,LocationStatusInterface } from "../../interfaces/InterfaceFull";
-import { GetAllLocation,GetAllLocationStatus } from "../../services/https/index";
+import { GetAllLocation,GetAllLocationStatus,CreateLocation } from "../../services/https/index";
 
 const { Title } = Typography;
 
@@ -19,6 +19,32 @@ const TableLocation: React.FC = () => {
   const [selectedCell, setSelectedCell] = useState<{ block: number; zone: number; location?: LocationInterface } | null>(null);
   const { Option } = Select;
   const [form] = Form.useForm();
+
+  const handleAddLocation = async (values: LocationInterface) => {
+    if (selectedCell && currentShelf !== null) {
+      const newLocation: LocationInterface = {
+        ...values,
+        WarehousesID: Number(warehouseID ?? "0"),
+        Shelf: currentShelf,
+        ZoneID: selectedCell.zone + 1,
+        Block: selectedCell.block + 1,
+        LocationStatusID: Number(values.LocationStatusID)
+      };
+      console.log("payload ",newLocation)
+      let res = await CreateLocation(newLocation);
+      if (res.status === 201) {
+        setLocations([...locations, newLocation]);
+        messageApi.success("Location added successfully!");
+      } else {
+        messageApi.error("Failed to add location");
+      }
+  
+      setIsModalOpen(false);
+      form.resetFields();
+    }
+  };
+
+
 
   const fetchLocations = async () => {
     setLoading(true);
@@ -97,22 +123,6 @@ const TableLocation: React.FC = () => {
       setSelectedCell({ block, zone });
       setModalType("add");
       setIsModalOpen(true);
-    }
-  };
-
-  const handleAddLocation = async () => {
-    if (selectedCell && currentShelf !== null) {
-      const newLocation: LocationInterface = {
-        ID: Math.random(), // Temporary unique ID
-        WarehousesID: parseInt(warehouseID ?? "0"),
-        Shelf: currentShelf,
-        ZoneID: selectedCell.zone + 1,
-        Block: selectedCell.block + 1,
-      };
-      setLocations([...locations, newLocation]);
-      messageApi.success("Location added successfully!");
-      setIsModalOpen(false);
-      form.resetFields();
     }
   };
 
@@ -217,16 +227,16 @@ const TableLocation: React.FC = () => {
   {modalType === "add" ? (
     <Form
       form={form}
-      onFinish={handleAddLocation}
+      onFinish={handleAddLocation} // Updated to trigger the function
     >
       <Form.Item
-        name="StatusID"
+        name="LocationStatusID"
         label={<span className="front-1">สถานะ</span>}
         rules={[{ required: true, message: <span className="error-front">กรุณากรอกสถานะ !</span> }]}
       >
         <Select allowClear className="front-1" placeholder="Select status">
           {locationstatus.map((item) => (
-            <Option value={item.ID} key={item.StatusName} >
+            <Option value={item.ID} key={item.StatusName}>
               {item.StatusName}
             </Option>
           ))}

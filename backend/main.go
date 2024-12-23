@@ -40,6 +40,7 @@ func main() {
 
 		router.GET("/location", location.GetAllLocation)
 		router.GET("/location/:id", location.GetLocation)
+		router.POST("/location", location.CreateLocation)
 
 		router.GET("/locationstatus", location.GetAllStatus)
 	}
