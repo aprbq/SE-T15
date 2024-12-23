@@ -40,7 +40,6 @@ func GetLocation(c *gin.Context) {
 func CreateLocation(c *gin.Context) {
 	var location entity.Location
 
-	// Bind JSON to promotion struct
 	if err := c.ShouldBindJSON(&location); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
@@ -60,11 +59,19 @@ func CreateLocation(c *gin.Context) {
 		return
 	}
 
+	var warehouses entity.Warehouses
+	if err := db.First(&warehouses, location.WarehousesID).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "warehouse not found"})
+		return
+	}
+
 	newLocation := entity.Location{
 		Shelf:            location.Shelf,
 		Block:            location.Block,
 		ZoneID:           location.ZoneID,
 		Zone:             zone,
+		WarehousesID:     location.WarehousesID,
+		Warehouses:       warehouses,
 		LocationStatusID: location.LocationStatusID,
 		LocationStatus:   status,
 	}
@@ -80,7 +87,7 @@ func CreateLocation(c *gin.Context) {
 func DeleteFK(promotionID uint) error {
 	db := config.DB()
 	
-	if err := db.Where("promotion_id = ?", promotionID).Delete(&entity.ProductLocation{}).Error; err != nil {
+	if err := db.Where("location_id = ?", promotionID).Delete(&entity.ProductLocation{}).Error; err != nil {
 		return err
 	}
 
