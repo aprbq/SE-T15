@@ -48,11 +48,22 @@ async function GetLocationById(id: string) {
 
 }
 
+async function GetAllLocationStatus() {
+
+  return await axios
+
+    .get(`${apiUrl}/locationstatus`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
 
 export {
 
   SignIn,
   GetAllLocation,
   GetLocationById,
+  GetAllLocationStatus,
 };
 

@@ -55,4 +55,10 @@ export interface LocationInterface {
 	// CreateByID?: number;
 	// UpdateByID?: number;
 }
+
+export interface LocationStatusInterface {
+	ID?: number;
+    StatusName?: string;
+
+}
   

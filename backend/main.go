@@ -40,6 +40,8 @@ func main() {
 
 		router.GET("/location", location.GetAllLocation)
 		router.GET("/location/:id", location.GetLocation)
+
+		router.GET("/locationstatus", location.GetAllStatus)
 	}
 
 	r.GET("/warehouseTypes", controllerwarehouse.GetAllWarehouseTypes)
