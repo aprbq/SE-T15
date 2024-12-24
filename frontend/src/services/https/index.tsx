@@ -1,4 +1,4 @@
-import { EmployeeInterface, CustomerInterface, GendersInterface, PositionsInterface, WarehousesInterface,LocationInterface } from "../../interfaces/InterfaceFull";
+import { LocationInterface } from "../../interfaces/InterfaceFull";
 import { SignInInterface } from "../../interfaces/SignIn";
 import axios from "axios";
 
