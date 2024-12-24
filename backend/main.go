@@ -12,7 +12,7 @@ import (
 	"github.com/sut67/team15/middleware"
 )
 
-const PORT = "8080"
+const PORT = "8000"
 
 func main() {
 

@@ -4,5 +4,5 @@ COPY . .
 RUN apk add build-base
 RUN go mod tidy
 RUN go build -o main .
-EXPOSE 8080
+EXPOSE 8000
 CMD ["./main"]
