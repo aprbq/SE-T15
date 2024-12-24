@@ -1,11 +1,11 @@
-package controllerwarehouse
+package warehouse
 
 import (
 	"net/http"
 
+	"github.com/gin-gonic/gin"
 	"github.com/sut67/team15/config"
 	"github.com/sut67/team15/entity"
-	"github.com/gin-gonic/gin"
 )
 
 func GetAllWarehouseTypes(c *gin.Context) {
