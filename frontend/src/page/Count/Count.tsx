@@ -77,7 +77,7 @@ function PageCount() {
           backgroundSize: 'cover', // ให้ภาพครอบคลุมพื้นที่ทั้งหมด
           margin: 0, // ลบระยะห่างรอบขอบ
           padding: 0, // ลบระยะห่างภายใน
-          width: '99vw', // ความกว้างเต็มหน้าจอ
+          width: '100vw', // ความกว้างเต็มหน้าจอ
           height: '40vh', // ความสูงเต็มหน้าจอ
           display: 'flex',
           alignItems: 'center',

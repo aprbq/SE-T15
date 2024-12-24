@@ -61,4 +61,34 @@ export interface LocationStatusInterface {
     StatusName?: string;
 
 }
-  
+
+
+//=====================warehouse==================//
+
+export interface ProvinceInterface {
+  ID?: number;
+  province?: string;
+}
+
+export interface WarehousesInterface {
+  [x: string]: any;
+  ID?: number;
+  WarehouseName?: string;
+  WarehouseTypeID?: number;
+  WarehouseStatusID?: number;
+  Capacity?: number;
+  Address?: string;
+  Zipcode?: string;
+  ProvinceID?: number;
+
+}
+
+export interface WarehouseStatusesInterface {
+  ID?: number;
+  warehouse_status?: string;
+}
+
+export interface WarehouseTypesInterface {
+  ID?: number;
+  warehouse_type?: string;
+}
