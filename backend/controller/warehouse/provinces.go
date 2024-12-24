@@ -1,4 +1,4 @@
-package controllerwarehouse
+package warehouse
 
 import (
 	"net/http"

@@ -7,8 +7,8 @@ import (
 
 	"github.com/sut67/team15/config"
 	"github.com/sut67/team15/controller"
-	controllerwarehouse "github.com/sut67/team15/controller/controllerWarehouse"
 	"github.com/sut67/team15/controller/location"
+	"github.com/sut67/team15/controller/warehouse"
 	"github.com/sut67/team15/middleware"
 )
 
@@ -27,16 +27,16 @@ func main() {
 
 	// r.POST("/signup", controller.SignUpEmployees)
 	r.POST("/signin", controller.SignInEmployees)
-	r.POST("/warehouses-create", controllerwarehouse.CreateWarehouse)
+	r.POST("/warehouses-create", warehouse.CreateWarehouse)
 
 	router := r.Group("/")
 	{
 		router.Use(middleware.Authorizes())
 		// Warehouse Route
-		router.PUT("/warehouse/:id", controllerwarehouse.UpdateWarehouse)
-		router.GET("/warehouses", controllerwarehouse.GetAllWarehouses)
-		router.GET("/warehouse/:id", controllerwarehouse.GetWarehouse)
-		router.DELETE("/warehouse/:id", controllerwarehouse.DeleteWarehouse)
+		router.PUT("/warehouse/:id", warehouse.UpdateWarehouse)
+		router.GET("/warehouses", warehouse.GetAllWarehouses)
+		router.GET("/warehouse/:id", warehouse.GetWarehouse)
+		router.DELETE("/warehouse/:id", warehouse.DeleteWarehouse)
 
 		router.GET("/location", location.GetAllLocation)
 		router.GET("/location/:id", location.GetLocation)
@@ -45,9 +45,9 @@ func main() {
 		router.GET("/locationstatus", location.GetAllStatus)
 	}
 
-	r.GET("/warehouseTypes", controllerwarehouse.GetAllWarehouseTypes)
-	r.GET("/warehouseStatuses", controllerwarehouse.GetAllWarehouseStatuses)
-	r.GET("/provinces", controllerwarehouse.GetAllProvinces)
+	r.GET("/warehouseTypes", warehouse.GetAllWarehouseTypes)
+	r.GET("/warehouseStatuses", warehouse.GetAllWarehouseStatuses)
+	r.GET("/provinces", warehouse.GetAllProvinces)
 	r.GET("/", func(c *gin.Context) {
 
 		c.String(http.StatusOK, "API RUNNING... PORT: %s", PORT)
