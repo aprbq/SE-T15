@@ -35,6 +35,7 @@ const TableLocation: React.FC = () => {
       if (res.status === 201) {
         setLocations([...locations, newLocation]);
         messageApi.success("Location added successfully!");
+        await fetchLocations();
       } else {
         messageApi.error("Failed to add location");
       }
@@ -126,17 +127,17 @@ const TableLocation: React.FC = () => {
     }
   };
 
-  const handleEditLocation = async (values: { locationName: string }) => {
-    if (selectedCell?.location) {
-      const updatedLocations = locations.map((loc) =>
-        loc.ID === selectedCell.location?.ID ? { ...loc, Name: values.locationName } : loc
-      );
-      setLocations(updatedLocations);
-      messageApi.success("Location updated successfully!");
-      setIsModalOpen(false);
-      form.resetFields();
-    }
-  };
+  // const handleEditLocation = async (values: { locationName: string }) => {
+  //   if (selectedCell?.location) {
+  //     const updatedLocations = locations.map((loc) =>
+  //       loc.ID === selectedCell.location?.ID ? { ...loc, Name: values.locationName } : loc
+  //     );
+  //     setLocations(updatedLocations);
+  //     messageApi.success("Location updated successfully!");
+  //     setIsModalOpen(false);
+  //     form.resetFields();
+  //   }
+  // };
 
   const handleDeleteLocation = () => {
     if (selectedCell?.location) {
