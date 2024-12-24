@@ -116,7 +116,7 @@ const DashboardLocation: React.FC = () => {
 
                 {/* Warehouse Info */}
                 <div style={{ textAlign: "center" }}>
-                  <h3>Warehouse ID: {warehouse.WarehousesID}</h3>
+                  <h3>Warehouses ID: {warehouse.WarehousesID}</h3>
                 </div>
                 <div style={{ textAlign: "left" ,paddingLeft:"10px"}}>
                   <h3>Warehouse ID : {warehouse.WarehousesID}</h3>
