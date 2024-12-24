@@ -11,4 +11,7 @@ type OrderItem struct {
 
 	OrderID *uint
 	Order   Order `gorm:"foriegnKey:OrderID"`
+
+	ProductID *uint
+	Product   Product `gorm:"foriegnKey:ProductID"`
 }
