@@ -45,8 +45,6 @@ const TableLocation: React.FC = () => {
     }
   };
 
-
-
   const fetchLocations = async () => {
     setLoading(true);
     try {
