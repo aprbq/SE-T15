@@ -10,4 +10,7 @@ type Bill struct {
 
 	OrderID *uint
 	Order   Order `gorm:"foriegnKey:OrderID"`
+
+	CustomerID *uint
+	Customer   Customer `gorm:"foriegnKey:CustomerID"`
 }

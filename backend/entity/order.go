@@ -21,4 +21,6 @@ type Order struct {
 	ShipmentID *uint
 	Shipment   Shipment `gorm:"foriegnKey:ShipmentID"` // ตารางหลาย
 
+	CustomerID *uint
+	Customer   Customer `gorm:"foriegnKey:CustomerID"`
 }

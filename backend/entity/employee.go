@@ -22,4 +22,7 @@ type Employee struct {
 	Gender     Genders `gorm:"foriegnKey:GenderID"`
 	PositionID uint
 	Position   Positions `gorm:"foreignKey:PositionID"`
+
+	Shipment []Shipment `gorm:"foreignKey:EmployeeID"`
+	Order    []Order    `gorm:"foreignKey:EmployeeID"`
 }

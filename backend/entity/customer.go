@@ -16,4 +16,7 @@ type Customer struct {
 
 	GenderID uint
 	Gender   Genders `gorm:"foriegnKey:GenderID"`
+
+	Bill  []Bill  `gorm:"foreignKey:CustomerID"`
+	Order []Order `gorm:"foreignKey:CustomerID"`
 }
