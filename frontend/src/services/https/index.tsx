@@ -1,4 +1,4 @@
-// import { EmployeeInterface, CustomerInterface, GendersInterface, PositionsInterface, WarehousesInterface } from "../../interfaces/InterfaceFull";
+import { LocationInterface } from "../../interfaces/InterfaceFull";
 import { SignInInterface } from "../../interfaces/SignIn";
 import axios from "axios";
 
@@ -27,11 +27,51 @@ async function SignIn(data: SignInInterface) {
 
 }
 
+async function GetAllLocation() {
+
+  return await axios
+
+    .get(`${apiUrl}/location`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
+
+async function GetLocationById(id: string) {
+
+  return await axios
+
+    .get(`${apiUrl}/location/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
+async function GetAllLocationStatus() {
+
+  return await axios
+
+    .get(`${apiUrl}/locationstatus`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
+async function CreateLocation(data: LocationInterface) {
+  return await axios
+    .post(`${apiUrl}/location`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
 
 
 export {
 
   SignIn,
-
+  GetAllLocation,
+  GetLocationById,
+  GetAllLocationStatus,
+  CreateLocation,
 };
 

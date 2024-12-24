@@ -44,4 +44,21 @@ export interface WarehousesInterface {
     ID?: number;
     Warehouse_name: string;
   }
+
+export interface LocationInterface {
+	ID?: number;
+    Shelf?: number;
+	Block?: number;
+	WarehousesID?: number;
+	ZoneID?: number;
+	LocationStatusID?: number;
+	// CreateByID?: number;
+	// UpdateByID?: number;
+}
+
+export interface LocationStatusInterface {
+	ID?: number;
+    StatusName?: string;
+
+}
   
