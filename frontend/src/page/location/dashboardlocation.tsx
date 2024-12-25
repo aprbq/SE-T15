@@ -4,12 +4,10 @@ import { useNavigate } from "react-router-dom";
 import {
   LocationInterface,
   WarehousesInterface,
-  LocationStatusInterface,
 } from "../../interfaces/InterfaceFull";
 import {
   GetAllLocation,
-  GetAllWarehouses,
-  GetAllLocationStatus,
+  GetWarehouses,
 } from "../../services/https/index";
 import pichome from "../../assets/home_icon.png";
 import "./location.css";
@@ -18,7 +16,6 @@ const DashboardLocation: React.FC = () => {
   const [messageApi, contextHolder] = message.useMessage();
   const [locations, setLocations] = useState<LocationInterface[]>([]);
   const [warehouses, setWarehouses] = useState<WarehousesInterface[]>([]);
-  const [locationstatus, setLocationStatus] = useState<LocationStatusInterface[]>([]);
   const navigate = useNavigate();
 
   const getLocation = async () => {
@@ -35,24 +32,11 @@ const DashboardLocation: React.FC = () => {
   };
 
   const getWarehouses = async () => {
-    let res = await GetAllWarehouses();
+    let res = await GetWarehouses();
     if (res.status === 200) {
       setWarehouses(res.data);
     } else {
       setWarehouses([]);
-      messageApi.open({
-        type: "error",
-        content: res.data.error,
-      });
-    }
-  };
-
-  const getLocationStatus = async () => {
-    let res = await GetAllLocationStatus();
-    if (res.status === 200) {
-      setLocationStatus(res.data);
-    } else {
-      setLocationStatus([]);
       messageApi.open({
         type: "error",
         content: res.data.error,
@@ -80,7 +64,6 @@ const DashboardLocation: React.FC = () => {
   useEffect(() => {
     getLocation();
     getWarehouses();
-    getLocationStatus();
   }, []);
 
   return (
@@ -97,10 +80,12 @@ const DashboardLocation: React.FC = () => {
             const brokenSpaces = locations.filter((location) => location.WarehousesID === warehouse.ID && location.LocationStatusID === 2).length;
             const freeSpaces = locations.filter((location) => location.WarehousesID === warehouse.ID && location.LocationStatusID === 3).length
             
-            console.log("totalSpaces", totalSpaces)
-            console.log("usedSpaces", usedSpaces)
-            console.log("brokenSpaces", brokenSpaces)
-            console.log("freeSpaces", freeSpaces)
+            console.log("Warehouse ID:", warehouse.ID);
+            console.log("Warehouse Name:", warehouse.warehouse_name);
+            console.log("totalSpaces", totalSpaces);
+            console.log("usedSpaces", usedSpaces);
+            console.log("brokenSpaces", brokenSpaces);
+            console.log("freeSpaces", freeSpaces);
             return (
               <Col key={warehouse.ID} xs={24} sm={12} md={8} lg={6}>
                 <div
@@ -150,13 +135,17 @@ const DashboardLocation: React.FC = () => {
 
                   {/* Warehouse Info */}
                   <div style={{ textAlign: "center" }}>
-                    <h3>Warehouse ID: {warehouse.ID}</h3>
+                    <h3>{warehouse.warehouse_name}</h3>
                   </div>
-                  <div style={{ textAlign: "left", paddingLeft: "10px" }}>
-                    <h3>Space Totals: {totalSpaces}</h3>
-                    <h3>Space Used: {usedSpaces}</h3>
-                    <h3>Space Broken: {brokenSpaces}</h3>
-                    <h3>Space Free: {freeSpaces}</h3>
+                  <div style={{ display: "flex", gap: "10px" }}>
+                    <div style={{ textAlign: "left", paddingLeft: "5hv"}}>
+                      <h3>Space Totals: {totalSpaces}</h3>
+                      <h3>Space Used: {usedSpaces}</h3>
+                    </div>
+                    <div style={{ textAlign: "left", paddingLeft: "5vh" }}>
+                      <h3>Space Broken: {brokenSpaces}</h3>
+                      <h3>Space Free: {freeSpaces}</h3>
+                    </div>
                   </div>
                 </div>
               </Col>

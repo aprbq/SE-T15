@@ -65,11 +65,11 @@ async function CreateLocation(data: LocationInterface) {
     .catch((e) => e.response);
 }
 
-async function GetAllWarehouses() {
+async function GetAllZone() {
 
   return await axios
 
-    .get(`${apiUrl}/warehouses`, requestOptions)
+    .get(`${apiUrl}/zone`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 
@@ -141,7 +141,7 @@ export {
   GetLocationById,
   GetAllLocationStatus,
   CreateLocation,
-  GetAllWarehouses,
+  GetAllZone,
 
   GetProvince,
   GetWarehouseTypes,

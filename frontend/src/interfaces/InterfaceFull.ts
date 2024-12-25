@@ -62,6 +62,12 @@ export interface LocationStatusInterface {
 
 }
 
+export interface ZoneInterface {
+	ID?: number;
+    ZoneName?: string;
+
+}
+
 
 //=====================warehouse==================//
 

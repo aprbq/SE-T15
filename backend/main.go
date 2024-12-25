@@ -43,6 +43,7 @@ func main() {
 		router.POST("/location", location.CreateLocation)
 
 		router.GET("/locationstatus", location.GetAllStatus)
+		router.GET("/zone", location.GetAllZone)
 	}
 
 	r.GET("/warehouseTypes", warehouse.GetAllWarehouseTypes)

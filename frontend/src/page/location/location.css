@@ -46,3 +46,8 @@
     transition: background-color 0.3s ease, color 0.3s ease; /* เพิ่ม transition สำหรับการเปลี่ยนแปลง */
 }
 
+.scrollable-container {
+  overflow-x: auto;
+  white-space: nowrap;
+
+}
