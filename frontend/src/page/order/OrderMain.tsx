@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { OrderList } from "../../components/OrderList";
-import Loading from "../../components/Loading";
+//import Loading from "../../components/Loading";
 const OrderMain = () =>  {
 
     const [ loading, setLoading ] = useState(false);
@@ -16,7 +16,9 @@ const OrderMain = () =>  {
         <>
             {
                 loading ? 
-                    <Loading /> 
+                <div className="loading-overlay">
+                    <img src={"../../../src/assets/loading.gif"} alt="Loading..." />
+                </div>
                 : <OrderList />
             }
         </>

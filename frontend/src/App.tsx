@@ -24,7 +24,7 @@ const App: React.FC = () => {
           <Route path="/warehouse/create" element={<PageWarehouseCreate />} />
           <Route path="/warehouse/edit/:id" element={<PageWarehouseEdit />} />
           <Route path="/order" element={<OrderMain />} />
-          <Route path="/newOrder" element={<NewOrder />} />
+          <Route path="/order/neworder" element={<NewOrder />} />
         </Route>
       </Routes>
     </Router>

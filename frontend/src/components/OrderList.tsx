@@ -99,7 +99,7 @@ export const OrderList: React.FC = () => {
               <p className="text-gray-400 mt-1">Manage your warehourse orders in here</p>
             </div>
             <Link
-              to="/newOrder"
+              to="/order/neworder"
               className="flex items-center gap-2 px-4 py-2 bg-accent-orange hover:bg-hover-orange rounded-lg transition-colors hover:text-white"
             >
               <Plus className="h-5 w-5" />
