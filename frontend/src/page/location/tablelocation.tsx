@@ -118,7 +118,7 @@ const TableLocation: React.FC = () => {
     (location) => location.Shelf === currentShelf
   );
 
-  const maxZones = zone.length;
+  const maxZones = 10;
   const maxBlocks = 10;
 
   const grid: (LocationInterface | null)[][] = Array.from(
@@ -139,12 +139,17 @@ const TableLocation: React.FC = () => {
     if (location) {
       setSelectedCell({ block, zone, location });
       setModalType("edit");
-      setIsModalOpen(true);
+      form.setFieldsValue({
+        ProductName: location.ProductName,
+        Quantity: location.Quantity,
+        LocationStatusID: location.LocationStatusID,
+      });
     } else {
       setSelectedCell({ block, zone });
       setModalType("add");
-      setIsModalOpen(true);
+      form.resetFields(); // รีเซ็ตค่าเมื่อยังไม่มี location
     }
+    setIsModalOpen(true);
   };
 
   const handleDeleteLocation = () => {
@@ -279,45 +284,11 @@ const TableLocation: React.FC = () => {
 <Form
   form={form}
   initialValues={{
-    ProductName: selectedCell?.location?.ProductName,
-    Quantity: selectedCell?.location?.Quantity,
-    LocationStatusID: selectedCell?.location?.LocationStatusID,
-  }}
-  onValuesChange={(changedValues, allValues) => {
-    if (changedValues.LocationStatusID !== undefined) {
-      const statusID = changedValues.LocationStatusID;
-
-      if (statusID === 1) {
-        form.setFields([
-          {
-            name: "ProductName",
-            errors: ["Please select a product!"],
-          },
-        ]);
-        form.setFieldsValue({ ProductName: products[0]?.ProductName });
-      } else if (statusID === 2) {
-        form.setFields([
-          {
-            name: "ProductName",
-            errors: [],
-          },
-        ]);
-        form.setFieldsValue({ ProductName: undefined });
-      } else if (statusID === 3) {
-        form.setFields([
-          {
-            name: "ProductName",
-            errors: [],
-          },
-        ]);
-      }
-    }
+    ProductName: modalType === "edit" ? selectedCell?.location?.ProductName : undefined,
+    Quantity: modalType === "edit" ? selectedCell?.location?.Quantity : undefined,
+    LocationStatusID: modalType === "edit" ? selectedCell?.location?.LocationStatusID : undefined,
   }}
   onFinish={(values) => {
-    if (values.LocationStatusID === 3 && values.ProductName) {
-      values.LocationStatusID = 1;
-    }
-
     if (modalType === "add") {
       handleAddLocation(values as LocationInterface);
     } else {
@@ -325,6 +296,7 @@ const TableLocation: React.FC = () => {
         ...selectedCell?.location,
         ProductName: values.ProductName,
         Quantity: values.Quantity,
+        LocationStatusID: values.LocationStatusID,
       };
       const updatedLocations = locations.map((loc) =>
         loc.ID === selectedCell?.location?.ID ? updatedLocation : loc
@@ -336,59 +308,52 @@ const TableLocation: React.FC = () => {
     }
   }}
 >
-<Form.Item
-  name="LocationStatusID"
-  label="Status"
-  rules={[{ required: true, message: "Please select a status!" }]}
->
-  <Select
-    allowClear
-    placeholder="Select status"
-    onChange={(value) => {
-      if (value === 2) {
-        // รีเซ็ตค่าของ ProductName เมื่อเลือก status 2
-        form.setFieldsValue({ ProductName: undefined });
-      }
-    }}
-  >
-    {locationstatus.map((item) => (
-      <Option value={item.ID} key={item.StatusName}>
-        {item.StatusName}
-      </Option>
-    ))}
-  </Select>
-</Form.Item>
-
-<Form.Item
-  name="ProductName"
-  label="Product Name"
-  rules={[
-    {
-      required: form.getFieldValue("LocationStatusID") === 1, // ทำให้ ProductName จำเป็นต้องกรอกเมื่อ LocationStatusID = 1
-      message: "Please select a product!",
-    },
-  ]}
->
-  <Select
-    allowClear
-    placeholder="Select product"
-    disabled={form.getFieldValue("LocationStatusID") === 2} // เมื่อเลือก status 2 จะปิดการกรอก
-  >
-    {products.map((product) => (
-      <Option value={product.ProductName} key={product.ID}>
-        {product.ProductName}
-      </Option>
-    ))}
-  </Select>
-</Form.Item>
-  <Form.Item
-    name="Quantity"
-    label="Quantity"
-    rules={[{ required: modalType === "edit", message: "Please enter a quantity!" }]}
-  >
-    <input type="number" min={0} placeholder="Enter quantity" />
-  </Form.Item>
-</Form>
+    <Form.Item
+      name="LocationStatusID"
+      label="Status"
+      rules={[{ required: true, message: "Please select a status!" }]}
+    >
+      <Select allowClear placeholder="Select status">
+        {locationstatus.map((item) => (
+          <Option value={item.ID} key={item.StatusName}>
+            {item.StatusName}
+          </Option>
+        ))}
+      </Select>
+    </Form.Item>
+    <Form.Item
+      name="ProductName"
+      label="Product Name"
+      rules={[{ required: modalType === "edit", message: "Please select a product!" }]}
+      >
+      <Select allowClear placeholder="Select product">
+        {products.map((item) => (
+          <Option value={item.ID} key={item.ID}>
+            {item.ProductName}
+          </Option>
+        ))}
+      </Select>
+    </Form.Item>
+    <Form.Item
+       name="Quantity"
+       label="Quantity"
+       dependencies={["ProductName"]} // Add dependency on ProductName
+       rules={[
+         ({ getFieldValue }) => ({
+           validator(_, value) {
+             if (getFieldValue("ProductName") && !value) {
+               return Promise.reject(
+                 new Error("Please enter a quantity when a product is selected!")
+               );
+             }
+             return Promise.resolve();
+           },
+         }),
+       ]}
+     >
+       <input type="number" min={0} placeholder="Enter quantity" />
+    </Form.Item>
+  </Form>
 </Modal>
 
     </div>
