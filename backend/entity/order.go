@@ -6,21 +6,20 @@ import (
 
 type Order struct {
 	gorm.Model
-	ShipNumber string  `json:"shipment_number"`
-	Price      float32 `json:"price"`
+	Number string  `valid:"required~Number is required, matches(^[O]\\d{7}$)"`
+	Price  float32 `valid:"required~Price is required,greaterzerofloat~Price cannot be negative."`
 
-	Bill      []Bill      `gorm:"foreignKey:OrderID"` // ตารางหนึ่ง
-	OrderItem []OrderItem `gorm:"foreignKey:OrderID"` // ตารางหนึ่ง
+	OrderItem []OrderItem `gorm:"foreignKey:OrderID"`
 
-	OrderStatusID *uint
-	OrderStatus   OrderStatus `gorm:"foriegnKey:OrderStatusID"` // ตารางหลาย
+	OrderStatusID uint
+	OrderStatus   OrderStatus `gorm:"foreignKey:OrderStatusID"`
 
-	EmployeeID *uint
-	Employee   Employee `gorm:"foriegnKey:EmployeeID"` // ตารางหลาย
+	EmployeeID uint
+	Employee   Employee `gorm:"foreignKey:EmployeeID"`
 
-	ShipmentID *uint
-	Shipment   Shipment `gorm:"foriegnKey:ShipmentID"` // ตารางหลาย
+	ShipmentID uint
+	Shipment   Shipment `gorm:"foreignKey:ShipmentID"`
 
-	CustomerID *uint
-	Customer   Customer `gorm:"foriegnKey:CustomerID"`
+	CustomerID uint
+	Customer   Customer `gorm:"foreignKey:CustomerID"`
 }
