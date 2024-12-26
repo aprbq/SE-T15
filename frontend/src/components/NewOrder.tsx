@@ -32,7 +32,7 @@ function App() {
         }
         return { ...prev, [productId]: newQuantity };
       });
-      message.success(`Added ${product.name}`);
+      //message.success(`Added ${product.name}`);
     }
   };
 
