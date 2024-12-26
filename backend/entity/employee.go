@@ -25,4 +25,6 @@ type Employee struct {
 
 	Shipment []Shipment `gorm:"foreignKey:EmployeeID"`
 	Order    []Order    `gorm:"foreignKey:EmployeeID"`
+	Location []Location `gorm:"foreignKey:EmployeeID"`
+
 }
