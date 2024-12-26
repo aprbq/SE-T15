@@ -67,7 +67,14 @@ export interface ZoneInterface {
     ZoneName?: string;
 
 }
-
+//=====================product==================//
+export interface ProductInterface {
+	ID?: number;
+	ProductName?: string;
+	ProductPrice?: number;
+	EmployeeID?: number;
+	CategoryID?: number;
+  }
 
 //=====================warehouse==================//
 

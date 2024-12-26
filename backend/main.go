@@ -44,6 +44,8 @@ func main() {
 
 		router.GET("/locationstatus", location.GetAllStatus)
 		router.GET("/zone", location.GetAllZone)
+
+		router.GET("/product", controller.GetProduct)
 	}
 
 	r.GET("/warehouseTypes", warehouse.GetAllWarehouseTypes)

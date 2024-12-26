@@ -75,6 +75,18 @@ async function GetAllZone() {
 
 }
 
+//------------Product----------//
+
+async function GetAllProduct() {
+
+  return await axios
+
+    .get(`${apiUrl}/product`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
 //------------warehouse----------//
 
 async function GetProvince() {
@@ -142,6 +154,8 @@ export {
   GetAllLocationStatus,
   CreateLocation,
   GetAllZone,
+
+  GetAllProduct,
 
   GetProvince,
   GetWarehouseTypes,
