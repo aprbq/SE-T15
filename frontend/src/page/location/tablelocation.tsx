@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { Spin, Button, message, Typography, Modal, Select, Form } from "antd";
+import { Spin, Button, message, Typography, Modal, Select, Form,InputNumber } from "antd";
 import { LocationInterface,LocationStatusInterface,ZoneInterface,ProductInterface } from "../../interfaces/InterfaceFull";
 import { GetAllLocation,GetAllLocationStatus,CreateLocation,GetAllZone,GetAllProduct } from "../../services/https/index";
 import "./location.css";
@@ -22,6 +22,18 @@ const TableLocation: React.FC = () => {
   const [selectedCell, setSelectedCell] = useState<{ block: number; zone: number; location?: LocationInterface } | null>(null);
   const { Option } = Select;
   const [form] = Form.useForm();
+  const [isProductAndQuantityDisabled, setIsProductAndQuantityDisabled] = useState(false);
+
+  const handleFormChange = (changedValues: any, allValues: any) => {
+    if (changedValues.LocationStatusID !== undefined) {
+      const isDisabled = changedValues.LocationStatusID === 2 ||  changedValues.LocationStatusID === 3;
+      setIsProductAndQuantityDisabled(isDisabled);
+      if (isDisabled) {
+        // Reset ProductName and Quantity if LocationStatusID = 2
+        form.setFieldsValue({ ProductName: undefined, Quantity: undefined });
+      }
+    }
+  };
 
   const getProduct = async () => {
     let res = await GetAllProduct();
@@ -49,28 +61,34 @@ const TableLocation: React.FC = () => {
     }
   };
 
-  const handleAddLocation = async (values: LocationInterface) => {
-    if (selectedCell && currentShelf !== null) {
-      const newLocation: LocationInterface = {
-        ...values,
-        WarehousesID: Number(warehouseID ?? "0"),
-        Shelf: currentShelf,
-        ZoneID: selectedCell.zone + 1,
-        Block: selectedCell.block + 1,
-        LocationStatusID: Number(values.LocationStatusID)
-      };
-      console.log("payload ",newLocation)
-      let res = await CreateLocation(newLocation);
-      if (res.status === 201) {
-        setLocations([...locations, newLocation]);
-        messageApi.success("Location added successfully!");
-        await fetchLocations();
-      } else {
-        messageApi.error("Failed to add location");
+  const handleSaveLocation = async (values: LocationInterface) => {
+    try {
+      const values = await form.validateFields();
+      if (selectedCell && currentShelf !== null) {
+        const newLocation: LocationInterface = {
+          ...values,
+          WarehousesID: Number(warehouseID ?? "0"),
+          Shelf: currentShelf,
+          ZoneID: selectedCell.zone + 1,
+          Block: selectedCell.block + 1,
+          LocationStatusID: Number(values.LocationStatusID)
+        };
+        console.log("payload ",newLocation)
+        let res = await CreateLocation(newLocation);
+        if (res.status === 201) {
+          setLocations([...locations, newLocation]);
+          messageApi.success("Location added successfully!");
+          await fetchLocations();
+        } else {
+          messageApi.error("Failed to add location");
+        }
+    
+        setIsModalOpen(false);
+        form.resetFields();
       }
-  
-      setIsModalOpen(false);
-      form.resetFields();
+    }catch (errorInfo) {
+      // แสดงข้อความเตือนถ้าฟิลด์ไม่ถูกต้อง
+      message.error("กรุณากรอกข้อมูลให้ครบถ้วน");
     }
   };
 
@@ -273,7 +291,6 @@ const TableLocation: React.FC = () => {
   title={modalType === "add" ? "Add Location" : "Edit Location"}
   open={isModalOpen}
   onCancel={() => setIsModalOpen(false)}
-  onOk={() => form.submit()}
   footer={
     modalType === "edit"
       ? [
@@ -287,67 +304,77 @@ const TableLocation: React.FC = () => {
             Save
           </Button>,
         ]
-      : undefined
+      : [
+          <Button key="cancel" onClick={() => setIsModalOpen(false)}>
+            Cancel
+          </Button>,
+          <Button key="submit" type="primary" onClick={() => form.submit()}>
+            Add
+          </Button>,
+        ]
   }
 >
 <Form
-  form={form}
-  initialValues={{
-    ProductName: modalType === "edit" ? selectedCell?.location?.ProductName : undefined,
-    Quantity: modalType === "edit" ? selectedCell?.location?.Quantity : undefined,
-    LocationStatusID: modalType === "edit" ? selectedCell?.location?.LocationStatusID : undefined,
-  }}
-  onFinish={(values) => {
-    if (modalType === "add") {
-      handleAddLocation(values as LocationInterface);
-    } else {
-      const updatedLocation = {
-        ...selectedCell?.location,
-        ProductName: values.ProductName,
-        Quantity: values.Quantity,
-        LocationStatusID: values.LocationStatusID,
-      };
-      const updatedLocations = locations.map((loc) =>
-        loc.ID === selectedCell?.location?.ID ? updatedLocation : loc
-      );
-      setLocations(updatedLocations);
-      messageApi.success("Location updated successfully!");
-      setIsModalOpen(false);
-      form.resetFields();
-    }
-  }}
->  
-  <Form.Item
-    name="LocationStatusID"
-    label="Status"
-  >
-    <Select allowClear placeholder="Select status">
-      {locationstatus.map((item) => (
-        <Option value={item.ID} key={item.StatusName}>
-          {item.StatusName}
-        </Option>
-      ))}
-    </Select>
-  </Form.Item>
-  <Form.Item
-    name="ProductName"
-    label="Product Name"
-  >
-    <Select allowClear placeholder="Select product">
-      {product.map((item) => (
-        <Option value={item.ID} key={item.ID}>
-          {item.ProductName}
-        </Option>
-      ))}
-    </Select>
-  </Form.Item>
-  <Form.Item
-    name="Quantity"
-    label="Quantity"
-  >
-    <input type="number" min={0} placeholder="Enter quantity" />
-  </Form.Item>
-</Form>
+      form={form}
+      onValuesChange={handleFormChange}
+      onFinish={handleSaveLocation}
+      initialValues={{
+        LocationStatusID: undefined,
+        ProductName: undefined,
+        Quantity: undefined,
+      }}
+    >
+      <Form.Item name="LocationStatusID" label="Status">
+        <Select allowClear placeholder="Select status">
+          {locationstatus.map((item) => (
+            <Option value={item.ID} key={item.StatusName}>
+              {item.StatusName}
+            </Option>
+          ))}
+        </Select>
+      </Form.Item>
+
+      <Form.Item
+        name="ProductName"
+        label="Product Name"
+        rules={[
+          {
+            required: !isProductAndQuantityDisabled,
+            message: "Product Name is required.",
+          },
+        ]}
+      >
+        <Select
+          allowClear
+          placeholder="Select product"
+          disabled={isProductAndQuantityDisabled}
+        >
+        {product.map((item) => (
+          <Option value={item.ID} key={item.ID}>
+            {item.ProductName}
+          </Option>
+        ))}
+        </Select>
+      </Form.Item>
+
+      <Form.Item
+        name="Quantity"
+        label="Quantity"
+        rules={[
+          {
+            required: !isProductAndQuantityDisabled,
+            message: "Quantity is required.",
+          },
+        ]}
+      >
+        <InputNumber
+          min={0}
+          placeholder="Enter quantity"
+          disabled={isProductAndQuantityDisabled}
+        />
+      </Form.Item>
+    </Form>
+
 </Modal>
 
     </div>
