@@ -316,7 +316,7 @@ const TableLocation: React.FC = () => {
       form.resetFields();
     }
   }}
->
+  
   <Form.Item
     name="LocationStatusID"
     label="Status"
@@ -348,7 +348,6 @@ const TableLocation: React.FC = () => {
     <input type="number" min={0} placeholder="Enter quantity" />
   </Form.Item>
 </Form>
-
 </Modal>
 
     </div>

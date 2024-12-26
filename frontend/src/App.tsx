@@ -8,6 +8,8 @@ import TableLocation from "./page/location/tablelocation";
 import Warehouse from "./page/warehouse/warehouse"
 import PageWarehouseCreate from "./page/warehouse/createWarehouse";
 import PageWarehouseEdit from "./page/warehouse/editWarehouse";
+import OrderMain from './page/order/OrderMain';
+import  NewOrder  from './components/NewOrder';
 
 const App: React.FC = () => {
   return (
@@ -21,6 +23,8 @@ const App: React.FC = () => {
           <Route path="/warehouse" element={<Warehouse />} />
           <Route path="/warehouse/create" element={<PageWarehouseCreate />} />
           <Route path="/warehouse/edit/:id" element={<PageWarehouseEdit />} />
+          <Route path="/order" element={<OrderMain />} />
+          <Route path="/order/neworder" element={<NewOrder />} />
         </Route>
       </Routes>
     </Router>
