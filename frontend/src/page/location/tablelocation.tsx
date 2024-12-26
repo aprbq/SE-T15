@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Spin, Button, message, Typography, Modal, Select, Form } from "antd";
-import { LocationInterface,LocationStatusInterface,ZoneInterface } from "../../interfaces/InterfaceFull";
-import { GetAllLocation,GetAllLocationStatus,CreateLocation,GetAllZone } from "../../services/https/index";
+import { LocationInterface,LocationStatusInterface,ZoneInterface,ProductInterface } from "../../interfaces/InterfaceFull";
+import { GetAllLocation,GetAllLocationStatus,CreateLocation,GetAllZone,GetAllProduct } from "../../services/https/index";
 import "./location.css";
 
 const { Title } = Typography;
@@ -11,6 +11,7 @@ const TableLocation: React.FC = () => {
   const { warehouseID } = useParams<{ warehouseID: string }>();
   const [locations, setLocations] = useState<LocationInterface[]>([]);
   const [zone, setZone] = useState<ZoneInterface[]>([]);
+  const [product, setProduct] = useState<ProductInterface[]>([]);
   const [locationstatus, setLocationStatus] = useState<LocationStatusInterface[]>([]);
   const [loading, setLoading] = useState(false);
   const [currentShelf, setCurrentShelf] = useState<number | null>(null);
@@ -22,11 +23,18 @@ const TableLocation: React.FC = () => {
   const { Option } = Select;
   const [form] = Form.useForm();
 
-  const [products] = useState([
-    { ID: 1, ProductName: "Product A" },
-    { ID: 2, ProductName: "Product B" },
-    { ID: 3, ProductName: "Product C" },
-  ]);
+  const getProduct = async () => {
+    let res = await GetAllProduct();
+    if (res.status === 200) {
+      setProduct(res.data);
+    } else {
+      setProduct([]);
+      messageApi.open({
+        type: "error",
+        content: res.data.error,
+      });
+    }
+  };
 
   const getZone = async () => {
     let res = await GetAllZone();
@@ -112,6 +120,7 @@ const TableLocation: React.FC = () => {
     fetchLocations();
     getLocationStatus();
     getZone();
+    getProduct();
   }, [warehouseID]);
 
   const filteredLocations = locations.filter(
@@ -307,53 +316,38 @@ const TableLocation: React.FC = () => {
       form.resetFields();
     }
   }}
->
-    <Form.Item
-      name="LocationStatusID"
-      label="Status"
-      rules={[{ required: true, message: "Please select a status!" }]}
-    >
-      <Select allowClear placeholder="Select status">
-        {locationstatus.map((item) => (
-          <Option value={item.ID} key={item.StatusName}>
-            {item.StatusName}
-          </Option>
-        ))}
-      </Select>
-    </Form.Item>
-    <Form.Item
-      name="ProductName"
-      label="Product Name"
-      rules={[{ required: modalType === "edit", message: "Please select a product!" }]}
-      >
-      <Select allowClear placeholder="Select product">
-        {products.map((item) => (
-          <Option value={item.ID} key={item.ID}>
-            {item.ProductName}
-          </Option>
-        ))}
-      </Select>
-    </Form.Item>
-    <Form.Item
-       name="Quantity"
-       label="Quantity"
-       dependencies={["ProductName"]} // Add dependency on ProductName
-       rules={[
-         ({ getFieldValue }) => ({
-           validator(_, value) {
-             if (getFieldValue("ProductName") && !value) {
-               return Promise.reject(
-                 new Error("Please enter a quantity when a product is selected!")
-               );
-             }
-             return Promise.resolve();
-           },
-         }),
-       ]}
-     >
-       <input type="number" min={0} placeholder="Enter quantity" />
-    </Form.Item>
-  </Form>
+  
+  <Form.Item
+    name="LocationStatusID"
+    label="Status"
+  >
+    <Select allowClear placeholder="Select status">
+      {locationstatus.map((item) => (
+        <Option value={item.ID} key={item.StatusName}>
+          {item.StatusName}
+        </Option>
+      ))}
+    </Select>
+  </Form.Item>
+  <Form.Item
+    name="ProductName"
+    label="Product Name"
+  >
+    <Select allowClear placeholder="Select product">
+      {product.map((item) => (
+        <Option value={item.ID} key={item.ID}>
+          {item.ProductName}
+        </Option>
+      ))}
+    </Select>
+  </Form.Item>
+  <Form.Item
+    name="Quantity"
+    label="Quantity"
+  >
+    <input type="number" min={0} placeholder="Enter quantity" />
+  </Form.Item>
+</Form>
 </Modal>
 
     </div>
