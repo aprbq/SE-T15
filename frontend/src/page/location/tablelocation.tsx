@@ -316,7 +316,7 @@ const TableLocation: React.FC = () => {
       form.resetFields();
     }
   }}
-  
+>  
   <Form.Item
     name="LocationStatusID"
     label="Status"
