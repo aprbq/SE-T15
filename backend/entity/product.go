@@ -17,4 +17,6 @@ type Product struct {
 
 	CategoryID uint
 	Category   Category `gorm:"foreignKey:CategoryID"`
+
+	ProductLocation []ProductLocation `gorm:"foreignKey:ProductID"`
 }
