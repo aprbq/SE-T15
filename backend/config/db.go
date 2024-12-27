@@ -195,18 +195,40 @@ func SetupDatabase() {
 		db.FirstOrCreate(&entity.Provinces{Province: provinceName}, &entity.Provinces{Province: provinceName})
 	}
 
-	Warehouse := &entity.Warehouses{
-		WarehouseName:     "Warehouse A",
-		WarehouseTypeID:   3,
-		Capacity:          500, // หน่วย: m³ (ลูกบาศก์เมตร)
-		WarehouseStatusID: 1,
-		Address:           "123/4 Sukhumvit 22, Khlong Tan Nuea, Watthana",
-		Zipcode:           "10110",
-		ProvinceID:        3,
+	warehouses := []*entity.Warehouses{
+		{
+			WarehouseName:     "Warehouse A",
+			WarehouseTypeID:   3,
+			Capacity:          500, // หน่วย: m³ (ลูกบาศก์เมตร)
+			WarehouseStatusID: 1,
+			Address:           "123/4 Sukhumvit 22, Khlong Tan Nuea, Watthana",
+			Zipcode:           "10110",
+			ProvinceID:        3,
+		},
+		{
+			WarehouseName:     "Warehouse B",
+			WarehouseTypeID:   3,
+			Capacity:          300,
+			WarehouseStatusID: 2,
+			Address:           "456/7 Sukhumvit 55, Khlong Tan Nuea, Watthana",
+			Zipcode:           "10200",
+			ProvinceID:        3,
+		},
+		{
+			WarehouseName:     "Warehouse C",
+			WarehouseTypeID:   4,
+			Capacity:          700,
+			WarehouseStatusID: 3,
+			Address:           "789/8 Sukhumvit 33, Khlong Tan Nuea, Watthana",
+			Zipcode:           "10300",
+			ProvinceID:        3,
+		},
 	}
-	db.FirstOrCreate(Warehouse, &entity.Warehouses{
-		WarehouseName: "Warehouse A",
-	})
+	for _, warehouse := range warehouses {
+		db.FirstOrCreate(warehouse, &entity.Warehouses{
+			WarehouseName: warehouse.WarehouseName,
+		})
+	}
 
 	category := []entity.Category{
 		{NameCategory: "AAA"},
