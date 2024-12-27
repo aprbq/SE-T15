@@ -8,10 +8,13 @@ import (
 
 type Trasaction struct {
 	gorm.Model
-	quantity int    `gorm:"not null"`
-	
-	transaction_date   time.Time `gorm:"not null"`
-	
-	ProductID uint
-	Product   Product `gorm:"foreignKey:ProductID"`
+
+	Quantity int `gorm:"not null"`
+
+	Transaction_date time.Time `gorm:"not null"`
+
+	ProductID  uint
+	Product    Product `gorm:"foreignKey:ProductID"`
+	EmployeeID *uint
+	Employee   Employee `gorm:"foriegnKey:EmployeeID"`
 }

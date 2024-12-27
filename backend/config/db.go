@@ -50,6 +50,7 @@ func SetupDatabase() {
 		&entity.Order{},
 		&entity.OrderItem{},
 		&entity.Bill{},
+		&entity.Trasaction{},
 	)
 
 	GenderMale := entity.Genders{Gender: "Male"}
@@ -218,11 +219,4 @@ func SetupDatabase() {
 		})
 	}
 
-	Product := &entity.Product{
-		ProductName:     "Anya",
-	}
-	db.FirstOrCreate(Product, &entity.Product{
-		ProductName: "Anya",
-
-	})
 }
