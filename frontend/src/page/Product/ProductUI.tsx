@@ -117,7 +117,7 @@ const ProductTable = () => {
 
   return (
     <div style={{ padding: "20px" }}>
-      <h1>รายการสินค้า</h1>
+      <h1 style={{ fontWeight: 'bold', fontSize: '30px' }}>รายการสินค้า</h1>
       <div style={{ marginBottom: "20px", textAlign: "right" }}>
         <Button type="primary" onClick={showModal}>
           เพิ่มสินค้า
