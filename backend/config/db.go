@@ -199,7 +199,7 @@ func SetupDatabase() {
 		{
 			WarehouseName:     "Warehouse A",
 			WarehouseTypeID:   3,
-			Capacity:          500, // หน่วย: m³ (ลูกบาศก์เมตร)
+			Capacity:          500.00, // หน่วย: m³ (ลูกบาศก์เมตร)
 			WarehouseStatusID: 1,
 			Address:           "123/4 Sukhumvit 22, Khlong Tan Nuea, Watthana",
 			Zipcode:           "10110",
@@ -208,7 +208,7 @@ func SetupDatabase() {
 		{
 			WarehouseName:     "Warehouse B",
 			WarehouseTypeID:   3,
-			Capacity:          300,
+			Capacity:          1000.00,
 			WarehouseStatusID: 2,
 			Address:           "456/7 Sukhumvit 55, Khlong Tan Nuea, Watthana",
 			Zipcode:           "10200",
@@ -217,7 +217,7 @@ func SetupDatabase() {
 		{
 			WarehouseName:     "Warehouse C",
 			WarehouseTypeID:   4,
-			Capacity:          700,
+			Capacity:          2000.00,
 			WarehouseStatusID: 3,
 			Address:           "789/8 Sukhumvit 33, Khlong Tan Nuea, Watthana",
 			Zipcode:           "10300",

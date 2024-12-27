@@ -26,7 +26,7 @@ func TestWarehouse(t *testing.T) {
 		warehouse := entity.Warehouses{
 			WarehouseName:     "Warehouse A",
 			WarehouseTypeID:   3,
-			Capacity:          500,
+			Capacity:          500.00,
 			WarehouseStatusID: 1,
 			Address:           "123/4 Sukhumvit 22, Khlong Tan Nuea, Watthana",
 			Zipcode:           "10110",
@@ -44,7 +44,7 @@ func TestWarehouse(t *testing.T) {
 		warehouse := entity.Warehouses{
 			WarehouseName:     "", // ผิดตรงนี้
 			WarehouseTypeID:   3,
-			Capacity:          500,
+			Capacity:          500.00,
 			WarehouseStatusID: 1,
 			Address:           "123/4 Sukhumvit 22, Khlong Tan Nuea, Watthana",
 			Zipcode:           "10110",
@@ -62,7 +62,7 @@ func TestWarehouse(t *testing.T) {
 		warehouse := entity.Warehouses{
 			WarehouseName:     "Warehouse A",
 			WarehouseTypeID:   3,
-			Capacity:          -500, // ผิดตรงนี้
+			Capacity:          -500.00, // ผิดตรงนี้
 			WarehouseStatusID: 1,
 			Address:           "123/4 Sukhumvit 22, Khlong Tan Nuea, Watthana",
 			Zipcode:           "10110",
@@ -80,7 +80,7 @@ func TestWarehouse(t *testing.T) {
 		warehouse := entity.Warehouses{
 			WarehouseName:     "Warehouse A",
 			WarehouseTypeID:   3,
-			Capacity:          500,
+			Capacity:          500.00,
 			WarehouseStatusID: 1,
 			Address:           "", // ผิดตรงนี้
 			Zipcode:           "10110",
@@ -98,7 +98,7 @@ func TestWarehouse(t *testing.T) {
 		warehouse := entity.Warehouses{
 			WarehouseName:     "Warehouse A",
 			WarehouseTypeID:   3,
-			Capacity:          500,
+			Capacity:          500.00,
 			WarehouseStatusID: 1,
 			Address:           "123/4 Sukhumvit 22, Khlong Tan Nuea, Watthana",
 			Zipcode:           "101100", // ผิดตรงนี้ มี 6 ตัว
