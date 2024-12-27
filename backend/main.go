@@ -45,8 +45,13 @@ func main() {
 		router.GET("/locationstatus", location.GetAllStatus)
 		router.GET("/zone", location.GetAllZone)
 
-		router.GET("/product", controller.GetProduct)
+		// router.GET("/product", controller.GetProduct)
 	}
+	r.GET("/category", controller.GetCategory)
+	r.GET("/product", controller.GetProduct)
+	r.POST("/product", controller.CreateProduct)
+	r.DELETE("/product/:id", controller.DeleteProduct)
+	r.DELETE("/product", controller.DeleteAllProducts)
 
 	r.GET("/warehouseTypes", warehouse.GetAllWarehouseTypes)
 	r.GET("/warehouseStatuses", warehouse.GetAllWarehouseStatuses)

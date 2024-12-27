@@ -1,0 +1,21 @@
+
+.ant-table-thead > tr > th {
+  background-color: #f0f8ff; /* สีพื้นหลังของ Header */
+  color: #333; /* สีของข้อความใน Header */
+  font-weight: bold; /* ทำให้ข้อความใน Header หนากว่า */
+}
+
+/* เปลี่ยนสีพื้นหลังของแถว (Row) คู่ */
+.ant-table-tbody > tr:nth-child(odd) {
+  background-color: #fafafa; /* สีพื้นหลังของแถวที่เป็นเลขคี่ */
+}
+
+/* เปลี่ยนสีพื้นหลังของแถว (Row) คี่ */
+.ant-table-tbody > tr:nth-child(even) {
+  background-color: #fff; /* สีพื้นหลังของแถวที่เป็นเลขคู่ */
+}
+
+/* เปลี่ยนสีพื้นหลังเมื่อ Hover แถว */
+.ant-table-tbody > tr:hover {
+  background-color: #e6f7ff; /* สีพื้นหลังเมื่อ hover */
+}

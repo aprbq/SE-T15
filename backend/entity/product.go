@@ -8,7 +8,7 @@ type Product struct {
 	gorm.Model
 
 	ProductName     string `gorm:"not null"`
-	ProductPrice    float32
+	ProductPrice    float32 `gorm:"not null"`
 
 	OrderItem []OrderItem `gorm:"foreignKey:ProductID"`
 
@@ -19,4 +19,6 @@ type Product struct {
 	Category   Category `gorm:"foreignKey:CategoryID"`
 
 	ProductLocation []ProductLocation `gorm:"foreignKey:ProductID"`
+
+	Trasaction []Trasaction `gorm:"foreignKey:ProductID"`
 }

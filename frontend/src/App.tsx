@@ -2,7 +2,7 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import LoginPage from "../src/page/login/Login";
 import Layout from "../src/components/Layout";
-import PageCount from "./page/count/Count";
+import PageCount from "./page/Count/Count";
 import DashboardLocation from "./page/location/dashboardlocation";
 import TableLocation from "./page/location/tablelocation";
 import Warehouse from "./page/warehouse/warehouse"
@@ -10,6 +10,7 @@ import PageWarehouseCreate from "./page/warehouse/createWarehouse";
 import PageWarehouseEdit from "./page/warehouse/editWarehouse";
 import OrderMain from './page/order/OrderMain';
 import  NewOrder  from './components/NewOrder';
+import Product from './page/Product/ProductUI'
 
 const App: React.FC = () => {
   return (
@@ -25,6 +26,7 @@ const App: React.FC = () => {
           <Route path="/warehouse/edit/:id" element={<PageWarehouseEdit />} />
           <Route path="/order" element={<OrderMain />} />
           <Route path="/order/neworder" element={<NewOrder />} />
+          <Route path="/product" element={<Product/>}/>
         </Route>
       </Routes>
     </Router>
