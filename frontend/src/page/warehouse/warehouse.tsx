@@ -58,10 +58,8 @@ function PageWarehouse() {
   
     return warehouses.filter((warehouse) => {
       const searchableFields = [
-        warehouse.warehouse_name?.toLowerCase() || '',
-        warehouse.address?.toLowerCase() || '',
         warehouse.ID?.toString() || '',
-        warehouse.zipcode?.toString() || '',
+        warehouse.warehouse_name?.toLowerCase() || '',
         warehouse.capacity?.toString() || ''
       ];
       
@@ -88,14 +86,14 @@ function PageWarehouse() {
     },      
     {
       title: 'Warehouse Name',
-      dataIndex: 'warehouse_name',  // แก้ไขจาก WarehouseName
+      dataIndex: 'warehouse_name',  
       key: 'WarehouseName',
       // ...
       sorter: (a, b) => {
-        if (!a.WarehouseName || !b.WarehouseName) {  // แก้ไขการอ้างอิง
+        if (!a.WarehouseName || !b.WarehouseName) {  
           return 0;
         }
-        return a.WarehouseName.localeCompare(b.WarehouseName);  // แก้ไขการอ้างอิง
+        return a.WarehouseName.localeCompare(b.WarehouseName);  
       },
     },  
     {
@@ -179,7 +177,6 @@ function PageWarehouse() {
       // กรองข้อมูลตามสถานะที่เลือก
       onFilter: (value, record) => record?.warehouse_status?.warehouse_status.indexOf(value) === 0,
     },
-    // เพิ่มคอลัมน์อื่น ๆ ที่ต้องการ
     {
       title: 'Address',
       key: 'address',
@@ -213,11 +210,11 @@ function PageWarehouse() {
       <Header 
         style={{ 
           background: `url(${w1}) no-repeat center center`,
-          backgroundSize: 'cover', // ให้ภาพครอบคลุมพื้นที่ทั้งหมด
-          margin: 0, // ลบระยะห่างรอบขอบ
-          padding: 0, // ลบระยะห่างภายใน
-          width: '100vw', // ความกว้างเต็มหน้าจอ
-          height: '40vh', // ความสูงเต็มหน้าจอ
+          backgroundSize: 'cover', 
+          margin: 0, 
+          padding: 0, 
+          width: '100vw', 
+          height: '40vh', 
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',

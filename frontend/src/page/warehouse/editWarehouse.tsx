@@ -256,10 +256,17 @@ function PageWarehouseEdit() {
           </div>
         }
         name="capacity"
-        rules={[{ 
-          required: true, 
-          message: 'Please input the warehouse capacity!' 
-        }]}
+        rules={[
+          { required: true, message: "Please input the warehouse capacity!" },
+          {
+            validator: (_, value) => {
+              if (value <= 0) {
+                return Promise.reject(new Error("Capacity must be a positive number!"));
+              }
+              return Promise.resolve();
+            },
+          },
+        ]}   
       >
         <InputNumber 
           min={0} 
