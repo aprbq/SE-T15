@@ -20,7 +20,7 @@ type Employee struct {
 
 	GenderID    uint       `valid:"required~Gender is required"`
 	Gender      Genders    `gorm:"foriegnKey:GenderID"`
-	PositionID  uint
+	PositionID  uint       `valid:"required~Position is required"`
 	Position    Positions  `gorm:"foreignKey:PositionID"`
 	WarehouseID uint       `valid:"required~Warehouse is required"`
 	Warehouse   Warehouses `gorm:"foreignKey:WarehouseID"`
