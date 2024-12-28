@@ -27,7 +27,7 @@ func TestOrderItem(t *testing.T) {
 	}))
 
 	g := NewGomegaWithT(t)
-	//ผ่านแล้ว
+
 	t.Run(`quantity is negative`, func(t *testing.T) {
 		orderItem := entity.OrderItem{
 			Quantity:  -10, //ผิดตรงนี้
@@ -43,23 +43,6 @@ func TestOrderItem(t *testing.T) {
 		g.Expect(err.Error()).To(ContainSubstring("Quantity must be greater than zero."))
 	})
 
-	//ผ่านแล้ว
-	t.Run(`price is required`, func(t *testing.T) {
-		orderItem := entity.OrderItem{
-			Quantity:  100,
-			Price:     0, //ผิดตรงนี้
-			OrderID:   1,
-			ProductID: 1,
-		}
-
-		ok, err := govalidator.ValidateStruct(orderItem)
-
-		g.Expect(ok).NotTo(BeTrue())
-		g.Expect(err).NotTo(BeNil())
-		g.Expect(err.Error()).To(ContainSubstring("Price is required"))
-	})
-
-	//ผ่านแล้ว
 	t.Run(`quantity is required`, func(t *testing.T) {
 		orderItem := entity.OrderItem{
 			Quantity:  0, //ผิดตรงนี้
@@ -73,5 +56,35 @@ func TestOrderItem(t *testing.T) {
 		g.Expect(ok).NotTo(BeTrue())
 		g.Expect(err).NotTo(BeNil())
 		g.Expect(err.Error()).To(ContainSubstring("Quantity is required"))
+	})
+
+	t.Run(`price is negative`, func(t *testing.T) {
+		orderItem := entity.OrderItem{
+			Quantity:  100,
+			Price:     -1000, //ผิดตรงนี้
+			OrderID:   1,
+			ProductID: 1,
+		}
+
+		ok, err := govalidator.ValidateStruct(orderItem)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+		g.Expect(err.Error()).To(ContainSubstring("Price cannot be negative."))
+	})
+
+	t.Run(`price is required`, func(t *testing.T) {
+		orderItem := entity.OrderItem{
+			Quantity:  100,
+			Price:     0, //ผิดตรงนี้
+			OrderID:   1,
+			ProductID: 1,
+		}
+
+		ok, err := govalidator.ValidateStruct(orderItem)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+		g.Expect(err.Error()).To(ContainSubstring("Price is required"))
 	})
 }
