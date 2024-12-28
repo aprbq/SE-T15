@@ -84,7 +84,7 @@ func SetupDatabase() {
 			AccessLevel: "Manager",
 			GenderID:    GenderMale.ID,
 			PositionID:  positionMap["Manager"],
-			WarehouseID: 3,
+			WarehouseID: 2,
 		},
 		{
 			E_FirstName: "Jane",
