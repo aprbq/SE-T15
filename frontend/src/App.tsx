@@ -9,7 +9,7 @@ import Warehouse from "./page/warehouse/warehouse"
 import PageWarehouseCreate from "./page/warehouse/createWarehouse";
 import PageWarehouseEdit from "./page/warehouse/editWarehouse";
 import OrderMain from './page/order/OrderMain';
-import  NewOrder  from './components/NewOrder';
+import  NewOrderMain  from './page/order/NewOrderMain';
 import Product from './page/Product/ProductUI'
 
 const App: React.FC = () => {
@@ -25,7 +25,7 @@ const App: React.FC = () => {
           <Route path="/warehouse/create" element={<PageWarehouseCreate />} />
           <Route path="/warehouse/edit/:id" element={<PageWarehouseEdit />} />
           <Route path="/order" element={<OrderMain />} />
-          <Route path="/order/neworder" element={<NewOrder />} />
+          <Route path="/order/neworder" element={<NewOrderMain />} />
           <Route path="/product" element={<Product/>}/>
         </Route>
       </Routes>

@@ -15,7 +15,7 @@ interface Order {
   total: number;
 }
 
-function App() {
+export function NewOrder() {
   const [selectedCustomerId, setSelectedCustomerId] = useState('');
   const [selectedProducts, setSelectedProducts] = useState<Record<string, number>>({});
   const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
@@ -174,5 +174,3 @@ function App() {
     </div>
   );
 }
-
-export default App;
