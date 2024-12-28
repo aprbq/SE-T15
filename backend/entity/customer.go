@@ -14,7 +14,7 @@ type Customer struct {
 	Password  string `gorm:"not null" valid:"required~Password is required.,stringlength(8|100)~Password must be at least 8 characters."`
 	Address   string `gorm:"not null" valid:"required~Address is required."`
 
-	GenderID uint
+	GenderID uint    `valid:"required~Gender is required"`
 	Gender   Genders `gorm:"foriegnKey:GenderID"`
 
 	Bill  []Bill  `gorm:"foreignKey:CustomerID"`
