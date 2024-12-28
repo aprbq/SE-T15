@@ -65,6 +65,12 @@ func CreateLocation(c *gin.Context) {
 		return
 	}
 
+	var employee entity.Employee
+	if err := db.First(&employee, location.EmployeeID).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "employee not found"})
+		return
+	}
+
 	newLocation := entity.Location{
 		Shelf:            location.Shelf,
 		Block:            location.Block,
@@ -74,6 +80,8 @@ func CreateLocation(c *gin.Context) {
 		Warehouses:       warehouses,
 		LocationStatusID: location.LocationStatusID,
 		LocationStatus:   status,
+		EmployeeID: 	  location.EmployeeID,
+		Employee:   	  employee,
 	}
 
 	if err := db.Create(&newLocation).Error; err != nil {
