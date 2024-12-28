@@ -52,8 +52,8 @@ export interface LocationInterface {
 	WarehousesID?: number;
 	ZoneID?: number;
 	LocationStatusID?: number;
-	// CreateByID?: number;
-	// UpdateByID?: number;
+	EmployeeID?: number;
+
 }
 
 export interface LocationStatusInterface {

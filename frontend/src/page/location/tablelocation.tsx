@@ -23,6 +23,9 @@ const TableLocation: React.FC = () => {
   const { Option } = Select;
   const [form] = Form.useForm();
   const [isProductAndQuantityDisabled, setIsProductAndQuantityDisabled] = useState(false);
+  const myId = localStorage.getItem("id");
+
+  console.log("myid: " ,myId)
 
   const handleFormChange = (changedValues: any, allValues: any) => {
     if (changedValues.LocationStatusID !== undefined) {
@@ -62,33 +65,28 @@ const TableLocation: React.FC = () => {
   };
 
   const handleSaveLocation = async (values: LocationInterface) => {
-    try {
-      const values = await form.validateFields();
-      if (selectedCell && currentShelf !== null) {
-        const newLocation: LocationInterface = {
-          ...values,
-          WarehousesID: Number(warehouseID ?? "0"),
-          Shelf: currentShelf,
-          ZoneID: selectedCell.zone + 1,
-          Block: selectedCell.block + 1,
-          LocationStatusID: Number(values.LocationStatusID)
-        };
-        console.log("payload ",newLocation)
-        let res = await CreateLocation(newLocation);
-        if (res.status === 201) {
-          setLocations([...locations, newLocation]);
-          messageApi.success("Location added successfully!");
-          await fetchLocations();
-        } else {
-          messageApi.error("Failed to add location");
-        }
-    
-        setIsModalOpen(false);
-        form.resetFields();
+    if (selectedCell && currentShelf !== null) {
+      const newLocation: LocationInterface = {
+        ...values,
+        WarehousesID: Number(warehouseID ?? "0"),
+        Shelf: currentShelf,
+        ZoneID: selectedCell.zone + 1,
+        Block: selectedCell.block + 1,
+        LocationStatusID: Number(values.LocationStatusID),
+        EmployeeID: Number(myId),
+      };
+      console.log("payload ",newLocation)
+      let res = await CreateLocation(newLocation);
+      if (res.status === 201) {
+        setLocations([...locations, newLocation]);
+        messageApi.success("Location added successfully!");
+        await fetchLocations();
+      } else {
+        messageApi.error("Failed to add location");
       }
-    }catch (errorInfo) {
-      // แสดงข้อความเตือนถ้าฟิลด์ไม่ถูกต้อง
-      message.error("กรุณากรอกข้อมูลให้ครบถ้วน");
+  
+      setIsModalOpen(false);
+      form.resetFields();
     }
   };
 
@@ -101,15 +99,20 @@ const TableLocation: React.FC = () => {
           (location: LocationInterface) => location.WarehousesID === parseInt(warehouseID ?? "0")
         );
         setLocations(filteredLocations);
-
+  
+        // Ensure at least three shelves
         const uniqueShelves = [
           ...new Set(filteredLocations.map((location) => location.Shelf ?? 0)),
         ].sort((a, b) => a - b);
-        setShelves(uniqueShelves);
-
-        if (uniqueShelves.length > 0) {
-          setCurrentShelf(uniqueShelves[0] ?? null);
-        }
+  
+        // Add missing shelves up to 3
+        const maxShelves = Math.max(3, ...uniqueShelves); // Ensures at least 3 shelves
+        const defaultShelves = Array.from({ length: maxShelves }, (_, i) => i + 1);
+  
+        setShelves(defaultShelves);
+  
+        // Set current shelf to the first shelf
+        setCurrentShelf(defaultShelves[0] ?? null);
       } else {
         messageApi.error("Failed to fetch locations");
       }
@@ -119,6 +122,8 @@ const TableLocation: React.FC = () => {
       setLoading(false);
     }
   };
+  
+  
 
   const getLocationStatus = async () => {
     let res = await GetAllLocationStatus();
