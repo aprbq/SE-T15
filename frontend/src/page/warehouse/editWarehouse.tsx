@@ -188,7 +188,7 @@ function PageWarehouseEdit() {
             label={
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <TagsOutlined style={{ color: '#FF7F50' }} />
-                Warehouse Type
+                Type
               </div>
             }
             name="warehouse_type_id"
@@ -219,7 +219,7 @@ function PageWarehouseEdit() {
             label={
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <TagsOutlined style={{ color: '#FF7F50' }} />
-                Warehouse Status
+                Status
               </div>
             }
             name="warehouse_status_id"
@@ -252,7 +252,7 @@ function PageWarehouseEdit() {
         label={
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <DatabaseOutlined style={{ color: '#FF7F50' }} />
-            Warehouse Capacity
+            Capacity
           </div>
         }
         name="capacity"
