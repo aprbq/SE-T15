@@ -48,6 +48,7 @@ func SetupDatabase() {
 		&entity.OrderItem{},
 		&entity.Bill{},
 		&entity.Trasaction{},
+		&entity.InventoryCounts{},
 	)
 
 	GenderMale := entity.Genders{Gender: "Male"}
@@ -187,7 +188,7 @@ func SetupDatabase() {
 		{
 			WarehouseName:     "Warehouse A",
 			WarehouseTypeID:   1,
-			Capacity:          500.00, // หน่วย: m³ (ลูกบาศก์เมตร)
+			Capacity:          500, // หน่วย: m³ (ลูกบาศก์เมตร)
 			WarehouseStatusID: 1,
 			Address:           "123/4 Sukhumvit 22, Khlong Tan Nuea, Watthana",
 			Zipcode:           "10110",
@@ -196,7 +197,7 @@ func SetupDatabase() {
 		{
 			WarehouseName:     "Warehouse B",
 			WarehouseTypeID:   3,
-			Capacity:          1000.00,
+			Capacity:          1000,
 			WarehouseStatusID: 4,
 			Address:           "456/7 Sukhumvit 55, Khlong Tan Nuea, Watthana",
 			Zipcode:           "10200",
@@ -205,7 +206,7 @@ func SetupDatabase() {
 		{
 			WarehouseName:     "Warehouse C",
 			WarehouseTypeID:   4,
-			Capacity:          2000.00,
+			Capacity:          2000,
 			WarehouseStatusID: 3,
 			Address:           "789/8 Sukhumvit 33, Khlong Tan Nuea, Watthana",
 			Zipcode:           "10300",
