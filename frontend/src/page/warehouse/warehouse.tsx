@@ -213,7 +213,7 @@ function PageWarehouse() {
           backgroundSize: 'cover', 
           margin: 0, 
           padding: 0, 
-          width: '100vw', 
+          width: '99vw', 
           height: '40vh', 
           display: 'flex',
           alignItems: 'center',
