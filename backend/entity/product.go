@@ -7,18 +7,18 @@ import (
 type Product struct {
 	gorm.Model
 
-	ProductName     string `gorm:"not null"`
-	ProductPrice    float32 `gorm:"not null"`
+	ProductName     string `valid:"required~Product Name is required" gorm:"not null"` 
+	ProductPrice    float32 `valid:"required~Product Price must be greater than 0" gorm:"not null"`
 
-	OrderItem []OrderItem `gorm:"foreignKey:ProductID"`
-
-	EmployeeID *uint
-	Employee   Employee `gorm:"foriegnKey:EmployeeID"`
-
-	CategoryID uint
+	CategoryID uint	`valid:"required~Category is required"`
 	Category   Category `gorm:"foreignKey:CategoryID"`
 
-	ProductLocation []ProductLocation `gorm:"foreignKey:ProductID"`
+	OrderItem []OrderItem `valid:"-" gorm:"foreignKey:ProductID"`
 
-	Trasaction []Trasaction `gorm:"foreignKey:ProductID"`
+	EmployeeID *uint
+	Employee   Employee `valid:"-" gorm:"foriegnKey:EmployeeID"`
+
+	ProductLocation []ProductLocation `valid:"-" gorm:"foreignKey:ProductID"`
+
+	Trasaction []Trasaction `valid:"-" gorm:"foreignKey:ProductID"`
 }
