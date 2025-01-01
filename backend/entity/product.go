@@ -21,4 +21,7 @@ type Product struct {
 	ProductLocation []ProductLocation `valid:"-" gorm:"foreignKey:ProductID"`
 
 	Trasaction []Trasaction `valid:"-" gorm:"foreignKey:ProductID"`
+
+	SupplierID uint	//`valid:"required~Supplier is required"`
+	Supplier   Supplier `gorm:"foreignKey:SupplierID"`
 }
