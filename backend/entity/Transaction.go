@@ -6,7 +6,7 @@ import (
 	"gorm.io/gorm"
 )
 
-type Trasaction struct {
+type Transaction struct {
 	gorm.Model
 
 	Quantity int `gorm:"not null"`
@@ -15,6 +15,10 @@ type Trasaction struct {
 
 	ProductID  uint
 	Product    Product `gorm:"foreignKey:ProductID"`
+
 	EmployeeID *uint
-	Employee   Employee `gorm:"foriegnKey:EmployeeID"`
+	Employee   Employee `gorm:"foreignKey:EmployeeID"`
+
+	TransactionTypeID *uint
+	TransactionType TransactionType `gorm:"foreignKey:TransactionTypeID"`
 }
