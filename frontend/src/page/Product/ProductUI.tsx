@@ -4,7 +4,7 @@ import { Table, Button, message, Modal, Form, Input, Select, Layout,Typography, 
 import { CategoryInterface } from "../../interfaces/Category";
 import '../Product/product.css';
 import w1 from "../../assets/w1.png";
-import { DatabaseOutlined, SearchOutlined,PlusCircleOutlined } from "@ant-design/icons";
+import { AppstoreOutlined, SearchOutlined,PlusCircleOutlined } from "@ant-design/icons";
 
 
 const { Header, Content } = Layout;
@@ -102,7 +102,7 @@ const ProductTable = () => {
       title: "Price",
       dataIndex: "ProductPrice",
       key: "ProductPrice",
-      render: (price: number) => `${price.toLocaleString()} Bath`,
+      render: (price: number) => `${price.toLocaleString()} ฿`,
       sorter: (a: ProductInterface, b: ProductInterface) => a.ProductPrice - b.ProductPrice, // เรียงราคาจากน้อยไปมาก
     },
     {
@@ -149,7 +149,7 @@ const ProductTable = () => {
       >
         <Row gutter={[16, 16]} align="middle" justify="center">
           <Col span={24}>
-            <DatabaseOutlined
+            <AppstoreOutlined
               style={{
                 fontSize: '64px',
                 color: 'rgba(255,255,255,0.7)',
@@ -180,7 +180,7 @@ const ProductTable = () => {
 
             <Space.Compact style={{ width: '100%', maxWidth: '600px' }}>
               <Input.Search
-                placeholder="Search warehouses, inventory, locations..."
+                placeholder="Search Product,Supplier,Category"
                 enterButton={
                   <Button
                     type="primary"
@@ -204,7 +204,6 @@ const ProductTable = () => {
 
     {/* ส่วนของปุ่มและตารางสินค้า */}
     <div style={{ padding: '20px' }}>
-      {/* ปุ่ม Add Product */}
       <div style={{ marginBottom: '10px', textAlign: 'right' }}>
       
         <Button type="primary"  onClick={showModal} style={{backgroundColor: '#FF7236',borderColor: '#FF7236'}} >

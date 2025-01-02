@@ -11,6 +11,7 @@ import PageWarehouseEdit from "./page/warehouse/editWarehouse";
 import OrderMain from './page/order/OrderMain';
 import  NewOrderMain  from './page/order/NewOrderMain';
 import Product from './page/Product/ProductUI'
+import Transaction from './page/Transaction/transaction'
 
 const App: React.FC = () => {
   return (
@@ -27,6 +28,7 @@ const App: React.FC = () => {
           <Route path="/order" element={<OrderMain />} />
           <Route path="/order/neworder" element={<NewOrderMain />} />
           <Route path="/product" element={<Product/>}/>
+          <Route path="/transaction" element={<Transaction/>}/>
         </Route>
       </Routes>
     </Router>

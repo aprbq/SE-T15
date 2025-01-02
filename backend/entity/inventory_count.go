@@ -11,5 +11,5 @@ type InventoryCounts struct {
 	CountedQuantity uint       `valid:"required~CountedQuantity is required" json:"counted_quantity"`
 	Remark          *string    `json:"remark"`
 	TransactionID   uint       `valid:"required~Transaction is required"`
-	Transaction     Trasaction `gorm:"foreignKey:TransactionID" valid:"-"` // เพิ่ม valid:"-"
+	Transaction     Transaction `gorm:"foreignKey:TransactionID" valid:"-"` // เพิ่ม valid:"-"
 }

@@ -9,6 +9,7 @@ import (
 	"github.com/sut67/team15/controller"
 	"github.com/sut67/team15/controller/location"
 	"github.com/sut67/team15/controller/warehouse"
+	"github.com/sut67/team15/controller/transaction"
 	"github.com/sut67/team15/middleware"
 )
 

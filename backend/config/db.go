@@ -47,7 +47,8 @@ func SetupDatabase() {
 		&entity.Order{},
 		&entity.OrderItem{},
 		&entity.Bill{},
-		&entity.Trasaction{},
+		&entity.Transaction{},
+		&entity.TransactionType{},
 		&entity.InventoryCounts{},
 	)
 
@@ -227,6 +228,17 @@ func SetupDatabase() {
 	for _, category := range category {
 		db.FirstOrCreate(&category, &entity.Category{
 			NameCategory: category.NameCategory,
+		})
+	}
+
+	//รับเข้าหรือจ่ายออกสินค้า
+	transactionType := []entity.TransactionType{
+		{TransactionTypeName: "IN"},
+		{TransactionTypeName: "OUT"},
+	}
+	for _, transactionType := range transactionType {
+		db.FirstOrCreate(&transactionType, &entity.TransactionType{
+			TransactionTypeName: transactionType.TransactionTypeName,
 		})
 	}
 

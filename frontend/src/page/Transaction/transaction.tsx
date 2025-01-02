@@ -1,0 +1,284 @@
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import { Table, Button, message, Modal, Form, Input, Select, Layout,Typography, Row, Col, Space} from "antd";
+import { CategoryInterface } from "../../interfaces/Category";
+import '../Product/product.css';
+import w1 from "../../assets/w1.png";
+import { AppstoreOutlined, SearchOutlined,PlusCircleOutlined } from "@ant-design/icons";
+
+
+const { Header, Content } = Layout;
+const { Title, Text } = Typography;
+
+interface ProductInterface {
+  ID: number;
+  ProductName: string;
+  ProductPrice: number;
+  CategoryID: number; // รับ CategoryID จาก Backend
+  SupplierName?: string;
+}
+
+const ProductTable = () => {
+  const [products, setProducts] = useState<ProductInterface[]>([]);
+  const [categories, setCategories] = useState<CategoryInterface[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [, contextHolder] = message.useMessage();
+
+  const [form] = Form.useForm();
+
+  const fetchProducts = async () => {
+    setLoading(true);
+    try {
+      const response = await axios.get("http://localhost:8000/product");
+      setProducts(response.data);
+    } catch (error) {
+      message.error("Failed to fetch products");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchCategories = async () => {
+    try {
+      const response = await axios.get("http://localhost:8000/category");
+      setCategories(response.data);
+    } catch (error) {
+      message.error("Failed to load categories");
+    }
+  };
+
+  useEffect(() => {
+    fetchProducts();
+    fetchCategories();
+  }, []);
+
+  const showModal = () => {
+    setIsModalVisible(true);
+  };
+
+  const handleCancel = () => {
+    setIsModalVisible(false);
+    form.resetFields();
+  };
+
+  const handleSubmit = async (values: { ProductName: string; ProductPrice: string; CategoryID: number }) => {
+    setLoading(true);
+    try {
+      const response = await axios.post("http://localhost:8000/product", {
+        ProductName: values.ProductName,
+        ProductPrice: parseFloat(values.ProductPrice),
+        CategoryID: values.CategoryID,
+      });
+
+      message.success(`Product created successfully: ${response.data.data.ProductName}`);
+      form.resetFields();
+      setIsModalVisible(false);
+      
+      
+      setProducts(prevProducts => [response.data.data, ...prevProducts]);
+
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error)) {
+        message.error(`Error: ${error.response?.data.error || "Unknown error"}`);
+      } else {
+        message.error("An unexpected error occurred");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // คอลัมน์ของตารางสินค้า
+  const columns = [
+    {
+      title: "ProductName",
+      dataIndex: "ProductName",
+      key: "ProductName",
+      sorter: (a: ProductInterface, b: ProductInterface) =>
+      a.ProductName.localeCompare(b.ProductName), // เรียงตัวอักษร
+    },
+    {
+      title: "Price",
+      dataIndex: "ProductPrice",
+      key: "ProductPrice",
+      render: (price: number) => `${price.toLocaleString()} ฿`,
+      sorter: (a: ProductInterface, b: ProductInterface) => a.ProductPrice - b.ProductPrice, // เรียงราคาจากน้อยไปมาก
+    },
+    {
+      title: "Category",
+      dataIndex: "CategoryID",
+      key: "CategoryID",
+      render: (categoryId: number) => {
+        const category = categories.find((cat) => cat.ID === categoryId); // หาชื่อประเภทจาก CategoryID
+        return category ? category.NameCategory : "ไม่ทราบประเภท"; // แสดงชื่อประเภท หรือข้อความ fallback
+      },
+    },
+    {
+      title: "Supplier",
+      dataIndex: "SupplierName",
+      key: "SupplierName",
+      render: (supplier: string | undefined) => supplier || "ไม่มีข้อมูล",
+    },
+  ];
+
+  return (
+    <div>
+  <Layout style={{ minHeight: '100vh', background: '#FFFFFF' }}>
+    {contextHolder}
+    <Header
+      style={{
+        background: `url(${w1}) no-repeat center center`,
+        backgroundSize: 'cover',
+        margin: 0,
+        padding: 0,
+        width: '100vw',
+        height: '40vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <div
+        style={{
+          textAlign: 'center',
+          color: 'white',
+          maxWidth: '800px',
+          padding: '0 24px',
+        }}
+      >
+        <Row gutter={[16, 16]} align="middle" justify="center">
+          <Col span={24}>
+            <AppstoreOutlined
+              style={{
+                fontSize: '64px',
+                color: 'rgba(255,255,255,0.7)',
+                marginBottom: '16px',
+              }}
+            />
+            <Title
+              level={1}
+              style={{
+                color: 'white',
+                marginBottom: '16px',
+                textShadow: '2px 2px 4px rgba(0,0,0,0.3)',
+              }}
+            >
+              PRODUCT MANAGEMENT
+            </Title>
+
+            <Text
+              style={{
+                color: 'rgba(255,255,255,0.85)',
+                fontSize: '16px',
+                display: 'block',
+                marginBottom: '24px',
+              }}
+            >
+              Optimize your inventory, streamline operations, and drive efficiency
+            </Text>
+
+            <Space.Compact style={{ width: '100%', maxWidth: '600px' }}>
+              <Input.Search
+                placeholder="Search Product,Supplier,Category"
+                enterButton={
+                  <Button
+                    type="primary"
+                    icon={<SearchOutlined />}
+                    style={{
+                      backgroundColor: '#FF7236',
+                      borderColor: '#FF7236',
+                    }}
+                  >
+                    Search
+                  </Button>
+                }
+                size="large"
+                style={{ borderRadius: '4px' }}
+              />
+            </Space.Compact>
+          </Col>
+        </Row>
+      </div>
+    </Header>
+
+    {/* ส่วนของปุ่มและตารางสินค้า */}
+    <div style={{ padding: '20px' }}>
+      <div style={{ marginBottom: '10px', textAlign: 'right' }}>
+      
+        <Button type="primary"  onClick={showModal} style={{backgroundColor: '#FF7236',borderColor: '#FF7236'}} >
+          Add Product
+          <PlusCircleOutlined
+           style={{
+            fontSize: '25px',
+            color: '#ffffff',
+            
+          }}
+          />
+        </Button>
+      
+      </div>
+
+      {/* ตารางสินค้า */}
+      <Table
+        columns={columns}
+        dataSource={products}
+        rowKey="ID"
+        loading={loading}
+        pagination={{ pageSize: 10 }}
+      />
+    </div>
+  </Layout>
+
+  {/* Modal เพิ่มสินค้า */}
+  <Modal
+    title="Add New Product"
+    visible={isModalVisible}
+    onCancel={handleCancel}
+    footer={null}
+  >
+    <Form form={form} onFinish={handleSubmit} layout="vertical">
+      <Form.Item
+        label="ProductName"
+        name="ProductName"
+        rules={[{ required: true, message: 'กรุณาใส่ชื่อสินค้า' }]}
+      >
+        <Input placeholder="ProductName" />
+      </Form.Item>
+
+      <Form.Item
+        label="Price"
+        name="ProductPrice"
+        rules={[{ required: true, message: 'กรุณาใส่ราคา' }]}
+      >
+        <Input type="number" placeholder="Price" />
+      </Form.Item>
+
+      <Form.Item
+        label="Category"
+        name="CategoryID"
+        rules={[{ required: true, message: 'กรุณาเลือกประเภทสินค้า' }]}
+      >
+        <Select placeholder="เลือกประเภทสินค้า">
+          {categories.map((category: CategoryInterface) => (
+            <Select.Option key={category.ID} value={category.ID}>
+              {category.NameCategory}
+            </Select.Option>
+          ))}
+        </Select>
+      </Form.Item>
+
+      <Form.Item>
+        <Button type="primary" htmlType="submit" loading={loading} block>
+          Add Product
+        </Button>
+      </Form.Item>
+    </Form>
+  </Modal>
+</div>
+
+
+  );
+};
+
+export default ProductTable;

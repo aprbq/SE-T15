@@ -101,6 +101,7 @@ func CreateProduct(c *gin.Context) {
 		ProductName:  product.ProductName,
 		ProductPrice: product.ProductPrice,
 		CategoryID:   product.CategoryID,
+		//SupplierID: product.SupplierID,
 	}
 
 	// บันทึก Product ลงในฐานข้อมูล
