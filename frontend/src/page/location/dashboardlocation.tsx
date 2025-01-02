@@ -1,56 +1,96 @@
 import React, { useState, useEffect } from "react";
-import { Row, Col, message } from "antd";
+import { Row, Col, message, Input, Modal, Table,Button } from "antd";
+import { SearchOutlined } from '@ant-design/icons';
 import { useNavigate } from "react-router-dom";
 import {
   LocationInterface,
   WarehousesInterface,
+  ProductLocationInterface,
+  ProductInterface,
+  ZoneInterface,
 } from "../../interfaces/InterfaceFull";
 import {
   GetAllLocation,
   GetWarehouses,
+  GetAllProductLocation,
+  GetAllZone,
 } from "../../services/https/index";
 import pichome from "../../assets/home_icon.png";
 import "./location.css";
 
 const DashboardLocation: React.FC = () => {
   const [messageApi, contextHolder] = message.useMessage();
+  const [zone, setZone] = useState<ZoneInterface[]>([]);
   const [locations, setLocations] = useState<LocationInterface[]>([]);
+  const [productlocation, setProductLocation] = useState<ProductLocationInterface[]>([]);
   const [warehouses, setWarehouses] = useState<WarehousesInterface[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [filteredProductLocations, setFilteredProductLocations] = useState<ProductLocationInterface[]>([]);
+  const [searchTerm, setSearchTerm] = useState<string>("");
+
   const navigate = useNavigate();
 
   const getLocation = async () => {
-    let res = await GetAllLocation();
-    if (res.status === 200) {
-      setLocations(res.data);
-    } else {
-      setLocations([]);
-      messageApi.open({
-        type: "error",
-        content: res.data.error,
-      });
+    try {
+      let res = await GetAllLocation();
+      if (res.status === 200) {
+        setLocations(res.data);
+      } else {
+        messageApi.error(res.data.error);
+      }
+    } catch (error) {
+      messageApi.error("Failed to load locations.");
+    }
+  };
+
+  const getZone = async () => {
+    try {
+      let res = await GetAllZone();
+      if (res.status === 200) {
+        setZone(res.data);
+      } else {
+        messageApi.error(res.data.error);
+      }
+    } catch (error) {
+      messageApi.error("Failed to load zone.");
+    }
+  };
+
+  const getProductLocation = async () => {
+    try {
+      let res = await GetAllProductLocation();
+      if (res.status === 200) {
+        setProductLocation(res.data);
+        setFilteredProductLocations(res.data); // Initially set all product locations as filtered
+      } else {
+        messageApi.error(res.data.error);
+      }
+    } catch (error) {
+      messageApi.error("Failed to load locations.");
     }
   };
 
   const getWarehouses = async () => {
-    let res = await GetWarehouses();
-    if (res.status === 200) {
-      setWarehouses(res.data);
-    } else {
-      setWarehouses([]);
-      messageApi.open({
-        type: "error",
-        content: res.data.error,
-      });
+    try {
+      let res = await GetWarehouses();
+      if (res.status === 200) {
+        setWarehouses(res.data);
+      } else {
+        messageApi.error(res.data.error);
+      }
+    } catch (error) {
+      messageApi.error("Failed to load warehouses.");
     }
   };
 
   const getUsedHeightPercentage = (used: number, total: number, broken: number): string => {
-    const percentage = ((used + broken) / total) * 100;
-    return `${percentage}%`;
+    const percentage = ((used + broken) / total) * 100 || 0;
+    return `${Math.min(percentage, 100)}%`;
   };
 
   const getColorBasedOnUsage = (used: number, total: number, broken: number): string => {
-    const percentage = ((used + broken) / total) * 100;
+    const percentage = ((used + broken) / total) * 100 || 0;
     if (percentage >= 100) {
       return "#ff4d4f"; // Red for 100%
     } else if (percentage >= 75) {
@@ -61,98 +101,195 @@ const DashboardLocation: React.FC = () => {
     return "#52c41a"; // Green for below 50%
   };
 
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setSearchTerm(value);
+  
+    if (value) {
+      const filtered = productlocation.filter((product) =>
+        (product.ProductID?.toString() || "").includes(value) // ใช้ default value ถ้า undefined
+      );
+      setFilteredProductLocations(filtered);
+    } else {
+      setFilteredProductLocations(productlocation); // Reset the filter when input is cleared
+    }
+  };
+
+  const showModal = () => {
+    setIsModalVisible(true);
+  };
+
+  const handleCancel = () => {
+    setIsModalVisible(false);
+  };
+
   useEffect(() => {
-    getLocation();
-    getWarehouses();
+    const fetchData = async () => {
+      setLoading(true);
+      await Promise.all([getLocation(), getWarehouses()]);
+      setLoading(false);
+    };
+    getProductLocation();
+    getZone();
+    fetchData();
   }, []);
 
+  const columns = [
+    {
+      title: 'ProductID',
+      dataIndex: 'ProductID',
+      key: 'product_id',
+    },
+    {
+      title: "ProductName",
+      dataIndex: "Product",
+      key: "product_name",
+      render: (item: ProductInterface) => Object.values(item.ProductName ?? "none"),
+    },
+    {
+      title: 'Quantity',
+      dataIndex: 'Quantity',
+      key: 'quantity',
+    },
+    {
+      title: "WarehousesID",
+      dataIndex: "Location",
+      key: "warehouse_id",
+      render: (item: LocationInterface) => item.WarehousesID ?? "none",
+    },
+    {
+      title: "Block",
+      dataIndex: "Location",
+      key: "block",
+      render: (item: LocationInterface) => item.Block ?? "none",
+    },
+    {
+      title: "Zone",
+      dataIndex: "Location",
+      key: "zone",
+      render: (item: LocationInterface) => {
+        const zoneName = zone.find((z) => z.ID === item.ZoneID)?.ZoneName;
+        return zoneName || "Unknown Zone";
+      },
+    },
+    {
+      title: "Shelf",
+      dataIndex: "Location",
+      key: "Shelf",
+      render: (item: LocationInterface) => item.Shelf ?? "none",
+    },
+  ];
+
   return (
-    <div style={{ margin: "0", padding: "0", backgroundColor: "#f5f5f5" }}>
+    <div style={{ margin: "0", padding: "0", backgroundColor: "#f5f5f5" }} className="front-1">
       {contextHolder}
-      <div style={{ padding: "20px" }} className="banner">
-        <h1>Locations</h1>
-      </div>
-      <div style={{ padding: "20px" }}>
-        <Row gutter={[16, 16]}>
-          {warehouses.map((warehouse) => {
-            const totalSpaces = locations.filter((location) => location.WarehousesID === warehouse.ID).length;
-            const usedSpaces = locations.filter((location) => location.WarehousesID === warehouse.ID && location.LocationStatusID === 1).length;
-            const brokenSpaces = locations.filter((location) => location.WarehousesID === warehouse.ID && location.LocationStatusID === 2).length;
-            const freeSpaces = locations.filter((location) => location.WarehousesID === warehouse.ID && location.LocationStatusID === 3).length
-            
-            console.log("Warehouse ID:", warehouse.ID);
-            console.log("Warehouse Name:", warehouse.warehouse_name);
-            console.log("totalSpaces", totalSpaces);
-            console.log("usedSpaces", usedSpaces);
-            console.log("brokenSpaces", brokenSpaces);
-            console.log("freeSpaces", freeSpaces);
-            return (
-              <Col key={warehouse.ID} xs={24} sm={12} md={8} lg={6}>
-                <div
-                  className="card-1"
-                  style={{
-                    padding: "15px",
-                  }}
-                  onClick={() => navigate(`/TableLocation/${warehouse.ID}`)}
-                >
-                  {/* House Body */}
+      {loading ? (
+        <div className="loading-overlay">
+          <img src={"../../../src/assets/loading.gif"} alt="Loading..." />
+        </div>
+      ) : (
+        <div style={{ padding: "20px", height: "200px" }} className="banner">
+          <h1>LOCATIONS</h1>
+          <Input
+            placeholder="Search Product by ProductID"
+            value={searchTerm}
+            onChange={handleSearch}
+            style={{ width: "300px", marginBottom: "20px",zIndex:"1",borderRadius:"6px",background:"#e0e0e0"}}
+          />
+          <Button
+            type="primary"
+            onClick={showModal}
+            icon={<SearchOutlined />}
+            style={{ marginTop: "20px",marginLeft:"5px",zIndex:"1",borderRadius:"6px" }}
+            className="btn-1"
+          >
+            Search
+          </Button>
+        </div>
+      )}
+      {!loading && (
+        <div style={{ padding: "20px" }}>
+          <Row gutter={[16, 16]}>
+            {warehouses.map((warehouse) => {
+              const totalSpaces = locations.filter((location) => location.WarehousesID === warehouse.ID).length;
+              const usedSpaces = locations.filter((location) => location.WarehousesID === warehouse.ID && location.LocationStatusID === 1).length;
+              const brokenSpaces = locations.filter((location) => location.WarehousesID === warehouse.ID && location.LocationStatusID === 2).length;
+              const freeSpaces = totalSpaces - usedSpaces - brokenSpaces;
+
+              return (
+                <Col key={warehouse.ID} xs={24} sm={12} md={8} lg={6}>
                   <div
-                    style={{
-                      backgroundColor: "white",
-                      width: "200px",
-                      height: "180px",
-                      position: "relative",
-                      overflow: "hidden",
-                      margin: "0 auto 20px",
-                    }}
+                    className="card-1"
+                    style={{ padding: "15px" }}
+                    onClick={() => navigate(`/TableLocation/${warehouse.ID}`)}
                   >
-                    <img
-                      src={pichome}
-                      alt="Warehouse"
-                      style={{
-                        position: "relative",
-                        width: "100%",
-                        height: "100%",
-                        zIndex: 2,
-                      }}
-                    />
                     <div
                       style={{
-                        position: "absolute",
-                        bottom: 0,
-                        width: "100%",
-                        height: getUsedHeightPercentage(usedSpaces, totalSpaces, brokenSpaces),
-                        backgroundColor: getColorBasedOnUsage(
-                          usedSpaces,
-                          totalSpaces,
-                          brokenSpaces
-                        ),
-                        transition: "height 0.3s ease",
-                        zIndex: 1,
+                        backgroundColor: "white",
+                        width: "200px",
+                        height: "180px",
+                        position: "relative",
+                        overflow: "hidden",
+                        margin: "0 auto 20px",
                       }}
-                    ></div>
-                  </div>
+                    >
+                      <img
+                        src={pichome}
+                        alt="Warehouse"
+                        style={{
+                          position: "relative",
+                          width: "100%",
+                          height: "100%",
+                          zIndex: 2,
+                        }}
+                      />
+                      <div
+                        style={{
+                          position: "absolute",
+                          bottom: 0,
+                          width: "100%",
+                          height: getUsedHeightPercentage(usedSpaces, totalSpaces, brokenSpaces),
+                          backgroundColor: getColorBasedOnUsage(usedSpaces, totalSpaces, brokenSpaces),
+                          transition: "height 0.3s ease",
+                          zIndex: 1,
+                        }}
+                      ></div>
+                    </div>
 
-                  {/* Warehouse Info */}
-                  <div style={{ textAlign: "center" }}>
-                    <h3>{warehouse.warehouse_name}</h3>
-                  </div>
-                  <div style={{ display: "flex", gap: "10px" }}>
-                    <div style={{ textAlign: "left", paddingLeft: "5hv"}}>
-                      <h3>Space Totals: {totalSpaces}</h3>
-                      <h3>Space Used: {usedSpaces}</h3>
+                    <div style={{ textAlign: "center" }}>
+                      <h3>{warehouse.warehouse_name}</h3>
                     </div>
-                    <div style={{ textAlign: "left", paddingLeft: "5vh" }}>
-                      <h3>Space Broken: {brokenSpaces}</h3>
-                      <h3>Space Free: {freeSpaces}</h3>
+                    <div style={{ display: "flex", justifyContent: "space-between" }}>
+                      <div>
+                        <h4>Space Totals: {totalSpaces}</h4>
+                        <h4>Space Used: {usedSpaces}</h4>
+                      </div>
+                      <div>
+                        <h4>Space Broken: {brokenSpaces}</h4>
+                        <h4>Space Free: {freeSpaces}</h4>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </Col>
-            );
-          })}
-        </Row>
-      </div>
+                </Col>
+              );
+            })}
+          </Row>
+        </div>
+      )}
+
+      <Modal
+        title="Product Locations"
+        visible={isModalVisible}
+        onCancel={handleCancel}
+        footer={null}
+        width={800}
+      >
+        <Table 
+          columns={columns} 
+          dataSource={filteredProductLocations} 
+          rowKey="id" 
+        />
+      </Modal>
     </div>
   );
 };

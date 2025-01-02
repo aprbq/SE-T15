@@ -6,6 +6,10 @@
     font-weight: 400;
     font-style: normal;
 }
+.front-1{
+    font-family: "Varela Round", sans-serif !important;
+    font-style: normal !important;
+}
 
 .card-1{
     background-color: #E7E7E7;
@@ -24,14 +28,40 @@
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
-.banner{
-    font-family: "Varela Round", sans-serif;
-    font-weight: 400px;
-    font-style: normal;
+.banner {
+    position: relative; /* ทำให้ pseudo-element ทำงานสัมพันธ์กับ .banner-2 */
     font-size: 24px;
-    color: #ffffff;
-    background: rgba(16, 81, 95, 0.767);
+    font-family: Serif;
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+    text-Shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    text-align: center;
+    padding: 20px;
+    overflow: hidden; /* ซ่อนส่วนเกินของ pseudo-element */
+    background: 
+        url('../../../../../team15/frontend/src/assets/banner_location.jpg');
+    background-size: cover;
+    background-position: center;
 }
+
+.banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(67, 67, 73, 0.288); /* สีน้ำเงินบางๆ */
+    z-index: 1; /* เลเยอร์ด้านหน้าของพื้นหลัง */
+    pointer-events: none; /* ป้องกันการรบกวนกับการคลิก */
+}
+
+.banner h1 {
+    position: relative; /* ให้อยู่เหนือ pseudo-element */
+    z-index: 2; /* จัดลำดับข้อความให้อยู่ด้านหน้า */
+}
+
+
 
 .btn-1 {
     font-family: "Varela Round", sans-serif;
@@ -51,3 +81,20 @@
   white-space: nowrap;
 
 }
+.custom-link {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #FF7236;
+    color: white;
+    padding: 10px 20px;
+    font-family: "Varela Round", sans-serif !important;
+    font-size: 12px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+  }
+  
+  .custom-link:hover {
+    background-color: #cac9c9;
+    color: black;
+  }
+  
