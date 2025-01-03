@@ -11,7 +11,7 @@ import (
 func GetAllLocation(c *gin.Context) {
 	var location []entity.Location
 	db := config.DB()
-	results := db.Preload("LocationStatus").Preload("Zone").Preload("Warehouses").Find(&location)
+	results := db.Preload("LocationStatus").Preload("Zone").Preload("Warehouses").Preload("ProductLocation.Product").Find(&location)
 
 	if results.Error != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": results.Error.Error()})
@@ -24,7 +24,7 @@ func GetLocation(c *gin.Context) {
 	ID := c.Param("id")
 	var location entity.Location
 	db := config.DB()
-	results := db.Preload("LocationStatus").Preload("Zone").Preload("Warehouses").First(&location, ID)
+	results := db.Preload("LocationStatus").Preload("Zone").Preload("Warehouses").Preload("ProductLocation.Product").First(&location, ID)
 
 	if results.Error != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": results.Error.Error()})
@@ -90,6 +90,28 @@ func CreateLocation(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusCreated, gin.H{"message": "Created success", "data": newLocation.ID})
+}
+
+func UpdateLocation(c *gin.Context) {
+    var Location entity.Location
+    LocationID := c.Param("id")
+    db := config.DB()
+
+    result := db.First(&Location, LocationID)
+    if result.Error != nil {
+        c.JSON(http.StatusNotFound, gin.H{"error": "id not found"})
+        return
+    }
+    if err := c.ShouldBindJSON(&Location); err != nil {
+        c.JSON(http.StatusBadRequest, gin.H{"error": "Bad request, unable to map payload"})
+        return
+    }
+    result = db.Save(&Location)
+    if result.Error != nil {
+        c.JSON(http.StatusBadRequest, gin.H{"error": "Bad request"})
+        return
+    }
+    c.JSON(http.StatusOK, gin.H{"message": "Updated successful"})
 }
 
 func DeleteFK(promotionID uint) error {

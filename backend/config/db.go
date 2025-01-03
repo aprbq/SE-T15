@@ -240,6 +240,37 @@ func SetupDatabase() {
 		db.FirstOrCreate(&t, entity.TransactionType{
 			TransactionTypeName: t.TransactionTypeName,
 		})
-	}	
+	}
+	
+	zone := []entity.Zone{
+		{ZoneName: "a"},
+		{ZoneName: "b"},
+		{ZoneName: "c"},
+		{ZoneName: "d"},
+		{ZoneName: "e"},
+		{ZoneName: "f"},
+		{ZoneName: "g"},
+		{ZoneName: "h"},
+		{ZoneName: "i"},
+		{ZoneName: "j"},
+	}
+	for _, zone := range zone {
+		db.FirstOrCreate(&zone, &entity.Zone{
+			ZoneName: zone.ZoneName,
+		})
+	}
+
+	locationstatus := []entity.LocationStatus{
+		{StatusName: "Used"},
+		{StatusName: "Broked"},
+		{StatusName: "Free"},
+
+	}
+	for _, locationstatus := range locationstatus {
+		db.FirstOrCreate(&locationstatus, &entity.LocationStatus{
+			StatusName: locationstatus.StatusName,
+		})
+	}
+
 
 }
