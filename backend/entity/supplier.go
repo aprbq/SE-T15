@@ -10,6 +10,8 @@ type Supplier struct {
 	SupplierAddress 	string
 	SupplierTel			string
 	SupplierEmail		string
+	EmployeeID uint
+	Employee   Employee `gorm:"foreignKey:EmployeeID"`
 	
 	Product []Product `gorm:"foreignKey:SupplierID"`
 }

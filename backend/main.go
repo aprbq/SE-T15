@@ -40,13 +40,18 @@ func main() {
 		router.DELETE("/warehouse/:id", warehouse.DeleteWarehouse)
 
 		router.GET("/location", location.GetAllLocation)
+		router.GET("/productlocation", location.GetAllProductLocation)
 		router.GET("/location/:id", location.GetLocation)
+		router.GET("/productlocation/:id", location.GetProductLocationByLocationId)
 		router.POST("/location", location.CreateLocation)
+		router.POST("/productlocation", location.CreateProductLocation)
+		router.PUT("/location/:id", location.UpdateLocation)
+		router.PUT("/productlocation/:id", location.UpdateProductLocationByLocationId)
+		router.DELETE("/location/:id", location.DeleteLocation)
+		router.DELETE("/productlocation/:id", location.DeleteProductLocationByLocationId)
 
 		router.GET("/locationstatus", location.GetAllStatus)
 		router.GET("/zone", location.GetAllZone)
-
-		// router.GET("/product", controller.GetProduct)
 	}
 	r.GET("/category", controller.GetCategory)
 	r.GET("/product", controller.GetProduct)
