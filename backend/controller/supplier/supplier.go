@@ -94,15 +94,13 @@ func DeleteSupplier(c *gin.Context) {
     var supplier entity.Supplier
 	supplierID := c.Param("id")
 
-	// ค้นหาข้อมูล
 	db := config.DB()
 	db.First(&supplier, supplierID)
 	if supplier.ID == 0 {
 		c.JSON(http.StatusNotFound, gin.H{"error": "supplier not found"})
 		return
 	}
-
-	// ลบ location
+	
 	if err := db.Delete(&supplier).Error; err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
