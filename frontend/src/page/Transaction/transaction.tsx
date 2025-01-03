@@ -1,56 +1,54 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { Table, Button, message, Modal, Form, Input, Select, Layout,Typography, Row, Col, Space} from "antd";
-import { CategoryInterface } from "../../interfaces/Category";
-import '../Product/product.css';
+import { Table, Button, message, Modal, Form, Input, Select, Layout, Typography, Row, Col, Space } from "antd";
 import w1 from "../../assets/w1.png";
-import { AppstoreOutlined, SearchOutlined,PlusCircleOutlined } from "@ant-design/icons";
-
+import { AppstoreOutlined, SearchOutlined, PlusCircleOutlined } from "@ant-design/icons";
+import { TransactionType } from "../../interfaces/transactionType"
 
 const { Header, Content } = Layout;
 const { Title, Text } = Typography;
 
-interface ProductInterface {
+interface TransactionInterface {
   ID: number;
-  ProductName: string;
-  ProductPrice: number;
-  CategoryID: number; // รับ CategoryID จาก Backend
-  SupplierName?: string;
+  Quantity: number;
+  TransactionDate: string;
+  ProductID: number;
+  TransactionTypeID: number;
 }
 
-const ProductTable = () => {
-  const [products, setProducts] = useState<ProductInterface[]>([]);
-  const [categories, setCategories] = useState<CategoryInterface[]>([]);
+const TransactionTable = () => {
+  const [transactions, setTransactions] = useState<TransactionInterface[]>([]); // เปลี่ยนเป็น transactions
+  const [transactionTypes, setTransactionTypes] = useState<TransactionType[]>([]); // เปลี่ยนเป็น transactionTypes
   const [loading, setLoading] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [, contextHolder] = message.useMessage();
 
   const [form] = Form.useForm();
 
-  const fetchProducts = async () => {
+  const fetchTransactions = async () => {
     setLoading(true);
     try {
-      const response = await axios.get("http://localhost:8000/product");
-      setProducts(response.data);
+      const response = await axios.get("http://localhost:8000/transaction");
+      setTransactions(response.data);
     } catch (error) {
-      message.error("Failed to fetch products");
+      message.error("Failed to fetch transactions");
     } finally {
       setLoading(false);
     }
   };
 
-  const fetchCategories = async () => {
+  const fetchTransactionTypes = async () => {
     try {
-      const response = await axios.get("http://localhost:8000/category");
-      setCategories(response.data);
+      const response = await axios.get("http://localhost:8000/transactiontype");
+      setTransactionTypes(response.data);
     } catch (error) {
-      message.error("Failed to load categories");
+      message.error("Failed to load transaction types");
     }
   };
 
   useEffect(() => {
-    fetchProducts();
-    fetchCategories();
+    fetchTransactions();
+    fetchTransactionTypes();
   }, []);
 
   const showModal = () => {
@@ -62,21 +60,20 @@ const ProductTable = () => {
     form.resetFields();
   };
 
-  const handleSubmit = async (values: { ProductName: string; ProductPrice: string; CategoryID: number }) => {
+  const handleSubmit = async (values: { Quantity: string; ProductID: number; TransactionTypeID: number }) => {
     setLoading(true);
     try {
-      const response = await axios.post("http://localhost:8000/product", {
-        ProductName: values.ProductName,
-        ProductPrice: parseFloat(values.ProductPrice),
-        CategoryID: values.CategoryID,
+      const response = await axios.post("http://localhost:8000/transaction", {
+        Quantity: parseInt(values.Quantity),
+        ProductID: values.ProductID,
+        TransactionTypeID: values.TransactionTypeID,
       });
 
-      message.success(`Product created successfully: ${response.data.data.ProductName}`);
+      message.success(`Transaction created successfully: ${response.data.data.Quantity}`);
       form.resetFields();
       setIsModalVisible(false);
       
-      
-      setProducts(prevProducts => [response.data.data, ...prevProducts]);
+      setTransactions(prevTransactions => [response.data.data, ...prevTransactions]);
 
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
@@ -89,196 +86,149 @@ const ProductTable = () => {
     }
   };
 
-  // คอลัมน์ของตารางสินค้า
   const columns = [
     {
-      title: "ProductName",
-      dataIndex: "ProductName",
-      key: "ProductName",
-      sorter: (a: ProductInterface, b: ProductInterface) =>
-      a.ProductName.localeCompare(b.ProductName), // เรียงตัวอักษร
+      title: "Quantity",
+      dataIndex: "Quantity",
+      key: "Quantity",
     },
     {
-      title: "Price",
-      dataIndex: "ProductPrice",
-      key: "ProductPrice",
-      render: (price: number) => `${price.toLocaleString()} ฿`,
-      sorter: (a: ProductInterface, b: ProductInterface) => a.ProductPrice - b.ProductPrice, // เรียงราคาจากน้อยไปมาก
+      title: "Transaction Date",
+      dataIndex: "TransactionDate",
+      key: "TransactionDate",
     },
     {
-      title: "Category",
-      dataIndex: "CategoryID",
-      key: "CategoryID",
-      render: (categoryId: number) => {
-        const category = categories.find((cat) => cat.ID === categoryId); // หาชื่อประเภทจาก CategoryID
-        return category ? category.NameCategory : "ไม่ทราบประเภท"; // แสดงชื่อประเภท หรือข้อความ fallback
+      title: "Product ID",
+      dataIndex: "ProductID",
+      key: "ProductID",
+    },
+    {
+      title: "Transaction Type",
+      dataIndex: "TransactionTypeID",
+      key: "TransactionTypeID",
+      render: (transactionTypeID: number) => {
+        const transactionType = transactionTypes.find((type) => type.ID === transactionTypeID);
+        return transactionType ? transactionType.TransactionTypeName : "Unknown";
       },
-    },
-    {
-      title: "Supplier",
-      dataIndex: "SupplierName",
-      key: "SupplierName",
-      render: (supplier: string | undefined) => supplier || "ไม่มีข้อมูล",
     },
   ];
 
   return (
     <div>
-  <Layout style={{ minHeight: '100vh', background: '#FFFFFF' }}>
-    {contextHolder}
-    <Header
-      style={{
-        background: `url(${w1}) no-repeat center center`,
-        backgroundSize: 'cover',
-        margin: 0,
-        padding: 0,
-        width: '100vw',
-        height: '40vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}
-    >
-      <div
-        style={{
-          textAlign: 'center',
-          color: 'white',
-          maxWidth: '800px',
-          padding: '0 24px',
-        }}
-      >
-        <Row gutter={[16, 16]} align="middle" justify="center">
-          <Col span={24}>
-            <AppstoreOutlined
-              style={{
-                fontSize: '64px',
-                color: 'rgba(255,255,255,0.7)',
-                marginBottom: '16px',
-              }}
-            />
-            <Title
-              level={1}
-              style={{
-                color: 'white',
-                marginBottom: '16px',
-                textShadow: '2px 2px 4px rgba(0,0,0,0.3)',
-              }}
-            >
-              PRODUCT MANAGEMENT
-            </Title>
-
-            <Text
-              style={{
-                color: 'rgba(255,255,255,0.85)',
-                fontSize: '16px',
-                display: 'block',
-                marginBottom: '24px',
-              }}
-            >
-              Optimize your inventory, streamline operations, and drive efficiency
-            </Text>
-
-            <Space.Compact style={{ width: '100%', maxWidth: '600px' }}>
-              <Input.Search
-                placeholder="Search Product,Supplier,Category"
-                enterButton={
-                  <Button
-                    type="primary"
-                    icon={<SearchOutlined />}
-                    style={{
-                      backgroundColor: '#FF7236',
-                      borderColor: '#FF7236',
-                    }}
-                  >
-                    Search
-                  </Button>
-                }
-                size="large"
-                style={{ borderRadius: '4px' }}
-              />
-            </Space.Compact>
-          </Col>
-        </Row>
-      </div>
-    </Header>
-
-    {/* ส่วนของปุ่มและตารางสินค้า */}
-    <div style={{ padding: '20px' }}>
-      <div style={{ marginBottom: '10px', textAlign: 'right' }}>
-      
-        <Button type="primary"  onClick={showModal} style={{backgroundColor: '#FF7236',borderColor: '#FF7236'}} >
-          Add Product
-          <PlusCircleOutlined
-           style={{
-            fontSize: '25px',
-            color: '#ffffff',
-            
+      <Layout style={{ minHeight: '100vh', background: '#FFFFFF' }}>
+        {contextHolder}
+        <Header
+          style={{
+            background: `url(${w1}) no-repeat center center`,
+            backgroundSize: 'cover',
+            margin: 0,
+            padding: 0,
+            width: '100vw',
+            height: '40vh',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
+        >
+          <div style={{ textAlign: 'center', color: 'white', maxWidth: '800px', padding: '0 24px' }}>
+            <Row gutter={[16, 16]} align="middle" justify="center">
+              <Col span={24}>
+                <AppstoreOutlined
+                  style={{ fontSize: '64px', color: 'rgba(255,255,255,0.7)', marginBottom: '16px' }}
+                />
+                <Title
+                  level={1}
+                  style={{
+                    color: 'white',
+                    marginBottom: '16px',
+                    textShadow: '2px 2px 4px rgba(0,0,0,0.3)',
+                  }}
+                >
+                  TRANSACTION MANAGEMENT
+                </Title>
+                <Text
+                  style={{
+                    color: 'rgba(255,255,255,0.85)',
+                    fontSize: '16px',
+                    display: 'block',
+                    marginBottom: '24px',
+                  }}
+                >
+                  Manage all your transactions efficiently
+                </Text>
+              </Col>
+            </Row>
+          </div>
+        </Header>
+
+        <div style={{ padding: '20px' }}>
+          <div style={{ marginBottom: '10px', textAlign: 'right' }}>
+            <Button
+              type="primary"
+              onClick={showModal}
+              style={{ backgroundColor: '#FF7236', borderColor: '#FF7236' }}
+            >
+              Add Transaction
+              <PlusCircleOutlined style={{ fontSize: '25px', color: '#ffffff' }} />
+            </Button>
+          </div>
+
+          <Table
+            columns={columns}
+            dataSource={transactions}
+            rowKey="ID"
+            loading={loading}
+            pagination={{ pageSize: 10 }}
           />
-        </Button>
-      
-      </div>
+        </div>
+      </Layout>
 
-      {/* ตารางสินค้า */}
-      <Table
-        columns={columns}
-        dataSource={products}
-        rowKey="ID"
-        loading={loading}
-        pagination={{ pageSize: 10 }}
-      />
+      <Modal
+        title="Add New Transaction"
+        visible={isModalVisible}
+        onCancel={handleCancel}
+        footer={null}
+      >
+        <Form form={form} onFinish={handleSubmit} layout="vertical">
+          <Form.Item
+            label="Quantity"
+            name="Quantity"
+            rules={[{ required: true, message: 'Please enter the quantity' }]}
+          >
+            <Input placeholder="Quantity" />
+          </Form.Item>
+
+          <Form.Item
+            label="Product ID"
+            name="ProductID"
+            rules={[{ required: true, message: 'Please enter the product ID' }]}
+          >
+            <Input placeholder="Product ID" />
+          </Form.Item>
+
+          <Form.Item
+            label="Transaction Type"
+            name="TransactionTypeID"
+            rules={[{ required: true, message: 'Please select the transaction type' }]}
+          >
+            <Select placeholder="Select Transaction Type">
+              {transactionTypes.map((type: any) => (
+                <Select.Option key={type.ID} value={type.ID}>
+                  {type.TransactionTypeName}
+                </Select.Option>
+              ))}
+            </Select>
+          </Form.Item>
+
+          <Form.Item>
+            <Button type="primary" htmlType="submit" loading={loading} block>
+              Add Transaction
+            </Button>
+          </Form.Item>
+        </Form>
+      </Modal>
     </div>
-  </Layout>
-
-  {/* Modal เพิ่มสินค้า */}
-  <Modal
-    title="Add New Product"
-    visible={isModalVisible}
-    onCancel={handleCancel}
-    footer={null}
-  >
-    <Form form={form} onFinish={handleSubmit} layout="vertical">
-      <Form.Item
-        label="ProductName"
-        name="ProductName"
-        rules={[{ required: true, message: 'กรุณาใส่ชื่อสินค้า' }]}
-      >
-        <Input placeholder="ProductName" />
-      </Form.Item>
-
-      <Form.Item
-        label="Price"
-        name="ProductPrice"
-        rules={[{ required: true, message: 'กรุณาใส่ราคา' }]}
-      >
-        <Input type="number" placeholder="Price" />
-      </Form.Item>
-
-      <Form.Item
-        label="Category"
-        name="CategoryID"
-        rules={[{ required: true, message: 'กรุณาเลือกประเภทสินค้า' }]}
-      >
-        <Select placeholder="เลือกประเภทสินค้า">
-          {categories.map((category: CategoryInterface) => (
-            <Select.Option key={category.ID} value={category.ID}>
-              {category.NameCategory}
-            </Select.Option>
-          ))}
-        </Select>
-      </Form.Item>
-
-      <Form.Item>
-        <Button type="primary" htmlType="submit" loading={loading} block>
-          Add Product
-        </Button>
-      </Form.Item>
-    </Form>
-  </Modal>
-</div>
-
-
   );
 };
 
-export default ProductTable;
+export default TransactionTable;

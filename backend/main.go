@@ -53,6 +53,10 @@ func main() {
 	r.POST("/product", controller.CreateProduct)
 	r.DELETE("/product/:id", controller.DeleteProduct)
 	r.DELETE("/product", controller.DeleteAllProducts)
+	
+	r.GET("/transaction", transaction.GetAllTransaction)
+	r.POST("/transaction", transaction.CreateTransaction)
+	r.GET("/transactiontype", transaction.GetTransactionType)
 
 	r.GET("/warehouseTypes", warehouse.GetAllWarehouseTypes)
 	r.GET("/warehouseStatuses", warehouse.GetAllWarehouseStatuses)

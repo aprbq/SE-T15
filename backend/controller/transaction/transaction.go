@@ -1,4 +1,4 @@
-package controller
+package transaction
 
 import (
 	"net/http"
@@ -45,7 +45,7 @@ func CreateTransaction(c *gin.Context) {
 	
 	t := entity.Transaction{
 		Quantity:  transaction.Quantity,
-		Transaction_date: transaction.Transaction_date,
+		TransactionDate: transaction.TransactionDate,
 		ProductID:   transaction.ProductID,
 		TransactionTypeID: transaction.TransactionTypeID,
 	}
