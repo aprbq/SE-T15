@@ -1,0 +1,32 @@
+.banner-2 {
+    position: relative; /* ทำให้ pseudo-element ทำงานสัมพันธ์กับ .banner-2 */
+    font-size: 36px;
+    font-family: Serif;
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+    text-Shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    text-align: center;
+    padding: 20px;
+    overflow: hidden; /* ซ่อนส่วนเกินของ pseudo-element */
+    background: 
+        url('../../../../../team15/frontend/src/assets/banner_supplier.jpeg');
+    background-size: cover;
+    background-position: center;
+}
+
+.banner-2::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(67, 67, 73, 0.329); /* สีน้ำเงินบางๆ */
+    z-index: 1; /* เลเยอร์ด้านหน้าของพื้นหลัง */
+    pointer-events: none; /* ป้องกันการรบกวนกับการคลิก */
+}
+
+.banner-2 h1 {
+    position: relative; /* ให้อยู่เหนือ pseudo-element */
+    z-index: 2; /* จัดลำดับข้อความให้อยู่ด้านหน้า */
+}

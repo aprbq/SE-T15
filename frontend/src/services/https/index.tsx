@@ -1,4 +1,4 @@
-import { LocationInterface, WarehousesInterface,} from "../../interfaces/InterfaceFull";
+import { LocationInterface, WarehousesInterface,ProductLocationInterface} from "../../interfaces/InterfaceFull";
 import { SignInInterface } from "../../interfaces/SignIn";
 import axios from "axios";
 
@@ -37,12 +37,31 @@ async function GetAllLocation() {
 
 }
 
+async function GetAllProductLocation() {
+
+  return await axios
+
+    .get(`${apiUrl}/productlocation`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
 
 async function GetLocationById(id: string) {
 
   return await axios
 
     .get(`${apiUrl}/location/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
+async function GetProductLocationByLocationId(id: string) {
+
+  return await axios
+
+    .get(`${apiUrl}/productlocation/${id}`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 
@@ -63,6 +82,47 @@ async function CreateLocation(data: LocationInterface) {
     .post(`${apiUrl}/location`, data, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
+}
+
+async function CreateProductLocation(data: ProductLocationInterface) {
+  return await axios
+    .post(`${apiUrl}/productlocation`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function UpdateLocationById(id: string, data: LocationInterface) {
+  return await axios
+    .put(`${apiUrl}/location/${id}`, data ,requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function UpdateProductLocationByLocationId(id: string, data: ProductLocationInterface) {
+  return await axios
+    .put(`${apiUrl}/productlocation/${id}`, data ,requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function DeleteLocationById(id: string) {
+
+  return await axios
+
+    .delete(`${apiUrl}/location/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
+async function DeleteProductLocationByLocationId(id: string) {
+
+  return await axios
+
+    .delete(`${apiUrl}/productlocation/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
 }
 
 async function GetAllZone() {
@@ -150,9 +210,16 @@ export {
 
   SignIn,
   GetAllLocation,
+  GetAllProductLocation,
   GetLocationById,
+  GetProductLocationByLocationId,
   GetAllLocationStatus,
   CreateLocation,
+  CreateProductLocation,
+  UpdateLocationById,
+  UpdateProductLocationByLocationId,
+  DeleteLocationById,
+  DeleteProductLocationByLocationId,
   GetAllZone,
 
   GetAllProduct,

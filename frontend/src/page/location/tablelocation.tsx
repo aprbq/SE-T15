@@ -469,7 +469,7 @@ const TableLocation: React.FC = () => {
           {location ? (
             <>
               <div>LocationID : {location.ID}</div>
-              <div>ProductName : {location.ProductLocation && location.ProductLocation.length > 0? location.ProductLocation[0].Product.ProductName : "None"}</div>
+              <div>ProductName:  {location.ProductLocation && location.ProductLocation.length > 0 &&location.ProductLocation[0].Product &&location.ProductLocation[0].Product.ProductName ? location.ProductLocation[0].Product.ProductName : "None"}</div>
               <div>Quantity : {location.ProductLocation && location.ProductLocation.length > 0? location.ProductLocation[0].Quantity : 0}</div>
               <div>Status : {locationstatus.find(status => status.ID === location.LocationStatusID)?.StatusName || "Unknown"}</div>
             </>

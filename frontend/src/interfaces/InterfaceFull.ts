@@ -53,6 +53,10 @@ export interface LocationInterface {
 	ZoneID?: number;
 	LocationStatusID?: number;
 	EmployeeID?: number;
+	ProductID?: number;
+	Quantity?: number;
+
+	ProductLocation?: ProductLocationInterface[];
 
 }
 
@@ -60,6 +64,15 @@ export interface LocationStatusInterface {
 	ID?: number;
     StatusName?: string;
 
+}
+export interface ProductLocationInterface {
+	ID?: number;
+	Quantity?: number;
+	ProductID?: number;
+	LocationID?: number;
+	Product?: {
+		ProductName?: string; 
+	};
 }
 
 export interface ZoneInterface {

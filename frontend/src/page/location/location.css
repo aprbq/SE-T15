@@ -30,7 +30,7 @@
 
 .banner {
     position: relative; /* ทำให้ pseudo-element ทำงานสัมพันธ์กับ .banner-2 */
-    font-size: 24px;
+    font-size: 36px;
     font-family: Serif;
     font-weight: bold;
     color: rgb(255, 255, 255);
