@@ -1,0 +1,141 @@
+import React, { useEffect, useState } from "react";
+import { Button, Form, Input, message } from "antd";
+import { useNavigate, useParams } from "react-router-dom";
+import { SupplierInterface } from "../../interfaces/InterfaceFull";
+import { GetSupplierById, UpdateSupplierById } from "../../services/https/index";
+
+import "./supplier.css";
+
+const SupplierEdit: React.FC = () => {
+  const navigate = useNavigate();
+  const { id } = useParams<{ id: any }>();
+  const [form] = Form.useForm();
+  const [messageApi, contextHolder] = message.useMessage();
+
+  const getSupplierById = async (id: string) => {
+    console.log('getSupplierById triggered with id:', id);
+    let res = await GetSupplierById(id);
+    console.log("res",res)
+    if (res.status == 200) {
+      form.setFieldsValue({
+        SupplierName: res.data.SupplierName,
+        ContactName: res.data.ContactName,
+        SupplierAddress: res.data.SupplierAddress,
+        SupplierTel: res.data.SupplierTel,
+        SupplierEmail: res.data.SupplierEmail,
+      });
+    } else {
+      messageApi.open({
+        type: "error",
+        content: "ไม่พบข้อมูลผู้ผลิต",
+      });
+      setTimeout(() => {
+        navigate("/Supplier");
+      }, 2000);
+    }
+  };
+
+  const onFinish = async (values: SupplierInterface) => {
+    let payload = {
+      ...values,
+    };
+    console.log(payload)
+    const res = await UpdateSupplierById(id, values);
+    if (res.status == 200) {
+      messageApi.open({
+        type: "success",
+        content: "update successsfully",
+      });
+      setTimeout(() => {
+        navigate("/Supplier");
+      }, 2000);
+    } else {
+      messageApi.open({
+        type: "error",
+        content: "error update",
+      });
+    }
+  };
+
+  useEffect(() => {
+    getSupplierById(id);
+  }, [id]);
+
+
+ return (
+    <div className="supplier-create-container">
+      {contextHolder}
+      <div style={{display: "flex", width:"100%"}}>
+        <div style={{marginRight:"110px"}}>
+            <Button style={{borderRadius:"16px"}} type="primary" className="btn-1"
+                onClick={() => navigate(`/Supplier`)}>
+                BACK
+            </Button>
+        </div>
+        <div className="form-header">
+            <h1>Create Supplier</h1>
+        </div>
+      </div>
+      <div className="form-wrapper">      
+        <Form
+          name="supplier-create-form"
+          layout="vertical"
+          form={form}
+          onFinish={onFinish}
+          className="supplier-form"
+        >
+          <Form.Item
+            label="Supplier Name"
+            name="SupplierName"
+            rules={[{ required: true, message: "Please enter the supplier name" }]}
+          >
+            <Input placeholder="Enter supplier name" className="input-field" />
+          </Form.Item>
+
+          <Form.Item
+            label="Contact Name"
+            name="ContactName"
+            rules={[{ required: true, message: "Please enter the contact name" }]}
+          >
+            <Input placeholder="Enter contact name" className="input-field" />
+          </Form.Item>
+
+          <Form.Item
+            label="Supplier Email"
+            name="SupplierEmail"
+            rules={[
+              { required: true, message: "Please enter the supplier email" },
+              { type: "email", message: "Please enter a valid email address" },
+            ]}
+          >
+            <Input placeholder="Enter supplier email" className="input-field" />
+          </Form.Item>
+
+          <Form.Item
+            label="Supplier Telephone"
+            name="SupplierTel"
+            rules={[{ required: true, message: "Please enter the supplier telephone" }]}
+          >
+            <Input placeholder="Enter supplier telephone" className="input-field" />
+          </Form.Item>
+
+          <Form.Item
+            label="Supplier Address"
+            name="SupplierAddress"
+            rules={[{ required: true, message: "Please enter the supplier address" }]}
+          >
+            <Input placeholder="Enter supplier address" className="input-field" />
+          </Form.Item>
+
+          <Form.Item>
+            <Button style={{width:"100%"}}type="primary" htmlType="submit" className="btn-1">
+              Edit Supplier
+            </Button>
+          </Form.Item>
+        </Form>
+      </div>
+    </div>
+  );
+};
+
+export default SupplierEdit;

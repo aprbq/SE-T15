@@ -1,4 +1,4 @@
-import { LocationInterface, WarehousesInterface,ProductLocationInterface} from "../../interfaces/InterfaceFull";
+import { LocationInterface, WarehousesInterface,ProductLocationInterface,SupplierInterface} from "../../interfaces/InterfaceFull";
 import { SignInInterface } from "../../interfaces/SignIn";
 import axios from "axios";
 
@@ -26,6 +26,7 @@ async function SignIn(data: SignInInterface) {
     .catch((e) => e.response);
 
 }
+//------------Location----------//
 
 async function GetAllLocation() {
 
@@ -134,6 +135,48 @@ async function GetAllZone() {
     .catch((e) => e.response);
 
 }
+//------------Supplier----------//
+
+async function GetAllSupplier() {
+
+  return await axios
+
+    .get(`${apiUrl}/supplier`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+async function GetSupplierById(id: string) {
+
+  return await axios
+
+    .get(`${apiUrl}/supplier/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+async function CreateSupplier(data: SupplierInterface) {
+  return await axios
+    .post(`${apiUrl}/supplier`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+async function UpdateSupplierById(id: string, data: SupplierInterface) {
+  return await axios
+    .put(`${apiUrl}/supplier/${id}`, data ,requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+async function DeleteSupplierById(id: string) {
+
+  return await axios
+
+    .delete(`${apiUrl}/supplier/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
 
 //------------Product----------//
 
@@ -221,6 +264,12 @@ export {
   DeleteLocationById,
   DeleteProductLocationByLocationId,
   GetAllZone,
+
+  GetAllSupplier,
+  GetSupplierById,
+  CreateSupplier,
+  UpdateSupplierById,
+  DeleteSupplierById,
 
   GetAllProduct,
 

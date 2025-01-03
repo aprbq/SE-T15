@@ -8,6 +8,7 @@ import (
 	"github.com/sut67/team15/config"
 	"github.com/sut67/team15/controller"
 	"github.com/sut67/team15/controller/location"
+	"github.com/sut67/team15/controller/supplier"
 	"github.com/sut67/team15/controller/warehouse"
 	"github.com/sut67/team15/controller/transaction"
 	"github.com/sut67/team15/middleware"
@@ -52,6 +53,12 @@ func main() {
 
 		router.GET("/locationstatus", location.GetAllStatus)
 		router.GET("/zone", location.GetAllZone)
+
+		router.GET("/supplier", supplier.GetAllSupplier)
+		router.GET("/supplier/:id", supplier.GetSupplier)
+		router.POST("/supplier", supplier.CreateSupplier)
+		router.PUT("/supplier/:id", supplier.UpdateSupplier)
+		router.DELETE("/supplier/:id", supplier.DeleteSupplier)
 	}
 	r.GET("/category", controller.GetCategory)
 	r.GET("/product", controller.GetProduct)

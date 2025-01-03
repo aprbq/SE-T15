@@ -190,86 +190,93 @@ const TableLocation: React.FC = () => {
   };
 
   const handleUpdateLocation = async (values: LocationInterface) => {
-    if (selectedCell?.location?.ID) {
-      try {
-        const updatedLocation: LocationInterface = {
-          ...values,
-          WarehousesID: Number(warehouseID ?? "0"),
-          Shelf: currentShelf ?? 0,
-          ZoneID: selectedCell.zone + 1,
-          Block: selectedCell.block + 1,
-          LocationStatusID: Number(values.LocationStatusID),
-          EmployeeID: Number(myId),
-        };
-
-        console.log("Updating payload: ", updatedLocation);
-
-        const res = await UpdateLocationById(
-          selectedCell.location.ID.toString(),
-          updatedLocation
-        );
-
-        if (res.status === 200) {
-          messageApi.success("Location updated successfully!");
-          
-          // อัปเดต ProductLocation หากสถานะเป็น Active (LocationStatusID = 1)
-          if (Number(values.LocationStatusID) === 1 && values.ProductID && values.Quantity) {
-            const productLocationPayload = {
-              ProductID: values.ProductID,
-              Quantity: values.Quantity,
-              LocationID: selectedCell.location.ID, // ใช้ LocationID เดิม
+    Modal.confirm({
+      title: "Are you sure you want to Edit this location?",
+      content: "This action cannot be undone.",
+      okText: "Yes, Edit",
+      cancelText: "Cancel",
+      onOk: async () => {
+        if (selectedCell?.location?.ID) {
+          try {
+            const updatedLocation: LocationInterface = {
+              ...values,
+              WarehousesID: Number(warehouseID ?? "0"),
+              Shelf: currentShelf ?? 0,
+              ZoneID: selectedCell.zone + 1,
+              Block: selectedCell.block + 1,
+              LocationStatusID: Number(values.LocationStatusID),
+              EmployeeID: Number(myId),
             };
-
-            // ตรวจสอบว่า ProductLocation มีข้อมูลหรือไม่
-            const productLocationRes = await GetProductLocationByLocationId(selectedCell.location.ID.toString());
-
-            if (productLocationRes.status === 200 && productLocationRes.data) {
-              // ถ้ามีข้อมูลอยู่แล้ว ให้ทำการ Update
-              const productLocationUpdateRes = await UpdateProductLocationByLocationId(
-                selectedCell.location.ID.toString(),
-                productLocationPayload
-              );
+    
+            console.log("Updating payload: ", updatedLocation);
+    
+            const res = await UpdateLocationById(
+              selectedCell.location.ID.toString(),
+              updatedLocation
+            );
+    
+            if (res.status === 200) {
+              messageApi.success("Location updated successfully!");
               
-              if (productLocationUpdateRes.status === 200) {
-                messageApi.success("Product location updated successfully!");
-              } else {
-                messageApi.error("Failed to update Product location.");
-              }
-            } else {
-              // ถ้าไม่มีข้อมูล ให้ทำการ Create ใหม่
-              const productLocationCreateRes = await CreateProductLocation(productLocationPayload);
-              
-              if (productLocationCreateRes.status === 201) {
-                messageApi.success("Product location created successfully!");
-              } else {
-                messageApi.error("Failed to create Product location.");
-              }
-            }
-          } else {
-              const productLocationRes2 = await GetProductLocationByLocationId(selectedCell.location.ID.toString());
-              if (productLocationRes2.status === 200 && productLocationRes2.data) {
-                // ถ้ามีข้อมูลอยู่แล้ว ให้ทำการ Update
-                const productLocationUpdateRes = await DeleteProductLocationByLocationId(selectedCell.location.ID.toString());
-                if (productLocationUpdateRes.status === 200) {
-                  messageApi.success("Product location updated successfully!");
+              // อัปเดต ProductLocation หากสถานะเป็น Active (LocationStatusID = 1)
+              if (Number(values.LocationStatusID) === 1 && values.ProductID && values.Quantity) {
+                const productLocationPayload = {
+                  ProductID: values.ProductID,
+                  Quantity: values.Quantity,
+                  LocationID: selectedCell.location.ID, // ใช้ LocationID เดิม
+                };
+    
+                // ตรวจสอบว่า ProductLocation มีข้อมูลหรือไม่
+                const productLocationRes = await GetProductLocationByLocationId(selectedCell.location.ID.toString());
+    
+                if (productLocationRes.status === 200 && productLocationRes.data) {
+                  // ถ้ามีข้อมูลอยู่แล้ว ให้ทำการ Update
+                  const productLocationUpdateRes = await UpdateProductLocationByLocationId(
+                    selectedCell.location.ID.toString(),
+                    productLocationPayload
+                  );
+                  
+                  if (productLocationUpdateRes.status === 200) {
+                    messageApi.success("Product location updated successfully!");
+                  } else {
+                    messageApi.error("Failed to update Product location.");
+                  }
+                } else {
+                  // ถ้าไม่มีข้อมูล ให้ทำการ Create ใหม่
+                  const productLocationCreateRes = await CreateProductLocation(productLocationPayload);
+                  
+                  if (productLocationCreateRes.status === 201) {
+                    messageApi.success("Product location created successfully!");
+                  } else {
+                    messageApi.error("Failed to create Product location.");
+                  }
                 }
+              } else {
+                  const productLocationRes2 = await GetProductLocationByLocationId(selectedCell.location.ID.toString());
+                  if (productLocationRes2.status === 200 && productLocationRes2.data) {
+                    // ถ้ามีข้อมูลอยู่แล้ว ให้ทำการ Update
+                    const productLocationUpdateRes = await DeleteProductLocationByLocationId(selectedCell.location.ID.toString());
+                    if (productLocationUpdateRes.status === 200) {
+                      messageApi.success("Product location updated successfully!");
+                    }
+                }
+              }
+              // รีเฟรชข้อมูล Location
+              await fetchLocations();
+            } else {
+              messageApi.error("Failed to update location.");
             }
+    
+            setIsModalOpen(false);
+            form.resetFields();
+          } catch (error) {
+            messageApi.error("An error occurred during update.");
+            console.error("Update Error: ", error);
           }
-          // รีเฟรชข้อมูล Location
-          await fetchLocations();
         } else {
-          messageApi.error("Failed to update location.");
+          messageApi.error("No valid location selected for update.");
         }
-
-        setIsModalOpen(false);
-        form.resetFields();
-      } catch (error) {
-        messageApi.error("An error occurred during update.");
-        console.error("Update Error: ", error);
-      }
-    } else {
-      messageApi.error("No valid location selected for update.");
-    }
+      }});
   };
 
   const filteredLocations = locations.filter(
@@ -333,19 +340,27 @@ const TableLocation: React.FC = () => {
   const handleDeleteLocation = async () => {
     if (selectedCell?.location) {
       const locationID = selectedCell.location.ID || 0;
-      try {
-        const res = await DeleteLocationById(locationID.toString());
-        if (res.status === 200) {
-          messageApi.success("Location deleted successfully!");
-          // Refresh locations
-          await fetchLocations();
-          setIsModalOpen(false);
-        } else {
-          messageApi.error("Failed to delete location");
-        }
-      } catch (error) {
-        messageApi.error("An error occurred while deleting the location");
-      }
+          Modal.confirm({
+            title: "Are you sure you want to delete this location?",
+            content: "This action cannot be undone.",
+            okText: "Yes, Delete",
+            okType: "danger",
+            cancelText: "Cancel",
+            onOk: async () => {
+              try {
+                const res = await DeleteLocationById(locationID.toString());
+                if (res.status === 200) {
+                  messageApi.success("Location deleted successfully!");
+                  // Refresh locations
+                  await fetchLocations();
+                  setIsModalOpen(false);
+                } else {
+                  messageApi.error("Failed to delete location");
+                }
+              } catch (error) {
+                messageApi.error("An error occurred while deleting the location");
+              }
+            }});
     } else {
       messageApi.warning("No location selected for deletion");
     }

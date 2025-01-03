@@ -6,6 +6,8 @@ import PageCount from "./page/Count/Count";
 import DashboardLocation from "./page/location/dashboardlocation";
 import TableLocation from "./page/location/tablelocation";
 import Supplier from "./page/supplier/supplier";
+import SupplierCreate from "./page/supplier/suppliercreate";
+import SupplierEdit from "./page/supplier/supplieredit";
 import Warehouse from "./page/warehouse/warehouse"
 import PageWarehouseCreate from "./page/warehouse/createWarehouse";
 import PageWarehouseEdit from "./page/warehouse/editWarehouse";
@@ -24,6 +26,8 @@ const App: React.FC = () => {
           <Route path="DashboardLocation" element={<DashboardLocation />} />
           <Route path="/TableLocation/:warehouseID" element={<TableLocation />} />
           <Route path="Supplier" element={<Supplier />} />
+          <Route path="SupplierCreate" element={<SupplierCreate />} />
+          <Route path="SupplierEdit/:id" element={<SupplierEdit />} />
           <Route path="/warehouse" element={<Warehouse />} />
           <Route path="/warehouse/create" element={<PageWarehouseCreate />} />
           <Route path="/warehouse/edit/:id" element={<PageWarehouseEdit />} />

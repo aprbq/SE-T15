@@ -1,0 +1,108 @@
+import React from "react";
+import { Button, Form, Input, message } from "antd";
+import { useNavigate } from "react-router-dom";
+import { SupplierInterface } from "../../interfaces/InterfaceFull";
+import { CreateSupplier } from "../../services/https/index";
+
+import "./supplier.css";
+
+const SupplierCreate: React.FC = () => {
+  const navigate = useNavigate();
+  const [messageApi, contextHolder] = message.useMessage();
+  const myId = localStorage.getItem("id");
+
+  const onFinish = async (values: SupplierInterface) => {
+    const valuesSup: SupplierInterface = {
+            ...values,
+            EmployeeID: Number(myId),
+          };
+    try {
+      const res = await CreateSupplier(valuesSup);
+
+      if (res.status === 201) {
+        messageApi.success(res.data.message);
+        setTimeout(() => navigate("/Supplier"), 2000);
+      } else {
+        messageApi.error(res.data.error);
+      }
+    } catch (error) {
+      messageApi.error("Failed to create supplier. Please try again.");
+    }
+  };
+
+  return (
+    <div className="supplier-create-container">
+      {contextHolder}
+      <div style={{display: "flex", width:"100%"}}>
+        <div style={{marginRight:"110px"}}>
+            <Button style={{borderRadius:"16px"}} type="primary" className="btn-1"
+                onClick={() => navigate(`/Supplier`)}>
+                BACK
+            </Button>
+        </div>
+        <div className="form-header">
+            <h1>Create Supplier</h1>
+        </div>
+      </div>
+      <div className="form-wrapper">      
+        <Form
+          name="supplier-create-form"
+          layout="vertical"
+          onFinish={onFinish}
+          className="supplier-form"
+        >
+          <Form.Item
+            label="Supplier Name"
+            name="SupplierName"
+            rules={[{ required: true, message: "Please enter the supplier name" }]}
+          >
+            <Input placeholder="Enter supplier name" className="input-field" />
+          </Form.Item>
+
+          <Form.Item
+            label="Contact Name"
+            name="ContactName"
+            rules={[{ required: true, message: "Please enter the contact name" }]}
+          >
+            <Input placeholder="Enter contact name" className="input-field" />
+          </Form.Item>
+
+          <Form.Item
+            label="Supplier Email"
+            name="SupplierEmail"
+            rules={[
+              { required: true, message: "Please enter the supplier email" },
+              { type: "email", message: "Please enter a valid email address" },
+            ]}
+          >
+            <Input placeholder="Enter supplier email" className="input-field" />
+          </Form.Item>
+
+          <Form.Item
+            label="Supplier Telephone"
+            name="SupplierTel"
+            rules={[{ required: true, message: "Please enter the supplier telephone" }]}
+          >
+            <Input placeholder="Enter supplier telephone" className="input-field" />
+          </Form.Item>
+
+          <Form.Item
+            label="Supplier Address"
+            name="SupplierAddress"
+            rules={[{ required: true, message: "Please enter the supplier address" }]}
+          >
+            <Input placeholder="Enter supplier address" className="input-field" />
+          </Form.Item>
+
+          <Form.Item>
+            <Button style={{width:"100%"}}type="primary" htmlType="submit" className="btn-1">
+              Create Supplier
+            </Button>
+          </Form.Item>
+        </Form>
+      </div>
+    </div>
+  );
+};
+
+export default SupplierCreate;
