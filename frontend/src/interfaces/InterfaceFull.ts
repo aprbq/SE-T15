@@ -44,7 +44,7 @@ export interface WarehousesInterface {
     ID?: number;
     Warehouse_name: string;
   }
-
+//=====================Location==================//
 export interface LocationInterface {
 	ID?: number;
     Shelf?: number;
@@ -52,20 +52,41 @@ export interface LocationInterface {
 	WarehousesID?: number;
 	ZoneID?: number;
 	LocationStatusID?: number;
-	// CreateByID?: number;
-	// UpdateByID?: number;
-}
+	EmployeeID?: number;
+	ProductID?: number;
+	Quantity?: number;
 
+	ProductLocation?: ProductLocationInterface[];
+
+}
 export interface LocationStatusInterface {
 	ID?: number;
     StatusName?: string;
 
 }
-
+export interface ProductLocationInterface {
+	ID?: number;
+	Quantity?: number;
+	ProductID?: number;
+	LocationID?: number;
+	Product?: {
+		ProductName?: string; 
+	};
+}
 export interface ZoneInterface {
 	ID?: number;
     ZoneName?: string;
 
+}
+//=====================Supplier==================//
+export interface SupplierInterface {
+	ID?: number;
+    SupplierName?: string;
+	ContactName?: string;
+	SupplierAddress?: string;
+	SupplierTel?: string;
+	SupplierEmail?: string;
+	EmployeeID?: number;
 }
 //=====================product==================//
 export interface ProductInterface {

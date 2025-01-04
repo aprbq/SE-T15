@@ -6,11 +6,11 @@ import (
 
 type Bill struct {
 	gorm.Model
-	Amount float32 `json:"amount"`
+	Amount float32 `valid:"required~Amount is required,greaterzerofloat~Amount cannot be negative."`
 
-	OrderID *uint
+	OrderID uint
 	Order   Order `gorm:"foriegnKey:OrderID"`
 
-	CustomerID *uint
+	CustomerID uint
 	Customer   Customer `gorm:"foriegnKey:CustomerID"`
 }

@@ -163,7 +163,7 @@ function PageWarehouseCreate() {
                 label={
                   <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                     <TagsOutlined style={{ color: "#1890ff" }} />
-                    Warehouse Type
+                    Type
                   </div>
                 }
                 rules={[{ required: true, message: "Please select warehouse type!" }]}
@@ -189,7 +189,7 @@ function PageWarehouseCreate() {
                 label={
                   <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                     <TagsOutlined style={{ color: "#1890ff" }} />
-                    Warehouse Status
+                    Status
                   </div>
                 }
                 rules={[{ required: true, message: "Please select warehouse status!" }]}
@@ -217,7 +217,7 @@ function PageWarehouseCreate() {
             label={
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <DatabaseOutlined style={{ color: "#1890ff" }} />
-                Warehouse Capacity
+                Capacity
               </div>
             }
             rules={[

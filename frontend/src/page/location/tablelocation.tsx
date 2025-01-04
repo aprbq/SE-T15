@@ -1,14 +1,18 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { Spin, Button, message, Typography, Modal, Select, Form,InputNumber } from "antd";
-import { LocationInterface,LocationStatusInterface,ZoneInterface,ProductInterface } from "../../interfaces/InterfaceFull";
-import { GetAllLocation,GetAllLocationStatus,CreateLocation,GetAllZone,GetAllProduct } from "../../services/https/index";
+import { useParams,Link } from "react-router-dom";
+import { Button, message, Typography, Modal, Select, Form,InputNumber } from "antd";
+import { LocationInterface,LocationStatusInterface,ZoneInterface,ProductInterface,WarehousesInterface } from "../../interfaces/InterfaceFull";
+import { GetAllLocation,GetAllLocationStatus,CreateLocation,
+         GetAllZone,GetAllProduct,CreateProductLocation,
+         DeleteLocationById,UpdateLocationById,UpdateProductLocationByLocationId,
+         GetProductLocationByLocationId,DeleteProductLocationByLocationId,GetWarehouses } from "../../services/https/index";
 import "./location.css";
 
 const { Title } = Typography;
 
 const TableLocation: React.FC = () => {
   const { warehouseID } = useParams<{ warehouseID: string }>();
+  const [warehouse, setWarehouse] = useState<WarehousesInterface[]>([]);
   const [locations, setLocations] = useState<LocationInterface[]>([]);
   const [zone, setZone] = useState<ZoneInterface[]>([]);
   const [product, setProduct] = useState<ProductInterface[]>([]);
@@ -23,6 +27,11 @@ const TableLocation: React.FC = () => {
   const { Option } = Select;
   const [form] = Form.useForm();
   const [isProductAndQuantityDisabled, setIsProductAndQuantityDisabled] = useState(false);
+  const myId = localStorage.getItem("id");
+  const maxZones = zone.length;
+  const maxBlocks = 10;
+
+  console.log("myid: " ,myId)
 
   const handleFormChange = (changedValues: any, allValues: any) => {
     if (changedValues.LocationStatusID !== undefined) {
@@ -30,7 +39,7 @@ const TableLocation: React.FC = () => {
       setIsProductAndQuantityDisabled(isDisabled);
       if (isDisabled) {
         // Reset ProductName and Quantity if LocationStatusID = 2
-        form.setFieldsValue({ ProductName: undefined, Quantity: undefined });
+        form.setFieldsValue({ ProductID: undefined, Quantity: undefined });
       }
     }
   };
@@ -61,63 +70,110 @@ const TableLocation: React.FC = () => {
     }
   };
 
+  const getWarehouse = async () => {
+    let res = await GetWarehouses();
+    if (res.status === 200) {
+      setWarehouse(res.data);
+    } else {
+      setWarehouse([]);
+      messageApi.open({
+        type: "error",
+        content: res.data.error,
+      });
+    }
+  };
+
   const handleSaveLocation = async (values: LocationInterface) => {
-    try {
-      const values = await form.validateFields();
-      if (selectedCell && currentShelf !== null) {
-        const newLocation: LocationInterface = {
-          ...values,
-          WarehousesID: Number(warehouseID ?? "0"),
-          Shelf: currentShelf,
-          ZoneID: selectedCell.zone + 1,
-          Block: selectedCell.block + 1,
-          LocationStatusID: Number(values.LocationStatusID)
-        };
-        console.log("payload ",newLocation)
-        let res = await CreateLocation(newLocation);
+    if (selectedCell && currentShelf !== null) {
+      const newLocation: LocationInterface = {
+        ...values,
+        WarehousesID: Number(warehouseID ?? "0"),
+        Shelf: currentShelf,
+        ZoneID: selectedCell.zone + 1,
+        Block: selectedCell.block + 1,
+        LocationStatusID: Number(values.LocationStatusID),
+        EmployeeID: Number(myId),
+      };
+  
+      console.log("payload ", newLocation);
+  
+      try {
+        // Step 1: Save the location first
+        const res = await CreateLocation(newLocation);
+        
         if (res.status === 201) {
-          setLocations([...locations, newLocation]);
+          // Location saved successfully
+          setLocations((prevLocations) => [...prevLocations, newLocation]);
           messageApi.success("Location added successfully!");
+  
+          if (Number(values.LocationStatusID) === 1) {
+            // Step 2: Prepare the ProductLocation payload
+            const productLocationPayload = {
+              ProductID: values.ProductID, // Assuming ProductID is part of values
+              Quantity: values.Quantity,   // Assuming Quantity is part of values
+              LocationID: res.data.data,   // Use the location ID returned from CreateLocation
+            };
+  
+            console.log("productLocationPayload", productLocationPayload);
+  
+            // Step 3: Save to ProductLocation table
+            const productLocationRes = await CreateProductLocation(productLocationPayload);
+  
+            if (productLocationRes.status === 201) {
+              messageApi.success("Product location added successfully!");
+            } else {
+              messageApi.error("Failed to add product location");
+            }
+          }
+  
+          // Fetch updated locations
           await fetchLocations();
         } else {
           messageApi.error("Failed to add location");
         }
-    
+      } catch (error) {
+        console.error("Error saving location or product location:", error);
+        messageApi.error("An error occurred while saving the location");
+      } finally {
         setIsModalOpen(false);
         form.resetFields();
       }
-    }catch (errorInfo) {
-      // แสดงข้อความเตือนถ้าฟิลด์ไม่ถูกต้อง
-      message.error("กรุณากรอกข้อมูลให้ครบถ้วน");
     }
   };
 
   const fetchLocations = async () => {
-    setLoading(true);
-    try {
-      const res: { status: number; data: LocationInterface[] } = await GetAllLocation();
-      if (res.status === 200) {
-        const filteredLocations = res.data.filter(
-          (location: LocationInterface) => location.WarehousesID === parseInt(warehouseID ?? "0")
-        );
-        setLocations(filteredLocations);
+  setLoading(true);
+  try {
+    const res: { status: number; data: LocationInterface[] } = await GetAllLocation();
+    if (res.status === 200) {
+      // Filter locations based on the selected warehouse
+      const filteredLocations = res.data.filter(
+        (location: LocationInterface) => location.WarehousesID === parseInt(warehouseID ?? "0")
+      );
+      setLocations(filteredLocations);
 
-        const uniqueShelves = [
-          ...new Set(filteredLocations.map((location) => location.Shelf ?? 0)),
-        ].sort((a, b) => a - b);
-        setShelves(uniqueShelves);
+      // Ensure at least 3 unique shelves
+      const uniqueShelves = [
+        ...new Set(filteredLocations.map((location) => location.Shelf ?? 0)),
+      ].sort((a, b) => a - b);
 
-        if (uniqueShelves.length > 0) {
-          setCurrentShelf(uniqueShelves[0] ?? null);
-        }
-      } else {
-        messageApi.error("Failed to fetch locations");
-      }
-    } catch (error) {
-      messageApi.error("An error occurred while fetching locations");
-    } finally {
-      setLoading(false);
+      // Ensure there are at least 3 shelves
+      const minShelves = 3;
+      const shelvesCount = Math.max(minShelves, uniqueShelves.length);
+      const defaultShelves = Array.from({ length: shelvesCount }, (_, i) => i + 1);
+
+      setShelves(defaultShelves);
+
+      // Set current shelf to the first one in the list
+      setCurrentShelf(defaultShelves[0] ?? null);
+    } else {
+      messageApi.error("Failed to fetch locations");
     }
+  } catch (error) {
+    messageApi.error("An error occurred while fetching locations");
+  } finally {
+    setLoading(false);
+  }
   };
 
   const getLocationStatus = async () => {
@@ -132,21 +188,100 @@ const TableLocation: React.FC = () => {
       });
     }
   };
-  console.log("status :" ,locationstatus)
 
-  useEffect(() => {
-    fetchLocations();
-    getLocationStatus();
-    getZone();
-    getProduct();
-  }, [warehouseID]);
+  const handleUpdateLocation = async (values: LocationInterface) => {
+    Modal.confirm({
+      title: "Are you sure you want to Edit this location?",
+      content: "This action cannot be undone.",
+      okText: "Yes, Edit",
+      cancelText: "Cancel",
+      onOk: async () => {
+        if (selectedCell?.location?.ID) {
+          try {
+            const updatedLocation: LocationInterface = {
+              ...values,
+              WarehousesID: Number(warehouseID ?? "0"),
+              Shelf: currentShelf ?? 0,
+              ZoneID: selectedCell.zone + 1,
+              Block: selectedCell.block + 1,
+              LocationStatusID: Number(values.LocationStatusID),
+              EmployeeID: Number(myId),
+            };
+    
+            console.log("Updating payload: ", updatedLocation);
+    
+            const res = await UpdateLocationById(
+              selectedCell.location.ID.toString(),
+              updatedLocation
+            );
+    
+            if (res.status === 200) {
+              messageApi.success("Location updated successfully!");
+              
+              // อัปเดต ProductLocation หากสถานะเป็น Active (LocationStatusID = 1)
+              if (Number(values.LocationStatusID) === 1 && values.ProductID && values.Quantity) {
+                const productLocationPayload = {
+                  ProductID: values.ProductID,
+                  Quantity: values.Quantity,
+                  LocationID: selectedCell.location.ID, // ใช้ LocationID เดิม
+                };
+    
+                // ตรวจสอบว่า ProductLocation มีข้อมูลหรือไม่
+                const productLocationRes = await GetProductLocationByLocationId(selectedCell.location.ID.toString());
+    
+                if (productLocationRes.status === 200 && productLocationRes.data) {
+                  // ถ้ามีข้อมูลอยู่แล้ว ให้ทำการ Update
+                  const productLocationUpdateRes = await UpdateProductLocationByLocationId(
+                    selectedCell.location.ID.toString(),
+                    productLocationPayload
+                  );
+                  
+                  if (productLocationUpdateRes.status === 200) {
+                    messageApi.success("Product location updated successfully!");
+                  } else {
+                    messageApi.error("Failed to update Product location.");
+                  }
+                } else {
+                  // ถ้าไม่มีข้อมูล ให้ทำการ Create ใหม่
+                  const productLocationCreateRes = await CreateProductLocation(productLocationPayload);
+                  
+                  if (productLocationCreateRes.status === 201) {
+                    messageApi.success("Product location created successfully!");
+                  } else {
+                    messageApi.error("Failed to create Product location.");
+                  }
+                }
+              } else {
+                  const productLocationRes2 = await GetProductLocationByLocationId(selectedCell.location.ID.toString());
+                  if (productLocationRes2.status === 200 && productLocationRes2.data) {
+                    // ถ้ามีข้อมูลอยู่แล้ว ให้ทำการ Update
+                    const productLocationUpdateRes = await DeleteProductLocationByLocationId(selectedCell.location.ID.toString());
+                    if (productLocationUpdateRes.status === 200) {
+                      messageApi.success("Product location updated successfully!");
+                    }
+                }
+              }
+              // รีเฟรชข้อมูล Location
+              await fetchLocations();
+            } else {
+              messageApi.error("Failed to update location.");
+            }
+    
+            setIsModalOpen(false);
+            form.resetFields();
+          } catch (error) {
+            messageApi.error("An error occurred during update.");
+            console.error("Update Error: ", error);
+          }
+        } else {
+          messageApi.error("No valid location selected for update.");
+        }
+      }});
+  };
 
   const filteredLocations = locations.filter(
     (location) => location.Shelf === currentShelf
   );
-
-  const maxZones = 10;
-  const maxBlocks = 10;
 
   const grid: (LocationInterface | null)[][] = Array.from(
     { length: maxBlocks },
@@ -161,42 +296,107 @@ const TableLocation: React.FC = () => {
     }
   });
 
-  const handleCellClick = (block: number, zone: number) => {
+  const handleCellClick = async (block: number, zone: number) => {
     const location = grid[block][zone];
-    if (location) {
+    if (location && location.ID) {  // ตรวจสอบว่า location และ location.ID ไม่เป็น undefined หรือ null
       setSelectedCell({ block, zone, location });
       setModalType("edit");
-      form.setFieldsValue({
-        ProductName: location.ProductName,
-        Quantity: location.Quantity,
-        LocationStatusID: location.LocationStatusID,
-      });
+  
+      // ดึงข้อมูล ProductLocation ที่เกี่ยวข้องกับ LocationID
+      try {
+        const productLocationRes = await GetProductLocationByLocationId(location.ID.toString());
+  
+        if (productLocationRes.status === 200 && productLocationRes.data) {
+          const productLocation = productLocationRes.data;
+  
+          // กำหนดค่าลงในฟอร์ม
+          form.setFieldsValue({
+            ProductID: productLocation.ProductID,  // แสดงชื่อสินค้า
+            Quantity: productLocation.Quantity,       // แสดงจำนวนสินค้า
+            LocationStatusID: location.LocationStatusID,
+          });
+          setIsProductAndQuantityDisabled(false);
+        } else {
+          // กรณีไม่พบข้อมูล ProductLocation
+          form.setFieldsValue({
+            ProductID: undefined,  // หากไม่มีข้อมูลให้รีเซ็ตค่า
+            Quantity: undefined,      // รีเซ็ตค่าเป็น 0
+            LocationStatusID: location.LocationStatusID,
+          });
+          setIsProductAndQuantityDisabled(true);
+        }
+      } catch (error) {
+        console.error("Error fetching ProductLocation:", error);
+      }
     } else {
       setSelectedCell({ block, zone });
       setModalType("add");
+      setIsProductAndQuantityDisabled(false);
       form.resetFields(); // รีเซ็ตค่าเมื่อยังไม่มี location
     }
     setIsModalOpen(true);
   };
-
-  const handleDeleteLocation = () => {
+  
+  const handleDeleteLocation = async () => {
     if (selectedCell?.location) {
-      const updatedLocations = locations.filter((loc) => loc.ID !== selectedCell.location?.ID);
-      setLocations(updatedLocations);
-      messageApi.success("Location deleted successfully!");
-      setIsModalOpen(false);
+      const locationID = selectedCell.location.ID || 0;
+          Modal.confirm({
+            title: "Are you sure you want to delete this location?",
+            content: "This action cannot be undone.",
+            okText: "Yes, Delete",
+            okType: "danger",
+            cancelText: "Cancel",
+            onOk: async () => {
+              try {
+                const res = await DeleteLocationById(locationID.toString());
+                if (res.status === 200) {
+                  messageApi.success("Location deleted successfully!");
+                  // Refresh locations
+                  await fetchLocations();
+                  setIsModalOpen(false);
+                } else {
+                  messageApi.error("Failed to delete location");
+                }
+              } catch (error) {
+                messageApi.error("An error occurred while deleting the location");
+              }
+            }});
+    } else {
+      messageApi.warning("No location selected for deletion");
     }
   };
+  
+  useEffect(() => {
+    setLoading(true)
+    setTimeout(() => {
+      setLoading(false)
+    }, 500)
+    fetchLocations();
+    getLocationStatus();
+    getZone();
+    getProduct();
+    getWarehouse();
+  }, [warehouseID]);
 
   return (
-    <div>
+    <div className="front-1">
       {contextHolder}
       {loading ? (
-        <Spin tip="Loading..." />
+        <div className="loading-overlay">
+          <img src={"../../../src/assets/loading.gif"} alt="Loading..." />
+        </div>
       ) : (
         <div style={{ padding: "10px" }}>
+          <Link to="/DashboardLocation" className="custom-link">
+            ย้อนกลับ
+          </Link>
           <Title level={3} style={{ textAlign: "center", margin: "10px" }}>
-            Warehouses ID: {warehouseID} - Shelf {currentShelf}
+          {(() => {
+            const warehouseData = warehouse.find((w) => w.ID === Number(warehouseID));
+            return warehouseData
+            ? `${warehouseData.warehouse_name} - Shelf ${currentShelf}`
+            : `Warehouse ID: ${warehouseID} - Shelf ${currentShelf}`;
+          })()}
           </Title>
           <div style={{ marginBottom: "10px", borderBottom: "0.5px solid gray" }}>
             {shelves.map((shelf) => (
@@ -212,31 +412,34 @@ const TableLocation: React.FC = () => {
             ))}
           </div>
           <div
-    style={{
-      display: "grid",
-      gridTemplateColumns: `repeat(${maxZones + 1}, 1fr)`,
-      gap: "5px",
-      overflowX: "scroll",
-      height: "400px",
-    }}
-    className="scrollable-container"
-  >
+            style={{
+              display: "grid",
+              gridTemplateColumns: `repeat(${maxZones + 1}, 1fr)`,
+              gap: "5px",
+              overflowX: "scroll",
+              height: "400px",
+            }}
+            className="scrollable-container"
+          >
   <div></div>
-  {Array.from({ length: maxZones }).map((_, zone) => (
-    <div
-      key={`zone-header-${zone}`}
-      style={{
-        fontWeight: "bold",
-        textAlign: "center",
-        padding: "10px",
-        backgroundColor: "#f5f5f5",
-        border: "1px solid #ddd",
-        borderRadius: "4px",
-      }}
-    >
-      Zone {zone + 1}
-    </div>
-  ))}
+  {Array.from({ length: maxZones }).map((_, zoneIndex) => {
+    const zoneData = zone.find((z) => z.ID === zoneIndex + 1); // หาชื่อโซนที่ตรง
+    return (
+      <div
+        key={`zone-header-${zoneIndex}`}
+        style={{
+          fontWeight: "bold",
+          textAlign: "center",
+          padding: "10px",
+          backgroundColor: "#f5f5f5",
+          border: "1px solid #ddd",
+          borderRadius: "4px",
+        }}
+      >
+        Zone : {zoneData ? zoneData.ZoneName : `Zone ${zoneIndex + 1}`} {/* แสดงชื่อโซน */}
+      </div>
+    );
+  })}
   {grid.map((row, block) => (
     <React.Fragment key={`block-row-${block}`}>
       <div
@@ -251,7 +454,7 @@ const TableLocation: React.FC = () => {
       >
         Block {block + 1}
       </div>
-      {row.map((location, zone) => (
+      {row.map((location, zone,) => (
         <div
           key={`cell-${block}-${zone}`}
           onClick={() => handleCellClick(block, zone)}
@@ -260,21 +463,30 @@ const TableLocation: React.FC = () => {
             borderRadius: "4px",
             padding: "8px",
             width: "200px",
-            height: "80px",
+            height: "100px",
             textAlign: "left",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            backgroundColor: location ? "#e6f7ff" : "#fff",
+            backgroundColor: location
+              ? location.LocationStatusID === 1
+              ? "#ffebcc" // สีส้ม
+              : location.LocationStatusID === 2
+              ? "#ffcccc" // สีแดง
+              : location.LocationStatusID === 3
+              ? "#ccffcc" // สีเขียว
+              : "#e6f7ff" // สีเริ่มต้น
+              : "#fff",
             cursor: "pointer",
             transition: "background-color 0.3s, transform 0.2s",
           }}
         >
           {location ? (
             <>
-              <div>ID: {location.ID}</div>
-              <div>Product: {location.ProductName || "None"}</div>
-              <div>Qty: {location.Quantity || 0}</div>
+              <div>LocationID : {location.ID}</div>
+              <div>ProductName:  {location.ProductLocation && location.ProductLocation.length > 0 &&location.ProductLocation[0].Product &&location.ProductLocation[0].Product.ProductName ? location.ProductLocation[0].Product.ProductName : "None"}</div>
+              <div>Quantity : {location.ProductLocation && location.ProductLocation.length > 0? location.ProductLocation[0].Quantity : 0}</div>
+              <div>Status : {locationstatus.find(status => status.ID === location.LocationStatusID)?.StatusName || "Unknown"}</div>
             </>
           ) : (
             "Empty"
@@ -283,9 +495,9 @@ const TableLocation: React.FC = () => {
       ))}
     </React.Fragment>
   ))}
+  </div>
 </div>
-        </div>
-      )}
+)}
 
 <Modal
   title={modalType === "add" ? "Add Location" : "Edit Location"}
@@ -300,7 +512,7 @@ const TableLocation: React.FC = () => {
           <Button key="cancel" onClick={() => setIsModalOpen(false)}>
             Cancel
           </Button>,
-          <Button key="submit" type="primary" onClick={() => form.submit()}>
+          <Button key="submit" type="primary" onClick={() => form.submit()}className="btn-1">
             Save
           </Button>,
         ]
@@ -308,73 +520,58 @@ const TableLocation: React.FC = () => {
           <Button key="cancel" onClick={() => setIsModalOpen(false)}>
             Cancel
           </Button>,
-          <Button key="submit" type="primary" onClick={() => form.submit()}>
+          <Button key="submit" type="primary" onClick={() => form.submit()} className="btn-1">
             Add
           </Button>,
         ]
   }
 >
-<Form
+  <Form
       form={form}
       onValuesChange={handleFormChange}
-      onFinish={handleSaveLocation}
+      onFinish={modalType === "edit" ? handleUpdateLocation : handleSaveLocation}
       initialValues={{
         LocationStatusID: undefined,
-        ProductName: undefined,
+        ProductID: undefined,
         Quantity: undefined,
       }}
     >
       <Form.Item name="LocationStatusID" label="Status">
-        <Select allowClear placeholder="Select status">
-          {locationstatus.map((item) => (
-            <Option value={item.ID} key={item.StatusName}>
-              {item.StatusName}
-            </Option>
-          ))}
-        </Select>
-      </Form.Item>
+  <Select allowClear placeholder="Select status">
+    {locationstatus.map((item) => (
+      <Option value={item.ID} key={item.ID}>
+        {item.StatusName}
+      </Option>
+    ))}
+  </Select>
+</Form.Item>
 
-      <Form.Item
-        name="ProductName"
-        label="Product Name"
-        rules={[
-          {
-            required: !isProductAndQuantityDisabled,
-            message: "Product Name is required.",
-          },
-        ]}
-      >
-        <Select
-          allowClear
-          placeholder="Select product"
-          disabled={isProductAndQuantityDisabled}
-        >
-        {product.map((item) => (
-          <Option value={item.ID} key={item.ID}>
-            {item.ProductName}
-          </Option>
-        ))}
-        </Select>
-      </Form.Item>
+<Form.Item
+  name="ProductID"
+  label="Product"
+  rules={[{ required: !isProductAndQuantityDisabled, message: "Please select a product" }]}
+>
+  <Select
+    allowClear
+    placeholder="Select product"
+    disabled={isProductAndQuantityDisabled}
+  >
+    {product.map((item) => (
+      <Option value={item.ID} key={item.ID}>
+        {item.ProductName}
+      </Option>
+    ))}
+  </Select>
+</Form.Item>
 
-      <Form.Item
-        name="Quantity"
-        label="Quantity"
-        rules={[
-          {
-            required: !isProductAndQuantityDisabled,
-            message: "Quantity is required.",
-          },
-        ]}
-      >
-        <InputNumber
-          min={0}
-          placeholder="Enter quantity"
-          disabled={isProductAndQuantityDisabled}
-        />
-      </Form.Item>
-    </Form>
-
+<Form.Item
+  name="Quantity"
+  label="Quantity"
+  rules={[{ required: !isProductAndQuantityDisabled, message: "Please enter quantity" }]}
+>
+  <InputNumber min={1} disabled={isProductAndQuantityDisabled} style={{ width: "100%" }} />
+</Form.Item>
+  </Form>
 </Modal>
 
     </div>

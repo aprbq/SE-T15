@@ -1,8 +1,14 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { Table, Button, message, Modal, Form, Input, Select } from "antd";
+import { Table, Button, message, Modal, Form, Input, Select, Layout,Typography, Row, Col, Space} from "antd";
 import { CategoryInterface } from "../../interfaces/Category";
 import '../Product/product.css';
+import w1 from "../../assets/w1.png";
+import { AppstoreOutlined, SearchOutlined,PlusCircleOutlined } from "@ant-design/icons";
+
+
+const { Header, Content } = Layout;
+const { Title, Text } = Typography;
 
 interface ProductInterface {
   ID: number;
@@ -17,6 +23,7 @@ const ProductTable = () => {
   const [categories, setCategories] = useState<CategoryInterface[]>([]);
   const [loading, setLoading] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const [, contextHolder] = message.useMessage();
 
   const [form] = Form.useForm();
 
@@ -68,7 +75,7 @@ const ProductTable = () => {
       form.resetFields();
       setIsModalVisible(false);
       
-      // เพิ่มสินค้าที่สร้างใหม่เข้าไปที่ตำแหน่งแรกของ products array
+      
       setProducts(prevProducts => [response.data.data, ...prevProducts]);
 
     } catch (error: unknown) {
@@ -85,21 +92,21 @@ const ProductTable = () => {
   // คอลัมน์ของตารางสินค้า
   const columns = [
     {
-      title: "ชื่อสินค้า",
+      title: "ProductName",
       dataIndex: "ProductName",
       key: "ProductName",
       sorter: (a: ProductInterface, b: ProductInterface) =>
       a.ProductName.localeCompare(b.ProductName), // เรียงตัวอักษร
     },
     {
-      title: "ราคา",
+      title: "Price",
       dataIndex: "ProductPrice",
       key: "ProductPrice",
-      render: (price: number) => `${price.toLocaleString()} บาท`,
+      render: (price: number) => `${price.toLocaleString()} ฿`,
       sorter: (a: ProductInterface, b: ProductInterface) => a.ProductPrice - b.ProductPrice, // เรียงราคาจากน้อยไปมาก
     },
     {
-      title: "ประเภท",
+      title: "Category",
       dataIndex: "CategoryID",
       key: "CategoryID",
       render: (categoryId: number) => {
@@ -116,13 +123,103 @@ const ProductTable = () => {
   ];
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h1 style={{ fontWeight: 'bold', fontSize: '30px' }}>รายการสินค้า</h1>
-      <div style={{ marginBottom: "20px", textAlign: "right" }}>
-        <Button type="primary" onClick={showModal}>
-          เพิ่มสินค้า
-        </Button>
+    <div>
+  <Layout style={{ minHeight: '100vh', background: '#FFFFFF' }}>
+    {contextHolder}
+    <Header
+      style={{
+        background: `url(${w1}) no-repeat center center`,
+        backgroundSize: 'cover',
+        margin: 0,
+        padding: 0,
+        width: '100vw',
+        height: '40vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <div
+        style={{
+          textAlign: 'center',
+          color: 'white',
+          maxWidth: '800px',
+          padding: '0 24px',
+        }}
+      >
+        <Row gutter={[16, 16]} align="middle" justify="center">
+          <Col span={24}>
+            <AppstoreOutlined
+              style={{
+                fontSize: '64px',
+                color: 'rgba(255,255,255,0.7)',
+                marginBottom: '16px',
+              }}
+            />
+            <Title
+              level={1}
+              style={{
+                color: 'white',
+                marginBottom: '16px',
+                textShadow: '2px 2px 4px rgba(0,0,0,0.3)',
+              }}
+            >
+              PRODUCT MANAGEMENT
+            </Title>
+
+            <Text
+              style={{
+                color: 'rgba(255,255,255,0.85)',
+                fontSize: '16px',
+                display: 'block',
+                marginBottom: '24px',
+              }}
+            >
+              Optimize your inventory, streamline operations, and drive efficiency
+            </Text>
+
+            <Space.Compact style={{ width: '100%', maxWidth: '600px' }}>
+              <Input.Search
+                placeholder="Search Product,Supplier,Category"
+                enterButton={
+                  <Button
+                    type="primary"
+                    icon={<SearchOutlined />}
+                    style={{
+                      backgroundColor: '#FF7236',
+                      borderColor: '#FF7236',
+                    }}
+                  >
+                    Search
+                  </Button>
+                }
+                size="large"
+                style={{ borderRadius: '4px' }}
+              />
+            </Space.Compact>
+          </Col>
+        </Row>
       </div>
+    </Header>
+
+    {/* ส่วนของปุ่มและตารางสินค้า */}
+    <div style={{ padding: '20px' }}>
+      <div style={{ marginBottom: '10px', textAlign: 'right' }}>
+      
+        <Button type="primary"  onClick={showModal} style={{backgroundColor: '#FF7236',borderColor: '#FF7236'}} >
+          Add Product
+          <PlusCircleOutlined
+           style={{
+            fontSize: '25px',
+            color: '#ffffff',
+            
+          }}
+          />
+        </Button>
+      
+      </div>
+
+      {/* ตารางสินค้า */}
       <Table
         columns={columns}
         dataSource={products}
@@ -130,49 +227,57 @@ const ProductTable = () => {
         loading={loading}
         pagination={{ pageSize: 10 }}
       />
-
-      <Modal
-        title="เพิ่มสินค้าใหม่"
-        visible={isModalVisible}
-        onCancel={handleCancel}
-        footer={null}
-      >
-        <Form form={form} onFinish={handleSubmit} layout="vertical">
-          <Form.Item
-            label="ชื่อสินค้า"
-            name="ProductName"
-            rules={[{ required: true, message: "กรุณาใส่ชื่อสินค้า" }]}>
-            <Input placeholder="ชื่อสินค้า" />
-          </Form.Item>
-
-          <Form.Item
-            label="ราคา"
-            name="ProductPrice"
-            rules={[{ required: true, message: "กรุณาใส่ราคา" }]}>
-            <Input type="number" placeholder="ราคา" />
-          </Form.Item>
-
-          <Form.Item
-            label="ประเภท"
-            name="CategoryID"
-            rules={[{ required: true, message: "กรุณาเลือกประเภทสินค้า" }]}>
-            <Select placeholder="เลือกประเภทสินค้า">
-              {categories.map((category: CategoryInterface) => (
-                <Select.Option key={category.ID} value={category.ID}>
-                  {category.NameCategory}
-                </Select.Option>
-              ))}
-            </Select>
-          </Form.Item>
-
-          <Form.Item>
-            <Button type="primary" htmlType="submit" loading={loading} block>
-              เพิ่มสินค้า
-            </Button>
-          </Form.Item>
-        </Form>
-      </Modal>
     </div>
+  </Layout>
+
+  {/* Modal เพิ่มสินค้า */}
+  <Modal
+    title="Add New Product"
+    visible={isModalVisible}
+    onCancel={handleCancel}
+    footer={null}
+  >
+    <Form form={form} onFinish={handleSubmit} layout="vertical">
+      <Form.Item
+        label="ProductName"
+        name="ProductName"
+        rules={[{ required: true, message: 'กรุณาใส่ชื่อสินค้า' }]}
+      >
+        <Input placeholder="ProductName" />
+      </Form.Item>
+
+      <Form.Item
+        label="Price"
+        name="ProductPrice"
+        rules={[{ required: true, message: 'กรุณาใส่ราคา' }]}
+      >
+        <Input type="number" placeholder="Price" />
+      </Form.Item>
+
+      <Form.Item
+        label="Category"
+        name="CategoryID"
+        rules={[{ required: true, message: 'กรุณาเลือกประเภทสินค้า' }]}
+      >
+        <Select placeholder="เลือกประเภทสินค้า">
+          {categories.map((category: CategoryInterface) => (
+            <Select.Option key={category.ID} value={category.ID}>
+              {category.NameCategory}
+            </Select.Option>
+          ))}
+        </Select>
+      </Form.Item>
+
+      <Form.Item>
+        <Button type="primary" htmlType="submit" loading={loading} block>
+          Add Product
+        </Button>
+      </Form.Item>
+    </Form>
+  </Modal>
+</div>
+
+
   );
 };
 

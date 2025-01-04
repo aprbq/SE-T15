@@ -8,7 +8,9 @@ import (
 	"github.com/sut67/team15/config"
 	"github.com/sut67/team15/controller"
 	"github.com/sut67/team15/controller/location"
+	"github.com/sut67/team15/controller/supplier"
 	"github.com/sut67/team15/controller/warehouse"
+	"github.com/sut67/team15/controller/transaction"
 	"github.com/sut67/team15/middleware"
 )
 
@@ -39,19 +41,34 @@ func main() {
 		router.DELETE("/warehouse/:id", warehouse.DeleteWarehouse)
 
 		router.GET("/location", location.GetAllLocation)
+		router.GET("/productlocation", location.GetAllProductLocation)
 		router.GET("/location/:id", location.GetLocation)
+		router.GET("/productlocation/:id", location.GetProductLocationByLocationId)
 		router.POST("/location", location.CreateLocation)
+		router.POST("/productlocation", location.CreateProductLocation)
+		router.PUT("/location/:id", location.UpdateLocation)
+		router.PUT("/productlocation/:id", location.UpdateProductLocationByLocationId)
+		router.DELETE("/location/:id", location.DeleteLocation)
+		router.DELETE("/productlocation/:id", location.DeleteProductLocationByLocationId)
 
 		router.GET("/locationstatus", location.GetAllStatus)
 		router.GET("/zone", location.GetAllZone)
 
-		// router.GET("/product", controller.GetProduct)
+		router.GET("/supplier", supplier.GetAllSupplier)
+		router.GET("/supplier/:id", supplier.GetSupplier)
+		router.POST("/supplier", supplier.CreateSupplier)
+		router.PUT("/supplier/:id", supplier.UpdateSupplier)
+		router.DELETE("/supplier/:id", supplier.DeleteSupplier)
 	}
 	r.GET("/category", controller.GetCategory)
 	r.GET("/product", controller.GetProduct)
 	r.POST("/product", controller.CreateProduct)
 	r.DELETE("/product/:id", controller.DeleteProduct)
 	r.DELETE("/product", controller.DeleteAllProducts)
+	
+	r.GET("/transaction", transaction.GetAllTransaction)
+	r.POST("/transaction", transaction.CreateTransaction)
+	r.GET("/transactiontype", transaction.GetTransactionType)
 
 	r.GET("/warehouseTypes", warehouse.GetAllWarehouseTypes)
 	r.GET("/warehouseStatuses", warehouse.GetAllWarehouseStatuses)

@@ -1,0 +1,81 @@
+.banner-2 {
+    position: relative; /* ทำให้ pseudo-element ทำงานสัมพันธ์กับ .banner-2 */
+    font-size: 36px;
+    font-family: Serif;
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+    text-Shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    text-align: center;
+    padding: 20px;
+    overflow: hidden; /* ซ่อนส่วนเกินของ pseudo-element */
+    background: 
+        url('../../../../../team15/frontend/src/assets/banner_supplier.jpeg');
+    background-size: cover;
+    background-position: center;
+}
+
+.banner-2::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(67, 67, 73, 0.329); /* สีน้ำเงินบางๆ */
+    z-index: 1; /* เลเยอร์ด้านหน้าของพื้นหลัง */
+    pointer-events: none; /* ป้องกันการรบกวนกับการคลิก */
+}
+
+.banner-2 h1 {
+    position: relative; /* ให้อยู่เหนือ pseudo-element */
+    z-index: 2; /* จัดลำดับข้อความให้อยู่ด้านหน้า */
+}
+
+/* Container for the create supplier page */
+.supplier-create-container {
+    padding: 40px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    max-width: 700px;
+}
+
+/* Header styles */
+.supplier-create-container h1 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Form styles */
+.ant-form {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Form item label */
+.ant-form-item-label > label {
+    font-weight: 600;
+    color: #555;
+}
+
+/* Add spacing between form items */
+.ant-form-item {
+    margin-bottom: 16px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .supplier-create-container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+}
