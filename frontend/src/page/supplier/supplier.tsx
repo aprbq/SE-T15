@@ -186,6 +186,7 @@ const Supplier: React.FC = () => {
               <Table
                 columns={columns}
                 dataSource={filteredSupplier}
+                className="table-1"
                 rowKey="ID"
               />
             </div>

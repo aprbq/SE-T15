@@ -34,17 +34,17 @@ const SupplierCreate: React.FC = () => {
     <div className="supplier-create-container">
       {contextHolder}
       <div style={{display: "flex", width:"100%"}}>
-        <div style={{marginRight:"110px"}}>
-            <Button style={{borderRadius:"16px"}} type="primary" className="btn-1"
+        <div style={{marginRight:"140px"}}>
+            <Button style={{borderRadius:"8px"}} type="primary" className="btn-1"
                 onClick={() => navigate(`/Supplier`)}>
                 BACK
             </Button>
         </div>
-        <div className="form-header">
-            <h1>Create Supplier</h1>
+        <div>
+            <h1 className="front-2" style={{color:"white"}}>Create Supplier</h1>
         </div>
       </div>
-      <div className="form-wrapper">      
+      <div>      
         <Form
           name="supplier-create-form"
           layout="vertical"
@@ -95,7 +95,7 @@ const SupplierCreate: React.FC = () => {
           </Form.Item>
 
           <Form.Item>
-            <Button style={{width:"100%"}}type="primary" htmlType="submit" className="btn-1">
+            <Button style={{width:"100%",borderRadius:"8px"}}type="primary" htmlType="submit" className="btn-1">
               Create Supplier
             </Button>
           </Form.Item>
