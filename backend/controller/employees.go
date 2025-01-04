@@ -65,7 +65,6 @@ func UpdateEmployees(c *gin.Context) {
 		return
 	}
 
-	// Update employee fields
 	employee.E_FirstName = input.E_FirstName
 	employee.E_LastName = input.E_LastName
 	employee.Avatar = input.Avatar
@@ -77,7 +76,6 @@ func UpdateEmployees(c *gin.Context) {
 	employee.PositionID = input.PositionID
 	employee.WarehouseID = input.WarehouseID
 
-	// Save changes to database
 	if err := db.Save(&employee).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update employee"})
 		return
@@ -88,10 +86,9 @@ func UpdateEmployees(c *gin.Context) {
 
 func DeleteEmployees(c *gin.Context) {
 
-	// Retrieve employee ID from URL parameter
 	id := c.Param("id")
 	db := config.DB()
-	// Find existing employee
+
 	var employee entity.Employee
 	if err := db.First(&employee, id).Error; err != nil {
 		if err == gorm.ErrRecordNotFound {
@@ -102,7 +99,6 @@ func DeleteEmployees(c *gin.Context) {
 		return
 	}
 
-	// Delete employee from database
 	if err := db.Delete(&employee).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to delete employee"})
 		return
