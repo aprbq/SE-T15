@@ -8,14 +8,14 @@ import (
 
 type Shipment struct {
 	gorm.Model
-	Number       string    `gorm:"varchar(10)" json:"shipment_number"`
-	DeliveryDate time.Time `json:"delivery_date"`
-	Quantity     int       `json:"quantity"`
+	Number       string    `valid:"required~NumberShipment is required, matches(^[S]\\d{7}$)"`
+	DeliveryDate time.Time `valid:"required~Deliverydate is required"`
+	Quantity     int       `valid:"required~Quantity is required,greaterzeroint~Quantity must be greater than zero."`
 
-	ShipStatusID *uint
+	ShipStatusID uint
 	ShipStatus   ShipStatus `gorm:"foriegnKey:ShipStatusID"`
 
-	EmployeeID *uint
+	EmployeeID uint
 	Employee   Employee `gorm:"foriegnKey:EmployeeID"`
 
 	Order []Order `gorm:"foreignKey:ShipmentID"`
