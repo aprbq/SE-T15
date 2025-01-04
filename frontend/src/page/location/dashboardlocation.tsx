@@ -191,6 +191,7 @@ const DashboardLocation: React.FC = () => {
         <div style={{ padding: "20px", height: "200px" }} className="banner">
           <h1>LOCATIONS</h1>
           <Input
+            className="front-1"
             placeholder="Search Product by ProductID"
             value={searchTerm}
             onChange={handleSearch}
@@ -208,7 +209,7 @@ const DashboardLocation: React.FC = () => {
         </div>
       )}
       {!loading && (
-        <div style={{ padding: "20px" }}>
+        <div style={{ padding: "20px" }} className="front-1">
           <Row gutter={[16, 16]}>
             {warehouses.map((warehouse) => {
               const totalSpaces = locations.filter((location) => location.WarehousesID === warehouse.ID).length;
@@ -220,7 +221,7 @@ const DashboardLocation: React.FC = () => {
                 <Col key={warehouse.ID} xs={24} sm={12} md={8} lg={6}>
                   <div
                     className="card-1"
-                    style={{ padding: "15px" }}
+                    style={{ padding: "15px",background:"rgba(16, 81, 95, 0.7)" }}
                     onClick={() => navigate(`/TableLocation/${warehouse.ID}`)}
                   >
                     <div
@@ -256,12 +257,12 @@ const DashboardLocation: React.FC = () => {
                       ></div>
                     </div>
 
-                    <div style={{ textAlign: "center" }}>
+                    <div style={{ textAlign: "center",fontSize:"18px",margin:"10px" }}className="font-3">
                       <h3>{warehouse.warehouse_name}</h3>
                     </div>
-                    <div style={{ display: "flex", justifyContent: "space-between" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between",fontSize:"12px",paddingRight:"30px",paddingLeft:"30px",color:"white" }} className="front-1">
                       <div>
-                        <h4>Space Totals: {totalSpaces}</h4>
+                        <h3>Space Totals: {totalSpaces}</h3>
                         <h4>Space Used: {usedSpaces}</h4>
                       </div>
                       <div>
@@ -286,7 +287,8 @@ const DashboardLocation: React.FC = () => {
       >
         <Table 
           columns={columns} 
-          dataSource={filteredProductLocations} 
+          dataSource={filteredProductLocations}
+          className="table-1"
           rowKey="id" 
         />
       </Modal>

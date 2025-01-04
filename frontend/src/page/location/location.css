@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Varela+Round&display=swap');
 
 
 .text-1{   
@@ -7,10 +8,31 @@
     font-style: normal;
 }
 .front-1{
-    font-family: "Varela Round", sans-serif !important;
-    font-style: normal !important;
+    font-family: "Nunito", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+}
+.front-2 {
+    font-family: "Oswald", serif; 
+    font-weight: 400;
+    font-style: normal;
+    color: #333; /* กำหนดสีของข้อความ */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* เงาที่นุ่มและดูมีมิติ */
+}
+.font-3 {
+    font-family: "Oswald", serif; 
+    font-weight: 600;
+    font-style: normal;
+    color: #000000; /* กำหนดสีของข้อความ */
+}
+.font-4 {
+    font-family: "Oswald", serif; 
+    font-weight: 400;
+    font-style: normal;
+    color: #000000; /* กำหนดสีของข้อความ */
 }
 
+  
 .card-1{
     background-color: #E7E7E7;
     font-family: "Varela Round", sans-serif;
@@ -61,10 +83,8 @@
     z-index: 2; /* จัดลำดับข้อความให้อยู่ด้านหน้า */
 }
 
-
-
 .btn-1 {
-    font-family: "Varela Round", sans-serif;
+    font-family: "Oswald", serif;
     font-weight: 400;
     font-style: normal;
     background-color: #FF7236 !important;
@@ -87,14 +107,131 @@
     background-color: #FF7236;
     color: white;
     padding: 10px 20px;
-    font-family: "Varela Round", sans-serif !important;
-    font-size: 12px;
+    border-bottom-right-radius:12px ;
+    font-family: "Oswald", serif;
+    font-weight: 400;
+    font-style: normal;
     text-align: center;
     transition: background-color 0.3s ease;
   }
   
-  .custom-link:hover {
-    background-color: #cac9c9;
-    color: black;
+.custom-link:hover {
+background-color: #cac9c9;
+color: black;
+}
+.table-1 {
+    margin: 20px auto; /* กำหนดระยะห่างรอบตาราง */
+    border-radius: 8px; /* มุมมนของตาราง */
+    overflow: hidden; /* ตัดส่วนเกิน */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* เพิ่มเงา */
+}
+
+.table-1 .ant-table {
+    border-radius: 8px; /* มุมมน */
+    background-color: #ffffff; /* สีพื้นหลัง */
+}
+
+.table-1 .ant-table-thead > tr > th {
+    background-color: rgba(16, 81, 95, 1); /* สีหัวตาราง */
+    color: #ffffff; /* สีตัวอักษรในหัวตาราง */
+    font-weight: bold;
+    text-align: center; /* จัดข้อความตรงกลาง */
+    text-transform: uppercase; /* ข้อความในหัวตัวพิมพ์ใหญ่ */
+    font-size: 14px;
+    padding: 12px; /* ระยะห่างภายในเซลล์ */
+}
+
+.table-1 .ant-table-tbody > tr > td {
+    font-size: 12px; /* ขนาดตัวอักษร */
+    color: #333333; /* สีตัวอักษร */
+    padding: 12px; /* ระยะห่างภายในเซลล์ */
+    text-align: center; /* จัดข้อความตรงกลาง */
+    transition: background-color 0.3s ease; /* เพิ่มเอฟเฟกต์เวลาโฮเวอร์ */
+}
+
+.table-1 .ant-table-tbody > tr:hover > td {
+    background-color: #f5f5f5; /* สีพื้นหลังเมื่อโฮเวอร์ */
+}
+
+.table-1 .ant-table-tbody > tr > td:last-child {
+    text-align: right; /* จัดชิดขวาเฉพาะเซลล์สุดท้าย */
+}
+
+.table-1 .ant-pagination {
+    text-align: center; /* จัดตรงกลางสำหรับ Pagination */
+    margin: 16px 0; /* เพิ่มระยะห่าง */
+}
+
+.table-1 .ant-pagination-item {
+    border-radius: 4px; /* มุมมนของ Pagination */
+}
+
+.table-1 .ant-pagination-item-active {
+    background-color: #ffffffc0; /* สีพื้นหลังของ Pagination ที่เลือก */
+}
+
+/* Container for the form */
+.location-card {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    max-width: 600px;
   }
+  
+  /* Form item label styles */
+  .location-card .ant-form-item-label > label {
+    font-weight: bold;
+    color: #444;
+  }
+  
+  /* Select component */
+  .location-card .ant-select {
+    width: 100%;
+  }
+  
+  /* InputNumber component */
+  .location-card .ant-input-number {
+    width: 100%;
+    border-radius: 4px;
+  }
+  
+  /* InputNumber disabled state */
+  .location-card .ant-input-number[disabled] {
+    background-color: #94a4b4;
+    color: #ffffff;
+  }
+  
+  /* Add spacing between form items */
+  .location-card .ant-form-item {
+    margin-bottom: 16px;
+  }
+  
+  /* Button styling (if needed later) */
+  .location-card .ant-btn {
+    width: 100%;
+    border-radius: 8px;
+    font-weight: bold;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s ease;
+  }
+  
+  .location-card .ant-btn:hover {
+    background-color: #0056b3;
+  }
+  
+  /* Mobile responsiveness */
+  @media (max-width: 768px) {
+    .location-card {
+      padding: 15px;
+    }
+  
+    .location-card .ant-form-item-label > label {
+      font-size: 14px;
+    }
+  }
+  
   

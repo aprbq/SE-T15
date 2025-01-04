@@ -8,6 +8,7 @@ import { GetAllLocation,GetAllLocationStatus,CreateLocation,
          GetProductLocationByLocationId,DeleteProductLocationByLocationId,GetWarehouses } from "../../services/https/index";
 import "./location.css";
 
+
 const { Title } = Typography;
 
 const TableLocation: React.FC = () => {
@@ -386,11 +387,12 @@ const TableLocation: React.FC = () => {
           <img src={"../../../src/assets/loading.gif"} alt="Loading..." />
         </div>
       ) : (
-        <div style={{ padding: "10px" }}>
+        <div style={{ padding: "0px",background:"#fffde7" }} >
+          <div style={{background:"rgba(16, 81, 95, 0.8)"}}>
           <Link to="/DashboardLocation" className="custom-link">
-            ย้อนกลับ
+            BACK
           </Link>
-          <Title level={3} style={{ textAlign: "center", margin: "10px" }}>
+          <Title level={3} style={{ textAlign: "center", margin: "0px",color:"white" }} className="front-2">
           {(() => {
             const warehouseData = warehouse.find((w) => w.ID === Number(warehouseID));
             return warehouseData
@@ -398,7 +400,8 @@ const TableLocation: React.FC = () => {
             : `Warehouse ID: ${warehouseID} - Shelf ${currentShelf}`;
           })()}
           </Title>
-          <div style={{ marginBottom: "10px", borderBottom: "0.5px solid gray" }}>
+          </div>
+          <div style={{ marginBottom: "10px",background:"rgba(16, 81, 95, 0.8)" }} >
             {shelves.map((shelf) => (
               <Button
                 className="btn-1"
@@ -406,6 +409,7 @@ const TableLocation: React.FC = () => {
                 type="primary"
                 onClick={() => setCurrentShelf(shelf)}
                 disabled={currentShelf === shelf}
+                style={{borderTopRightRadius:"8px",borderTopLeftRadius:"8px"}}
               >
                 Shelf {shelf}
               </Button>
@@ -428,13 +432,13 @@ const TableLocation: React.FC = () => {
       <div
         key={`zone-header-${zoneIndex}`}
         style={{
-          fontWeight: "bold",
           textAlign: "center",
-          padding: "10px",
-          backgroundColor: "#f5f5f5",
-          border: "1px solid #ddd",
+          padding: "5px",
+          backgroundColor: "rgba(16, 81, 95, 0.85)",
           borderRadius: "4px",
+          color:"white"
         }}
+        className="front-2"
       >
         Zone : {zoneData ? zoneData.ZoneName : `Zone ${zoneIndex + 1}`} {/* แสดงชื่อโซน */}
       </div>
@@ -444,13 +448,14 @@ const TableLocation: React.FC = () => {
     <React.Fragment key={`block-row-${block}`}>
       <div
         style={{
-          fontWeight: "bold",
           textAlign: "center",
+          color:"white",
           padding: "10px",
-          backgroundColor: "#f5f5f5",
-          border: "1px solid #ddd",
+          margin:"1px",
+          backgroundColor: "rgba(16, 81, 95, 0.85)",
           borderRadius: "4px",
         }}
+        className="front-2"
       >
         Block {block + 1}
       </div>
@@ -480,16 +485,17 @@ const TableLocation: React.FC = () => {
             cursor: "pointer",
             transition: "background-color 0.3s, transform 0.2s",
           }}
+          className="front-4"
         >
           {location ? (
             <>
-              <div>LocationID : {location.ID}</div>
-              <div>ProductName:  {location.ProductLocation && location.ProductLocation.length > 0 &&location.ProductLocation[0].Product &&location.ProductLocation[0].Product.ProductName ? location.ProductLocation[0].Product.ProductName : "None"}</div>
-              <div>Quantity : {location.ProductLocation && location.ProductLocation.length > 0? location.ProductLocation[0].Quantity : 0}</div>
-              <div>Status : {locationstatus.find(status => status.ID === location.LocationStatusID)?.StatusName || "Unknown"}</div>
+              <div className="font-4">LocationID : {location.ID}</div>
+              <div className="font-4">ProductName:  {location.ProductLocation && location.ProductLocation.length > 0 &&location.ProductLocation[0].Product &&location.ProductLocation[0].Product.ProductName ? location.ProductLocation[0].Product.ProductName : "None"}</div>
+              <div className="font-4" >Quantity : {location.ProductLocation && location.ProductLocation.length > 0? location.ProductLocation[0].Quantity : 0}</div>
+              <div className="font-4">Status : {locationstatus.find(status => status.ID === location.LocationStatusID)?.StatusName || "Unknown"}</div>
             </>
           ) : (
-            "Empty"
+            <div className="font-4">Empty</div>
           )}
         </div>
       ))}
@@ -512,7 +518,7 @@ const TableLocation: React.FC = () => {
           <Button key="cancel" onClick={() => setIsModalOpen(false)}>
             Cancel
           </Button>,
-          <Button key="submit" type="primary" onClick={() => form.submit()}className="btn-1">
+          <Button key="submit" type="primary" onClick={() => form.submit()}style={{borderRadius:"8px"}} className="btn-1">
             Save
           </Button>,
         ]
@@ -520,7 +526,7 @@ const TableLocation: React.FC = () => {
           <Button key="cancel" onClick={() => setIsModalOpen(false)}>
             Cancel
           </Button>,
-          <Button key="submit" type="primary" onClick={() => form.submit()} className="btn-1">
+          <Button key="submit" type="primary" onClick={() => form.submit()}style={{borderRadius:"8px"}} className="btn-1">
             Add
           </Button>,
         ]
@@ -529,6 +535,7 @@ const TableLocation: React.FC = () => {
   <Form
       form={form}
       onValuesChange={handleFormChange}
+      className="location-card"
       onFinish={modalType === "edit" ? handleUpdateLocation : handleSaveLocation}
       initialValues={{
         LocationStatusID: undefined,
@@ -536,8 +543,8 @@ const TableLocation: React.FC = () => {
         Quantity: undefined,
       }}
     >
-      <Form.Item name="LocationStatusID" label="Status">
-  <Select allowClear placeholder="Select status">
+      <Form.Item name="LocationStatusID" label="Status" >
+  <Select allowClear placeholder="Select status" >
     {locationstatus.map((item) => (
       <Option value={item.ID} key={item.ID}>
         {item.StatusName}
