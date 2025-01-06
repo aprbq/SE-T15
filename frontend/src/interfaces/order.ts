@@ -6,15 +6,36 @@ export interface OrderItem {
     product_id?: number;
 }   
 
+export interface Customer {
+  ID: number;
+  FirstName: string;
+  LastName: string;
+}
+
+export interface Employee {
+  ID: number;
+  E_FirstName: string;
+  E_LastName: string;
+}
+
+export interface OrderStatus {
+  ID: number;
+  order_name: string;
+}
+
 export interface Order {
-  id?: number;
-  number: string;
-  price: number;
+  ID?: number;
+  Number?: string;
+  price?: number;
   order_status_id?: number;
   employee_id?: number;
   shipment_id?: number;
   customer_id?: number;
-}   
+  Customer?: Customer; // เพิ่มข้อมูล Customer
+  Employee?: Employee; // เพิ่มข้อมูล Employee
+  OrderStatus?: OrderStatus; // เพิ่มข้อมูล OrderStatus
+}
+
 
 export interface Bill {
   id?: number;

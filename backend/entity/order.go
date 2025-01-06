@@ -17,7 +17,7 @@ type Order struct {
 	EmployeeID uint
 	Employee   Employee `gorm:"foreignKey:EmployeeID"`
 
-	ShipmentID uint
+	ShipmentID uint     `gorm:"default:NULL"`
 	Shipment   Shipment `gorm:"foreignKey:ShipmentID"`
 
 	CustomerID uint
