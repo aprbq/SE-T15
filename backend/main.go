@@ -42,7 +42,7 @@ func main() {
 		router.GET("/users", controller.GetListEmployees)
 		router.GET("/user/:id", controller.GetEmployees)
 		router.DELETE("/user/:id", controller.DeleteEmployees)
-		//Customer
+		//Customer-s2
 		router.POST("/customer", controller.CreateCustomer)
 		router.PUT("/customer/:id", controller.UpdateCustomers)
 		router.GET("/customers", controller.GetListCustomers)
