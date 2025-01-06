@@ -67,7 +67,7 @@ jobs:
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/se-67-web:latest
 
-   deploy_to_droplet:
+  deploy_to_droplet:
     runs-on: ubuntu-latest
     needs: [build_backend, build_frontend]
     name: deploy to droplet
