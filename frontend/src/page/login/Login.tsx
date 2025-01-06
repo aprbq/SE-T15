@@ -37,16 +37,16 @@ function WarehouseLogin() {
             navigate("/manager");
             break;
           case "A":
-            navigate("/page-a");
+            navigate("/warehouse");
             break;
           case "B":
-            navigate("/page-b");
+            navigate("/product");
             break;
           case "C":
-            navigate("/page-c");
+            navigate("/Supplier");
             break;
           case "D":
-            navigate("/page-d");
+            navigate("/order");
             break;
           default:
             navigate("/dashboard");

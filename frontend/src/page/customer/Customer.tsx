@@ -144,23 +144,39 @@ const Customer: React.FC = () => {
   };
 
   const handleEditSubmit = async (values: CustomerInterface) => {
-    const res = await UpdateCustomersById(String(selectedCustomers?.ID), values); 
+    let avatarUrl = selectedCustomers?.Avatar;
+    
+    if (fileList.length > 0) {
+      const file = fileList[0];
+      avatarUrl = file.thumbUrl || file.url ;
+      
+      if (!avatarUrl) {
+        message.error("Unable to read the uploaded file. Please try again.");
+        return;
+      }
+    }
+  
+    values.Avatar = avatarUrl;
+  
+    const res = await UpdateCustomersById(String(selectedCustomers?.ID), values);
     if (res && res.status === 200) {
       messageApi.success("Customer updated successfully");
-      
       setSelectedCustomers((prev) => ({
         ...prev,
-        ...values, 
-        Gender: genders.find((gender) => gender.ID === values.GenderID), 
+        ...values,
+        Gender: genders.find((gender) => gender.ID === values.GenderID),
+       
       }));
-      
-      await getcustomers(); 
-      closeEditModal(); 
+  
+      // เรียกฟังก์ชันเพื่อโหลดข้อมูลใหม่
+      await getcustomers();
+      closeEditModal();
     } else {
       const errorMessage = res?.data?.message || "Failed to update customer";
-      messageApi.error(errorMessage); 
+      messageApi.error(errorMessage);
     }
-  }; 
+  };
+  
 
   const handleDeleteCustomer = () => {
     Modal.confirm({
@@ -352,6 +368,7 @@ const Customer: React.FC = () => {
               >
                 <ImgCrop rotationSlider>
                   <Upload
+                    id={"Avatar"}
                     fileList={fileList}
                     onChange={({ fileList: newFileList }) => {
                       setFileList(newFileList.slice(-1)); 
@@ -375,10 +392,10 @@ const Customer: React.FC = () => {
                 </ImgCrop>
               </Form.Item>
               <Form.Item>
-                <div style={{ display: "flex", justifyContent: "flex-end" }}> {/* ใช้ Flexbox */}
+                <div style={{ display: "flex", justifyContent: "flex-end" }}> 
                   <Space>
                     <Button onClick={closeAddModal}>CLOSE</Button>
-                    <Button type="primary" htmlType="submit" icon={<PlusOutlined />}>
+                    <Button type="primary" htmlType="submit" icon={<PlusOutlined />} style={{ backgroundColor: '#FF7236', borderColor: '#FF7236' }}>
                       SUBMIT
                     </Button>
                   </Space>
@@ -404,7 +421,7 @@ const Customer: React.FC = () => {
             type="primary"
             style={{ backgroundColor: "#FF7236", borderColor: "#FF7236" }}
             onClick={() => {
-              form.setFieldsValue(selectedCustomers); // Pre-fill form with customer data
+              form.setFieldsValue(selectedCustomers); 
               showEditModal();
             }}
             >
@@ -523,7 +540,7 @@ const Customer: React.FC = () => {
             >
               <Input.TextArea placeholder="Enter address" />
             </Form.Item>
-{/* ยังแก้ไขรูปไม่ได้ */}
+
             <Form.Item label="Avatar" name="Avatar" valuePropName="fileList">  
               <ImgCrop rotationSlider>
                 <Upload
@@ -550,9 +567,9 @@ const Customer: React.FC = () => {
               </ImgCrop>
             </Form.Item>
             <Form.Item>
-              <Space style={{ float: "right" }}> {/* Align buttons to the right */}
+              <Space style={{ float: "right" }}> 
                 <Button onClick={closeEditModal}>CANCEL</Button>
-                <Button danger onClick={handleDeleteCustomer}>DELETE</Button> {/* Confirmation prompt will be shown */}
+                <Button danger onClick={handleDeleteCustomer}>DELETE</Button> 
                 <Button type="primary" htmlType="submit">
                   SUBMIT
                 </Button>
