@@ -39,6 +39,26 @@ async function GetAllOrder() {
 
 }
 
+async function GetAllProductOrder() {
+
+  return await axios
+
+    .get(`${apiUrl}/productorder`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
+async function GetAllCustomerOrder() {
+
+  return await axios
+
+    .get(`${apiUrl}/customerorder`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
 async function GetOrderStatus() {
 
   return await axios
@@ -307,5 +327,7 @@ export {
   
   GetAllOrder,
   GetOrderStatus,
+  GetAllProductOrder,
+  GetAllCustomerOrder,
 };
 

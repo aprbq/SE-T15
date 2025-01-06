@@ -28,6 +28,41 @@ func GetOrder(c *gin.Context) {
 	c.JSON(http.StatusOK, orders)
 }
 
+func GetProduct(c *gin.Context) {
+	var products []entity.Product
+	db := config.DB()
+
+	// ดึงข้อมูล Product พร้อมกับข้อมูลที่เกี่ยวข้อง
+	results := db.Preload("Category").
+		Preload("Employee").
+		Preload("Supplier").
+		Find(&products)
+
+	// ถ้ามี error
+	if results.Error != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": results.Error.Error(),
+		})
+		return
+	}
+
+	// ส่งข้อมูล Product กลับไปในรูป JSON
+	c.JSON(http.StatusOK, products)
+}
+
+func GetCustomers(c *gin.Context) {
+
+	var customer []entity.Customer
+	db := config.DB()
+
+	results := db.Preload("Gender").Find(&customer)
+	if results.Error != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": results.Error.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, customer)
+
+}
 func GetOrderById(c *gin.Context) {
 	var order entity.Order
 	id := c.Param("id") // ดึงค่า ID จาก URL parameter
