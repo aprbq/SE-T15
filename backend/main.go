@@ -9,8 +9,8 @@ import (
 	"github.com/sut67/team15/controller"
 	"github.com/sut67/team15/controller/location"
 	"github.com/sut67/team15/controller/supplier"
-	"github.com/sut67/team15/controller/warehouse"
 	"github.com/sut67/team15/controller/transaction"
+	"github.com/sut67/team15/controller/warehouse"
 	"github.com/sut67/team15/middleware"
 )
 
@@ -34,6 +34,12 @@ func main() {
 	router := r.Group("/")
 	{
 		router.Use(middleware.Authorizes())
+		//Employee
+		router.POST("/signup_employee", controller.SignUpEmployees)
+		router.PUT("/user/:id", controller.UpdateEmployees)
+		router.GET("/users", controller.GetListEmployees)
+		router.GET("/user/:id", controller.GetEmployees)
+		router.DELETE("/user/:id", controller.DeleteEmployees)
 		// Warehouse Route
 		router.PUT("/warehouse/:id", warehouse.UpdateWarehouse)
 		router.GET("/warehouses", warehouse.GetAllWarehouses)
@@ -65,7 +71,7 @@ func main() {
 	r.POST("/product", controller.CreateProduct)
 	r.DELETE("/product/:id", controller.DeleteProduct)
 	r.DELETE("/product", controller.DeleteAllProducts)
-	
+
 	r.GET("/transaction", transaction.GetAllTransaction)
 	r.POST("/transaction", transaction.CreateTransaction)
 	r.GET("/transactiontype", transaction.GetTransactionType)
