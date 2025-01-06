@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
-import {Layout, Card, Input, Button, Row, Col, Modal, Form, Select, DatePicker } from "antd";
+import {Layout, Card, Input, Button, Row, Col, Modal, Form } from "antd";
 import {UserOutlined, SearchOutlined, UpOutlined, PlusOutlined } from "@ant-design/icons";
 import "./Dash.css";
 
-const { Header, Footer, Content } = Layout;
-const { Option } = Select;
+const { Header, Content } = Layout;
+//const { Option } = Select;
 
 interface Member {
   id: number;

@@ -1,4 +1,4 @@
-import { Product, Customer } from '../interfaces/order';
+import { Product } from '../interfaces/order';
 
 export const products: Product[] = [
   {
@@ -46,41 +46,41 @@ export const products: Product[] = [
 ];
 
 
-export const customers: Customer[] = [
-  {
-    id: '1',
-    name: 'Suranaree University of Technology',
-    email: 'se@test.com',
-    address: {
-      street: 'Maha Witthayalai Rd',
-      city: 'Nakhon Ratchasima',
-      state: 'Mueang Nakhon Ratchasima District',
-      zipCode: '30000',
-      country: 'Thailand'
-    }
-  },
-  {
-    id: '2',
-    name: 'Robotics Corp',
-    email: 'purchasing@roboticscorp.com',
-    address: {
-      street: '456 Automation Road',
-      city: 'Boston',
-      state: 'MA',
-      zipCode: '02108',
-      country: 'United States'
-    }
-  },
-  {
-    id: '3',
-    name: 'Future Electronics',
-    email: 'sales@futureelectronics.com',
-    address: {
-      street: '789 Circuit Avenue',
-      city: 'Austin',
-      state: 'TX',
-      zipCode: '73301',
-      country: 'United States'
-    }
-  }
-];
+// export const customers: Customer[] = [
+//   {
+//     id: '1',
+//     name: 'Suranaree University of Technology',
+//     email: 'se@test.com',
+//     address: {
+//       street: 'Maha Witthayalai Rd',
+//       city: 'Nakhon Ratchasima',
+//       state: 'Mueang Nakhon Ratchasima District',
+//       zipCode: '30000',
+//       country: 'Thailand'
+//     }
+//   },
+//   {
+//     id: '2',
+//     name: 'Robotics Corp',
+//     email: 'purchasing@roboticscorp.com',
+//     address: {
+//       street: '456 Automation Road',
+//       city: 'Boston',
+//       state: 'MA',
+//       zipCode: '02108',
+//       country: 'United States'
+//     }
+//   },
+//   {
+//     id: '3',
+//     name: 'Future Electronics',
+//     email: 'sales@futureelectronics.com',
+//     address: {
+//       street: '789 Circuit Avenue',
+//       city: 'Austin',
+//       state: 'TX',
+//       zipCode: '73301',
+//       country: 'United States'
+//     }
+//   }
+// ];
