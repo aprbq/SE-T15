@@ -25,16 +25,18 @@ const TableLocation: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalType, setModalType] = useState<"add" | "edit">("add");
   const [selectedCell, setSelectedCell] = useState<{ block: number; zone: number; location?: LocationInterface } | null>(null);
+  const [valueLocation, setValueLocation] = useState<{ block: number; zone: number; } | null>(null);
   const { Option } = Select;
   const [form] = Form.useForm();
   const [isProductAndQuantityDisabled, setIsProductAndQuantityDisabled] = useState(false);
   const myId = localStorage.getItem("id");
   const maxZones = zone.length;
+  const l = locations.length;
   const maxBlocks = 10;
 
-  console.log("myid: " ,myId)
+  console.log("l: " ,l)
 
-  const handleFormChange = (changedValues: any, allValues: any) => {
+  const handleFormChange = (changedValues: any,) => {
     if (changedValues.LocationStatusID !== undefined) {
       const isDisabled = changedValues.LocationStatusID === 2 ||  changedValues.LocationStatusID === 3;
       setIsProductAndQuantityDisabled(isDisabled);
@@ -299,6 +301,9 @@ const TableLocation: React.FC = () => {
 
   const handleCellClick = async (block: number, zone: number) => {
     const location = grid[block][zone];
+    const b = block+1;
+    const z = zone+1;
+    setValueLocation({block: b, zone: z})
     if (location && location.ID) {  // ตรวจสอบว่า location และ location.ID ไม่เป็น undefined หรือ null
       setSelectedCell({ block, zone, location });
       setModalType("edit");
@@ -506,7 +511,8 @@ const TableLocation: React.FC = () => {
 )}
 
 <Modal
-  title={modalType === "add" ? "Add Location" : "Edit Location"}
+  title={modalType === "add" ? `Add Location - Zone: ${zone.find(zone => zone.ID === valueLocation?.zone)?.ZoneName || "Unknown"} | Block: ${valueLocation?.block} | Shelf: ${currentShelf}` : 
+  `Edit Location - Zone: ${zone.find(zone => zone.ID === valueLocation?.zone)?.ZoneName || "Unknown"} | Block: ${valueLocation?.block} | Shelf: ${currentShelf}`}
   open={isModalOpen}
   onCancel={() => setIsModalOpen(false)}
   footer={
@@ -543,42 +549,42 @@ const TableLocation: React.FC = () => {
         Quantity: undefined,
       }}
     >
-      <Form.Item name="LocationStatusID" label="Status" >
-  <Select allowClear placeholder="Select status" >
-    {locationstatus.map((item) => (
-      <Option value={item.ID} key={item.ID}>
-        {item.StatusName}
-      </Option>
-    ))}
-  </Select>
-</Form.Item>
+      <Form.Item name="LocationStatusID" label="Status" 
+      rules={[{ required: true, message: "Please select a status" }]}>
+        <Select allowClear placeholder="Select status" >
+          {locationstatus.map((item) => (
+            <Option value={item.ID} key={item.ID}>
+              {item.StatusName}
+            </Option>
+          ))}
+        </Select>
+      </Form.Item>
 
-<Form.Item
-  name="ProductID"
-  label="Product"
-  rules={[{ required: !isProductAndQuantityDisabled, message: "Please select a product" }]}
->
-  <Select
-    allowClear
-    placeholder="Select product"
-    disabled={isProductAndQuantityDisabled}
-  >
-    {product.map((item) => (
-      <Option value={item.ID} key={item.ID}>
-        {item.ProductName}
-      </Option>
-    ))}
-  </Select>
-</Form.Item>
-
-<Form.Item
-  name="Quantity"
-  label="Quantity"
-  rules={[{ required: !isProductAndQuantityDisabled, message: "Please enter quantity" }]}
->
-  <InputNumber min={1} disabled={isProductAndQuantityDisabled} style={{ width: "100%" }} />
-</Form.Item>
-  </Form>
+      <Form.Item
+        name="ProductID"
+        label="Product"
+        rules={[{ required: !isProductAndQuantityDisabled, message: "Please select a product" }]}
+      >
+        <Select
+          allowClear
+          placeholder="Select product"
+          disabled={isProductAndQuantityDisabled}
+        >
+          {product.map((item) => (
+            <Option value={item.ID} key={item.ID}>
+              {item.ProductName}
+            </Option>
+          ))}
+        </Select>
+      </Form.Item>
+      <Form.Item
+        name="Quantity"
+        label="Quantity"
+        rules={[{ required: !isProductAndQuantityDisabled, message: "Please enter quantity" }]}
+      >
+        <InputNumber min={1} disabled={isProductAndQuantityDisabled} style={{ width: "100%" }} />
+      </Form.Item>
+    </Form>
 </Modal>
 
     </div>

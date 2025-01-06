@@ -199,6 +199,7 @@ const DashboardLocation: React.FC = () => {
           />
           <Button
             type="primary"
+            htmlType="submit"
             onClick={showModal}
             icon={<SearchOutlined />}
             style={{ marginTop: "20px",marginLeft:"5px",zIndex:"1",borderRadius:"6px" }}
