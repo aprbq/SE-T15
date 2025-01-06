@@ -7,10 +7,12 @@ import (
 
 	"github.com/sut67/team15/config"
 	"github.com/sut67/team15/controller"
+	"github.com/sut67/team15/controller/bill"
 	"github.com/sut67/team15/controller/location"
+	"github.com/sut67/team15/controller/order"
 	"github.com/sut67/team15/controller/supplier"
-	"github.com/sut67/team15/controller/warehouse"
 	"github.com/sut67/team15/controller/transaction"
+	"github.com/sut67/team15/controller/warehouse"
 	"github.com/sut67/team15/middleware"
 )
 
@@ -40,6 +42,13 @@ func main() {
 		router.GET("/warehouse/:id", warehouse.GetWarehouse)
 		router.DELETE("/warehouse/:id", warehouse.DeleteWarehouse)
 
+		router.GET("/bill/:id", bill.GetBillByOrderID)
+
+		router.GET("/order", order.GetOrder)
+		router.GET("/orderstatus", order.GetOrderStatus)
+		router.GET("/order/:id", order.GetOrderById)
+		router.POST("/order", order.CreateOrder)
+
 		router.GET("/location", location.GetAllLocation)
 		router.GET("/productlocation", location.GetAllProductLocation)
 		router.GET("/location/:id", location.GetLocation)
@@ -65,7 +74,7 @@ func main() {
 	r.POST("/product", controller.CreateProduct)
 	r.DELETE("/product/:id", controller.DeleteProduct)
 	r.DELETE("/product", controller.DeleteAllProducts)
-	
+
 	r.GET("/transaction", transaction.GetAllTransaction)
 	r.POST("/transaction", transaction.CreateTransaction)
 	r.GET("/transactiontype", transaction.GetTransactionType)
