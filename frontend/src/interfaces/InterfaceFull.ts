@@ -44,6 +44,47 @@ export interface WarehousesInterface {
     ID?: number;
     Warehouse_name: string;
   }
+//=====================Order==================//
+export interface FilterOptions {
+    status: string;
+    search: string;
+}
+
+export interface OrderStatusInterface {
+	ID: number;
+	OrderName: string;
+}
+
+export interface OrderInterface {
+	ID?: number;
+	Number: string;
+	Price: number;
+	OrderStatusID?: number;
+	OrderStatus: OrderStatusInterface;
+	EmployeeID?: number;
+	Employee: EmployeeInterface;
+	ShipmentID?: number;
+	Shipment: ShipmentInterface;
+	CustomerID?: number;
+	Customer: CustomerInterface;
+}
+
+//=====================Shipment==================//
+export interface ShipmentStatus {
+	ID?: number;
+	ShipName?: string;
+}
+
+export interface ShipmentInterface {
+	ID?: number;
+	Number?: string;
+	DeliveryDate?: string;
+	Quantity?: number;
+	ShipStatusID?: number;
+	ShipStatus?: ShipmentStatus;
+	EmployeeID?: number;
+	Employee?: EmployeeInterface;
+}   
 //=====================Location==================//
 export interface LocationInterface {
 	ID?: number;

@@ -57,6 +57,119 @@ func SetupDatabase() {
 	GenderFemale := entity.Genders{Gender: "Female"}
 	db.FirstOrCreate(&GenderFemale, &entity.Genders{Gender: "Female"})
 
+	shipStatus := []string{"pending", "processing", "completed"}
+	for _, sStatus := range shipStatus {
+		db.FirstOrCreate(&entity.ShipStatus{ShipName: sStatus}, &entity.ShipStatus{ShipName: sStatus})
+	}
+
+	orderStatus := []string{"pending", "processing", "completed"}
+	for _, oStatus := range orderStatus {
+		db.FirstOrCreate(&entity.OrderStatus{OrderName: oStatus}, &entity.OrderStatus{OrderName: oStatus})
+	}
+
+	orders := []entity.Order{
+		{
+			Number:        "O0000001",
+			Price:         100.00,
+			OrderStatusID: 1,
+			EmployeeID:    1,
+			ShipmentID:    1,
+			CustomerID:    1,
+		},
+		{
+			Number:        "O0000002",
+			Price:         500.00,
+			OrderStatusID: 2,
+			EmployeeID:    1,
+			ShipmentID:    3,
+			CustomerID:    4,
+		},
+		{
+			Number:        "O0000003",
+			Price:         1100.00,
+			OrderStatusID: 3,
+			EmployeeID:    3,
+			ShipmentID:    2,
+			CustomerID:    2,
+		},
+	}
+
+	for _, order := range orders {
+		db.FirstOrCreate(&order, &entity.Order{ // Pass `&order` as a pointer
+			Number: order.Number,
+		})
+	}
+
+	orderitems := []entity.OrderItem{
+		{
+			Quantity:  3,
+			Price:     500.00,
+			OrderID:   1,
+			ProductID: 1,
+		},
+		{
+			Quantity:  4,
+			Price:     900.00,
+			OrderID:   2,
+			ProductID: 3,
+		},
+	}
+
+	for _, orderitem := range orderitems {
+		db.FirstOrCreate(&orderitem, &entity.OrderItem{ // Pass `&orderitem` as a pointer
+			Quantity: orderitem.Quantity,
+		})
+	}
+
+	bills := []entity.Bill{
+		{
+			Amount:     3000,
+			OrderID:    1,
+			CustomerID: 1,
+		},
+		{
+			Amount:     6000,
+			OrderID:    3,
+			CustomerID: 1,
+		},
+	}
+
+	for _, bill := range bills {
+		db.FirstOrCreate(&bill, &entity.Bill{ // Pass `&orderitem` as a pointer
+			Amount: bill.Amount,
+		})
+	}
+
+	shipments := []entity.Shipment{
+		{
+			Number:       "S0000001",
+			DeliveryDate: time.Now(),
+			Quantity:     1,
+			ShipStatusID: 1,
+			EmployeeID:   1,
+		},
+		{
+			Number:       "S0000002",
+			DeliveryDate: time.Now(),
+			Quantity:     1,
+			ShipStatusID: 1,
+			EmployeeID:   1,
+		},
+		{
+			Number:       "S0000003",
+			DeliveryDate: time.Now(),
+			Quantity:     1,
+			ShipStatusID: 1,
+			EmployeeID:   1,
+		},
+	}
+
+	for _, shipment := range shipments {
+		db.FirstOrCreate(&shipment, &entity.Shipment{ // Pass `&shipment` as a pointer
+			Number: shipment.Number,
+		})
+	}
+
 	positions := []string{"Manager", "A", "B", "C", "D"}
 	positionMap := make(map[string]uint)
 
@@ -235,13 +348,13 @@ func SetupDatabase() {
 		{TransactionTypeName: "IN"},
 		{TransactionTypeName: "OUT"},
 	}
-	
+
 	for _, t := range transactionTypes { // ใช้ตัวแปรใหม่ เช่น t
 		db.FirstOrCreate(&t, entity.TransactionType{
 			TransactionTypeName: t.TransactionTypeName,
 		})
 	}
-	
+
 	zone := []entity.Zone{
 		{ZoneName: "a"},
 		{ZoneName: "b"},
@@ -264,13 +377,11 @@ func SetupDatabase() {
 		{StatusName: "Used"},
 		{StatusName: "Broked"},
 		{StatusName: "Free"},
-
 	}
 	for _, locationstatus := range locationstatus {
 		db.FirstOrCreate(&locationstatus, &entity.LocationStatus{
 			StatusName: locationstatus.StatusName,
 		})
 	}
-
 
 }

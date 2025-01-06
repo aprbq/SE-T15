@@ -26,6 +26,29 @@ async function SignIn(data: SignInInterface) {
     .catch((e) => e.response);
 
 }
+
+//------------Order----------//
+
+async function GetAllOrder() {
+
+  return await axios
+
+    .get(`${apiUrl}/order`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
+async function GetOrderStatus() {
+
+  return await axios
+
+    .get(`${apiUrl}/orderstatus`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
 //------------Location----------//
 
 async function GetAllLocation() {
@@ -281,5 +304,8 @@ export {
   UpdateWarehousesById,
   DeleteWarehousesById,
   CreateWarehouse,
+  
+  GetAllOrder,
+  GetOrderStatus,
 };
 

@@ -11,8 +11,8 @@ import SupplierEdit from "./page/supplier/supplieredit";
 import Warehouse from "./page/warehouse/warehouse"
 import PageWarehouseCreate from "./page/warehouse/createWarehouse";
 import PageWarehouseEdit from "./page/warehouse/editWarehouse";
-import OrderMain from './page/order/OrderMain';
-import  NewOrderMain  from './page/order/NewOrderMain';
+import OrderList from "./components/OrderList"
+import NewOrderMain  from './page/order/NewOrderMain';
 import Product from './page/Product/ProductUI'
 import Transaction from './page/Transaction/transaction'
 
@@ -31,7 +31,7 @@ const App: React.FC = () => {
           <Route path="/warehouse" element={<Warehouse />} />
           <Route path="/warehouse/create" element={<PageWarehouseCreate />} />
           <Route path="/warehouse/edit/:id" element={<PageWarehouseEdit />} />
-          <Route path="/order" element={<OrderMain />} />
+          <Route path="/order" element={<OrderList />} />
           <Route path="/order/neworder" element={<NewOrderMain />} />
           <Route path="/product" element={<Product/>}/>
           <Route path="/transaction" element={<Transaction/>}/>
