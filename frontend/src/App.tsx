@@ -6,8 +6,8 @@ import PageCount from "./page/Count/Count";
 import DashboardLocation from "./page/location/dashboardlocation";
 import TableLocation from "./page/location/tablelocation";
 import Supplier from "./page/supplier/supplier";
-import SupplierCreate from "./page/supplier/suppliercreate";
-import SupplierEdit from "./page/supplier/supplieredit";
+import SupplierCreate from "./page/supplier/supplierCreate";
+import SupplierEdit from "./page/supplier/supplierEdit";
 import Warehouse from "./page/warehouse/warehouse"
 import PageWarehouseCreate from "./page/warehouse/createWarehouse";
 import PageWarehouseEdit from "./page/warehouse/editWarehouse";

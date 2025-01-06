@@ -7,9 +7,9 @@ type Supplier struct {
 
 	SupplierName 		string
 	ContactName  		string
-	SupplierAddress 	string
-	SupplierTel			string
-	SupplierEmail		string
+	SupplierAddress 	string	`valid:"required~SupplierAddress is required"`
+	SupplierTel			string `gorm:"uniqueIndex" valid:"required~SupplierTel is required.,stringlength(10|10)~SupplierTel length is not 10 digits."`
+	SupplierEmail		string `gorm:"uniqueIndex" valid:"required~SupplierEmail is required.,email~Invalid email format."`
 	EmployeeID uint
 	Employee   Employee `gorm:"foreignKey:EmployeeID"`
 	

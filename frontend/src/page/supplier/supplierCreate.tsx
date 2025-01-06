@@ -12,6 +12,7 @@ const SupplierCreate: React.FC = () => {
   const myId = localStorage.getItem("id");
 
   const onFinish = async (values: SupplierInterface) => {
+    console.log("SupplierAddress: ",values)
     const valuesSup: SupplierInterface = {
             ...values,
             EmployeeID: Number(myId),
