@@ -42,12 +42,16 @@ func main() {
 		router.GET("/users", controller.GetListEmployees)
 		router.GET("/user/:id", controller.GetEmployees)
 		router.DELETE("/user/:id", controller.DeleteEmployees)
-		//Customer-s2
+		//Customer
 		router.POST("/customer", controller.CreateCustomer)
 		router.PUT("/customer/:id", controller.UpdateCustomers)
 		router.GET("/customers", controller.GetListCustomers)
 		router.GET("/customer/:id", controller.GetCustomers)
 		router.DELETE("/customer/:id", controller.DeleteCustomers)
+		//Gender
+		router.GET("/genders", controller.GetListGenders)
+		//Position
+		router.GET("/positions", controller.GetListPositions)
 		// Warehouse Route
 		router.PUT("/warehouse/:id", warehouse.UpdateWarehouse)
 		router.GET("/warehouses", warehouse.GetAllWarehouses)
