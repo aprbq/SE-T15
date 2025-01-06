@@ -1,11 +1,11 @@
 import React from 'react';
 import { User } from 'lucide-react';
-import { Customer } from '../interfaces/order';
+import { CustomerInterface } from '../interfaces/InterfaceFull';
 
 interface CustomerSelectProps {
-  customers: Customer[];
-  selectedCustomerId: string;
-  onSelectCustomer: (customerId: string) => void;
+  customers: CustomerInterface[];
+  selectedCustomerId: string;  // Update to string to match the value of the `select`
+  onSelectCustomer: (customerId: string) => void;  // Expect string as input
 }
 
 export const CustomerSelect: React.FC<CustomerSelectProps> = ({
@@ -20,17 +20,18 @@ export const CustomerSelect: React.FC<CustomerSelectProps> = ({
         <h2 className="font-medium">Select Customer</h2>
       </div>
       <select
-        value={selectedCustomerId}
-        onChange={(e) => onSelectCustomer(e.target.value)}
+        value={selectedCustomerId || ""}  // Ensure it defaults to an empty string if null
+        onChange={(e) => onSelectCustomer(e.target.value)}  // Pass string value
         className="w-full p-2 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
       >
         <option value="">Select a customer</option>
         {customers.map((customer) => (
-          <option key={customer.id} value={customer.id}>
-            {customer.name}
+          <option key={customer.ID} value={customer.ID.toString()}>  {/* Ensure ID is a string */}
+            {customer.FirstName} {customer.LastName}
           </option>
         ))}
       </select>
     </div>
   );
 }
+

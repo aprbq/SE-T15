@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { Table, Button, message, Modal, Form, Input, Select, Layout, Typography, Row, Col } from "antd";
+import { Table, Button, message, Modal, Form, Input, Select, Layout, Typography, Row, Col, Space } from "antd";
 import w1 from "../../assets/w1.png";
-import { AppstoreOutlined, PlusCircleOutlined } from "@ant-design/icons";
+import { AppstoreOutlined, SearchOutlined, PlusCircleOutlined } from "@ant-design/icons";
 import { TransactionType } from "../../interfaces/transactionType"
 
-const { Header } = Layout;
+const { Header, Content } = Layout;
 const { Title, Text } = Typography;
 
 interface TransactionInterface {

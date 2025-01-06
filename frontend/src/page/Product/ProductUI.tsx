@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Table, Button, message, Modal, Form, Input, Select, Layout,Typography, Row, Col, Space} from "antd";
 import { CategoryInterface } from "../../interfaces/Category";
@@ -7,7 +7,7 @@ import w1 from "../../assets/w1.png";
 import { AppstoreOutlined, SearchOutlined,PlusCircleOutlined } from "@ant-design/icons";
 
 
-const { Header } = Layout;
+const { Header, Content } = Layout;
 const { Title, Text } = Typography;
 
 interface ProductInterface {
