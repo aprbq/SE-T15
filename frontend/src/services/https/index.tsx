@@ -1,4 +1,4 @@
-import { EmployeeInterface, CustomerInterface,LocationInterface, WarehousesInterface,ProductLocationInterface,SupplierInterface} from "../../interfaces/InterfaceFull";
+import { EmployeeInterface, CustomerInterface,LocationInterface, WarehousesInterface,ProductLocationInterface,SupplierInterface, OrderInterface} from "../../interfaces/InterfaceFull";
 import { SignInInterface } from "../../interfaces/SignIn";
 import axios from "axios";
 
@@ -29,11 +29,47 @@ async function SignIn(data: SignInInterface) {
 
 //------------Order----------//
 
+async function CreateOrder(data: OrderInterface) {
+  return await axios
+    .post(`${apiUrl}/order`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
 async function GetAllOrder() {
 
   return await axios
 
     .get(`${apiUrl}/order`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
+async function GetOrderLatest() {
+
+  return await axios
+
+    .get(`${apiUrl}/orderlatest`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+async function GetAllProductOrder() {
+
+  return await axios
+
+    .get(`${apiUrl}/productorder`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
+async function GetAllCustomerOrder() {
+
+  return await axios
+
+    .get(`${apiUrl}/customerorder`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 
@@ -49,6 +85,15 @@ async function GetOrderStatus() {
 
 }
 
+async function DeleteOrderById(id: string) {
+
+  return await axios
+
+    .delete(`${apiUrl}/order/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
 //------------Location----------//
 
 async function GetAllLocation() {
@@ -441,6 +486,11 @@ export {
   
   GetAllOrder,
   GetOrderStatus,
+  GetAllProductOrder,
+  GetAllCustomerOrder,
+  CreateOrder,
+  GetOrderLatest,
+  DeleteOrderById,
 
   GetGender,
   GetPositions,

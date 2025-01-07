@@ -1,6 +1,7 @@
 package order
 
 import (
+	"fmt"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -28,6 +29,41 @@ func GetOrder(c *gin.Context) {
 	c.JSON(http.StatusOK, orders)
 }
 
+func GetProduct(c *gin.Context) {
+	var products []entity.Product
+	db := config.DB()
+
+	// ดึงข้อมูล Product พร้อมกับข้อมูลที่เกี่ยวข้อง
+	results := db.Preload("Category").
+		Preload("Employee").
+		Preload("Supplier").
+		Find(&products)
+
+	// ถ้ามี error
+	if results.Error != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": results.Error.Error(),
+		})
+		return
+	}
+
+	// ส่งข้อมูล Product กลับไปในรูป JSON
+	c.JSON(http.StatusOK, products)
+}
+
+func GetCustomers(c *gin.Context) {
+
+	var customer []entity.Customer
+	db := config.DB()
+
+	results := db.Preload("Gender").Find(&customer)
+	if results.Error != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": results.Error.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, customer)
+
+}
 func GetOrderById(c *gin.Context) {
 	var order entity.Order
 	id := c.Param("id") // ดึงค่า ID จาก URL parameter
@@ -55,6 +91,9 @@ func CreateOrder(c *gin.Context) {
 		return
 	}
 
+	// พิมพ์ข้อมูลที่ได้รับจาก request เพื่อดูว่าเป็นอะไร
+	fmt.Printf("Received Order: %+v\n", order)
+
 	db := config.DB()
 
 	// ตรวจสอบว่ามี Employee ที่ใช้ได้หรือไม่
@@ -76,8 +115,8 @@ func CreateOrder(c *gin.Context) {
 	// สร้าง Order
 	newOrder := entity.Order{
 		Number:        order.Number,
-		Price:         order.Price,
-		OrderStatusID: 1, // ค่าเริ่มต้น pending ไม่มี shipment id เพราะว่า ตอนสร้างจะยังไม่รู้ว่าต้องจัดส่งโดยการส่งครั้งไหน
+		Price:         order.Price, // ใช้ราคาจากที่คำนวณแล้วใน Frontend
+		OrderStatusID: 1,           // ค่าเริ่มต้น pending
 		EmployeeID:    order.EmployeeID,
 		CustomerID:    order.CustomerID,
 	}
@@ -89,12 +128,24 @@ func CreateOrder(c *gin.Context) {
 	}
 
 	// บันทึก OrderItem ที่เกี่ยวข้องทั้งหมด
-	for _, item := range order.OrderItem {
-		item.OrderID = newOrder.ID // เชื่อมโยง OrderID ให้กับ OrderItem
+	for _, item := range order.OrderItem { // ใช้ OrderItem จาก Payload
+		item.OrderID = newOrder.ID // เชื่อมโยงกับ OrderID ที่สร้างใหม่
 		if err := db.Create(&item).Error; err != nil {
 			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 			return
 		}
+	}
+
+	newBill := entity.Bill{
+		Amount:     order.Price, // ใช้จำนวนเงินที่คำนวณจาก OrderItem
+		OrderID:    newOrder.ID,
+		CustomerID: order.CustomerID,
+	}
+
+	// บันทึก Bill
+	if err := db.Create(&newBill).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
 	}
 
 	c.JSON(http.StatusCreated, gin.H{
@@ -138,4 +189,72 @@ func GetOrderStatus(c *gin.Context) {
 	db.Find(&orderStatus)
 
 	c.JSON(http.StatusOK, &orderStatus)
+}
+
+func GetLatestOrder(c *gin.Context) {
+	db := config.DB()
+
+	// ดึงข้อมูล Order ล่าสุด โดยเรียงจากมากไปน้อยตามเวลาการสร้าง (created_at)
+	var order entity.Order
+	if err := db.Order("created_at desc").First(&order).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Order not found"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Latest order retrieved successfully",
+		"data":    order,
+	})
+}
+
+func DeleteOrderItem(OrderID uint) error {
+	db := config.DB()
+
+	if err := db.Where("order_id = ?", OrderID).Delete(&entity.OrderItem{}).Error; err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func DeleteBill(OrderID uint) error {
+	db := config.DB()
+
+	if err := db.Where("order_id = ?", OrderID).Delete(&entity.Bill{}).Error; err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func DeleteOrderByID(c *gin.Context) {
+	var order entity.Order
+	orderID := c.Param("id")
+
+	// ค้นหาข้อมูล
+	db := config.DB()
+	db.First(&order, orderID)
+	if order.ID == 0 {
+		c.JSON(http.StatusNotFound, gin.H{"error": "order not found"})
+		return
+	}
+
+	// ลบ order_id ที่เกี่ยวข้องใน orderitem
+	if err := DeleteOrderItem(order.ID); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to delete orderitem"})
+		return
+	}
+	// ลบ order_id ที่เกี่ยวข้องใน bill
+	if err := DeleteBill(order.ID); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to delete bill"})
+		return
+	}
+
+	// ลบ order
+	if err := db.Delete(&order).Error; err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "Order deleted successfully"})
 }

@@ -5,19 +5,19 @@ import "gorm.io/gorm"
 type Location struct {
 	gorm.Model
 
-	Shelf int `valid:"required~Shelf is required,greaterzero~Shelf must be greater than 0"`
-	Block int `valid:"required~Block is required,greaterzero~Block must be greater than 0"`
+	Shelf int `valid:"required~Shelf is required,range(1|3)~Shelf must be between 1 and 3"`
+	Block int `valid:"required~Block is required,range(1|10)~Block must be between 1 and 10"`
 
-	WarehousesID uint    
+	WarehousesID uint    `valid:"required~WarehousesID is required"`
 	Warehouses   Warehouses `gorm:"foreignKey:WarehousesID"`
 
-	ZoneID uint 
+	ZoneID uint `valid:"required~ZoneID is required"`
 	Zone   Zone `gorm:"foreignKey:ZoneID"`
 
-	LocationStatusID uint 
+	LocationStatusID uint `valid:"required~LocationStatusID is required"`
 	LocationStatus   LocationStatus `gorm:"foreignKey:LocationStatusID"`
 
-	EmployeeID uint
+	EmployeeID uint `valid:"required~EmployeeID is required"`
 	Employee   Employee `gorm:"foreignKey:EmployeeID"`
 
 	ProductLocation[] ProductLocation `gorm:"foreignKey:LocationID"`

@@ -50,6 +50,36 @@ func TestProductLocation(t *testing.T) {
 		g.Expect(err.Error()).To(ContainSubstring("Quantity must be greater than 0"))
 	})
 
+	t.Run(`LocationID is required`, func(t *testing.T) {
+		ls := entity.ProductLocation{
+			Quantity: 1,
+			LocationID: 0, //ผิดตรงนี้
+			ProductID: 1,
+		}
+
+		ok, err := govalidator.ValidateStruct(ls)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+
+		g.Expect(err.Error()).To(ContainSubstring("LocationID is required"))
+	})
+
+	t.Run(`ProductID is required`, func(t *testing.T) {
+		ls := entity.ProductLocation{
+			Quantity: 1,
+			LocationID: 1,
+			ProductID: 0, //ผิดตรงนี้
+		}
+
+		ok, err := govalidator.ValidateStruct(ls)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+
+		g.Expect(err.Error()).To(ContainSubstring("ProductID is required"))
+	})
+
 	// t.Run(`Sucessfully!`, func(t *testing.T) {
 	// 	ls := entity.ProductLocation{
 	// 		Quantity: 1, 

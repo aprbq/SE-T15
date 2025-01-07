@@ -1,12 +1,13 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Plus, FileText, Receipt, ArrowRightFromLine } from 'lucide-react';
-import { message } from "antd";
-import { GetAllOrder, GetOrderStatus } from "../services/https";
+import { Plus, FileText, Receipt, ArrowRightFromLine, Trash2 } from 'lucide-react';
+import { message, Modal } from "antd";
+import { GetAllOrder, GetOrderStatus, DeleteOrderById } from "../services/https";
 import { Link } from 'react-router-dom';
 import { StatusBadge } from './StatusBadge';
 import { SearchBar } from './SearchBar';
 //import { Order } from '../interfaces/order'
 import { OrderInterface, FilterOptions, OrderStatusInterface } from '../interfaces/InterfaceFull';
+const { confirm } = Modal;
 
 const OrderList: React.FC = () => {
   const [filters, setFilters] = useState<FilterOptions>({
@@ -29,8 +30,6 @@ const OrderList: React.FC = () => {
     });
   }, [filters, order]);
   
-  
-
   const getOrder = async () => {
     let res = await GetAllOrder();
     if (res.status === 200) {
@@ -69,8 +68,34 @@ const OrderList: React.FC = () => {
       });
     }
   };
-  
 
+  const deleteOrderById = async (id: string) => {
+    let res = await DeleteOrderById(id);
+    if (res.status == 200) {
+      message.success("Delete order successfully");
+      await getOrder();
+    } else {
+      message.success("Delete order fail!");
+    }
+  };
+
+  const showDeleteConfirm = (id: string, order: OrderInterface) => {
+    confirm({
+      title: `คุณแน่ใจหรือว่าต้องการลบ "${order.Number}"`,
+      content: "การลบจะไม่สามารถยกเลิกได้",
+      okText: "ยืนยัน",
+      okType: "danger",
+      cancelText: "ยกเลิก",
+      onOk() {
+        deleteOrderById(id);
+      },
+      onCancel() {
+        console.log("ยกเลิกการลบ");
+      },
+    });
+  };
+  
+  
   useEffect(() => {
     setLoading(true)
     setTimeout(() => {
@@ -141,6 +166,8 @@ const OrderList: React.FC = () => {
                     <th className="text-left p-4 text-gray-400 font-medium">Created By</th>
                     <th className="text-left p-4 text-gray-400 font-medium">Details</th>
                     <th className="text-left p-4 text-gray-400 font-medium">Receipt</th>
+                    <th className="text-left p-4 text-gray-400 font-medium">Edit</th>
+                    <th className="text-left p-4 text-gray-400 font-medium">Delete</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -188,9 +215,24 @@ const OrderList: React.FC = () => {
 
                       {/* Receipt */}
                       <td className="p-4">
-                        <Link to={`/order/${order.ID}/receipt`} className="flex items-center">
+                        <Link to={`/order/receipt/${order.ID}`} className="flex items-center">
                           <Receipt />
                         </Link>
+                      </td>
+
+                      <td className="p-4">
+                        <Link to={`/order/edit/${order.ID}`} className="flex items-center">
+                          <Receipt />
+                        </Link>
+                      </td>
+
+                      <td className="p-4">
+                        <button
+                          onClick={() => showDeleteConfirm(order.ID?.toString() || '', order)}
+                          className="flex items-center hover:text-red-600"
+                        >
+                          <Trash2 />
+                        </button>
                       </td>
                     </tr>
                   ))}

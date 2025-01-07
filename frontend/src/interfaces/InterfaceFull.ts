@@ -18,7 +18,7 @@ export interface EmployeeInterface {
   }
 
 export interface CustomerInterface {
-	ID?: number;
+	ID: number;
 	FirstName?: string;
 	LastName?: string;
 	Avatar?: string;
@@ -55,6 +55,14 @@ export interface OrderStatusInterface {
 	OrderName: string;
 }
 
+export interface OrderItemInterface {
+	ID?: number;
+	Quantity: number;
+	Price: number;
+	OrderID?: number;
+	ProductID?: number;
+}
+
 export interface OrderInterface {
 	ID?: number;
 	Number: string;
@@ -65,8 +73,34 @@ export interface OrderInterface {
 	Employee: EmployeeInterface;
 	ShipmentID?: number;
 	Shipment: ShipmentInterface;
-	CustomerID?: number;
+	CustomerID: number;
 	Customer: CustomerInterface;
+}
+
+export interface OrderSaveInterface {
+	ID: number;
+	Number: string;
+	Price: number;
+	OrderStatusID: number;
+	EmployeeID: number;
+	ShipmentID: number;
+	CustomerID: number;
+}
+export interface CategoryOrderInterface {
+	ID?: number;
+	NameCategory: string;
+}
+
+export interface ProductOrderInterface {
+	ID: number;
+	ProductName: string;
+	ProductPrice: number;
+	CategoryID?: number;
+	Category: CategoryOrderInterface;
+	EmployeeID?: number;
+	Employee: EmployeeInterface;
+	SupplierID?: number;
+	Supplier: SupplierInterface;
 }
 
 //=====================Shipment==================//

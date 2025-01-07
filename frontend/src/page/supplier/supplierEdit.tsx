@@ -62,21 +62,21 @@ const SupplierEdit: React.FC = () => {
   }, [id]);
 
 
- return (
+  return (
     <div className="supplier-create-container">
       {contextHolder}
       <div style={{display: "flex", width:"100%"}}>
-        <div style={{marginRight:"150px"}}>
+        <div style={{marginRight:"140px"}}>
             <Button style={{borderRadius:"8px"}} type="primary" className="btn-1"
                 onClick={() => navigate(`/Supplier`)}>
                 BACK
             </Button>
         </div>
         <div>
-            <h1 className="front-2" style={{color:"white" ,textAlign:"center"}}>Edit Supplier</h1>
+            <h1 className="front-2" style={{color:"white"}}>Create Supplier</h1>
         </div>
       </div>
-      <div className="form-wrapper">      
+      <div>      
         <Form
           name="supplier-create-form"
           layout="vertical"
@@ -114,10 +114,14 @@ const SupplierEdit: React.FC = () => {
           <Form.Item
             label="Supplier Telephone"
             name="SupplierTel"
-            rules={[{ required: true, message: "Please enter the supplier telephone" }]}
+            rules={[
+              { required: true, message: "Please enter the supplier telephone" },
+              { pattern: /^\d{10}$/, message: "Telephone must be exactly 10 digits and numbers only" },
+            ]}
           >
-            <Input placeholder="Enter supplier telephone" className="input-field" />
+            <Input placeholder="Enter supplier telephone" className="input-field" maxLength={10} />
           </Form.Item>
+
 
           <Form.Item
             label="Supplier Address"
@@ -129,7 +133,7 @@ const SupplierEdit: React.FC = () => {
 
           <Form.Item>
             <Button style={{width:"100%",borderRadius:"8px"}}type="primary" htmlType="submit" className="btn-1">
-              Edit Supplier
+              Create Supplier
             </Button>
           </Form.Item>
         </Form>
