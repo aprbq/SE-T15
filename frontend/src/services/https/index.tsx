@@ -46,6 +46,15 @@ async function GetAllOrder() {
 
 }
 
+async function GetOrderLatest() {
+
+  return await axios
+
+    .get(`${apiUrl}/orderlatest`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
 async function GetAllProductOrder() {
 
   return await axios
@@ -471,6 +480,7 @@ export {
   GetAllProductOrder,
   GetAllCustomerOrder,
   CreateOrder,
+  GetOrderLatest,
 
   GetGender,
   GetPositions,
