@@ -67,6 +67,7 @@ func main() {
 		router.GET("/orderstatus", order.GetOrderStatus)
 		router.GET("/order/:id", order.GetOrderById)
 		router.POST("/order", order.CreateOrder)
+		router.DELETE("/order/:id", order.DeleteOrderByID)
 
 		router.GET("/location", location.GetAllLocation)
 		router.GET("/productlocation", location.GetAllProductLocation)

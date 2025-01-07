@@ -206,3 +206,55 @@ func GetLatestOrder(c *gin.Context) {
 		"data":    order,
 	})
 }
+
+func DeleteOrderItem(OrderID uint) error {
+	db := config.DB()
+
+	if err := db.Where("order_id = ?", OrderID).Delete(&entity.OrderItem{}).Error; err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func DeleteBill(OrderID uint) error {
+	db := config.DB()
+
+	if err := db.Where("order_id = ?", OrderID).Delete(&entity.Bill{}).Error; err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func DeleteOrderByID(c *gin.Context) {
+	var order entity.Order
+	orderID := c.Param("id")
+
+	// ค้นหาข้อมูล
+	db := config.DB()
+	db.First(&order, orderID)
+	if order.ID == 0 {
+		c.JSON(http.StatusNotFound, gin.H{"error": "order not found"})
+		return
+	}
+
+	// ลบ order_id ที่เกี่ยวข้องใน orderitem
+	if err := DeleteOrderItem(order.ID); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to delete orderitem"})
+		return
+	}
+	// ลบ order_id ที่เกี่ยวข้องใน bill
+	if err := DeleteBill(order.ID); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to delete bill"})
+		return
+	}
+
+	// ลบ order
+	if err := db.Delete(&order).Error; err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "Order deleted successfully"})
+}
