@@ -82,10 +82,14 @@ const SupplierCreate: React.FC = () => {
           <Form.Item
             label="Supplier Telephone"
             name="SupplierTel"
-            rules={[{ required: true, message: "Please enter the supplier telephone" }]}
+            rules={[
+              { required: true, message: "Please enter the supplier telephone" },
+              { pattern: /^\d{10}$/, message: "Telephone must be exactly 10 digits and numbers only" },
+            ]}
           >
-            <Input placeholder="Enter supplier telephone" className="input-field" />
+            <Input placeholder="Enter supplier telephone" className="input-field" maxLength={10} />
           </Form.Item>
+
 
           <Form.Item
             label="Supplier Address"
