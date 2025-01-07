@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, Minus } from 'lucide-react';
 import { message } from 'antd';
-import { ProductOrderInterface } from '../interfaces/InterfaceFull';
+import { ProductOrderInterface } from '../../../interfaces/InterfaceFull';
 import axios from 'axios';
 
 interface ProductCardProps {

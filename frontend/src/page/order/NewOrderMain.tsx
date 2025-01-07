@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NewOrder } from "../../components/NewOrder"
+import { NewOrder } from "../../components/order/create/NewOrder"
 //import Loading from "../../components/Loading";
 
 const NewOrderMain = () =>  {
