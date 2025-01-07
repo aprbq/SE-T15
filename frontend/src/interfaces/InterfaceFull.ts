@@ -55,6 +55,14 @@ export interface OrderStatusInterface {
 	OrderName: string;
 }
 
+export interface OrderItemInterface {
+	ID?: number;
+	Quantity: number;
+	Price: number;
+	OrderID?: number;
+	ProductID?: number;
+}
+
 export interface OrderInterface {
 	ID?: number;
 	Number: string;
@@ -69,6 +77,15 @@ export interface OrderInterface {
 	Customer: CustomerInterface;
 }
 
+export interface OrderSaveInterface {
+	ID: number;
+	Number: string;
+	Price: number;
+	OrderStatusID: number;
+	EmployeeID: number;
+	ShipmentID: number;
+	CustomerID: number;
+}
 export interface CategoryOrderInterface {
 	ID?: number;
 	NameCategory: string;

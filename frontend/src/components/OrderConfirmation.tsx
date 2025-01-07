@@ -2,13 +2,12 @@ import React, { useRef } from 'react';
 import { Modal } from './Modal';
 import { useNavigate } from "react-router-dom";
 import { Home, Printer } from 'lucide-react';
-import { ProductOrderInterface, CustomerInterface } from '../interfaces/InterfaceFull';
-//import { formatDate } from '../utils/dateUtils';
+import { ProductOrderInterface, CustomerInterface, OrderItemInterface } from '../interfaces/InterfaceFull';
 
 interface OrderConfirmationProps {
   isOpen: boolean;
   onClose: () => void;
-  selectedProducts: { [productId: number]: number };
+  selectedProducts: OrderItemInterface[]; // Changed to array
   products: ProductOrderInterface[];
   customer: CustomerInterface;
   onReset: () => void;
@@ -28,10 +27,7 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
     const printWindow = window.open('', '_blank');
     if (!printWindow) return;
 
-    //const orderNumber = `WH${Date.now().toString().slice(-6)}`;
-    //const currentDate = formatDate(new Date());
-
-    const printContent = `...`; // the print content structure
+    const printContent = `...`; // The print content structure
 
     printWindow.document.open();
     printWindow.document.write(printContent);
@@ -39,11 +35,10 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
     printWindow.print();
   };
 
-  const total = Object.entries(selectedProducts).reduce((sum, [productId, quantity]) => {
-    const product = products.find(p => p.ID === Number(productId)); // Convert productId to number for comparison
-    return sum + (product?.ProductPrice || 0) * quantity;
-}, 0);
-
+  const total = selectedProducts.reduce((sum, item) => {
+    const product = products.find(p => p.ID === item.ProductID);
+    return sum + (product?.ProductPrice || 0) * item.Quantity;
+  }, 0);
 
   const navigate = useNavigate();
   const handleHomeClick = () => {
@@ -61,8 +56,8 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
             <div className="bg-gray-50 p-4 rounded-lg">
               <h3 className="font-medium mb-2">Customer Details</h3>
               <div className="space-y-1">
-                <p className="font-medium text-gray-900">{customer?.FirstName}</p>
-                <p className="text-gray-600">{customer?.Email}</p>
+                <p className="font-medium text-gray-900">Name: {customer?.FirstName} {customer?.LastName}</p>
+                <p className="text-gray-600">Email : {customer?.Email}</p>
                 <div className="mt-2 text-gray-600">
                   <p>{customer.Address}</p>
                 </div>
@@ -72,13 +67,13 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
             <div>
               <h3 className="font-medium mb-2">Order Items</h3>
               <div className="space-y-2">
-                {Object.entries(selectedProducts).map(([productId, quantity]) => {
-                  const product = products.find(p => p.ID === Number(productId));  // Convert productId to number
-                  if (!product || quantity === 0) return null;
+                {selectedProducts.map((item) => {
+                  const product = products.find(p => p.ID === item.ProductID);
+                  if (!product || item.Quantity === 0) return null;
                   return (
-                    <div key={productId} className="flex justify-between">
-                      <span>{product.ProductName} (x{quantity})</span>
-                      <span>฿{(product.ProductPrice * quantity).toFixed(2)}</span>
+                    <div key={item.ProductID} className="flex justify-between">
+                      <span>{product.ProductName} (x{item.Quantity})</span>
+                      <span>฿{(product.ProductPrice * item.Quantity).toFixed(2)}</span>
                     </div>
                   );
                 })}

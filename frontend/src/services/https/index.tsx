@@ -1,4 +1,4 @@
-import { EmployeeInterface, CustomerInterface,LocationInterface, WarehousesInterface,ProductLocationInterface,SupplierInterface} from "../../interfaces/InterfaceFull";
+import { EmployeeInterface, CustomerInterface,LocationInterface, WarehousesInterface,ProductLocationInterface,SupplierInterface, OrderInterface} from "../../interfaces/InterfaceFull";
 import { SignInInterface } from "../../interfaces/SignIn";
 import axios from "axios";
 
@@ -28,6 +28,13 @@ async function SignIn(data: SignInInterface) {
 }
 
 //------------Order----------//
+
+async function CreateOrder(data: OrderInterface) {
+  return await axios
+    .post(`${apiUrl}/order`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
 
 async function GetAllOrder() {
 
@@ -463,6 +470,7 @@ export {
   GetOrderStatus,
   GetAllProductOrder,
   GetAllCustomerOrder,
+  CreateOrder,
 
   GetGender,
   GetPositions,
