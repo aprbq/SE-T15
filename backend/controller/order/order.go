@@ -190,3 +190,19 @@ func GetOrderStatus(c *gin.Context) {
 
 	c.JSON(http.StatusOK, &orderStatus)
 }
+
+func GetLatestOrder(c *gin.Context) {
+	db := config.DB()
+
+	// ดึงข้อมูล Order ล่าสุด โดยเรียงจากมากไปน้อยตามเวลาการสร้าง (created_at)
+	var order entity.Order
+	if err := db.Order("created_at desc").First(&order).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Order not found"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Latest order retrieved successfully",
+		"data":    order,
+	})
+}

@@ -6,24 +6,42 @@ import { CustomerSelect } from './CustomerSelect';
 import { OrderSummary } from './OrderSummary';
 import { OrderConfirmation } from './OrderConfirmation';
 import { Link } from 'react-router-dom';
-import { ProductOrderInterface, CustomerInterface, OrderItemInterface, OrderSaveInterface } from '../interfaces/InterfaceFull';
-import { GetAllProductOrder, GetAllCustomerOrder, CreateOrder } from "../services/https";
+import { ProductOrderInterface, CustomerInterface, OrderItemInterface, OrderSaveInterface, OrderInterface } from '../interfaces/InterfaceFull';
+import { GetAllProductOrder, GetAllCustomerOrder, CreateOrder, GetOrderLatest } from "../services/https";
 
 export function NewOrder() {
   const [products, setProducts] = useState<ProductOrderInterface[]>([]);
   const [customers, setCustomers] = useState<CustomerInterface[]>([]); 
   const [selectedCustomerId, setSelectedCustomerId] = useState<string>("");
+  const [orderlatest, setOrderLatest] = useState<OrderInterface[]>([]); 
   const [selectedProducts, setSelectedProducts] = useState<OrderItemInterface[]>([]);
   const [messageApi] = message.useMessage();
   const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
   const accountid = localStorage.getItem("id");
   //const navigate = useNavigate();
+  const GenNumber = (orderlatest: any) => {
+    // ตรวจสอบว่าข้อมูล orderlatest มีอยู่
+    if (!orderlatest || !orderlatest.data || !orderlatest.data.Number) {
+      console.error("Invalid data received for the latest order.");
+      return;
+    }
+  
+    // ดึงหมายเลขล่าสุดจาก orderlatest
+    const lastOrderNumber = orderlatest.data.Number;  // "O0000005"
+    
+    // ตัด 'O' ออกแล้วแปลงส่วนที่เหลือเป็นตัวเลข
+    const numberPart = lastOrderNumber.substring(1); // ตัด 'O' ออก
+    const lastNumber = parseInt(numberPart, 10);     // แปลงเป็นเลข 5
+  
+    // เพิ่ม 1
+    const newOrderNumber = `O${(lastNumber + 1).toString().padStart(7, '0')}`;
+  
+    return newOrderNumber;  // จะได้หมายเลขใหม่ เช่น "O0000006"
+  };
   const selectedProductsMap = selectedProducts.reduce(
     (acc, item) => ({ ...acc, [item.ProductID!]: item.Quantity }),
     {} as { [productId: number]: number }
   );
-  
-  
   
   const getProductOrder = async () => {
     let res = await GetAllProductOrder();
@@ -31,6 +49,19 @@ export function NewOrder() {
       setProducts(res.data);
     } else {
       setProducts([]);
+      messageApi.open({
+        type: "error",
+        content: res.data.error,
+      });
+    }
+  };
+
+  const getLatestOrder = async () => {
+    let res = await GetOrderLatest();
+    if (res.status === 200) {
+      setOrderLatest(res.data);
+    } else {
+      setOrderLatest([]);
       messageApi.open({
         type: "error",
         content: res.data.error,
@@ -54,8 +85,10 @@ export function NewOrder() {
   useEffect(() => {
     getProductOrder();
     getCustomerOrder();
+    getLatestOrder();
   }, []);
   console.log("products: ",products);
+  console.log("orderlatest: ",orderlatest);
   
   const handleAddProduct = (productId: number) => {
     setSelectedProducts((prev) => {
@@ -90,7 +123,7 @@ export function NewOrder() {
     // สร้าง payload โดยใช้ข้อมูลจาก value
     const payload = {
       ...value,
-      Number: "O0000005",
+      Number: GenNumber(orderlatest),
       OrderStatusID: 1,  // ค่าเริ่มต้น pending
       EmployeeID: Number(accountid),
       CustomerID: Number(selectedCustomerId),
