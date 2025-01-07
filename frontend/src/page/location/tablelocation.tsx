@@ -127,10 +127,11 @@ const TableLocation: React.FC = () => {
             } else {
               messageApi.error("Failed to add product location");
             }
+
+            // รีเฟรชข้อมูล Location
+            await fetchLocations();
+            setCurrentShelf(newLocation.Shelf ?? null);
           }
-  
-          // Fetch updated locations
-          await fetchLocations();
         } else {
           messageApi.error("Failed to add location");
         }
@@ -221,7 +222,7 @@ const TableLocation: React.FC = () => {
             if (res.status === 200) {
               messageApi.success("Location updated successfully!");
               
-              // อัปเดต ProductLocation หากสถานะเป็น Active (LocationStatusID = 1)
+              // อัปเดต ProductLocation หากสถานะเป็น use (LocationStatusID = 1)
               if (Number(values.LocationStatusID) === 1 && values.ProductID && values.Quantity) {
                 const productLocationPayload = {
                   ProductID: values.ProductID,
@@ -257,7 +258,7 @@ const TableLocation: React.FC = () => {
               } else {
                   const productLocationRes2 = await GetProductLocationByLocationId(selectedCell.location.ID.toString());
                   if (productLocationRes2.status === 200 && productLocationRes2.data) {
-                    // ถ้ามีข้อมูลอยู่แล้ว ให้ทำการ Update
+                    // ถ้ามีข้อมูลอยู่แล้ว ให้ทำการ delete
                     const productLocationUpdateRes = await DeleteProductLocationByLocationId(selectedCell.location.ID.toString());
                     if (productLocationUpdateRes.status === 200) {
                       messageApi.success("Product location updated successfully!");
@@ -266,6 +267,8 @@ const TableLocation: React.FC = () => {
               }
               // รีเฟรชข้อมูล Location
               await fetchLocations();
+              setCurrentShelf(updatedLocation.Shelf ?? null);
+              
             } else {
               messageApi.error("Failed to update location.");
             }
@@ -525,7 +528,7 @@ const TableLocation: React.FC = () => {
             Cancel
           </Button>,
           <Button key="submit" type="primary" onClick={() => form.submit()}style={{borderRadius:"8px"}} className="btn-1">
-            Save
+            Save Edit
           </Button>,
         ]
       : [
@@ -533,7 +536,7 @@ const TableLocation: React.FC = () => {
             Cancel
           </Button>,
           <Button key="submit" type="primary" onClick={() => form.submit()}style={{borderRadius:"8px"}} className="btn-1">
-            Add
+            Add Location
           </Button>,
         ]
   }
