@@ -19,25 +19,27 @@ export function NewOrder() {
   const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
   const accountid = localStorage.getItem("id");
   //const navigate = useNavigate();
+
   const GenNumber = (orderlatest: any) => {
-    // ตรวจสอบว่าข้อมูล orderlatest มีอยู่
+    // ถ้าไม่มี orderlatest 
     if (!orderlatest || !orderlatest.data || !orderlatest.data.Number) {
       console.error("Invalid data received for the latest order.");
       return;
     }
-  
-    // ดึงหมายเลขล่าสุดจาก orderlatest
-    const lastOrderNumber = orderlatest.data.Number;  // "O0000005"
+    
+    // ถ้ามี ดึง number ของ order ล่าสุดมา
+    const lastOrderNumber = orderlatest.data.Number;
     
     // ตัด 'O' ออกแล้วแปลงส่วนที่เหลือเป็นตัวเลข
-    const numberPart = lastOrderNumber.substring(1); // ตัด 'O' ออก
-    const lastNumber = parseInt(numberPart, 10);     // แปลงเป็นเลข 5
+    const numberPart = lastOrderNumber.substring(1);
+    const lastNumber = parseInt(numberPart, 10);
   
-    // เพิ่ม 1
+    // บวกไป 1
     const newOrderNumber = `O${(lastNumber + 1).toString().padStart(7, '0')}`;
   
-    return newOrderNumber;  // จะได้หมายเลขใหม่ เช่น "O0000006"
+    return newOrderNumber;  // คืนค่าหมายเลขใหม่
   };
+  
   const selectedProductsMap = selectedProducts.reduce(
     (acc, item) => ({ ...acc, [item.ProductID!]: item.Quantity }),
     {} as { [productId: number]: number }
@@ -170,9 +172,6 @@ export function NewOrder() {
     }
   };
   
-  
-
-
 const handleCheckout = () => {
     if (!selectedCustomerId) {
         message.error("Please select a customer!");
@@ -191,7 +190,6 @@ const handleCheckout = () => {
     onFinish(value);
     
 };
-
 
   return (
     <div className="min-h-screen bg-white text-primary-dark">
@@ -227,11 +225,10 @@ const handleCheckout = () => {
               onSelectCustomer={(id: string) => setSelectedCustomerId(id)}
             />
             <OrderSummary
-  selectedProducts={selectedProductsMap} // Derived state
-  products={products}
-  onCheckout={handleCheckout}
-/>
-
+              selectedProducts={selectedProductsMap} // Derived state
+              products={products}
+              onCheckout={handleCheckout}
+            />
           </div>
         </div>
       </div>

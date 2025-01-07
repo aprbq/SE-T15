@@ -85,6 +85,15 @@ async function GetOrderStatus() {
 
 }
 
+async function DeleteOrderById(id: string) {
+
+  return await axios
+
+    .delete(`${apiUrl}/order/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
 //------------Location----------//
 
 async function GetAllLocation() {
@@ -481,6 +490,7 @@ export {
   GetAllCustomerOrder,
   CreateOrder,
   GetOrderLatest,
+  DeleteOrderById,
 
   GetGender,
   GetPositions,
