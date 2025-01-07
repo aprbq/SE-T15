@@ -1,6 +1,7 @@
 package order
 
 import (
+	"fmt"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -90,6 +91,9 @@ func CreateOrder(c *gin.Context) {
 		return
 	}
 
+	// พิมพ์ข้อมูลที่ได้รับจาก request เพื่อดูว่าเป็นอะไร
+	fmt.Printf("Received Order: %+v\n", order)
+
 	db := config.DB()
 
 	// ตรวจสอบว่ามี Employee ที่ใช้ได้หรือไม่
@@ -111,8 +115,8 @@ func CreateOrder(c *gin.Context) {
 	// สร้าง Order
 	newOrder := entity.Order{
 		Number:        order.Number,
-		Price:         order.Price,
-		OrderStatusID: 1, // ค่าเริ่มต้น pending ไม่มี shipment id เพราะว่า ตอนสร้างจะยังไม่รู้ว่าต้องจัดส่งโดยการส่งครั้งไหน
+		Price:         order.Price, // ใช้ราคาจากที่คำนวณแล้วใน Frontend
+		OrderStatusID: 1,           // ค่าเริ่มต้น pending
 		EmployeeID:    order.EmployeeID,
 		CustomerID:    order.CustomerID,
 	}
@@ -124,12 +128,24 @@ func CreateOrder(c *gin.Context) {
 	}
 
 	// บันทึก OrderItem ที่เกี่ยวข้องทั้งหมด
-	for _, item := range order.OrderItem {
-		item.OrderID = newOrder.ID // เชื่อมโยง OrderID ให้กับ OrderItem
+	for _, item := range order.OrderItem { // ใช้ OrderItem จาก Payload
+		item.OrderID = newOrder.ID // เชื่อมโยงกับ OrderID ที่สร้างใหม่
 		if err := db.Create(&item).Error; err != nil {
 			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 			return
 		}
+	}
+
+	newBill := entity.Bill{
+		Amount:     order.Price, // ใช้จำนวนเงินที่คำนวณจาก OrderItem
+		OrderID:    newOrder.ID,
+		CustomerID: order.CustomerID,
+	}
+
+	// บันทึก Bill
+	if err := db.Create(&newBill).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
 	}
 
 	c.JSON(http.StatusCreated, gin.H{

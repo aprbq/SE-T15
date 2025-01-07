@@ -6,17 +6,25 @@ import { CustomerSelect } from './CustomerSelect';
 import { OrderSummary } from './OrderSummary';
 import { OrderConfirmation } from './OrderConfirmation';
 import { Link } from 'react-router-dom';
-import { ProductOrderInterface, CustomerInterface } from '../interfaces/InterfaceFull';
-import { GetAllProductOrder, GetAllCustomerOrder } from "../services/https";
+import { ProductOrderInterface, CustomerInterface, OrderItemInterface, OrderSaveInterface } from '../interfaces/InterfaceFull';
+import { GetAllProductOrder, GetAllCustomerOrder, CreateOrder } from "../services/https";
 
 export function NewOrder() {
   const [products, setProducts] = useState<ProductOrderInterface[]>([]);
   const [customers, setCustomers] = useState<CustomerInterface[]>([]); 
-  const [selectedCustomerId, setSelectedCustomerId] = useState<string>("");  // Change to string
-  const [selectedProducts, setSelectedProducts] = useState<{ [productId: number]: number }>({});
+  const [selectedCustomerId, setSelectedCustomerId] = useState<string>("");
+  const [selectedProducts, setSelectedProducts] = useState<OrderItemInterface[]>([]);
   const [messageApi] = message.useMessage();
   const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
-
+  const accountid = localStorage.getItem("id");
+  //const navigate = useNavigate();
+  const selectedProductsMap = selectedProducts.reduce(
+    (acc, item) => ({ ...acc, [item.ProductID!]: item.Quantity }),
+    {} as { [productId: number]: number }
+  );
+  
+  
+  
   const getProductOrder = async () => {
     let res = await GetAllProductOrder();
     if (res.status === 200) {
@@ -47,36 +55,110 @@ export function NewOrder() {
     getProductOrder();
     getCustomerOrder();
   }, []);
-  console.log("product select: ", selectedProducts);
+  console.log("products: ",products);
   
   const handleAddProduct = (productId: number) => {
-    setSelectedProducts((prev) => ({
-      ...prev,
-      [productId]: (prev[productId] || 0) + 1,
-    }));
-  };
-
-  const handleRemoveProduct = (productId: number) => {
     setSelectedProducts((prev) => {
-      const newQuantity = (prev[productId] || 0) - 1;
-      if (newQuantity <= 0) {
-        const { [productId]: _, ...rest } = prev;
-        return rest;
+      const existingProduct = prev.find(item => item.ProductID === productId);
+      if (existingProduct) {
+        return prev.map(item =>
+          item.ProductID === productId
+            ? { ...item, Quantity: item.Quantity + 1 }
+            : item
+        );
       }
-      return { ...prev, [productId]: newQuantity };
+      return [...prev, { ProductID: productId, Quantity: 1, Price: 0 }];
     });
   };
+  
+  const handleRemoveProduct = (productId: number) => {
+    setSelectedProducts((prev) => {
+      const existingProduct = prev.find(item => item.ProductID === productId);
+      if (existingProduct?.Quantity === 1) {
+        return prev.filter(item => item.ProductID !== productId);
+      }
+      return prev.map(item =>
+        item.ProductID === productId
+          ? { ...item, Quantity: item.Quantity - 1 }
+          : item
+      );
+    });
+  };
+  
 
-  const handleCheckout = () => {
-    if (!selectedCustomerId) {
-      message.error('Please select a customer!');
-      return;
-    }
-    if (Object.keys(selectedProducts).length === 0) {
-      message.error('Please select at least one product!');
-      return;
+  const onFinish = async (value: Partial<OrderSaveInterface>) => {
+    // สร้าง payload โดยใช้ข้อมูลจาก value
+    const payload = {
+      ...value,
+      Number: "O0000005",
+      OrderStatusID: 1,  // ค่าเริ่มต้น pending
+      EmployeeID: Number(accountid),
+      CustomerID: Number(selectedCustomerId),
+      OrderItem: selectedProducts.map(item => {
+        const product = products.find(p => p.ID === item.ProductID); // หาข้อมูลสินค้าจาก ProductID
+        const productPrice = product?.ProductPrice || 0; // ใช้ ProductPrice จากข้อมูลสินค้า ถ้าไม่มีให้ใช้ 0
+  
+        // คำนวณราคาของสินค้าแต่ละตัว
+        const price = productPrice * item.Quantity;
+  
+        return {
+          ProductID: item.ProductID,
+          Quantity: item.Quantity,
+          Price: price,  // ราคาของสินค้าต่อชิ้น
+        };
+      }),
+    };
+  
+    // คำนวณราคารวมทั้งหมด
+    const total = payload.OrderItem.reduce((sum, item) => {
+      return sum + item.Price;  // รวมราคาทั้งหมด
+    }, 0);
+  
+    // เพิ่มราคารวมลงใน payload
+    payload.Price = total;
+    console.log("payload: ", payload);
+  
+    try {
+      const res = await CreateOrder(payload as any);
+  
+      if (res.status === 201) {
+        message.success("Create order successfully");
+        setTimeout(() => {
+          setIsConfirmationOpen(true);
+        }, 500);
+      } else {
+        message.error("Create order Error");
+      }
+    } catch (error) {
+      messageApi.open({
+        type: "error",
+        content: "Create order Error",
+      });
     }
   };
+  
+  
+
+
+const handleCheckout = () => {
+    if (!selectedCustomerId) {
+        message.error("Please select a customer!");
+        return;
+    }
+
+    if (selectedProducts.length === 0) {
+        message.error("Please select at least one product!");
+        return;
+    }
+    
+    const value: Partial<OrderSaveInterface> = {
+        // Include any default values required by OrderSaveInterface
+    };
+
+    onFinish(value);
+    
+};
+
 
   return (
     <div className="min-h-screen bg-white text-primary-dark">
@@ -97,7 +179,7 @@ export function NewOrder() {
                 <ProductCard
                   key={product.ID}
                   product={product}
-                  quantity={selectedProducts[product.ID] || 0}
+                  quantity={selectedProducts.find(item => item.ProductID === product.ID)?.Quantity || 0}
                   onAdd={() => handleAddProduct(product.ID)}
                   onRemove={() => handleRemoveProduct(product.ID)}
                 />
@@ -109,29 +191,29 @@ export function NewOrder() {
             <CustomerSelect
               customers={customers}
               selectedCustomerId={selectedCustomerId}
-              onSelectCustomer={(id: string) => setSelectedCustomerId(id)}  // Expect string ID
+              onSelectCustomer={(id: string) => setSelectedCustomerId(id)}
             />
             <OrderSummary
-              selectedProducts={selectedProducts}
-              products={products}
-              onCheckout={handleCheckout}
-            />
+  selectedProducts={selectedProductsMap} // Derived state
+  products={products}
+  onCheckout={handleCheckout}
+/>
+
           </div>
         </div>
       </div>
 
       <OrderConfirmation
-  isOpen={isConfirmationOpen}
-  onClose={() => setIsConfirmationOpen(false)}
-  selectedProducts={selectedProducts}
-  products={products}
-  customer={customers.find(c => c.ID.toString() === selectedCustomerId) || { ID: 0 }} // Default customer with ID 0
-  onReset={() => {
-    setSelectedCustomerId("");
-    setSelectedProducts({});
-  }}
-/>
-
+        isOpen={isConfirmationOpen}
+        onClose={() => setIsConfirmationOpen(false)}
+        selectedProducts={selectedProducts}
+        products={products}
+        customer={customers.find(c => c.ID.toString() === selectedCustomerId) || { ID: 0 }}
+        onReset={() => {
+          setSelectedCustomerId("");
+          setSelectedProducts([]);
+        }}
+      />
     </div>
   );
 }
