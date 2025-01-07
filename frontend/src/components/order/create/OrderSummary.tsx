@@ -1,6 +1,6 @@
 import React from 'react';
 import { ShoppingCart } from 'lucide-react';
-import { ProductOrderInterface } from '../interfaces/InterfaceFull';
+import { ProductOrderInterface } from '../../../interfaces/InterfaceFull';
 
 interface OrderSummaryProps {
   selectedProducts: Record<string, number>;  // Correct type to match product ID and quantity

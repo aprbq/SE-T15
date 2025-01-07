@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { Modal } from './Modal';
 import { useNavigate } from "react-router-dom";
 import { Home, Printer } from 'lucide-react';
-import { ProductOrderInterface, CustomerInterface, OrderItemInterface } from '../interfaces/InterfaceFull';
+import { ProductOrderInterface, CustomerInterface, OrderItemInterface } from '../../../interfaces/InterfaceFull';
 
 interface OrderConfirmationProps {
   isOpen: boolean;

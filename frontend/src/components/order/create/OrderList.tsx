@@ -1,12 +1,12 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Plus, FileText, Receipt, ArrowRightFromLine, Trash2 } from 'lucide-react';
 import { message, Modal } from "antd";
-import { GetAllOrder, GetOrderStatus, DeleteOrderById } from "../services/https";
+import { GetAllOrder, GetOrderStatus, DeleteOrderById } from "../../../services/https";
 import { Link } from 'react-router-dom';
 import { StatusBadge } from './StatusBadge';
 import { SearchBar } from './SearchBar';
 //import { Order } from '../interfaces/order'
-import { OrderInterface, FilterOptions, OrderStatusInterface } from '../interfaces/InterfaceFull';
+import { OrderInterface, FilterOptions, OrderStatusInterface } from '../../../interfaces/InterfaceFull';
 const { confirm } = Modal;
 
 const OrderList: React.FC = () => {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { User } from 'lucide-react';
-import { CustomerInterface } from '../interfaces/InterfaceFull';
+import { CustomerInterface } from '../../../interfaces/InterfaceFull';
 
 interface CustomerSelectProps {
   customers: CustomerInterface[];

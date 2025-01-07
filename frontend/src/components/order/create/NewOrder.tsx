@@ -6,8 +6,8 @@ import { CustomerSelect } from './CustomerSelect';
 import { OrderSummary } from './OrderSummary';
 import { OrderConfirmation } from './OrderConfirmation';
 import { Link } from 'react-router-dom';
-import { ProductOrderInterface, CustomerInterface, OrderItemInterface, OrderSaveInterface, OrderInterface } from '../interfaces/InterfaceFull';
-import { GetAllProductOrder, GetAllCustomerOrder, CreateOrder, GetOrderLatest } from "../services/https";
+import { ProductOrderInterface, CustomerInterface, OrderItemInterface, OrderSaveInterface, OrderInterface } from '../../../interfaces/InterfaceFull';
+import { GetAllProductOrder, GetAllCustomerOrder, CreateOrder, GetOrderLatest } from "../../../services/https";
 
 export function NewOrder() {
   const [products, setProducts] = useState<ProductOrderInterface[]>([]);

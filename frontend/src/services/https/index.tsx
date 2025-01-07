@@ -46,6 +46,16 @@ async function GetAllOrder() {
 
 }
 
+async function GetOrderById(id: string) {
+
+  return await axios
+
+    .get(`${apiUrl}/order/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
 async function GetOrderLatest() {
 
   return await axios
@@ -83,6 +93,13 @@ async function GetOrderStatus() {
     .then((res) => res)
     .catch((e) => e.response);
 
+}
+
+async function UpdateOrderItem(id: string, data: SupplierInterface) {
+  return await axios
+    .put(`${apiUrl}/order/${id}`, data ,requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
 }
 
 async function DeleteOrderById(id: string) {
@@ -490,6 +507,8 @@ export {
   GetAllCustomerOrder,
   CreateOrder,
   GetOrderLatest,
+  GetOrderById,
+  UpdateOrderItem,
   DeleteOrderById,
 
   GetGender,

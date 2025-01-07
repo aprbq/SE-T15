@@ -258,3 +258,70 @@ func DeleteOrderByID(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"message": "Order deleted successfully"})
 }
+
+type UpdateOrderItemRequest struct {
+	OrderID    uint `json:"order_id"`
+	OrderItems []struct {
+		ProductID uint    `json:"product_id"`
+		Quantity  int     `json:"quantity"`
+		Price     float64 `json:"price"`
+	} `json:"order_items"`
+}
+
+// UpdateOrderItems อัปเดตข้อมูลในตาราง orderitem
+func UpdateOrderItems(c *gin.Context) {
+	var req UpdateOrderItemRequest
+
+	// ตรวจสอบและแปลง JSON
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid request payload", "details": err.Error()})
+		return
+	}
+
+	// ตรวจสอบว่า order_id ถูกส่งมา
+	if req.OrderID == 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Order ID is required"})
+		return
+	}
+
+	// เริ่ม Transaction โดยใช้ db จาก config
+	db := config.DB()
+	tx := db.Begin()
+
+	// วนลูปเพื่ออัปเดต orderitem
+	for _, item := range req.OrderItems {
+		// ค้นหา orderitem ที่ต้องการอัปเดต
+		var orderItem entity.OrderItem
+		if err := tx.Where("order_id = ? AND product_id = ?", req.OrderID, item.ProductID).First(&orderItem).Error; err != nil {
+			tx.Rollback()
+			c.JSON(http.StatusNotFound, gin.H{
+				"error":      "Order item not found",
+				"product_id": item.ProductID,
+			})
+			return
+		}
+
+		// อัปเดตข้อมูล
+		orderItem.Quantity = item.Quantity
+		orderItem.Price = float32(item.Price)
+
+		// บันทึกข้อมูลลงฐานข้อมูล
+		if err := tx.Save(&orderItem).Error; err != nil {
+			tx.Rollback()
+			c.JSON(http.StatusInternalServerError, gin.H{
+				"error":      "Failed to update order item",
+				"product_id": item.ProductID,
+			})
+			return
+		}
+	}
+
+	// Commit Transaction เมื่ออัปเดตสำเร็จ
+	if err := tx.Commit().Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to commit transaction"})
+		return
+	}
+
+	// ส่งข้อมูลกลับเมื่ออัปเดตสำเร็จ
+	c.JSON(http.StatusOK, gin.H{"message": "Order items updated successfully"})
+}
