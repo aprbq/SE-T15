@@ -158,12 +158,6 @@ const DashboardLocation: React.FC = () => {
       render: (item: LocationInterface) => item.WarehousesID ?? "none",
     },
     {
-      title: "Block",
-      dataIndex: "Location",
-      key: "block",
-      render: (item: LocationInterface) => item.Block ?? "none",
-    },
-    {
       title: "Zone",
       dataIndex: "Location",
       key: "zone",
@@ -171,6 +165,12 @@ const DashboardLocation: React.FC = () => {
         const zoneName = zone.find((z) => z.ID === item.ZoneID)?.ZoneName;
         return zoneName || "Unknown Zone";
       },
+    },
+    {
+      title: "Block",
+      dataIndex: "Location",
+      key: "block",
+      render: (item: LocationInterface) => item.Block ?? "none",
     },
     {
       title: "Shelf",
