@@ -2,6 +2,8 @@ package test
 
 import (
 	"testing"
+	"fmt"
+
 	"github.com/sut67/team15/entity"
 
 	"github.com/asaskevich/govalidator"
@@ -10,98 +12,154 @@ import (
 
 func TestLocation(t *testing.T) {
 
-	govalidator.CustomTypeTagMap.Set("greaterzero", govalidator.CustomTypeValidator(func(i interface{}, context interface{}) bool {
+	// ตั้งค่า custom validator สำหรับตัวเลขในช่วง
+	govalidator.CustomTypeTagMap.Set("range", govalidator.CustomTypeValidator(func(i interface{}, context interface{}) bool {
 		num, ok := i.(int)
 		if !ok {
 			return false
 		}
-		return num > 0
+	
+		rangeStr, ok := context.(string)
+		if !ok || rangeStr == "" {
+			return false
+		}
+	
+		var start, end int
+		_, err := fmt.Sscanf(rangeStr, "(%d|%d)", &start, &end)
+		if err != nil {
+			return false
+		}
+	
+		return num >= start && num <= end
 	}))
+	
 
 	g := NewGomegaWithT(t)
 
-	t.Run(`Shelf is required`, func(t *testing.T) {
+	t.Run("Shelf is required", func(t *testing.T) {
 		ls := entity.Location{
-			Shelf: 0, //ผิดตรงนี้
-			Block: 1,
-			ZoneID: 1,
-			LocationStatusID: 1,
-			EmployeeID: 1,
+			Shelf:             0, // ผิดตรงนี้
+			Block:             1,
+			ZoneID:            1,
+			LocationStatusID:  1,
+			EmployeeID:        1,
 		}
 
 		ok, err := govalidator.ValidateStruct(ls)
 
 		g.Expect(ok).NotTo(BeTrue())
 		g.Expect(err).NotTo(BeNil())
-
 		g.Expect(err.Error()).To(ContainSubstring("Shelf is required"))
 	})
 
-	t.Run(`Block is required`, func(t *testing.T) {
+	t.Run("Shelf must be between 1 and 3", func(t *testing.T) {
 		ls := entity.Location{
-			Shelf: 1, 
-			Block: 0,//ผิดตรงนี้
-			ZoneID: 1,
-			LocationStatusID: 1,
-			EmployeeID: 1,
+			Shelf:             5, // ผิดตรงนี้
+			Block:             1,
+			ZoneID:            1,
+			LocationStatusID:  1,
+			EmployeeID:        1,
 		}
 
 		ok, err := govalidator.ValidateStruct(ls)
 
 		g.Expect(ok).NotTo(BeTrue())
 		g.Expect(err).NotTo(BeNil())
+		g.Expect(err.Error()).To(ContainSubstring("Shelf must be between 1 and 3"))
+	})
 
+	t.Run("Block is required", func(t *testing.T) {
+		ls := entity.Location{
+			Shelf:             1,
+			Block:             0, // ผิดตรงนี้
+			ZoneID:            1,
+			LocationStatusID:  1,
+			EmployeeID:        1,
+		}
+
+		ok, err := govalidator.ValidateStruct(ls)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
 		g.Expect(err.Error()).To(ContainSubstring("Block is required"))
 	})
 
-	t.Run(`Shelf must be greater than 0`, func(t *testing.T) {
+	t.Run("Block must be between 1 and 10", func(t *testing.T) {
 		ls := entity.Location{
-			Shelf: -1, //ผิดตรงนี้
-			Block: 1,
-			ZoneID: 1,
-			LocationStatusID: 1,
-			EmployeeID: 1,
+			Shelf:             1,
+			Block:             15, // ผิดตรงนี้
+			ZoneID:            1,
+			LocationStatusID:  1,
+			EmployeeID:        1,
 		}
 
 		ok, err := govalidator.ValidateStruct(ls)
 
 		g.Expect(ok).NotTo(BeTrue())
 		g.Expect(err).NotTo(BeNil())
-
-		g.Expect(err.Error()).To(ContainSubstring("Shelf must be greater than 0"))
+		g.Expect(err.Error()).To(ContainSubstring("Block must be between 1 and 10"))
 	})
 
-	t.Run(`Block must be greater than 0`, func(t *testing.T) {
+	t.Run("ZoneID is required", func(t *testing.T) {
 		ls := entity.Location{
-			Shelf: 1, 
-			Block: -1,//ผิดตรงนี้
-			ZoneID: 1,
-			LocationStatusID: 1,
-			EmployeeID: 1,
+			Shelf:             1,
+			Block:             1,
+			ZoneID:            0, // ผิดตรงนี้
+			LocationStatusID:  1,
+			EmployeeID:        1,
 		}
 
 		ok, err := govalidator.ValidateStruct(ls)
 
 		g.Expect(ok).NotTo(BeTrue())
 		g.Expect(err).NotTo(BeNil())
-
-		g.Expect(err.Error()).To(ContainSubstring("Block must be greater than 0"))
+		g.Expect(err.Error()).To(ContainSubstring("ZoneID is required"))
 	})
 
-	// t.Run(`Sucessfully!`, func(t *testing.T) {
+	t.Run("LocationStatusID is required", func(t *testing.T) {
+		ls := entity.Location{
+			Shelf:             1,
+			Block:             1,
+			ZoneID:            1, 
+			LocationStatusID:  0, // ผิดตรงนี้
+			EmployeeID:        1,
+		}
+
+		ok, err := govalidator.ValidateStruct(ls)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+		g.Expect(err.Error()).To(ContainSubstring("LocationStatusID is required"))
+	})
+
+	t.Run("EmployeeID is required", func(t *testing.T) {
+		ls := entity.Location{
+			Shelf:             1,
+			Block:             1,
+			ZoneID:            1, // ผิดตรงนี้
+			LocationStatusID:  1,
+			EmployeeID:        0, // ผิดตรงนี้
+		}
+
+		ok, err := govalidator.ValidateStruct(ls)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+		g.Expect(err.Error()).To(ContainSubstring("EmployeeID is required"))
+	})
+
+	// t.Run("Valid Location", func(t *testing.T) {
 	// 	ls := entity.Location{
-	// 		Shelf: 1, 
-	// 		Block: 1,
-	// 		ZoneID: 1,
-	// 		LocationStatusID: 1,
-	// 		EmployeeID: 1,
+	// 		Shelf:             2,
+	// 		Block:             5,
+	// 		ZoneID:            1,
+	// 		LocationStatusID:  1,
+	// 		EmployeeID:        1,
 	// 	}
 
 	// 	ok, err := govalidator.ValidateStruct(ls)
-
+		
 	// 	g.Expect(ok).To(BeTrue())
 	// 	g.Expect(err).To(BeNil())
 	// })
-
-
 }
