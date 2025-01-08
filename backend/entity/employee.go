@@ -16,7 +16,7 @@ type Employee struct {
 	Password    string    `gorm:"not null" valid:"required~Password is required.,stringlength(8|100)~Password must be at least 8 characters."`
 	Address     string    `gorm:"not null" valid:"required~Address is required."`
 	StartDate   time.Time `gorm:"not null" valid:"required~Start date is required."`
-	AccessLevel string    `gorm:"not null" valid:"required~Access level is required."` /////////ต้องมีรวบเป็น position เลย
+	AccessLevel string    `gorm:"not null" valid:"required~Access level is required."` 
 
 	GenderID    uint       `valid:"required~Gender is required"`
 	Gender      Genders    `gorm:"foriegnKey:GenderID" valid:"-"`
