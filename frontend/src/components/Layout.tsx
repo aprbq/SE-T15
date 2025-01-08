@@ -16,11 +16,10 @@ const SharedLayout: React.FC = () => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    localStorage.removeItem("e_firstname");
-    localStorage.removeItem("e_lastname");
-    localStorage.removeItem("avatar");
-    localStorage.removeItem("isLoggedIn");
-    navigate("/");
+    localStorage.clear()
+    setTimeout(() => {
+      navigate("/")
+    }, 1000);
   };
 
   const toggleDrawer = () => {
