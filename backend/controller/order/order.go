@@ -325,3 +325,63 @@ func UpdateOrderItems(c *gin.Context) {
 	// ส่งข้อมูลกลับเมื่ออัปเดตสำเร็จ
 	c.JSON(http.StatusOK, gin.H{"message": "Order items updated successfully"})
 }
+
+func UpdateOrderitemByOrderId(c *gin.Context) {
+	orderID := c.Param("id") // ดึง OrderID จาก URL parameter
+
+	var input struct {
+		OrderItem []entity.OrderItem `json:"OrderItem"`
+	} // ใช้ struct สำหรับรับข้อมูลจาก JSON
+
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid input"})
+		return
+	}
+
+	db := config.DB()
+
+	// อัปเดตข้อมูลทีละรายการ
+	for _, item := range input.OrderItem {
+		var orderItem entity.OrderItem
+
+		// ตรวจสอบว่า OrderItem มีอยู่ในฐานข้อมูล
+		if err := db.Where("order_id = ? AND product_id = ?", orderID, item.ProductID).First(&orderItem).Error; err != nil {
+			c.JSON(http.StatusNotFound, gin.H{"error": "OrderItem not found for ProductID " + fmt.Sprint(item.ProductID)})
+			return
+		}
+
+		// อัปเดตฟิลด์
+		orderItem.Price = item.Price
+		orderItem.Quantity = item.Quantity
+
+		// บันทึกข้อมูล
+		if err := db.Save(&orderItem).Error; err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update OrderItem for ProductID " + fmt.Sprint(item.ProductID)})
+			return
+		}
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "Order items updated successfully"})
+}
+
+func UpdateOrder(c *gin.Context) {
+    var Order entity.Order
+    OrderID := c.Param("id")
+    db := config.DB()
+
+    result := db.First(&Order, OrderID)
+    if result.Error != nil {
+        c.JSON(http.StatusNotFound, gin.H{"error": "id not found"})
+        return
+    }
+    if err := c.ShouldBindJSON(&Order); err != nil {
+        c.JSON(http.StatusBadRequest, gin.H{"error": "Bad request, unable to map payload"})
+        return
+    }
+    result = db.Save(&Order)
+    if result.Error != nil {
+        c.JSON(http.StatusBadRequest, gin.H{"error": "Bad request"})
+        return
+    }
+    c.JSON(http.StatusOK, gin.H{"message": "Updated successful"})
+}
