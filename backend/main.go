@@ -10,6 +10,7 @@ import (
 	"github.com/sut67/team15/controller/bill"
 	"github.com/sut67/team15/controller/location"
 	"github.com/sut67/team15/controller/order"
+	"github.com/sut67/team15/controller/shipment"
 	"github.com/sut67/team15/controller/supplier"
 	"github.com/sut67/team15/controller/transaction"
 	"github.com/sut67/team15/controller/warehouse"
@@ -68,6 +69,8 @@ func main() {
 		router.GET("/order/:id", order.GetOrderById)
 		router.POST("/order", order.CreateOrder)
 		router.DELETE("/order/:id", order.DeleteOrderByID)
+		router.GET("/shipment", shipment.GetShipment)
+		router.GET("/shipmentstatus", shipment.GetShipmentStatus)
 
 		router.GET("/location", location.GetAllLocation)
 		router.GET("/productlocation", location.GetAllProductLocation)
