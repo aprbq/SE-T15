@@ -19,16 +19,16 @@ type Employee struct {
 	AccessLevel string    `gorm:"not null" valid:"required~Access level is required."` /////////ต้องมีรวบเป็น position เลย
 
 	GenderID    uint       `valid:"required~Gender is required"`
-	Gender      Genders    `gorm:"foriegnKey:GenderID"`
+	Gender      Genders    `gorm:"foriegnKey:GenderID" valid:"-"`
 	PositionID  uint       `valid:"required~Position is required"`
-	Position    Positions  `gorm:"foreignKey:PositionID"`
+	Position    Positions  `gorm:"foreignKey:PositionID" valid:"-"`
 	WarehouseID uint       `valid:"required~Warehouse is required"`
-	Warehouse   Warehouses `gorm:"foreignKey:WarehouseID"`
+	Warehouse   Warehouses `gorm:"foreignKey:WarehouseID" valid:"-"`
 
-	Shipment   []Shipment   `gorm:"foreignKey:EmployeeID"`
-	Order      []Order      `gorm:"foreignKey:EmployeeID"`
-	Location   []Location   `gorm:"foreignKey:EmployeeID"`
-	Supplier   []Supplier   `gorm:"foreignKey:EmployeeID"`
-	Product    []Product    `gorm:"foreignKey:EmployeeID"`
+	Shipment   []Shipment    `gorm:"foreignKey:EmployeeID"`
+	Order      []Order       `gorm:"foreignKey:EmployeeID"`
+	Location   []Location    `gorm:"foreignKey:EmployeeID"`
+	Supplier   []Supplier    `gorm:"foreignKey:EmployeeID"`
+	Product    []Product     `gorm:"foreignKey:EmployeeID"`
 	Trasaction []Transaction `gorm:"foreignKey:EmployeeID"`
 }
