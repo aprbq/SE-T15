@@ -113,19 +113,19 @@ export interface ProductOrderInterface {
 
 //=====================Shipment==================//
 export interface ShipmentStatus {
-	ID?: number;
-	ShipName?: string;
+	ID: number;
+	ShipName: string;
 }
 
 export interface ShipmentInterface {
 	ID?: number;
-	Number?: string;
-	DeliveryDate?: string;
-	Quantity?: number;
-	ShipStatusID?: number;
-	ShipStatus?: ShipmentStatus;
-	EmployeeID?: number;
-	Employee?: EmployeeInterface;
+	Number: string;
+	DeliveryDate: string;
+	Quantity: number;
+	ShipStatusID: number;
+	ShipStatus: ShipmentStatus;
+	EmployeeID: number;
+	Employee: EmployeeInterface;
 }   
 //=====================Location==================//
 export interface LocationInterface {

@@ -27,6 +27,26 @@ async function SignIn(data: SignInInterface) {
 
 }
 
+//------------Shipment----------//
+async function GetAllShipment() {
+
+  return await axios
+
+    .get(`${apiUrl}/shipment`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
+async function GetShipmentStatus() {
+
+  return await axios
+
+    .get(`${apiUrl}/shipmentstatus`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
 //------------Order----------//
 
 async function CreateOrder(data: OrderInterface) {
@@ -510,6 +530,9 @@ export {
   GetOrderById,
   UpdateOrderItem,
   DeleteOrderById,
+  
+  GetAllShipment,
+  GetShipmentStatus,
 
   GetGender,
   GetPositions,
