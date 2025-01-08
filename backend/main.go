@@ -62,6 +62,8 @@ func main() {
 		router.GET("/bill/:id", bill.GetBillByOrderID)
 
 		router.GET("/order", order.GetOrder)
+		router.PUT("/orderitem/:id", order.UpdateOrderitemByOrderId)
+		router.PUT("/order/:id", order.UpdateOrder)
 		router.GET("/orderlatest", order.GetLatestOrder)
 		router.GET("/customerorder", order.GetCustomers)
 		router.GET("/productorder", order.GetProduct)
