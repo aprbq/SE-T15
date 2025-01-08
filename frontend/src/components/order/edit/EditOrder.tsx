@@ -2,20 +2,17 @@ import { useState, useEffect } from "react";
 import { Package, ArrowLeft } from "lucide-react";
 import { message } from "antd";
 import { ProductCard } from "../create/ProductCard";
-import { CustomerSelect } from "../create/CustomerSelect";
 import { OrderSummary } from "../create/OrderSummary";
 import { OrderConfirmation } from "../create/OrderConfirmation";
-import { Link, useParams } from "react-router-dom"; // ใช้ useParams เพื่อรับ order_id
+import { Link, useParams } from "react-router-dom";
 import {
   ProductOrderInterface,
-  CustomerInterface,
   OrderItemInterface,
   OrderSaveInterface,
   OrderInterface,
 } from "../../../interfaces/InterfaceFull";
 import {
   GetAllProductOrder,
-  GetAllCustomerOrder,
   GetOrderById,
   UpdateOrderItem,
 } from "../../../services/https";
@@ -23,11 +20,9 @@ import {
 export default function EditOrder() {
   const { id } = useParams<{ id: string }>(); // รับ order_id จาก URL
   console.log("order_id: ", id);
-  
+
   const [products, setProducts] = useState<ProductOrderInterface[]>([]);
-  const [customers, setCustomers] = useState<CustomerInterface[]>([]);
-  const [order, setOrder] = useState<OrderInterface[]>([]);
-  const [selectedCustomerId, setSelectedCustomerId] = useState<string>("");
+  const [order, setOrder] = useState<OrderInterface | null>(null);
   const [selectedProducts, setSelectedProducts] = useState<OrderItemInterface[]>([]);
   const [messageApi] = message.useMessage();
   const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
@@ -47,16 +42,6 @@ export default function EditOrder() {
     }
   };
 
-  const getCustomerOrder = async () => {
-    let res = await GetAllCustomerOrder();
-    if (res.status === 200) {
-      setCustomers(res.data);
-    } else {
-      setCustomers([]);
-      messageApi.error(res.data.error || "Failed to fetch customers");
-    }
-  };
-
   const getOrderItems = async () => {
     if (!id) return;
     try {
@@ -64,10 +49,7 @@ export default function EditOrder() {
       if (res.status === 200) {
         const orderData = res.data;
         setOrder(orderData);
-  
-        // เซ็ตค่า selectedCustomerId จากข้อมูล order
-        setSelectedCustomerId(orderData.CustomerID?.toString() || "");
-  
+
         // เซ็ตค่า selectedProducts จากรายการสินค้าใน order
         const mappedOrderItems = orderData.OrderItem.map((item: any) => ({
           ProductID: item.ProductID,
@@ -82,16 +64,15 @@ export default function EditOrder() {
       messageApi.error("Failed to fetch order items");
     }
   };
-  
 
   useEffect(() => {
     getProductOrder();
-    getCustomerOrder();
     getOrderItems(); // ดึงข้อมูล OrderItem เมื่อโหลดหน้า
   }, []);
+
   console.log("order: ", order);
   console.log("selectedProducts: ", selectedProducts);
-  
+
   const handleAddProduct = (productId: number) => {
     setSelectedProducts((prev) => {
       const existingProduct = prev.find((item) => item.ProductID === productId);
@@ -121,42 +102,41 @@ export default function EditOrder() {
   };
 
   const handleCheckout = async () => {
-    if (!selectedCustomerId) {
-      message.error("Please select a customer!");
+    if (!order) {
+      message.error("Order data is not loaded!");
       return;
     }
-  
+
     if (selectedProducts.length === 0) {
       message.error("Please select at least one product!");
       return;
     }
-  
+
     const payload: OrderSaveInterface = {
-      CustomerID: Number(selectedCustomerId),
       OrderItem: selectedProducts.map((item) => {
         const product = products.find((p) => p.ID === item.ProductID);
-        
+
         if (!product) {
-          // If the product is not found, skip this item or handle error
           return {
             ProductID: item.ProductID,
             Quantity: item.Quantity,
-            Price: 0,  // If product price is not found, set it to 0 or handle accordingly
+            Price: 0,
           };
         }
-  
+
         const price = product.ProductPrice ? product.ProductPrice * item.Quantity : 0;
-  
+
         return {
           ProductID: item.ProductID,
           Quantity: item.Quantity,
-          Price: price,  // Ensure price is properly calculated here
+          Price: price,
         };
       }),
     };
-  
+    console.log("payload: ",payload);
+    
     try {
-      const res = await UpdateOrderItem(id!, payload);  // Update the order with the new data
+      const res = await UpdateOrderItem(id!, payload); // Update the order with the new data
       if (res.status === 200) {
         message.success("Order updated successfully");
         setIsConfirmationOpen(true);
@@ -167,7 +147,6 @@ export default function EditOrder() {
       message.error("Failed to update order");
     }
   };
-  
 
   return (
     <div className="min-h-screen bg-white text-primary-dark">
@@ -199,11 +178,6 @@ export default function EditOrder() {
           </div>
 
           <div className="space-y-4">
-            <CustomerSelect
-              customers={customers}
-              selectedCustomerId={selectedCustomerId}
-              onSelectCustomer={(id: string) => setSelectedCustomerId(id)}
-            />
             <OrderSummary
               selectedProducts={selectedProductsMap}
               products={products}
@@ -218,9 +192,8 @@ export default function EditOrder() {
         onClose={() => setIsConfirmationOpen(false)}
         selectedProducts={selectedProducts}
         products={products}
-        customer={customers.find((c) => c.ID.toString() === selectedCustomerId) || { ID: 0 }}
+        customer={order?.Customer || { ID: 0 }}
         onReset={() => {
-          setSelectedCustomerId("");
           setSelectedProducts([]);
         }}
       />

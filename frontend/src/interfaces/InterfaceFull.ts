@@ -63,6 +63,14 @@ export interface OrderItemInterface {
 	ProductID?: number;
 }
 
+export interface OrderItemUpdateInterface {
+	ID?: number;
+	Quantity: number;
+	Price: number;
+	OrderID?: number;
+	ProductID?: number;
+}
+
 export interface OrderInterface {
 	ID?: number;
 	Number: string;
