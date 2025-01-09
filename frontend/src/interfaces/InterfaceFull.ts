@@ -60,7 +60,7 @@ export interface OrderItemInterface {
 	Quantity: number;
 	Price: number;
 	OrderID?: number;
-	ProductID?: number;
+	ProductID: number;
 }
 
 export interface OrderItemUpdateInterface {
@@ -91,8 +91,12 @@ export interface OrderSaveInterface {
 	Price: number;
 	OrderStatusID: number;
 	EmployeeID: number;
-	ShipmentID: number;
 	CustomerID: number;
+	OrderItem: {
+		ProductID: number;
+		Quantity: number;
+		Price: number;
+	  }[];
 }
 export interface CategoryOrderInterface {
 	ID?: number;

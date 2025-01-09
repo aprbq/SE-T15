@@ -1,4 +1,4 @@
-import { EmployeeInterface, CustomerInterface,LocationInterface, WarehousesInterface,ProductLocationInterface,SupplierInterface, OrderInterface, InventoryCountsInterface} from "../../interfaces/InterfaceFull";
+import { EmployeeInterface, CustomerInterface,LocationInterface, WarehousesInterface,ProductLocationInterface,SupplierInterface, OrderInterface, InventoryCountsInterface, OrderSaveInterface} from "../../interfaces/InterfaceFull";
 import { SignInInterface } from "../../interfaces/SignIn";
 import axios from "axios";
 
@@ -115,9 +115,9 @@ async function GetOrderStatus() {
 
 }
 
-async function UpdateOrderItem(id: string, data: SupplierInterface) {
+async function UpdateOrderItemByOrderId(id: string, data: OrderSaveInterface) {
   return await axios
-    .put(`${apiUrl}/order/${id}`, data ,requestOptions)
+    .put(`${apiUrl}/orderitem/${id}`, data ,requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
@@ -584,7 +584,7 @@ export {
   CreateOrder,
   GetOrderLatest,
   GetOrderById,
-  UpdateOrderItem,
+  UpdateOrderItemByOrderId,
   DeleteOrderById,
   
   GetAllShipment,

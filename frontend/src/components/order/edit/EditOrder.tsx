@@ -14,7 +14,7 @@ import {
 import {
   GetAllProductOrder,
   GetOrderById,
-  UpdateOrderItem,
+  UpdateOrderItemByOrderId,
 } from "../../../services/https";
 
 export default function EditOrder() {
@@ -106,37 +106,36 @@ export default function EditOrder() {
       message.error("Order data is not loaded!");
       return;
     }
-
+  
     if (selectedProducts.length === 0) {
       message.error("Please select at least one product!");
       return;
     }
-
+  
     const payload: OrderSaveInterface = {
+      ID: order?.ID || 0,
+      Number: order?.Number || "",
+      Price: selectedProducts.reduce((total, item) => {
+        const product = products.find((p) => p.ID === item.ProductID);
+        return total + (product?.ProductPrice || 0) * item.Quantity;
+      }, 0),
+      OrderStatusID: order?.OrderStatusID || 0,
+      EmployeeID: order?.EmployeeID || 0,
+      CustomerID: order?.CustomerID || 0,
       OrderItem: selectedProducts.map((item) => {
         const product = products.find((p) => p.ID === item.ProductID);
-
-        if (!product) {
-          return {
-            ProductID: item.ProductID,
-            Quantity: item.Quantity,
-            Price: 0,
-          };
-        }
-
-        const price = product.ProductPrice ? product.ProductPrice * item.Quantity : 0;
-
         return {
-          ProductID: item.ProductID,
+          ProductID: item.ProductID as number,
           Quantity: item.Quantity,
-          Price: price,
+          Price: product?.ProductPrice ? product.ProductPrice * item.Quantity : 0,
         };
       }),
     };
-    console.log("payload: ",payload);
-    
+  
+    console.log("payload: ", payload);
+  
     try {
-      const res = await UpdateOrderItem(id!, payload); // Update the order with the new data
+      const res = await UpdateOrderItemByOrderId(id!, payload); // Update the order with the new data
       if (res.status === 200) {
         message.success("Order updated successfully");
         setIsConfirmationOpen(true);
@@ -147,6 +146,7 @@ export default function EditOrder() {
       message.error("Failed to update order");
     }
   };
+  
 
   return (
     <div className="min-h-screen bg-white text-primary-dark">
