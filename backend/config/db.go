@@ -46,8 +46,9 @@ func SetupDatabase() {
 		&entity.Shipment{},
 		&entity.Order{},
 		&entity.OrderItem{},
-		&entity.Bill{},
+		&entity.Product{},
 		&entity.Transaction{},
+		&entity.Bill{},
 		&entity.InventoryCounts{},
 		&entity.Customer{},
 	)
@@ -262,7 +263,6 @@ func SetupDatabase() {
 		db.FirstOrCreate(&emp, &entity.Employee{Email: emp.Email})
 	}
 
-
 	//----------------WarehouseType-------------//
 	warehouseTypes := []string{"Dry Storage", "Cold Storage", "Hazardous Storage", "Bulk Storage"}
 	for _, wType := range warehouseTypes {
@@ -322,7 +322,7 @@ func SetupDatabase() {
 			WarehouseName:     "Warehouse C",
 			WarehouseTypeID:   4,
 			Capacity:          2000,
-			WarehouseStatusID: 3,
+			WarehouseStatusID: 2,
 			Address:           "789/8 Sukhumvit 33, Khlong Tan Nuea, Watthana",
 			Zipcode:           "10300",
 			ProvinceID:        3,
@@ -345,6 +345,60 @@ func SetupDatabase() {
 		})
 	}
 
+	//-----------product--------------
+	product := []entity.Product{
+		{
+			ProductName:  "Bag",
+			ProductPrice: 1000,
+			CategoryID:   1,
+		},
+		{
+			ProductName:  "Hat",
+			ProductPrice: 500,
+			CategoryID:   2,
+		},
+		{
+			ProductName:  "Cat",
+			ProductPrice: 1000,
+			CategoryID:   3,
+		},
+		{
+			ProductName:  "Dog",
+			ProductPrice: 500,
+			CategoryID:   1,
+		},
+	}
+
+	for _, product := range product {
+		db.FirstOrCreate(&product, &entity.Product{
+			ProductName: product.ProductName,
+		})
+	}
+
+	Date, _ := time.Parse("2006-01-02", "1988-11-12")
+
+	//-----------Transaction--------------
+	transaction := []entity.Transaction{
+		{
+			TransactionDate:   Date,
+			ProductID:         1,
+			TransactionTypeID: 1,
+			Quantity:          100,
+		},
+		{
+			TransactionDate:   Date,
+			ProductID:         2,
+			TransactionTypeID: 1,
+			Quantity:          100,
+		},
+	}
+
+	for _, transaction := range transaction {
+		db.FirstOrCreate(&transaction, &entity.Transaction{
+			ProductID: transaction.ProductID,
+		})
+	}
+
 	//รับเข้าหรือจ่ายออกสินค้า
 	transactionTypes := []entity.TransactionType{
 		{TransactionTypeName: "IN"},
@@ -357,6 +411,31 @@ func SetupDatabase() {
 		})
 	}
 
+	//-----------InventoryCounts--------------
+	counts := []entity.InventoryCounts{
+		{
+			ProductID:         1,
+			WarehouseID:       2,
+			CountedQuantity:   500,
+			Remark:            nil,
+			TransactionID:     1,
+			TransactionTypeID: 1,
+		},
+		{
+			ProductID:         2,
+			WarehouseID:       2,
+			CountedQuantity:   500,
+			Remark:            nil,
+			TransactionID:     2,
+			TransactionTypeID: 1,
+		},
+	}
+
+	for _, count := range counts {
+		db.FirstOrCreate(&count, &entity.InventoryCounts{
+			ProductID: count.ProductID,
+		})
+	}
 	zone := []entity.Zone{
 		{ZoneName: "a"},
 		{ZoneName: "b"},
