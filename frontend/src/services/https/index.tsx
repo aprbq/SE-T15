@@ -353,8 +353,6 @@ async function CreateWarehouse(data: WarehousesInterface) {
     .catch((e) => e.response);
 }
 
-
-
 async function CreateInventoryCounts(data: InventoryCountsInterface) {
   return await axios
     .post(`${apiUrl}/count-create`, data, requestOptions)
@@ -564,7 +562,7 @@ export {
   DeleteWarehousesById,
   CreateWarehouse,
 
-
+  CreateInventoryCounts,
   GetCounts,
   GetAvailableProducts,
   DeleteCountsById,
