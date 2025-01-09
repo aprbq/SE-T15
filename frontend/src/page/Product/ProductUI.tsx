@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Table, Button, message, Modal, Form, Input, Select, Layout,Typography, Row, Col, Space} from "antd";
 import { CategoryInterface } from "../../interfaces/Category";
+import { EmployeeInterface, SupplierInterface } from "../../interfaces/InterfaceFull"
+import { GetAllSupplier } from "../../services/https/index";
+import { GetAllEmployees } from "../../services/https/index";
 import '../Product/product.css';
 import w1 from "../../assets/w1.png";
 import { AppstoreOutlined, SearchOutlined,PlusCircleOutlined } from "@ant-design/icons";
@@ -15,15 +18,22 @@ interface ProductInterface {
   ProductName: string;
   ProductPrice: number;
   CategoryID: number; // รับ CategoryID จาก Backend
-  SupplierName?: string;
+  SupplierID?: number;
+  EmployeeID?: number;
 }
 
 const ProductTable = () => {
   const [products, setProducts] = useState<ProductInterface[]>([]);
   const [categories, setCategories] = useState<CategoryInterface[]>([]);
+  const [supplier, setSupplier] = useState<SupplierInterface[]>([]);
   const [loading, setLoading] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [, contextHolder] = message.useMessage();
+  const [filteredSupplier, setFilteredSupplier] = useState<SupplierInterface[]>([]);
+  const [employee,setEmployee] = useState<EmployeeInterface[]>([]);
+  const EmployeeID = Number(localStorage.getItem("id"));
+
+  
 
   const [form] = Form.useForm();
 
@@ -48,9 +58,37 @@ const ProductTable = () => {
     }
   };
 
+  const getSupplier = async () => {
+    try {
+      let res = await GetAllSupplier();
+      if (res.status === 200) {
+        setSupplier(res.data);
+        setFilteredSupplier(res.data); // Initialize filtered list
+      } else {
+        message.error(res.data.error);
+      }
+    } catch (error) {
+      message.error("Failed to load suppliers.");
+    }
+  };
+  const getEmployee = async () => {
+    try {
+      let res = await GetAllEmployees();
+      if (res.status === 200) {
+        setEmployee(res.data);
+      } else {
+        message.error(res.data.error);
+      }
+    } catch (error) {
+      message.error("Failed to load suppliers.");
+    }
+  };
+
   useEffect(() => {
     fetchProducts();
     fetchCategories();
+    getSupplier();
+    getEmployee();
   }, []);
 
   const showModal = () => {
@@ -62,13 +100,15 @@ const ProductTable = () => {
     form.resetFields();
   };
 
-  const handleSubmit = async (values: { ProductName: string; ProductPrice: string; CategoryID: number }) => {
+  const handleSubmit = async (values: { ProductName: string; ProductPrice: string; CategoryID: number; SupplierID: number; EmployeeID: number}) => {
     setLoading(true);
     try {
       const response = await axios.post("http://localhost:8000/product", {
         ProductName: values.ProductName,
         ProductPrice: parseFloat(values.ProductPrice),
         CategoryID: values.CategoryID,
+        SupplierID: values.SupplierID,
+        EmployeeID,
       });
 
       message.success(`Product created successfully: ${response.data.data.ProductName}`);
@@ -91,6 +131,12 @@ const ProductTable = () => {
 
   // คอลัมน์ของตารางสินค้า
   const columns = [
+    {
+      title: "ID",
+      dataIndex: "ID",
+      key: "ID",
+      sorter: (a: ProductInterface, b: ProductInterface) => a.ID - b.ID, // เรียงIDจากน้อยไปมาก
+    },
     {
       title: "ProductName",
       dataIndex: "ProductName",
@@ -116,9 +162,21 @@ const ProductTable = () => {
     },
     {
       title: "Supplier",
-      dataIndex: "SupplierName",
-      key: "SupplierName",
-      render: (supplier: string | undefined) => supplier || "ไม่มีข้อมูล",
+      dataIndex: "SupplierID",
+      key: "SupplierID",
+      render: (supplierID: number) => {
+        const suppliers = supplier.find((sup) => sup.ID === supplierID); // หาชื่อประเภทจาก CategoryID
+        return suppliers ? suppliers.SupplierName : "ไม่ทราบผู้ผลิต"; // แสดงชื่อประเภท หรือข้อความ fallback
+      },
+    },
+    {
+      title: "Employee",
+      dataIndex: "EmployeeID",
+      key: "EmployeeID",
+      render: (employeeID: number) => {
+        const employees = employee.find((emp) => emp.ID === employeeID); // หาชื่อประเภทจาก CategoryID
+        return employees ? employees.E_FirstName : "ไม่พบ"; // แสดงชื่อประเภท หรือข้อความ fallback
+      },
     },
   ];
 
@@ -263,6 +321,20 @@ const ProductTable = () => {
           {categories.map((category: CategoryInterface) => (
             <Select.Option key={category.ID} value={category.ID}>
               {category.NameCategory}
+            </Select.Option>
+          ))}
+        </Select>
+      </Form.Item>
+
+      <Form.Item
+        label="Supplier"
+        name="SupplierID"
+        rules={[{ required: true, message: 'Please Select Supplier' }]}
+      >
+        <Select placeholder="Select Supplier">
+          {supplier.map((supplier: SupplierInterface) => (
+            <Select.Option key={supplier.ID} value={supplier.ID}>
+              {supplier.SupplierName}
             </Select.Option>
           ))}
         </Select>

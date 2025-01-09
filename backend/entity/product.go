@@ -15,7 +15,7 @@ type Product struct {
 
 	OrderItem []OrderItem `valid:"-" gorm:"foreignKey:ProductID"`
 
-	EmployeeID *uint
+	EmployeeID uint
 	Employee   Employee `valid:"-" gorm:"foreignKey:EmployeeID"`
 
 	ProductLocation []ProductLocation `valid:"-" gorm:"foreignKey:ProductID"`
