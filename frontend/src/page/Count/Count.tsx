@@ -1,19 +1,55 @@
 import { Layout, Typography, Input, Button, Card, Space, Row, Col,Table, message} from 'antd';
-import { SearchOutlined, DatabaseOutlined, DeleteTwoTone, PlusOutlined} from '@ant-design/icons';
+import { SearchOutlined, DatabaseOutlined, DeleteTwoTone, PlusOutlined, EditTwoTone} from '@ant-design/icons';
 import w1 from "../../assets/w1.png";
-import { WarehousesInterface } from '../../interfaces/InterfaceFull';
+import { InventoryCountsInterface } from '../../interfaces/InterfaceFull';
 import type { ColumnsType } from 'antd/es/table';
+import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { DeleteCountsById, GetCounts } from '../../services/https';
 const { Header, Content } = Layout;
 const { Title, Text } = Typography;
 
 
 function PageCount() {
-  const [, contextHolder] = message.useMessage();
-  //const myId = localStorage.getItem("id");
-
+  const navigate = useNavigate();
+  const [messageApi, contextHolder] = message.useMessage();
+  const [count, setcounts] = useState<InventoryCountsInterface[]>([]);
   
 
-  const columns: ColumnsType<WarehousesInterface> = [
+  const deleteCountById = async (id: string) => {
+    let res = await DeleteCountsById(id);
+    if (res.status == 200) {
+      messageApi.open({
+        type: "success",
+        content: res.data.message,
+      });
+      await getCounts();
+    } else {
+      messageApi.open({
+        type: "error",
+        content: res.data.error,
+      });
+    }
+  };
+
+  const getCounts = async () => {
+    let res = await GetCounts();
+   
+    if (res.status == 200) {
+      setcounts(res.data);
+    } else {
+      setcounts([]);
+      messageApi.open({
+        type: "error",
+        content: res.data.error,
+      });
+    }
+  };
+  useEffect(() => {
+    getCounts();
+  }, []);
+
+  const columns: ColumnsType<InventoryCountsInterface> = [
     {
       title: 'ID',
       dataIndex: 'ID',
@@ -26,19 +62,14 @@ function PageCount() {
       },
     },      
     {
-      title: 'Product Name',
-      dataIndex: 'product_name',  // แก้ไขจาก WarehouseName
+      title: 'Product',
       key: 'ProductName',
+      render: (record) => <>{record?.ProductName?.ProductName}</>,
     },  
     {
-      title: "Category",
-      dataIndex: "category_id",
-      key: "category_id",
-    },
-    {
-      title: "Price",
-      dataIndex: "price",
-      key: "price",
+      title: "Warehouse",
+      key: "warehouse_name",
+      render: (record) => <>{record?.warehouse_name?.warehouse_name}</>,
     },
     {
       title: "Quantity",
@@ -57,9 +88,9 @@ function PageCount() {
       render: (record) => (
         
         <Space size="middle">
-          <Button >
-            <PlusOutlined twoToneColor="#10515F" /></Button>
-          <Button onClick={() => (record.ID)}>
+          <Button onClick={() => navigate(`/count/edit/${record.ID}`)}>
+            <EditTwoTone twoToneColor="#10515F" /></Button>
+          <Button onClick={() => deleteCountById(record.ID)}>
             <DeleteTwoTone twoToneColor="#FF7236" />
           </Button>
         </Space>
@@ -77,7 +108,7 @@ function PageCount() {
           backgroundSize: 'cover', // ให้ภาพครอบคลุมพื้นที่ทั้งหมด
           margin: 0, // ลบระยะห่างรอบขอบ
           padding: 0, // ลบระยะห่างภายใน
-          width: '100vw', // ความกว้างเต็มหน้าจอ
+          width: '99vw', // ความกว้างเต็มหน้าจอ
           height: '40vh', // ความสูงเต็มหน้าจอ
           display: 'flex',
           alignItems: 'center',
@@ -148,11 +179,34 @@ function PageCount() {
         
       </Header>
       <Content style={{ padding: '24px 50px' }}> 
-      
+      <Link to="/count/create">
+              <div style={{
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}>
+                <Button
+                  type="primary"
+                  icon={<PlusOutlined />}
+                  size="large"
+                  style={{ 
+                    background: '#10515F',
+                    borderRadius: '4px',
+                    width: '240px',
+                    height: '50px',
+                    marginTop: '-50px',
+                    marginBottom: '20px',
+                  }}
+                  // onClick={handleAddWarehouse}
+                >
+                  New Count
+                </Button>
+              </div>
+              </Link>
           <Card>
             <Table
               columns={columns}
-              //dataSource={filteredWarehouses}
+              dataSource={count}
               pagination={{ pageSize: 10 }}
               rowKey="ID"
               style={{background: '#FFFFFF'}}
