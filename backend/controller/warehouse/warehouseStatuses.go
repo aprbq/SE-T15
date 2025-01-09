@@ -14,3 +14,4 @@ func GetAllWarehouseStatuses(c *gin.Context) {
 	db.Find(&warehouseStatuses)
 	c.JSON(http.StatusOK, &warehouseStatuses)
 }
+
