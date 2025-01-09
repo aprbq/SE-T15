@@ -339,7 +339,7 @@ func UpdateOrderitemByOrderId(c *gin.Context) {
 	}
 
 	db := config.DB()
-
+	totalPrice := float32(0)
 	// อัปเดตข้อมูลทีละรายการ
 	for _, item := range input.OrderItem {
 		var orderItem entity.OrderItem
@@ -353,7 +353,7 @@ func UpdateOrderitemByOrderId(c *gin.Context) {
 		// อัปเดตฟิลด์
 		orderItem.Price = item.Price
 		orderItem.Quantity = item.Quantity
-
+		totalPrice += item.Price
 		// บันทึกข้อมูล
 		if err := db.Save(&orderItem).Error; err != nil {
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update OrderItem for ProductID " + fmt.Sprint(item.ProductID)})
@@ -361,27 +361,69 @@ func UpdateOrderitemByOrderId(c *gin.Context) {
 		}
 	}
 
-	c.JSON(http.StatusOK, gin.H{"message": "Order items updated successfully"})
+	// คำนวณราคารวมใหม่ของ Order
+	var order entity.Order
+	if err := db.Preload("OrderItem").Where("id = ?", orderID).First(&order).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Order not found"})
+		return
+	}
+
+	// อัปเดตราคารวมในตาราง Order
+	order.Price = totalPrice
+	if err := db.Save(&order).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update order price"})
+		return
+	}
+
+	// อัปเดตหรือสร้าง Bill
+	var bill entity.Bill
+	if err := db.Where("order_id = ?", orderID).First(&bill).Error; err != nil {
+		// หากไม่มี Bill ให้สร้างใหม่
+		bill = entity.Bill{
+			Amount:     totalPrice,
+			OrderID:    order.ID,
+			CustomerID: order.CustomerID,
+		}
+		if err := db.Create(&bill).Error; err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create bill"})
+			return
+		}
+	} else {
+		// หากมี Bill แล้ว ให้แก้ไข
+		bill.Amount = totalPrice
+		if err := db.Save(&bill).Error; err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update bill"})
+			return
+		}
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message":     "Order items, total price, and bill updated successfully",
+		"order_id":    order.ID,
+		"total_price": totalPrice,
+		"bill_id":     bill.ID,
+		"bill_amount": bill.Amount,
+	})
 }
 
 func UpdateOrder(c *gin.Context) {
-    var Order entity.Order
-    OrderID := c.Param("id")
-    db := config.DB()
+	var Order entity.Order
+	OrderID := c.Param("id")
+	db := config.DB()
 
-    result := db.First(&Order, OrderID)
-    if result.Error != nil {
-        c.JSON(http.StatusNotFound, gin.H{"error": "id not found"})
-        return
-    }
-    if err := c.ShouldBindJSON(&Order); err != nil {
-        c.JSON(http.StatusBadRequest, gin.H{"error": "Bad request, unable to map payload"})
-        return
-    }
-    result = db.Save(&Order)
-    if result.Error != nil {
-        c.JSON(http.StatusBadRequest, gin.H{"error": "Bad request"})
-        return
-    }
-    c.JSON(http.StatusOK, gin.H{"message": "Updated successful"})
+	result := db.First(&Order, OrderID)
+	if result.Error != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "id not found"})
+		return
+	}
+	if err := c.ShouldBindJSON(&Order); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Bad request, unable to map payload"})
+		return
+	}
+	result = db.Save(&Order)
+	if result.Error != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Bad request"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"message": "Updated successful"})
 }
