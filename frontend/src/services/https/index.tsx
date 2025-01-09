@@ -387,6 +387,13 @@ async function GetAvailableProducts() {
     .catch((e) => e.response);
 }
 
+async function GetAvailableWarehouses() {
+  return await axios
+    .get(`${apiUrl}/available-warehouses`,requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
 async function DeleteCountsById(id: string) {
   return await axios
     .delete(`${apiUrl}/counts/${id}` ,requestOptions)
@@ -568,6 +575,7 @@ export {
   DeleteCountsById,
   GetCountsById,
   UpdateCountsById,
+  GetAvailableWarehouses,
   
   GetAllOrder,
   GetOrderStatus,
