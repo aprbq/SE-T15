@@ -209,3 +209,11 @@ export interface WarehouseTypesInterface {
   ID?: number;
   warehouse_type?: string;
 }
+
+export interface InventoryCountsInterface {
+  ID?: number;
+  ProductID?: number;
+	WarehouseID?: number;
+	CountedQuantity?: number;
+	Remark?: string;
+}
