@@ -63,7 +63,7 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import LoginPage from "../src/page/login/Login";
 import Layout from "../src/components/Layout";
-import PageCount from "./page/Count/Count";
+import PageCount from "./page/count/Count";
 import DashboardLocation from "./page/location/dashboardlocation";
 import TableLocation from "./page/location/tablelocation";
 import Supplier from "./page/supplier/supplier";
