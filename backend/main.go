@@ -111,6 +111,8 @@ func main() {
 	r.POST("/transaction", transaction.CreateTransaction)
 	r.GET("/transactiontype", transaction.GetTransactionType)
 
+	r.POST("/count-create", count.CreateCount)
+
 	r.POST("/warehouses-create", warehouse.CreateWarehouse)
 	r.GET("/warehouseTypes", warehouse.GetAllWarehouseTypes)
 	r.GET("/warehouseStatuses", warehouse.GetAllWarehouseStatuses)
