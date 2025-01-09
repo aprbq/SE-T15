@@ -21,6 +21,22 @@ func GetAllWarehouses(c *gin.Context) {
 
 }
 
+func GetAvailableWarehouses(c *gin.Context) {
+	var warehouses []entity.Warehouses
+	db := config.DB()
+
+	// เพิ่มเงื่อนไขเพื่อไม่ดึง WarehouseStatusID = 2
+	results := db.Preload("Province").Preload("WarehouseType").Preload("WarehouseStatus").
+		Where("warehouse_status_id != ?", 2). // เงื่อนไขการไม่ดึง WarehouseStatusID = 2
+		Find(&warehouses)
+
+	if results.Error != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": results.Error.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, warehouses)
+}
+
 func GetWarehouse(c *gin.Context) {
 	ID := c.Param("id")
 	var warehouse entity.Warehouses

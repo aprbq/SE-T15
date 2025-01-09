@@ -96,12 +96,38 @@ func CreateProduct(c *gin.Context) {
 		return
 	}
 
+	if product.SupplierID == 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid Supplier ID"})
+		return
+	}
+
+	var supplier entity.Supplier
+	if err := db.First(&supplier, product.SupplierID).Error; err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Supplier not found"})
+		return
+	}
+
+	if product.EmployeeID == 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid Employee ID"})
+		return
+	}
+
+	var employee entity.Employee
+	if err := db.First(&employee, product.EmployeeID).Error; err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Employee not found"})
+		return
+	}
+
+	
+
+
 	// สร้าง Product
 	p := entity.Product{
 		ProductName:  product.ProductName,
 		ProductPrice: product.ProductPrice,
 		CategoryID:   product.CategoryID,
-		//SupplierID: product.SupplierID,
+		EmployeeID: product.EmployeeID,
+		SupplierID: product.SupplierID,
 	}
 
 	// บันทึก Product ลงในฐานข้อมูล
@@ -114,17 +140,15 @@ func CreateProduct(c *gin.Context) {
 }
 
 
-
-
-func DeleteProduct(c *gin.Context) { //ลบข้อมูลตาม id
-	id := c.Param("id")
-	db := config.DB()
-	if tx := db.Exec("DELETE FROM products WHERE id = ?", id); tx.RowsAffected == 0 {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "id not found"})
-		return
-	}
-	c.JSON(http.StatusOK, gin.H{"message": "Deleted successful"})
-}
+// func DeleteProduct(c *gin.Context) { //ลบข้อมูลตาม id
+// 	id := c.Param("id")
+// 	db := config.DB()
+// 	if tx := db.Exec("DELETE FROM products WHERE id = ?", id); tx.RowsAffected == 0 {
+// 		c.JSON(http.StatusBadRequest, gin.H{"error": "id not found"})
+// 		return
+// 	}
+// 	c.JSON(http.StatusOK, gin.H{"message": "Deleted successful"})
+// }
 
 func DeleteAllProducts(c *gin.Context) {
 	db := config.DB()

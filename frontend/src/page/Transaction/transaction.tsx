@@ -60,13 +60,14 @@ const TransactionTable = () => {
     form.resetFields();
   };
 
-  const handleSubmit = async (values: { Quantity: string; ProductID: number; TransactionTypeID: number }) => {
+  const handleSubmit = async (values: { Quantity: string; ProductID: number; TransactionTypeID: number; TransactionDate: string }) => {
     setLoading(true);
     try {
       const response = await axios.post("http://localhost:8000/transaction", {
         Quantity: parseInt(values.Quantity),
         ProductID: values.ProductID,
         TransactionTypeID: values.TransactionTypeID,
+        TransactionDate: values.TransactionDate,
       });
 
       message.success(`Transaction created successfully: ${response.data.data.Quantity}`);
@@ -219,6 +220,14 @@ const TransactionTable = () => {
               ))}
             </Select>
           </Form.Item>
+         <Form.Item
+            label="Transaction Date"
+            name="TransactionDate"
+            rules={[{ required: true, message: 'Please select the transaction date' }]}
+          >
+            <Input type="date" />
+          </Form.Item>
+
 
           <Form.Item>
             <Button type="primary" htmlType="submit" loading={loading} block>

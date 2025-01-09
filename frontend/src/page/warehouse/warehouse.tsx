@@ -1,21 +1,21 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Layout, Typography, Input, Button, Card, Space, Row, Col, Tag,Table, message} from 'antd';
-import { SearchOutlined, DatabaseOutlined, DeleteTwoTone, EditTwoTone, PlusOutlined} from '@ant-design/icons';
+import { SearchOutlined, DeleteTwoTone, EditTwoTone, PlusOutlined} from '@ant-design/icons';
 import w1 from "../../assets/w1.png";
 import { WarehousesInterface } from '../../interfaces/InterfaceFull';
 import type { ColumnsType } from 'antd/es/table';
 import { DeleteWarehousesById, GetWarehouses } from '../../services/https';
 import { Link, useNavigate } from "react-router-dom";
+import {  Warehouse } from 'lucide-react';
 const { Header, Content } = Layout;
 const { Title, Text } = Typography;
-
+import { CheckCircleOutlined, CloseCircleOutlined, ExclamationCircleOutlined, ContainerOutlined } from '@ant-design/icons';
 
 function PageWarehouse() {
   const navigate = useNavigate();
   const [messageApi, contextHolder] = message.useMessage();
   const [warehouses, setWarehouses] = useState<WarehousesInterface[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
-  //const myId = localStorage.getItem("id");
 
   const deleteWarehouseById = async (id: string) => {
     let res = await DeleteWarehousesById(id);
@@ -102,22 +102,29 @@ function PageWarehouse() {
       render: (record) => {
         const type = record?.warehouse_type?.warehouse_type;
         let color = 'black';
+        let symbol = '';
+    
         if (type === 'Cold Storage') {
           color = 'blue';
+          symbol = '❄️'; // สัญลักษณ์หิมะ
         } else if (type === 'Dry Storage') {
           color = 'green';
+          symbol = '🏜️'; // สัญลักษณ์ทะเลทราย
         } else if (type === 'Hazardous Storage') {
           color = 'red';
+          symbol = '☢️'; // สัญลักษณ์อันตราย
         } else if (type === 'Bulk Storage') {
           color = 'orange';
+          symbol = '📦'; // สัญลักษณ์กล่อง
         }
     
         return (
           <Tag bordered={false} color={color}>
-            {type}
+            {symbol} {type}
           </Tag>
         );
       },
+    
        // เพิ่มฟิลเตอร์
        filters: [
         { text: 'Cold Storage', value: 'Cold Storage' },
@@ -134,7 +141,7 @@ function PageWarehouse() {
       key: 'capacity',
       sorter: (a, b) => (a.Capacity || 0) - (b.Capacity || 0),
       render: (capacity) => (
-        <span style={{ fontWeight: 'bold', color: 'black' }}>
+        <span >
           {capacity} m³
         </span>
       ),
@@ -146,24 +153,34 @@ function PageWarehouse() {
       render: (record) => {
         const status = record?.warehouse_status?.warehouse_status;
         let color = 'black';
+        let icon = <ContainerOutlined />; // ไอคอนเริ่มต้น
+    
         if (status === 'Available') {
-          color = '#52c41a';
+          color = '#52c41a'; // สีเขียว
+          icon = <CheckCircleOutlined style={{ color }} />;
         } else if (status === 'Full') {
-          color = '#f5222d';
+          color = '#f5222d'; // สีแดง
+          icon = <CloseCircleOutlined style={{ color }} />;
         } else if (status === 'Nearly Full') {
-          color = 'orange';
+          color = 'orange'; // สีส้ม
+          icon = <ExclamationCircleOutlined style={{ color }} />;
         } else if (status === 'Empty') {
-          color = '#1677ff';
+          color = '#1677ff'; // สีน้ำเงิน
+          icon = <ContainerOutlined style={{ color }} />;
         }
+    
         return (
           <span
             style={{
               color: color,
               fontWeight: 550,
               textTransform: 'capitalize',
+              display: 'flex',
+              alignItems: 'center',
             }}
           >
-            {status}
+            {icon}
+            <span style={{ marginLeft: '8px' }}>{status}</span>
           </span>
         );
       },
@@ -199,126 +216,121 @@ function PageWarehouse() {
             <DeleteTwoTone twoToneColor="#FF7236" />
           </Button>
         </Space>
-          )
+        )
     },
   ];
 
   return (
     <div>
-    <Layout style={{ minHeight: '100vh', background: '#FFFFFF' }}>
-      {contextHolder}
-      <Header 
-        style={{ 
-          background: `url(${w1}) no-repeat center center`,
-          backgroundSize: 'cover', 
-          margin: 0, 
-          padding: 0, 
-          width: '99vw', 
-          height: '40vh', 
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <div style={{ 
-          textAlign: 'center', 
-          color: 'white', 
-          maxWidth: '800px', 
-          padding: '0 24px' 
-        }}>
-          <Row gutter={[16, 16]} align="middle" justify="center">
-            <Col span={24}>
-              <DatabaseOutlined 
-                style={{ 
-                  fontSize: '64px', 
-                  color: 'rgba(255,255,255,0.7)', 
-                  marginBottom: '16px' 
-                }} 
-              />
-              <Title 
-                level={1} 
-                style={{ 
-                  color: 'white', 
-                  marginBottom: '16px',
-                  textShadow: '2px 2px 4px rgba(0,0,0,0.3)' 
-                }}
-              >
-                WAREHOUSE MANAGEMENT
-              </Title>
-              
-              <Text 
-                style={{ 
-                  color: 'rgba(255,255,255,0.85)', 
-                  fontSize: '16px',
-                  display: 'block',
-                  marginBottom: '24px' 
-                }}
-              >
-                Optimize your inventory, streamline operations, and drive efficiency
-              </Text>
-              
-              <Space.Compact style={{ width: '100%', maxWidth: '600px' }}>
-                <Input.Search
-                  placeholder="Search warehouses, inventory, locations..."
-                  enterButton={
-                    <Button 
-                      type="primary" 
-                      icon={<SearchOutlined />}
-                      style={{ 
-                        backgroundColor: '#FF7236', 
-                        borderColor: '#FF7236' 
-                      }}
-                    >
-                      Search
-                    </Button>
-                  }
-                  size="large"
-                  onSearch={handleSearch}
-                  onChange={(e) => handleSearch(e.target.value)}
-                  style={{ borderRadius: '4px' }}
-                />
-              </Space.Compact>
-            </Col>
-          </Row>
-        </div>
-        
-      </Header>
-      <Content style={{ padding: '24px 50px' }}> 
-        <Link to="/warehouse/create">
-        <div style={{
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-        }}>
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            size="large"
+      <Layout style={{ minHeight: '100vh', background: '#FFFFFF' }}>
+        {contextHolder}
+        <Header 
+          style={{ 
+            background: `url(${w1}) no-repeat center center`,
+            backgroundSize: 'cover', 
+            margin: 0, 
+            padding: 0, 
+            width: '99vw', 
+            height: '40vh', 
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <div style={{ 
+            textAlign: 'center', 
+            color: 'white', 
+            maxWidth: '800px', 
+            padding: '0 24px' 
+          }}>
+      <Row gutter={[16, 16]} align="middle" justify="center">
+        <Col span={24}>
+          {/* เพิ่มขนาดและการจัดตำแหน่ง */}
+          <Warehouse className="w-[70px] h-[70px] text-white mb-4 mx-auto"/>
+          <Title 
+            level={1} 
             style={{ 
-              background: '#10515F',
-              borderRadius: '4px',
-              width: '240px',
-              height: '50px',
-              marginTop: '-50px',
-              marginBottom: '20px',
+              color: 'white', 
+              marginBottom: '16px',
+              textShadow: '2px 2px 4px rgba(0,0,0,0.3)' 
             }}
-            // onClick={handleAddWarehouse}
           >
-            New Warehouse
-          </Button>
-        </div>
-        </Link>
-          <Card>
-            <Table
-              columns={columns}
-              dataSource={filteredWarehouses}
-              pagination={{ pageSize: 10 }}
-              rowKey="ID"
-              style={{background: '#FFFFFF'}}
-            />
-          </Card>
-      </Content>
-    </Layout>
+            WAREHOUSE MANAGEMENT
+          </Title>
+          
+          <Text 
+            style={{ 
+              color: 'rgba(255,255,255,0.85)', 
+              fontSize: '16px',
+              display: 'block',
+              marginBottom: '24px' 
+            }}
+          >
+            Optimize your inventory, streamline operations, and drive efficiency
+          </Text>
+                
+                <Space.Compact style={{ width: '100%', maxWidth: '600px' }}>
+                  <Input.Search
+                    placeholder="Search warehouses, inventory, locations..."
+                    enterButton={
+                      <Button 
+                        type="primary" 
+                        icon={<SearchOutlined />}
+                        style={{ 
+                          backgroundColor: '#FF7236', 
+                          borderColor: '#FF7236' 
+                        }}
+                      >
+                        Search
+                      </Button>
+                    }
+                    size="large"
+                    onSearch={handleSearch}
+                    onChange={(e) => handleSearch(e.target.value)}
+                    style={{ borderRadius: '4px' }}
+                  />
+                </Space.Compact>
+              </Col>
+            </Row>
+          </div>
+          
+        </Header>
+        <Content style={{ padding: '24px 50px' }}> 
+          <Link to="/warehouse/create">
+          <div style={{
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}>
+            <Button
+              type="primary"
+              icon={<PlusOutlined />}
+              size="large"
+              style={{ 
+                background: '#10515F',
+                borderRadius: '4px',
+                width: '240px',
+                height: '50px',
+                marginTop: '-50px',
+                marginBottom: '20px',
+              }}
+              // onClick={handleAddWarehouse}
+            >
+              New Warehouse
+            </Button>
+          </div>
+          </Link>
+            <Card>
+              <Table
+                columns={columns}
+                dataSource={filteredWarehouses}
+                pagination={{ pageSize: 10 }}
+                rowKey="ID"
+                style={{background: '#FFFFFF'}}
+              />
+            </Card>
+        </Content>
+      </Layout>
     </div>
   );
 }
