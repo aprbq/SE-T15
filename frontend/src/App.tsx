@@ -63,7 +63,9 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import LoginPage from "../src/page/login/Login";
 import Layout from "../src/components/Layout";
-import PageCount from "./page/Count/Count";
+import PageCount from "./page/count/Count";
+import InventoryCountCreate from "./page/count/CountCreate";
+import InventoryCountEdit from "./page/count/CountEdit";
 import DashboardLocation from "./page/location/dashboardlocation";
 import TableLocation from "./page/location/tablelocation";
 import Supplier from "./page/supplier/supplier";
@@ -96,6 +98,8 @@ const App: React.FC = () => {
           <Route path="employee" element={<PrivateRoute><EmployeePage /></PrivateRoute>} />
           <Route path="customer" element={<PrivateRoute><CustomerPage /></PrivateRoute>} />
           <Route path="count" element={<PrivateRoute><PageCount /></PrivateRoute>} />
+          <Route path="count/create" element={<PrivateRoute><InventoryCountCreate /></PrivateRoute>} />
+          <Route path="count/edit/:id" element={<PrivateRoute><InventoryCountEdit /></PrivateRoute>} />
           <Route path="DashboardLocation" element={<PrivateRoute><DashboardLocation /></PrivateRoute>} />
           <Route path="TableLocation/:warehouseID" element={<PrivateRoute><TableLocation /></PrivateRoute>} />
           <Route path="Supplier" element={<PrivateRoute><Supplier /></PrivateRoute>} />
