@@ -4,6 +4,7 @@ import { message, Modal } from "antd";
 import { GetAllOrder, GetOrderStatus, DeleteOrderById, GetAllProductOrder } from "../../../services/https";
 import { Link } from 'react-router-dom';
 import { StatusBadge } from './StatusBadge';
+import { StatusSelect } from './StatusSelect';
 import { SearchBar } from './SearchBar';
 //import { Order } from '../interfaces/order'
 import { OrderInterface, FilterOptions, OrderStatusInterface,ProductOrderInterface } from '../../../interfaces/InterfaceFull';
@@ -18,15 +19,17 @@ const OrderList: React.FC = () => {
   const [order, setOrder] = useState<OrderInterface[]>([]);
   const [products, setProducts] = useState<ProductOrderInterface[]>([]);
   const [orderStatus, setOrderStatus] = useState<OrderStatusInterface[]>([]);
+  const [selectedStatusId, setSelectedStatusId] = useState<string>("");
   const [loading, setLoading] = useState(false);
   const [messageApi] = message.useMessage();
   const [isReceiptModalVisible, setIsReceiptModalVisible] = useState(false);
   const [selectedReceipt, setSelectedReceipt] = useState<OrderInterface | null>(null);
   const [isOrderModalVisible, setIsOrderModalVisible] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState<OrderInterface | null>(null);
+  const [isEditStatusModalVisible, setIsEditStatusModalVisible] = useState(false);
+  const [selectedStatus, setSelectedStatus] = useState<OrderInterface | null>(null);
 
-  console.log("selectedReceipt: ",selectedReceipt);
-  console.log("selectedOrder: ",selectedOrder);
+  console.log("selectedStatus: ", selectedStatus);
   
   const filteredOrders = useMemo(() => {
     return order.filter(order => {
@@ -121,6 +124,11 @@ const OrderList: React.FC = () => {
   const showReceipt = (order: OrderInterface) => {
     setSelectedReceipt(order);
     setIsReceiptModalVisible(true);
+  };
+
+  const showStatus = (order: OrderInterface) => {
+    setSelectedStatus(order);
+    setIsEditStatusModalVisible(true);
   };
 
   const showOrderDetails = (order: OrderInterface) => {
@@ -238,7 +246,11 @@ const OrderList: React.FC = () => {
 
                       {/* Status */}
                       <td className="p-4">
-                        <StatusBadge status={order.OrderStatus.OrderName || 'Unknown'} />
+                        <button
+                          onClick={() => showStatus(order)}
+                        >
+                          <StatusBadge status={order.OrderStatus.OrderName || 'Unknown'} />
+                        </button>
                       </td>
 
                       {/* Created By */}
@@ -283,6 +295,7 @@ const OrderList: React.FC = () => {
         </div>
       </div>
     }
+    {/* modal receipt */}
   <Modal
     title={null}
     visible={isReceiptModalVisible}
@@ -342,6 +355,7 @@ const OrderList: React.FC = () => {
     )}
   </Modal>
 
+    {/* modal detail order */}
   <Modal
     title={null}
     visible={isOrderModalVisible}
@@ -350,7 +364,7 @@ const OrderList: React.FC = () => {
   >
     {selectedOrder ? (
       <div className="space-y-2">
-        <p className="text-lg font-semibold">Detail Order: <span className="text-blue-600">{selectedOrder.Number}</span></p>
+        <p className="text-lg font-semibold">Detail Order <span className="text-blue-600">{selectedOrder.Number}</span></p>
         
         {/* Order Items */}
         <div className="space-y-2">
@@ -410,6 +424,49 @@ const OrderList: React.FC = () => {
       <p className="text-center text-gray-500">No order details available.</p>
     )}
   </Modal>
+
+  {/* modal edit status */}
+  <Modal
+  title={null}
+  visible={isEditStatusModalVisible}
+  onCancel={() => setIsEditStatusModalVisible(false)}
+  footer={null}
+>
+  {selectedStatus ? (
+    <div className="space-y-2">
+      <p className="text-lg font-semibold">แก้ไขสถานะ <span className="text-blue-600">"{selectedStatus.Number}"</span></p>
+      
+      {/* Order Items */}
+      <div className="space-y-2">
+        <StatusSelect
+          status={orderStatus}
+          selectedStatusId={selectedStatusId}
+          onSelectStatus={(id: string) => {
+            console.log("Selected Status ID: ", id);  // Log ดูค่าเมื่อเลือกสถานะ
+            setSelectedStatusId(id);  // อัพเดท selectedStatusId
+          }}
+        />
+      </div>
+
+      {/* เพิ่มปุ่มส่งข้อมูล */}
+      <div className="flex justify-end mt-4">
+        <button
+          className="bg-blue-600 text-white py-2 px-4 rounded-md"
+          onClick={() => {
+            console.log("Submitted Status ID: ", selectedStatusId); // Log เมื่อกดปุ่ม Submit
+            // เพิ่มการส่งข้อมูลไปที่ server หรือทำการอัปเดตที่นี่
+            setIsEditStatusModalVisible(false);  // ปิด modal หลังจากกดส่งข้อมูล
+          }}
+        >
+          Submit
+        </button>
+      </div>
+    </div>
+  ) : (
+    <p className="text-center text-gray-500">No order status available.</p>
+  )}
+</Modal>
+
     </>
   );
 };
