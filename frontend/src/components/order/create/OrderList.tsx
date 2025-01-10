@@ -1,12 +1,13 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Plus, FileText, Receipt, ArrowRightFromLine, Trash2 } from 'lucide-react';
+import { Plus, FileText, Receipt, ArrowRightFromLine, Trash2  } from 'lucide-react';
 import { message, Modal } from "antd";
-import { GetAllOrder, GetOrderStatus, DeleteOrderById } from "../../../services/https";
+import { GetAllOrder, GetOrderStatus, DeleteOrderById, GetAllProductOrder } from "../../../services/https";
 import { Link } from 'react-router-dom';
 import { StatusBadge } from './StatusBadge';
 import { SearchBar } from './SearchBar';
 //import { Order } from '../interfaces/order'
-import { OrderInterface, FilterOptions, OrderStatusInterface } from '../../../interfaces/InterfaceFull';
+import { OrderInterface, FilterOptions, OrderStatusInterface,ProductOrderInterface } from '../../../interfaces/InterfaceFull';
+
 const { confirm } = Modal;
 
 const OrderList: React.FC = () => {
@@ -15,9 +16,18 @@ const OrderList: React.FC = () => {
     search: ''
   });
   const [order, setOrder] = useState<OrderInterface[]>([]);
+  const [products, setProducts] = useState<ProductOrderInterface[]>([]);
   const [orderStatus, setOrderStatus] = useState<OrderStatusInterface[]>([]);
   const [loading, setLoading] = useState(false);
   const [messageApi] = message.useMessage();
+  const [isReceiptModalVisible, setIsReceiptModalVisible] = useState(false);
+  const [selectedReceipt, setSelectedReceipt] = useState<OrderInterface | null>(null);
+  const [isOrderModalVisible, setIsOrderModalVisible] = useState(false);
+  const [selectedOrder, setSelectedOrder] = useState<OrderInterface | null>(null);
+
+  console.log("selectedReceipt: ",selectedReceipt);
+  console.log("selectedOrder: ",selectedOrder);
+  
   const filteredOrders = useMemo(() => {
     return order.filter(order => {
       const matchesSearch =
@@ -30,6 +40,19 @@ const OrderList: React.FC = () => {
     });
   }, [filters, order]);
   
+  const getProductOrder = async () => {
+    let res = await GetAllProductOrder();
+    if (res.status === 200) {
+      setProducts(res.data);
+    } else {
+      setProducts([]);
+      messageApi.open({
+        type: "error",
+        content: res.data.error,
+      });
+    }
+  };
+
   const getOrder = async () => {
     let res = await GetAllOrder();
     if (res.status === 200) {
@@ -95,7 +118,21 @@ const OrderList: React.FC = () => {
     });
   };
   
+  const showReceipt = (order: OrderInterface) => {
+    setSelectedReceipt(order);
+    setIsReceiptModalVisible(true);
+  };
+
+  const showOrderDetails = (order: OrderInterface) => {
+    setSelectedOrder(order);
+    setIsOrderModalVisible(true);
+  };
   
+  const getProductNameById = (productId: number) => {
+    const product = products.find(p => p.ID === productId);
+    return product ? product.ProductName : 'Unknown Product';
+  };
+
   useEffect(() => {
     setLoading(true)
     setTimeout(() => {
@@ -103,9 +140,11 @@ const OrderList: React.FC = () => {
     }, 500)
     getOrder();
     getOrderStatus();
+    getProductOrder();
   }, [filters]); // เพิ่ม `filters` และ `order`
   
   console.log("order status: ", orderStatus);
+  console.log("order : ", order);
   
   return (
     <> { loading ? 
@@ -166,34 +205,35 @@ const OrderList: React.FC = () => {
                     <th className="text-left p-4 text-gray-400 font-medium">Created By</th>
                     <th className="text-left p-4 text-gray-400 font-medium">Details</th>
                     <th className="text-left p-4 text-gray-400 font-medium">Receipt</th>
-                    <th className="text-left p-4 text-gray-400 font-medium">Edit</th>
                     <th className="text-left p-4 text-gray-400 font-medium">Delete</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredOrders.map((order) => (
+                  {filteredOrders.map((order, index) => (
                     <tr
                       key={order.ID}
-                      className="border-b border-gray-700/50 hover:bg-white/5 transition-colors"
+                      className="border-b border-gray-700/50 hover:bg-zinc-300 transition-colors"
                     >
                       {/* Order ID */}
-                      <td className="p-4 font-mono text-sm">#{order.ID}</td>
+                      <td className="p-4 font-mono text-sm">#{index+1}</td>
 
                       {/* Order Number */}
                       <td className="p-4">
-                        <div>
-                          <div className="font-medium">{order.Number}</div>
-                          <div className="text-sm text-gray-400 flex items-center space-x-2">
-                            <ArrowRightFromLine className="h-4 w-4" />
-                            <span>{order.Customer.FirstName} {order.Customer.LastName}</span>
-                          </div>
+                        <Link 
+                          to={`/order/edit/${order.ID}`} 
+                          className="font-medium text-blue-700 hover:text-blue-400"
+                        >
+                          {order.Number}
+                        </Link>
+                        <div className="text-sm text-gray-400 flex items-center space-x-2">
+                          <ArrowRightFromLine className="h-4 w-4" />
+                          <span>{order.Customer.FirstName} {order.Customer.LastName}</span>
                         </div>
                       </td>
 
                       {/* Price */}
                       <td className="p-4">
-                        <span className="font-semibold">฿</span>
-                        {order.Price.toFixed(2)}
+                        <span className="font-semibold ">฿{order.Price.toFixed(2)}</span>
                       </td>
 
                       {/* Status */}
@@ -208,28 +248,28 @@ const OrderList: React.FC = () => {
 
                       {/* Details */}
                       <td className="p-4">
-                        <Link to={`/order/${order.ID}`} className="flex items-center">
+                        <button
+                          onClick={() => showOrderDetails(order)}
+                          className="flex items-center text-blue-500 hover:text-blue-700 transform transition-all duration-200 hover:scale-110"
+                        >
                           <FileText />
-                        </Link>
+                        </button>
                       </td>
 
                       {/* Receipt */}
                       <td className="p-4">
-                        <Link to={`/order/receipt/${order.ID}`} className="flex items-center">
-                          <Receipt />
-                        </Link>
+                          <button
+                            onClick={() => showReceipt(order)}
+                            className="flex items-center text-blue-500 hover:text-blue-700 transform transition-all duration-200 hover:scale-110"
+                          >
+                            <Receipt />
+                          </button>
                       </td>
-
-                      <td className="p-4">
-                        <Link to={`/order/edit/${order.ID}`} className="flex items-center">
-                          <Receipt />
-                        </Link>
-                      </td>
-
+  
                       <td className="p-4">
                         <button
                           onClick={() => showDeleteConfirm(order.ID?.toString() || '', order)}
-                          className="flex items-center hover:text-red-600"
+                          className="flex items-center text-red-500 hover:text-red-700 transform transition-all duration-200 hover:scale-110"
                         >
                           <Trash2 />
                         </button>
@@ -243,6 +283,133 @@ const OrderList: React.FC = () => {
         </div>
       </div>
     }
+  <Modal
+    title={null}
+    visible={isReceiptModalVisible}
+    onCancel={() => setIsReceiptModalVisible(false)}
+    footer={null}
+  >
+    {selectedReceipt ? (
+      <div
+        style={{
+          fontFamily: "monospace",
+          whiteSpace: "pre-wrap",
+          textAlign: "left",
+          lineHeight: 1.5,
+          padding: "10px",
+        }}
+      >
+        <div style={{ textAlign: "center" }}>
+          <p>WAREHOUSE, F-11 สาขา มทส. ประตู4 (1756)</p>
+          <p>TAX#{selectedReceipt.Number} (VAT Included)</p>
+          <p>Vat 01532 POS#: 8822124</p>
+        </div>
+        <p>----------------------------------------------------------</p>
+        <p style={{ textAlign: "center" }}>ใบเสร็จรับเงิน/ใบกำกับภาษีอย่างย่อ</p>
+        {/* <p>
+          <strong>Order Number:</strong> {selectedReceipt.Number}
+        </p>
+        <p>
+          <strong>Customer:</strong> {selectedReceipt.Customer.FirstName}{" "}
+          {selectedReceipt.Customer.LastName}
+        </p> */}
+        <div>
+          {/* <p>รายการสินค้า:</p> */}
+          {selectedReceipt.OrderItem.map((item, index) => (
+            <div key={index} style={{ display: "flex", justifyContent: "space-between" }}>
+              <span>
+                {item.Quantity} {getProductNameById(item.ProductID)}
+              </span>
+              <span>{item.Price.toFixed(2)}</span>
+            </div>
+          ))}
+        </div>
+        <hr />
+        <p style={{ display: "flex", justifyContent: "space-between" }}>
+          <strong>Total:</strong> {selectedReceipt.Price.toFixed(2)}
+        </p>
+        <p>
+          <strong>ข้อมูลลูกค้า คุณ</strong> {selectedReceipt.Customer.FirstName}{" "}
+          {selectedReceipt.Customer.LastName} 
+        </p>
+        <hr />
+        <p style={{ textAlign: "center" }}>
+          ** ศูนย์ลูกค้าสัมพันธ์ โทร. 0-2999-9999 **
+        </p>
+      </div>
+    ) : (
+      <p>No receipt selected.</p>
+    )}
+  </Modal>
+
+  <Modal
+    title={null}
+    visible={isOrderModalVisible}
+    onCancel={() => setIsOrderModalVisible(false)}
+    footer={null}
+  >
+    {selectedOrder ? (
+      <div className="space-y-2">
+        <p className="text-lg font-semibold">Detail Order: <span className="text-blue-600">{selectedOrder.Number}</span></p>
+        
+        {/* Order Items */}
+        <div className="space-y-2">
+          {selectedOrder.OrderItem.map((item, index) => (
+            <div key={index} className="flex justify-between items-center">
+              <span className="text-sm text-gray-600">{item.Quantity}x {getProductNameById(item.ProductID)}</span>
+              <span className="text-sm font-medium text-gray-800">฿{item.Price.toFixed(2)}</span>
+            </div>
+          ))}
+        </div>
+        
+        <hr className="my-4" />
+
+        {/* Total Price */}
+        <div className="flex justify-between items-center">
+          <span className="font-semibold text-gray-800">Total Price:</span>
+          <span className="text-lg font-bold text-blue-600">฿{selectedOrder.Price.toFixed(2)}</span>
+        </div>
+        
+        <hr className="my-4" />
+
+        {/* Customer Details */}
+        <div className="space-y-2">
+          <div className="flex justify-start mb-2">
+          <p className="font-medium text-gray-700 w-18 mr-4">Customer:</p> {/* เพิ่ม mr-4 เพื่อเพิ่มระยะห่างขวาของ "Customer:" */}
+          <p className="text-gray-900">{selectedOrder.Customer.FirstName} {selectedOrder.Customer.LastName}</p>
+          </div>
+          <div className="flex justify-start mb-2">
+            <p className="text-gray-700 w-18 mr-4">Email:</p>
+            <p className="text-gray-900">{selectedOrder.Customer.Email}</p>
+          </div>
+          <div className="flex justify-start mb-2">
+            <p className="text-gray-700 w-18 mr-4">Address:</p>
+            <p className="text-gray-900">{selectedOrder.Customer.Address}</p>
+          </div>
+          <div className="flex justify-start mb-2">
+            <p className="text-gray-700 w-18 mr-4">Tel:</p>
+            <p className="text-gray-900">{selectedOrder.Customer.Number}</p>
+          </div>
+        </div>
+
+        <hr className="my-4" />
+        
+        {/* Employee Create */}
+        <div className="flex justify-start">
+          <p className="font-medium text-gray-700 w-18 mr-4">Employee Create:</p>
+          <p className="text-gray-900">{selectedOrder.Employee.E_FirstName} {selectedOrder.Employee.E_LastName}</p>
+        </div>
+
+        {/* Order Status */}
+        <div className="flex justify-start">
+          <p className="font-medium text-gray-700 w-18 mr-4">Status:</p>
+          <p className="text-gray-900">{selectedOrder.OrderStatus.OrderName}</p>
+        </div>
+      </div>
+    ) : (
+      <p className="text-center text-gray-500">No order details available.</p>
+    )}
+  </Modal>
     </>
   );
 };
