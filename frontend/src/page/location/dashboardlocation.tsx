@@ -136,12 +136,12 @@ const DashboardLocation: React.FC = () => {
 
   const columns = [
     {
-      title: 'ProductID',
+      title: 'Product ID',
       dataIndex: 'ProductID',
       key: 'product_id',
     },
     {
-      title: "ProductName",
+      title: "Product Name",
       dataIndex: "Product",
       key: "product_name",
       render: (item: ProductInterface) => Object.values(item.ProductName ?? "none"),
@@ -152,10 +152,13 @@ const DashboardLocation: React.FC = () => {
       key: 'quantity',
     },
     {
-      title: "WarehousesID",
+      title: "Warehouses Name",
       dataIndex: "Location",
       key: "warehouse_id",
-      render: (item: LocationInterface) => item.WarehousesID ?? "none",
+      render: (item: LocationInterface) =>{    
+        const warehouse_name = warehouses.find((w) => w.ID === item.WarehousesID)?.warehouse_name;
+        return warehouse_name || "Unknown Warehouses Name";
+      }
     },
     {
       title: "Zone",
@@ -177,6 +180,8 @@ const DashboardLocation: React.FC = () => {
       dataIndex: "Location",
       key: "Shelf",
       render: (item: LocationInterface) => item.Shelf ?? "none",
+    },
+    {
     },
   ];
 
@@ -233,6 +238,7 @@ const DashboardLocation: React.FC = () => {
                         position: "relative",
                         overflow: "hidden",
                         margin: "0 auto 20px",
+                        borderRadius: "12px",
                       }}
                     >
                       <img
@@ -243,6 +249,7 @@ const DashboardLocation: React.FC = () => {
                           width: "100%",
                           height: "100%",
                           zIndex: 2,
+                          borderRadius: "12px",
                         }}
                       />
                       <div
@@ -253,22 +260,23 @@ const DashboardLocation: React.FC = () => {
                           height: getUsedHeightPercentage(usedSpaces, totalSpaces, brokenSpaces),
                           backgroundColor: getColorBasedOnUsage(usedSpaces, totalSpaces, brokenSpaces),
                           transition: "height 0.3s ease",
+                          borderRadius: "12px",
                           zIndex: 1,
                         }}
                       ></div>
                     </div>
 
-                    <div style={{ textAlign: "center",fontSize:"18px",margin:"10px" }}className="font-3">
+                    <div style={{ textAlign: "center",fontSize:"18px",margin:"10px",backgroundColor:"white",borderRadius:"8px" }}className="font-3">
                       <h3>{warehouse.warehouse_name}</h3>
                     </div>
-                    <div style={{ display: "flex", justifyContent: "space-between",fontSize:"12px",paddingRight:"30px",paddingLeft:"30px",color:"white" }} className="front-1">
+                    <div style={{ display: "flex", justifyContent: "space-between",fontSize:"14px",paddingRight:"30px",paddingLeft:"30px" }} className="font-3">
                       <div>
-                        <h3>Space Totals: {totalSpaces}</h3>
-                        <h4>Space Used: {usedSpaces}</h4>
+                        <h4 style={{color:"#F5EED8"}}>Space Totals: {totalSpaces}</h4>
+                        <h4 style={{color:"#fff59d"}}>Space Use: {usedSpaces}</h4>
                       </div>
                       <div>
-                        <h4>Space Broken: {brokenSpaces}</h4>
-                        <h4>Space Free: {freeSpaces}</h4>
+                        <h4 style={{color:"#ffcc80"}}>Space Broken: {brokenSpaces}</h4>
+                        <h4 style={{color:"#a3e9a4"}}>Space Free: {freeSpaces}</h4>
                       </div>
                     </div>
                   </div>
@@ -280,12 +288,11 @@ const DashboardLocation: React.FC = () => {
       )}
 
       <Modal
-        title="Product Locations"
         visible={isModalVisible}
         onCancel={handleCancel}
         footer={null}
-        width={800}
-      >
+        width={1000}
+      > <h1 className="font-3" style={{fontSize:"18px"}}>Product Locations</h1>
         <Table 
           columns={columns} 
           dataSource={filteredProductLocations}
