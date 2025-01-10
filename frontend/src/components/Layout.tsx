@@ -1,9 +1,11 @@
 import React, { useState  } from "react";
+import { FaLine, FaFacebook, FaEnvelope } from 'react-icons/fa';
 import { Link, Outlet, useNavigate } from "react-router-dom";
 import { Layout, Menu, Avatar, Button, Drawer } from "antd";
 import { UserOutlined} from "@ant-design/icons";
 import "./Layout.css";
 import logoc from "../assets/Logocat.png";
+import logocW from "../assets/LogocatW.ico";
 
 const { Header, Content, Footer } = Layout;
 
@@ -153,7 +155,50 @@ const SharedLayout: React.FC = () => {
         <Outlet />
       </Content>
       <Footer className="footer">
-        <div className="footer-content">support@warehouse.com</div>
+        <div className="footer-section">
+          <div className="footer-logo">
+            <img src={logocW} alt="Cat Logo"/> 
+            <h3>WAREHOUSE</h3>
+            <p>
+              a concept symbolizing a centralized place for storing, organizing, and managing resources efficiently. Its purpose is to streamline operations and enhance accessibility for all stakeholders.
+            </p>
+            <p>
+              แนวคิดที่แสดงถึงสถานที่รวมศูนย์สำหรับการจัดเก็บ จัดระเบียบ และจัดการทรัพยากรอย่างมีประสิทธิภาพ โดยมีจุดประสงค์เพื่อปรับปรุงกระบวนการทำงานและเพิ่มการเข้าถึงสำหรับผู้มีส่วนได้ส่วนเสียทุกฝ่าย
+            </p>
+          </div>
+        </div>
+        <div className="footer-section">
+          <h3>Location</h3>
+          <p>
+            <ul>
+              <li>
+                <a href="https://maps.app.goo.gl/RKbRcqaycYxfNrQAA" target="_blank" rel="noopener noreferrer">
+                  111, Maha Witthayalai Rd, Suranari, Mueang Nakhon Ratchasima District, Nakhon Ratchasima 30000
+                </a>
+              </li>
+            </ul>
+          </p>
+        </div>
+        <div className="footer-section">
+          <h3>About Us</h3>
+          <ul>
+            <li>
+              <a href="https://line.me" target="_blank" rel="noopener noreferrer">
+                <FaLine /> Line
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/profile.php?id=61567770876927&sk=about" target="_blank" rel="noopener noreferrer">
+                <FaFacebook /> Facebook
+              </a>
+            </li>
+            <li>
+              <a href="mailto:example@example.com">
+                <FaEnvelope /> WareHouse_T15@gmail.com
+              </a>
+            </li>
+          </ul>
+        </div>
       </Footer>
     </Layout>
   );
