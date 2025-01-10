@@ -73,20 +73,21 @@ const SupplierEdit: React.FC = () => {
             </Button>
         </div>
         <div>
-            <h1 className="front-2" style={{color:"white"}}>Create Supplier</h1>
+            <h1 className="front-2" style={{color:"white"}}>Edit Supplier</h1>
         </div>
       </div>
       <div>      
         <Form
           name="supplier-create-form"
-          layout="vertical"
           form={form}
+          layout="vertical"
           onFinish={onFinish}
           className="supplier-form"
         >
           <Form.Item
             label="Supplier Name"
             name="SupplierName"
+            style={{width:"100%"}}
             rules={[{ required: true, message: "Please enter the supplier name" }]}
           >
             <Input placeholder="Enter supplier name" className="input-field" />
@@ -95,6 +96,7 @@ const SupplierEdit: React.FC = () => {
           <Form.Item
             label="Contact Name"
             name="ContactName"
+            style={{width:"100%"}}
             rules={[{ required: true, message: "Please enter the contact name" }]}
           >
             <Input placeholder="Enter contact name" className="input-field" />
@@ -103,6 +105,7 @@ const SupplierEdit: React.FC = () => {
           <Form.Item
             label="Supplier Email"
             name="SupplierEmail"
+            style={{width:"100%"}}
             rules={[
               { required: true, message: "Please enter the supplier email" },
               { type: "email", message: "Please enter a valid email address" },
@@ -114,6 +117,7 @@ const SupplierEdit: React.FC = () => {
           <Form.Item
             label="Supplier Telephone"
             name="SupplierTel"
+            style={{width:"100%"}}
             rules={[
               { required: true, message: "Please enter the supplier telephone" },
               { pattern: /^\d{10}$/, message: "Telephone must be exactly 10 digits and numbers only" },
@@ -126,14 +130,15 @@ const SupplierEdit: React.FC = () => {
           <Form.Item
             label="Supplier Address"
             name="SupplierAddress"
+            style={{width:"100%"}}
             rules={[{ required: true, message: "Please enter the supplier address" }]}
           >
             <Input placeholder="Enter supplier address" className="input-field" />
           </Form.Item>
 
-          <Form.Item>
+          <Form.Item style={{width:"100%"}}>
             <Button style={{width:"100%",borderRadius:"8px"}}type="primary" htmlType="submit" className="btn-1">
-              Create Supplier
+              Edit Supplier
             </Button>
           </Form.Item>
         </Form>
