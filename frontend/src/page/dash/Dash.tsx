@@ -7,7 +7,7 @@ const { Header, Content } = Layout;
 const HomePage: React.FC = () => {
   const carouselContent = [
     "Welcome to Our Team!",
-    "Collaborate with Excellence",
+    "Collaborate",
     "Together We Achieve More",
     "Striving for Success",
   ];
