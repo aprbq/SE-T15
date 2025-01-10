@@ -182,6 +182,7 @@ export interface ProductInterface {
 	ProductPrice?: number;
 	EmployeeID?: number;
 	CategoryID?: number;
+	Supplier?: SupplierInterface;
   }
 
 //=====================warehouse==================//

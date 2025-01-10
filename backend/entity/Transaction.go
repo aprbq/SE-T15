@@ -15,8 +15,10 @@ type Transaction struct {
 	ProductID uint
 	Product   Product `gorm:"foreignKey:ProductID"`
 
+
 	EmployeeID *uint
 	Employee   Employee `gorm:"foreignKey:EmployeeID"`
+
 
 	TransactionTypeID uint
 	TransactionType   TransactionType `gorm:"foreignKey:TransactionTypeID"`

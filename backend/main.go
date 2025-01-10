@@ -109,7 +109,10 @@ func main() {
 
 	r.GET("/transaction", transaction.GetAllTransaction)
 	r.POST("/transaction", transaction.CreateTransaction)
+	r.PUT("/transaction/:id", transaction.UpdateTransaction)
 	r.GET("/transactiontype", transaction.GetTransactionType)
+	r.GET("/transaction/:id", transaction.GetTransactionByID)
+
 
 	r.POST("/count-create", count.CreateCount)
 
