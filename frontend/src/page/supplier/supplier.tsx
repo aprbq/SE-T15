@@ -73,32 +73,32 @@ const Supplier: React.FC = () => {
 
   const columns = [
     {
-      title: "SupplierID",
+      title: "Supplier ID",
       dataIndex: "ID",
       key: "supplier_id",
     },
     {
-      title: "SupplierName",
+      title: "Supplier Name",
       dataIndex: "SupplierName",
       key: "product_name",
     },
     {
-      title: "ContactName",
+      title: "Contact Name",
       dataIndex: "ContactName",
       key: "quantity",
     },
     {
-      title: "SupplierAddress",
+      title: "Supplier Address",
       dataIndex: "SupplierAddress",
       key: "warehouse_id",
     },
     {
-      title: "SupplierTel",
+      title: "Supplier Tel",
       dataIndex: "SupplierTel",
       key: "block",
     },
     {
-      title: "SupplierEmail",
+      title: "Supplier Email",
       dataIndex: "SupplierEmail",
       key: "zone",
     },
@@ -182,7 +182,7 @@ const Supplier: React.FC = () => {
                 </Button>
               </div>
             </div>
-            <div style={{ padding: "20px" }}>
+            <div style={{ paddingLeft: "10px",paddingRight: "10px" }}>
               <Table
                 columns={columns}
                 dataSource={filteredSupplier}
