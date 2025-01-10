@@ -77,6 +77,7 @@ export interface OrderInterface {
 	Price: number;
 	OrderStatusID?: number;
 	OrderStatus: OrderStatusInterface;
+	OrderItem: OrderItemInterface[];
 	EmployeeID?: number;
 	Employee: EmployeeInterface;
 	ShipmentID?: number;
