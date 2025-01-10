@@ -2,8 +2,13 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Table, Button, message, Modal, Form, Input, Select, Layout, Typography, Row, Col, Space } from "antd";
 import w1 from "../../assets/w1.png";
-import { AppstoreOutlined, SearchOutlined, PlusCircleOutlined } from "@ant-design/icons";
+import { AppstoreOutlined, SearchOutlined, PlusCircleOutlined, EditTwoTone } from "@ant-design/icons";
 import { TransactionType } from "../../interfaces/transactionType"
+import { ProductInterface } from "../../interfaces/InterfaceFull"
+import {GetAllProduct} from  "../../services/https/index"
+import dayjs from "dayjs";
+import { useNavigate } from "react-router-dom";
+
 
 const { Header, Content } = Layout;
 const { Title, Text } = Typography;
@@ -19,6 +24,9 @@ interface TransactionInterface {
 const TransactionTable = () => {
   const [transactions, setTransactions] = useState<TransactionInterface[]>([]); // เปลี่ยนเป็น transactions
   const [transactionTypes, setTransactionTypes] = useState<TransactionType[]>([]); // เปลี่ยนเป็น transactionTypes
+  const [product, setProducts] = useState<ProductInterface[]>([]);
+  const navigate = useNavigate();
+
   const [loading, setLoading] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [, contextHolder] = message.useMessage();
@@ -46,9 +54,19 @@ const TransactionTable = () => {
     }
   };
 
+  const fetchProducts = async () => {
+    try {
+      const response = await GetAllProduct();
+      setProducts(response.data);
+    } catch (error) {
+      message.error("Failed to load Product");
+    }
+  };
+
   useEffect(() => {
     fetchTransactions();
     fetchTransactionTypes();
+    fetchProducts();
   }, []);
 
   const showModal = () => {
@@ -63,11 +81,13 @@ const TransactionTable = () => {
   const handleSubmit = async (values: { Quantity: string; ProductID: number; TransactionTypeID: number; TransactionDate: string }) => {
     setLoading(true);
     try {
+      const formattedDate = new Date(values.TransactionDate).toISOString();
+
       const response = await axios.post("http://localhost:8000/transaction", {
         Quantity: parseInt(values.Quantity),
         ProductID: values.ProductID,
         TransactionTypeID: values.TransactionTypeID,
-        TransactionDate: values.TransactionDate,
+        TransactionDate: formattedDate,
       });
 
       message.success(`Transaction created successfully: ${response.data.data.Quantity}`);
@@ -97,12 +117,27 @@ const TransactionTable = () => {
       title: "Transaction Date",
       dataIndex: "TransactionDate",
       key: "TransactionDate",
+      render: (date: string) => dayjs(date).format("DD-MM-YYYY HH:mm:ss"),
     },
     {
-      title: "Product ID",
+      title: "Product Name",
       dataIndex: "ProductID",
       key: "ProductID",
+      render: (ProductID: number) => {
+        const products = product.find((pro) => pro.ID === ProductID);
+        return products ? products.ProductName : "Unknown";
+      },
     },
+    {
+      title: "Supplier Name",
+      dataIndex: "ProductID",
+      key: "SupplierName",
+      render: (ProductID: number) => {
+        const products = product.find((pro) => pro.ID === ProductID);
+        return products && products.Supplier ? products.Supplier.SupplierName : "Unknown";
+      },
+    },
+  
     {
       title: "Transaction Type",
       dataIndex: "TransactionTypeID",
@@ -111,6 +146,18 @@ const TransactionTable = () => {
         const transactionType = transactionTypes.find((type) => type.ID === transactionTypeID);
         return transactionType ? transactionType.TransactionTypeName : "Unknown";
       },
+    },
+    {
+      title: "Action",
+      key: "action",
+      width: 140,
+      render: (record: TransactionInterface) => (
+        <Space size="middle">
+          <Button onClick={() => navigate(`/transactionEdit/${record.ID}`)}>
+            <EditTwoTone twoToneColor="#10515F" />
+          </Button>
+        </Space>
+      ),
     },
   ];
 
@@ -199,13 +246,34 @@ const TransactionTable = () => {
             <Input placeholder="Quantity" />
           </Form.Item>
 
-          <Form.Item
+          {/* <Form.Item
             label="Product ID"
             name="ProductID"
             rules={[{ required: true, message: 'Please enter the product ID' }]}
           >
-            <Input placeholder="Product ID" />
+            <Select placeholder="Select Product">
+              {product.map((pro: any) => (
+                <Select.Option key={pro.ID} value={pro.ID}>
+                  {pro.ProductName}
+                </Select.Option>
+              ))}
+            </Select>
+          </Form.Item> */}
+
+          <Form.Item
+            label="Product"
+            name="ProductID"
+            rules={[{ required: true, message: 'Please select the product' }]}
+          >
+            <Select placeholder="Select Product">
+              {product.map((pro: any) => (
+                <Select.Option key={pro.ID} value={pro.ID}>
+                  {pro.ProductName} - {pro.Supplier ? pro.Supplier.SupplierName : "No Supplier"}
+                </Select.Option>
+              ))}
+            </Select>
           </Form.Item>
+
 
           <Form.Item
             label="Transaction Type"
@@ -220,12 +288,13 @@ const TransactionTable = () => {
               ))}
             </Select>
           </Form.Item>
+
          <Form.Item
             label="Transaction Date"
             name="TransactionDate"
             rules={[{ required: true, message: 'Please select the transaction date' }]}
           >
-            <Input type="date" />
+            <Input type="datetime-local" />
           </Form.Item>
 
 

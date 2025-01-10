@@ -9,68 +9,19 @@ import (
 )
 
 func GetProduct(c *gin.Context) {
-	var product []entity.Product
+	var products []entity.Product
 
+	// ใช้ Preload เพื่อดึงข้อมูล Supplier ที่เชื่อมโยงกับ Product
 	db := config.DB()
-	result := db.Find(&product)
+	result := db.Preload("Supplier").Find(&products) // Preload("Supplier") จะดึงข้อมูล Supplier ที่เชื่อมโยงกับ Product ออกมา
 	if result.Error != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": result.Error.Error()})
 		return
 	}
 
-	c.JSON(http.StatusOK, &product)
+	// ส่งผลลัพธ์กลับไปยัง client
+	c.JSON(http.StatusOK, &products)
 }
-
-// func CreateProduct(c *gin.Context) {
-// 	var product entity.Product
-
-// 	// bind เข้าตัวแปร product
-// 	if err := c.ShouldBindJSON(&product); err != nil {
-// 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
-// 		return
-// 	}
-
-// 	db := config.DB()
-
-// 	// ตรวจสอบว่า CategoryID มีอยู่ในฐานข้อมูลหรือไม่
-// 	var category entity.Category
-// 	if err := db.First(&category, product.CategoryID).Error; err != nil {
-// 		c.JSON(http.StatusBadRequest, gin.H{"error": "Category not found"})
-// 		return
-// 	}
-
-// 	// ตรวจสอบว่า EmployeeID มีอยู่ในฐานข้อมูลหรือไม่
-// 	// var employee entity.Employee
-// 	// if err := db.First(&employee, product.EmployeeID).Error; err != nil {
-// 	// 	c.JSON(http.StatusBadRequest, gin.H{"error": "Employee not found"})
-// 	// 	return
-// 	// }
-
-// 	// ตรวจสอบว่า SellerID มีอยู่ในฐานข้อมูลหรือไม่ (ถ้าต้องการใช้ Seller)
-// 	/*var seller entity.Seller
-// 	if err := db.First(&seller, product.SellerID).Error; err != nil {
-// 		c.JSON(http.StatusBadRequest, gin.H{"error": "Seller not found"})
-// 		return
-// 	}*/
-
-// 	// สร้าง Product พร้อมกับข้อมูล Employee และ Category
-// 	p := entity.Product{
-// 		ProductName:  product.ProductName,
-// 		ProductPrice: product.ProductPrice,
-// 		CategoryID:   product.CategoryID,
-// 		//EmployeeID:   product.EmployeeID,
-// 		//SellerID:     seller.ID, // ถ้าใช้ SellerID
-// 	}
-
-// 	// บันทึก Product
-// 	if err := db.Create(&p).Error; err != nil {
-// 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
-// 		return
-// 	}
-
-// 	// ส่ง Response กลับไปที่ Frontend
-// 	c.JSON(http.StatusCreated, gin.H{"message": "Created success", "data": p})
-// }
 
 func CreateProduct(c *gin.Context) {
 	var product entity.Product
@@ -117,10 +68,7 @@ func CreateProduct(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Employee not found"})
 		return
 	}
-
 	
-
-
 	// สร้าง Product
 	p := entity.Product{
 		ProductName:  product.ProductName,

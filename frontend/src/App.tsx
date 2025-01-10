@@ -78,6 +78,7 @@ import EditOrder from "./components/order/edit/EditOrder";
 import NewOrderMain from './page/order/NewOrderMain';
 import Product from './page/Product/ProductUI';
 import Transaction from './page/Transaction/transaction';
+import TransactionEdit from './page/Transaction/transactionEdit';
 import ManagerPage from "../src/page/dash/Dash";
 import Dashboard from "../src/page/dash/Dash";
 import EmployeePage from "../src/page/employee/Employee";
@@ -110,6 +111,7 @@ const App: React.FC = () => {
           <Route path="order/edit/:id" element={<PrivateRoute><EditOrder /></PrivateRoute>} />
           <Route path="product" element={<PrivateRoute><Product /></PrivateRoute>} />
           <Route path="transaction" element={<PrivateRoute><Transaction /></PrivateRoute>} />
+          <Route path="transactionEdit/:id" element={<PrivateRoute><TransactionEdit /></PrivateRoute>} />
         </Route>
       </Routes>
     </Router>
