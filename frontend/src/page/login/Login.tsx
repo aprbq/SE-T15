@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Input, Form, message } from "antd";
+import { Result, Button, Input, Form, message, Modal } from "antd";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
 import wareh from "../../assets/warehouse.jpg";
@@ -12,6 +12,7 @@ function WarehouseLogin() {
   const navigate = useNavigate();
   const [messageApi, contextHolder] = message.useMessage();
   const [loading, setLoading] = useState(false);  
+  const [showErrorPopup, setShowErrorPopup] = useState(false);
 
   const onFinish = async (values: SignInInterface) => {
     setLoading(true);  
@@ -20,7 +21,7 @@ function WarehouseLogin() {
     if (res.status === 200) {
       const { token, token_type, id, access_level, avatar, e_firstname, e_lastname } = res.data;
 
-      messageApi.success("Sign-in successful");
+      messageApi.success("ยินดีต้อนรับเข้าสู่ระบบจัดการเก็บคลังสินค้า");
 
       localStorage.setItem("isLogin", "true");
       localStorage.setItem("token", token);
@@ -33,27 +34,32 @@ function WarehouseLogin() {
 
       setTimeout(() => {
         switch (access_level) {
-          case "Manager":
-            navigate("/manager");
+          case "Position_A":
+            navigate("/home");
             break;
-          case "A":
-            navigate("/warehouse");
+          case "Position_B":
+            navigate("/home");
             break;
-          case "B":
-            navigate("/product");
+          case "Position_C":
+            navigate("/home");
             break;
-          case "C":
-            navigate("/Supplier");
+          case "Position_D":
+            navigate("/home");
             break;
-          case "D":
-            navigate("/order");
+          case "Position_E":
+            navigate("/home");
             break;
           default:
-            navigate("/dashboard");
+            navigate("/noemployee");
         }
-      }, 3000); 
+      }, 5000); 
     } else {
-      messageApi.error(res.data.error || "Sign-in failed");
+      const errorMessage = res.data.error || "ไม่สามารถเข้าสู่ระบบได้";
+      if (errorMessage === "password is incorrect") {
+        messageApi.error("ข้อมูลพนักงานของคุณไม่ถูกต้องหรือไม่มีอยู่ในระบบ");
+      } else {
+        messageApi.error(errorMessage);
+      }
       setLoading(false); 
     }
   };
