@@ -167,8 +167,7 @@ const Customer: React.FC = () => {
         Gender: genders.find((gender) => gender.ID === values.GenderID),
        
       }));
-  
-      // เรียกฟังก์ชันเพื่อโหลดข้อมูลใหม่
+
       await getcustomers();
       closeEditModal();
     } else {
@@ -189,12 +188,12 @@ const Customer: React.FC = () => {
         const res = await DeleteCustomersById(String(selectedCustomers?.ID)); // Call API to delete customer
         if (res && res.status === 200) {
           messageApi.success("Customer deleted successfully");
-          await getcustomers(); // Refresh the customer list
-          closeEditModal(); // Close the modal
+          await getcustomers(); 
+          closeEditModal(); 
           closeModal();
         } else {
           const errorMessage = res?.data?.message || "Failed to delete customer";
-          messageApi.error(errorMessage); // Show error message
+          messageApi.error(errorMessage); 
         }
       },
       onCancel: () => {
@@ -230,7 +229,7 @@ const Customer: React.FC = () => {
         </Button>
       </div>
 
-        <div className="search-bar">
+        <div className="search-bar-cus">
           <Input
             placeholder="Search by name or number"
             suffix={<SearchOutlined />}
@@ -295,7 +294,7 @@ const Customer: React.FC = () => {
                   },
                 ]}
               >
-                <Input placeholder="Enter first name" />
+                <Input placeholder="Enter first name" style={{ width: "134%" }}/>
               </Form.Item>
               <Form.Item
                 label="Last Name"
@@ -307,14 +306,14 @@ const Customer: React.FC = () => {
                     message: "Last name can only contain letters",
                   },]}
               >
-                <Input placeholder="Enter last name" />
+                <Input placeholder="Enter last name" style={{ width: "134%" }}/>
               </Form.Item>
               <Form.Item
                 label="Gender"
                 name="GenderID"
                 rules={[{ required: true, message: "Please select a gender!" }]}
               >
-                <Select allowClear placeholder="Select gender">
+                <Select allowClear placeholder="Select gender" style={{ width: "134%" }}>
                   {genders.map((item) => (
                     <Option value={item.ID} key={item.Gender}>
                       {item.Gender}
@@ -333,7 +332,7 @@ const Customer: React.FC = () => {
                   },
                 ]}
               >
-                <Input placeholder="Enter last name" />
+                <Input placeholder="Enter last name" style={{ width: "134%" }}/>
               </Form.Item>
               <Form.Item
                 label="Email"
@@ -342,7 +341,7 @@ const Customer: React.FC = () => {
                   { required: true, type: "email", message: "Please enter a valid email!" },
                 ]}
               >
-                <Input placeholder="Enter email" />
+                <Input placeholder="Enter email" style={{ width: "134%" }}/>
               </Form.Item>
               <Form.Item
                 label="Password"
@@ -352,7 +351,7 @@ const Customer: React.FC = () => {
                   { min: 8, message: "Password must be at least 8 characters long" },
                 ]}
               >
-                <Input.Password placeholder="Enter password" />
+                <Input.Password placeholder="Enter password" style={{ width: "134%" }}/>
               </Form.Item>
               <Form.Item
                 label="Address"
@@ -392,7 +391,7 @@ const Customer: React.FC = () => {
                 </ImgCrop>
               </Form.Item>
               <Form.Item>
-                <div style={{ display: "flex", justifyContent: "flex-end" }}> 
+                <div style={{ display: "flex", justifyContent: "flex-end", width: "134%" }}> 
                   <Space>
                     <Button onClick={closeAddModal}>CLOSE</Button>
                     <Button type="primary" htmlType="submit" icon={<PlusOutlined />} style={{ backgroundColor: '#FF7236', borderColor: '#FF7236' }}>
@@ -461,7 +460,7 @@ const Customer: React.FC = () => {
                 )}
               </div>
 
-              <div>
+              <div style={{ fontSize: "16px" }}>
                 <p>
                   <strong>Name: </strong> {selectedCustomers.FirstName} {selectedCustomers.LastName}
                 </p>
@@ -497,21 +496,21 @@ const Customer: React.FC = () => {
               name="FirstName"
               rules={[{ required: true, message: "Please enter first name" }]}
             >
-              <Input placeholder="Enter first name" />
+              <Input placeholder="Enter first name" style={{ width: "134%" }}/>
             </Form.Item>
             <Form.Item
               label="Last Name"
               name="LastName"
               rules={[{ required: true, message: "Please enter last name" }]}
             >
-              <Input placeholder="Enter last name" />
+              <Input placeholder="Enter last name" style={{ width: "134%" }}/>
             </Form.Item>
             <Form.Item
               label="Gender"
               name="GenderID"
               rules={[{ required: true, message: "Please select a gender!" }]}
             >
-              <Select placeholder="Select gender">
+              <Select placeholder="Select gender" style={{ width: "134%" }}>
                 {genders.map((item) => (
                   <Option key={item.ID} value={item.ID}>
                     {item.Gender}
@@ -524,21 +523,21 @@ const Customer: React.FC = () => {
               name="Number"
               rules={[{ required: true, message: "Please enter phone number" }]}
             >
-              <Input placeholder="Enter phone number" />
+              <Input placeholder="Enter phone number" style={{ width: "134%" }}/>
             </Form.Item>
             <Form.Item
               label="Email"
               name="Email"
               rules={[{ required: true, type: "email", message: "Please enter a valid email!" }]}
             >
-              <Input placeholder="Enter email" />
+              <Input placeholder="Enter email" style={{ width: "134%" }}/>
             </Form.Item>
             <Form.Item
               label="Address"
               name="Address"
               rules={[{ required: true, message: "Please enter an address!" }]}
             >
-              <Input.TextArea placeholder="Enter address" />
+              <Input.TextArea placeholder="Enter address" style={{ width: "134%" }}/>
             </Form.Item>
 
             <Form.Item label="Avatar" name="Avatar" valuePropName="fileList">  
@@ -567,10 +566,10 @@ const Customer: React.FC = () => {
               </ImgCrop>
             </Form.Item>
             <Form.Item>
-              <Space style={{ float: "right" }}> 
+              <Space style={{ display: "flex", justifyContent: "flex-end", width: "134%" }}> 
                 <Button onClick={closeEditModal}>CANCEL</Button>
                 <Button danger onClick={handleDeleteCustomer}>DELETE</Button> 
-                <Button type="primary" htmlType="submit">
+                <Button type="primary" htmlType="submit"  style={{backgroundColor: "#FF7236", borderColor: "#FF7236" , color: "white",}}>
                   SUBMIT
                 </Button>
               </Space>

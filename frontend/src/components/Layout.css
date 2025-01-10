@@ -104,7 +104,9 @@ filter: brightness(0.8);
   margin-left: 10px;
 }  
 
-.drawer-menu .ant-menu-item {
+.drawer-menu 
+.ant-menu-item {
+  width: 295px;
   display: flex;
   align-items: center;
   gap: 20px; 
@@ -129,7 +131,7 @@ filter: brightness(0.8);
 
 .drawer-menu .ant-menu-item:hover img,
 .drawer-menu .ant-menu-item.ant-menu-item-selected img {
-  transform: scale(1.2); /* ขยายไอคอนเมื่อ hover หรือ active */
+  transform: scale(1.2); 
 }
 
 .drawer-menu .ant-menu-title {
