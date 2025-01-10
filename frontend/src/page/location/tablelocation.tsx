@@ -157,10 +157,6 @@ const TableLocation: React.FC = () => {
             } else {
               messageApi.error("Failed to add product location");
             }
-
-            // รีเฟรชข้อมูล Location
-            await fetchLocations();
-            setCurrentShelf(newLocation.Shelf ?? null);
           }
         } else {
           messageApi.error("Failed to add location");
@@ -170,6 +166,8 @@ const TableLocation: React.FC = () => {
         messageApi.error("An error occurred while saving the location");
       } finally {
         setIsModalOpen(false);
+        await fetchLocations();
+        setCurrentShelf(newLocation.Shelf ?? null);
         form.resetFields();
       }
     }
