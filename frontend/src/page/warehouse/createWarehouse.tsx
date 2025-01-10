@@ -30,9 +30,6 @@ import {
 } from "../../services/https";
 import { Activity, Building2, Database, MapPin, TagIcon, Warehouse, Map, Mail, } from "lucide-react";
 
-
-const { Title } = Typography;
-
 function PageWarehouseCreate() {
   const navigate = useNavigate();
   const [messageApi, contextHolder] = message.useMessage();
@@ -95,6 +92,7 @@ function PageWarehouseCreate() {
           maxWidth: "600px",
           margin: "0 auto",
           marginTop: "10px",
+          marginBottom: "10px",
           borderRadius: "12px",
           boxShadow: "0 8px 16px rgba(0,0,0,0.1)",
           background: "linear-gradient(to right, #f5f7fa 0%, #f5f7fa 100%)",
@@ -209,6 +207,9 @@ function PageWarehouseCreate() {
                   if (value <= 0) {
                     return Promise.reject(new Error("Capacity must be a positive number!"));
                   }
+                  if (value > 10000) {
+                    return Promise.reject(new Error("Capacity cannot exceed 10,000!"));
+                  }
                   return Promise.resolve();
                 },
               },
@@ -216,11 +217,13 @@ function PageWarehouseCreate() {
           >
             <InputNumber
               min={0}
+              max={10000}
               defaultValue={0}
               style={{
                 width: "100%",
                 borderRadius: "8px",
               }}
+               placeholder="Enter capacity"
             />
           </Form.Item>
 

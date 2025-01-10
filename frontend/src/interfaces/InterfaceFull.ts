@@ -214,6 +214,6 @@ export interface InventoryCountsInterface {
   ID?: number;
   ProductID?: number;
 	WarehouseID?: number;
-	CountedQuantity?: number;
+	counted_quantity?: number;
 	Remark?: string;
 }
