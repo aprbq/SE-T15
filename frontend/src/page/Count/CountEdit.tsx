@@ -120,12 +120,12 @@ function InventoryCountEdit() {
           padding: "24px", // เพิ่ม padding
         }}>
         <div className="text-center mb-5">
-          <ClipboardList className="w-12 h-12 text-blue-500 mx-auto mb-3" />
+          <ClipboardList className="w-12 h-12 mx-auto mb-3" style={{ color: '#FF7F50' }}/>
           <Typography.Title level={3} className="text-blue-500 mb-2">
-            Create Inventory Count
+            Edit Inventory Count
           </Typography.Title>
           <Typography.Text className="text-gray-500">
-            Record new inventory count details
+            Fill in the details for your new inventory count details
           </Typography.Text>
         </div>
 
@@ -141,7 +141,7 @@ function InventoryCountEdit() {
           name="ProductID"
           label={
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <PackageSearch className="w-4 h-4 text-blue-500" />
+              <PackageSearch className="w-4 h-4" style={{ color: '#FF7F50' }} />
               Product
             </div>
           }
@@ -165,7 +165,7 @@ function InventoryCountEdit() {
             name="WarehouseID"
             label={
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <Warehouse className="w-4 h-4 text-blue-500" />
+                <Warehouse className="w-4 h-4" style={{ color: '#FF7F50' }} />
                 Warehouse
               </div>
             }
@@ -188,7 +188,7 @@ function InventoryCountEdit() {
             name="counted_quantity"
             label={
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <ClipboardList className="w-4 h-4 text-blue-500" />
+                <ClipboardList className="w-4 h-4" style={{ color: '#FF7F50' }} />
                 Counted Quantity
               </div>
             }
@@ -206,7 +206,7 @@ function InventoryCountEdit() {
             name="remark"
             label={
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <MessageSquare className="w-4 h-4 text-blue-500" /> 
+                <MessageSquare className="w-4 h-4" style={{ color: '#FF7F50' }} /> 
                 Remarks
               </div>
             }
@@ -243,8 +243,8 @@ function InventoryCountEdit() {
                 style={{
                   borderRadius: "8px",
                   height: "40px",
-                  backgroundColor: "#1890ff",
-                  borderColor: "#1890ff",
+                  backgroundColor: "#FF7F50",
+                  borderColor: "#FF7F50",
                 }}
               >
                 Save 

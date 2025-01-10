@@ -153,10 +153,24 @@ function InventoryCountCreate() {
                 Counted Quantity
               </div>
             }
-            rules={[{ required: true, message: "Please enter the counted quantity!" }]}
+            rules={[{ required: true, message: "Please enter the counted quantity!" },
+              {
+                validator: (_, value) => {
+                  if (value <= 0) {
+                    return Promise.reject(new Error("Quantity must be a positive number!"));
+                  }
+                  if (value > 20000) {
+                    return Promise.reject(new Error("Quantity cannot exceed 20,000!"));
+                  }
+                  return Promise.resolve();
+                },
+              },
+            ]}
           >
             <InputNumber
               min={0}
+              max={20000}
+              defaultValue={0}
               placeholder="Enter quantity"
               style={{ width: "100%" }}
             />

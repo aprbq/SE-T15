@@ -1,10 +1,10 @@
 import { Layout, Typography, Input, Button, Card, Space, Row, Col,Table, message} from 'antd';
 import { SearchOutlined, DatabaseOutlined, DeleteTwoTone, PlusOutlined, EditTwoTone} from '@ant-design/icons';
-import w1 from "../../assets/w1.png";
+import count1 from "../../assets/count1.png";
 import { InventoryCountsInterface } from '../../interfaces/InterfaceFull';
 import type { ColumnsType } from 'antd/es/table';
 import { Link, useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { DeleteCountsById, GetCounts } from '../../services/https';
 const { Header, Content } = Layout;
 const { Title, Text } = Typography;
@@ -14,6 +14,7 @@ function PageCount() {
   const navigate = useNavigate();
   const [messageApi, contextHolder] = message.useMessage();
   const [count, setcounts] = useState<InventoryCountsInterface[]>([]);
+  const [searchQuery, setSearchQuery] = useState('');
   
 
   const deleteCountById = async (id: string) => {
@@ -49,6 +50,26 @@ function PageCount() {
     getCounts();
   }, []);
 
+  // Filtered Warehouses
+  const filteredCounts = useMemo(() => {
+    const lowercaseQuery = searchQuery.toLowerCase().trim();
+  
+    if (!lowercaseQuery) return count;
+  
+    return count.filter((count) => {
+      const searchableFields = [
+        count.ID?.toString() || '',
+        count.counted_quantity?.toString() || ''
+      ];
+      
+      return searchableFields.some(field => field.includes(lowercaseQuery));
+    });
+  }, [count, searchQuery]);
+  
+  const handleSearch = (value: string) => {
+    setSearchQuery(value);
+  };
+
   const columns: ColumnsType<InventoryCountsInterface> = [
     {
       title: 'ID',
@@ -75,6 +96,12 @@ function PageCount() {
       title: "Quantity",
       dataIndex: "counted_quantity",
       key: "counted_quantity",
+      sorter: (a, b) => (a.counted_quantity || 0) - (b.counted_quantity || 0),
+      render: (counted_quantity) => (
+        <span >
+          {counted_quantity}
+        </span>
+      ),
     },
     {
       title: "Remark",
@@ -90,9 +117,9 @@ function PageCount() {
         <Space size="middle">
           <Button onClick={() => navigate(`/count/edit/${record.ID}`)}>
             <EditTwoTone twoToneColor="#10515F" /></Button>
-          <Button onClick={() => deleteCountById(record.ID)}>
+        {/*  <Button onClick={() => deleteCountById(record.ID)}>
             <DeleteTwoTone twoToneColor="#FF7236" />
-          </Button>
+          </Button>*/}
         </Space>
           )
     },
@@ -104,12 +131,12 @@ function PageCount() {
       {contextHolder}
       <Header 
         style={{ 
-          background: `url(${w1}) no-repeat center center`,
-          backgroundSize: 'cover', // ให้ภาพครอบคลุมพื้นที่ทั้งหมด
-          margin: 0, // ลบระยะห่างรอบขอบ
-          padding: 0, // ลบระยะห่างภายใน
-          width: '99vw', // ความกว้างเต็มหน้าจอ
-          height: '40vh', // ความสูงเต็มหน้าจอ
+          background: `url(${count1}) no-repeat center center`,
+          backgroundSize: 'cover', 
+          margin: 0, 
+          padding: 0, 
+          width: '99vw', 
+          height: '40vh', 
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -149,27 +176,27 @@ function PageCount() {
                   marginBottom: '24px' 
                 }}
               >
-                Optimize your inventory, streamline operations, and drive efficiency
+                Add, edit, and improve your inventory count
               </Text>
               
               <Space.Compact style={{ width: '100%', maxWidth: '600px' }}>
                 <Input.Search
-                  placeholder="Search warehouses, inventory, locations..."
+                  placeholder="Search inventory count..."
                   enterButton={
                     <Button 
                       type="primary" 
                       icon={<SearchOutlined />}
                       style={{ 
-                        backgroundColor: '#FF7236', 
-                        borderColor: '#FF7236' 
+                        backgroundColor: '#10515F', 
+                        borderColor: '#10515F' 
                       }}
                     >
-                      Search
+                      Search 
                     </Button>
                   }
                   size="large"
-                  //onSearch={handleSearch}
-                  //onChange={(e) => handleSearch(e.target.value)}
+                  onSearch={handleSearch}
+                  onChange={(e) => handleSearch(e.target.value)}
                   style={{ borderRadius: '4px' }}
                 />
               </Space.Compact>
@@ -190,14 +217,13 @@ function PageCount() {
                   icon={<PlusOutlined />}
                   size="large"
                   style={{ 
-                    background: '#10515F',
+                    background: '#FF7236',
                     borderRadius: '4px',
                     width: '240px',
                     height: '50px',
                     marginTop: '-50px',
                     marginBottom: '20px',
                   }}
-                  // onClick={handleAddWarehouse}
                 >
                   New Count
                 </Button>
@@ -206,7 +232,7 @@ function PageCount() {
           <Card>
             <Table
               columns={columns}
-              dataSource={count}
+              dataSource={filteredCounts}
               pagination={{ pageSize: 10 }}
               rowKey="ID"
               style={{background: '#FFFFFF'}}
