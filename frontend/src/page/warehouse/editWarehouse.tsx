@@ -112,6 +112,7 @@ function PageWarehouseEdit() {
             maxWidth: "600px",
             margin: "0 auto",
             marginTop: "10px",
+            marginBottom: "10px",
             borderRadius: "12px",
             boxShadow: "0 8px 16px rgba(0,0,0,0.1)",
             background: "linear-gradient(to right, #f5f7fa 0%, #f5f7fa 100%)",

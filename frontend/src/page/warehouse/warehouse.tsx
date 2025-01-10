@@ -102,25 +102,25 @@ function PageWarehouse() {
       render: (record) => {
         const type = record?.warehouse_type?.warehouse_type;
         let color = 'black';
-        let symbol = '';
+        //let symbol = '';
     
         if (type === 'Cold Storage') {
           color = 'blue';
-          symbol = '❄️'; // สัญลักษณ์หิมะ
+          //symbol = '❄️'; // สัญลักษณ์หิมะ
         } else if (type === 'Dry Storage') {
           color = 'green';
-          symbol = '🏜️'; // สัญลักษณ์ทะเลทราย
+          //symbol = '🏜️'; // สัญลักษณ์ทะเลทราย
         } else if (type === 'Hazardous Storage') {
           color = 'red';
-          symbol = '☢️'; // สัญลักษณ์อันตราย
+          //symbol = '☢️'; // สัญลักษณ์อันตราย
         } else if (type === 'Bulk Storage') {
           color = 'orange';
-          symbol = '📦'; // สัญลักษณ์กล่อง
+          //symbol = '📦'; // สัญลักษณ์กล่อง
         }
     
         return (
           <Tag bordered={false} color={color}>
-            {symbol} {type}
+           {type}
           </Tag>
         );
       },
@@ -156,32 +156,23 @@ function PageWarehouse() {
         let icon = <ContainerOutlined />; // ไอคอนเริ่มต้น
     
         if (status === 'Available') {
-          color = '#52c41a'; // สีเขียว
+          color = 'green'; // สีเขียว
           icon = <CheckCircleOutlined style={{ color }} />;
         } else if (status === 'Full') {
-          color = '#f5222d'; // สีแดง
+          color = 'red'; // สีแดง
           icon = <CloseCircleOutlined style={{ color }} />;
         } else if (status === 'Nearly Full') {
           color = 'orange'; // สีส้ม
           icon = <ExclamationCircleOutlined style={{ color }} />;
         } else if (status === 'Empty') {
-          color = '#1677ff'; // สีน้ำเงิน
+          color = 'blue'; // สีน้ำเงิน
           icon = <ContainerOutlined style={{ color }} />;
         }
     
         return (
-          <span
-            style={{
-              color: color,
-              fontWeight: 550,
-              textTransform: 'capitalize',
-              display: 'flex',
-              alignItems: 'center',
-            }}
-          >
-            {icon}
-            <span style={{ marginLeft: '8px' }}>{status}</span>
-          </span>
+          <Tag bordered={false} color={color}>
+           {icon} {status}
+          </Tag>
         );
       },
        // เพิ่มฟิลเตอร์
@@ -266,19 +257,19 @@ function PageWarehouse() {
               marginBottom: '24px' 
             }}
           >
-            Optimize your inventory, streamline operations, and drive efficiency
+            Add, remove, edit, and improve your warehouses
           </Text>
                 
                 <Space.Compact style={{ width: '100%', maxWidth: '600px' }}>
                   <Input.Search
-                    placeholder="Search warehouses, inventory, locations..."
+                    placeholder="Search warehouses..."
                     enterButton={
                       <Button 
                         type="primary" 
                         icon={<SearchOutlined />}
                         style={{ 
-                          backgroundColor: '#FF7236', 
-                          borderColor: '#FF7236' 
+                          backgroundColor: '#10515F', 
+                          borderColor: '#10515F' 
                         }}
                       >
                         Search
@@ -307,7 +298,7 @@ function PageWarehouse() {
               icon={<PlusOutlined />}
               size="large"
               style={{ 
-                background: '#10515F',
+                background: '#FF7236', //10515F
                 borderRadius: '4px',
                 width: '240px',
                 height: '50px',
