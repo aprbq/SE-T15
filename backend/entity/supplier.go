@@ -11,7 +11,7 @@ type Supplier struct {
 	SupplierTel			string `gorm:"uniqueIndex" valid:"required~SupplierTel is required.,stringlength(10|10)~SupplierTel length is not 10 digits."`
 	SupplierEmail		string `gorm:"uniqueIndex" valid:"required~SupplierEmail is required.,email~Invalid email format."`
 	EmployeeID uint	`valid:"required~EmployeeID is required"`
-	Employee   Employee `gorm:"foreignKey:EmployeeID"`
+	Employee   Employee `gorm:"foreignKey:EmployeeID" valid:"-"`
 	
 	Product []Product `gorm:"foreignKey:SupplierID"`
 }
