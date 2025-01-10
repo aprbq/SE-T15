@@ -5,7 +5,12 @@ import { GetWarehouses,GetAllCustomers,GetAllEmployees,GetAllProduct,GetAllSuppl
 import { WarehousesInterface,CustomerInterface,EmployeeInterface,ProductInterface,SupplierInterface } from "../../interfaces/InterfaceFull";
 import "./Dash.css";
 import people_1 from "../../assets/ourteam.jpg";
-import employ from "../../assets/users-gear-solid.svg";
+import employ from "../../assets/teamwork.gif";
+import cus from "../../assets/customer-care.gif";
+import ware from "../../assets/fulfillment.gif";
+import prod from "../../assets/recommendation.gif";
+import suppl from "../../assets/management-consulting.gif";
+
 
 const { Header, Content } = Layout;
 
@@ -66,6 +71,34 @@ const HomePage: React.FC = () => {
       Sprint_2: "ระบบจัดการการขนส่ง",
     },
   ];  
+
+  const sections = [
+    {
+      image: employ,
+      description: EmployeesLengt,
+      label: "จำนวนพนักงาน", 
+    },
+    {
+      image: cus,
+      description: CustomersLengt,
+      label: "จำนวนลูกค้า", 
+    },
+    {
+      image: ware,
+      description: WarehousesLengt,
+      label: "จำนวนคลังสินค้า",
+    },
+    {
+      image: prod,
+      description: ProductsLengt,
+      label: "จำนวนผลิตภัณฑ์", 
+    },
+    {
+      image: suppl,
+      description: SupplierLengt,
+      label: "จำนวนผู้จัดหา",
+    },
+  ]; 
 
   const getWarehouses = async () => {
     let res = await GetWarehouses();
@@ -131,24 +164,6 @@ const HomePage: React.FC = () => {
     getSupplier();
     }, []);
 
-  const sections = [
-    {
-      image: "../../assets/ourteam.jpg",
-      description:
-        "Our team is committed to delivering the best results through collaboration and innovation.",
-    },
-    {
-      image: "../../assets/ourteam.jpg",
-      description:
-        "We focus on achieving success together with our collective effort and dedication.",
-    },
-    {
-      image: "../../assets/ourteam.jpg",
-      description:
-        "Striving for excellence is at the heart of everything we do.",
-    },
-  ];
-
   return (
     <Layout className="home-layout">
       <Header className="home-header">
@@ -179,12 +194,14 @@ const HomePage: React.FC = () => {
           >
             <Col xs={24} md={12}>
               <div className="home-section-image">
-                <img src={employ} alt="Section Icon" />
+                <img src={section.image} alt="Section Icon" />
               </div>
             </Col>
             <Col xs={24} md={12}>
               <div className="home-section-description">
-                <p>{section.description}</p>
+                <p className="home-section-value">{section.description}</p>
+                <p className="home-section-label">{section.label}</p>
+                {/* <p className="home-section-value">{section.description}</p> */}
               </div>
             </Col>
           </Row>

@@ -1,13 +1,13 @@
 /* Layout styles */
 .home-layout {
   min-height: 100vh;
-  background-color: #f0f2f5; 
+  background-color: #fff; 
 }
 
 .home-header {
   position: relative;
   height: 370px;
-  background-color: #f0f2f5;
+  background-color: #fff;
   width: 100%; 
   margin: 0;
   padding: 0;
@@ -83,7 +83,6 @@
   background: #ffff;
 }
 
-/* Content section styles */
 .home-content {
   padding: 20px 0;
 }
@@ -91,25 +90,39 @@
 .home-section {
   display: flex;
   align-items: center;
-  padding: 40px 20px;
-  background-color: transparent; /* สีพื้นหลังใส */
+  padding: 70px 20px;
+  background-color: transparent; 
 }
 
 .home-section-image img {
-  width: 100%;
-  height: auto;
+  width: 80%;
+  height: 100%;
+  max-width: 200px;
+  max-height: 200px;
+  margin-left: 270px;
 }
 
 .home-section-description {
-  font-family: "Bree Serif", serif;
-  font-size: 18px;
+  text-align: center; 
   line-height: 1.8;
   padding: 20px;
-  color: #404040; /* สีข้อความ */
+  font-family: 'Caveat', cursive;
 }
 
-/* เพิ่มสไตล์เพื่อให้สไลด์กว้างเต็มจอ */
+.home-section-label {
+  font-size: 32px; 
+  font-weight: bold;
+  margin: 0; 
+}
+
+.home-section-value {
+  font-size: 64px; 
+  font-weight: bold; 
+  margin: 0; 
+}
+
+
 .ant-carousel {
-  width: 100%; /* ใช้ความกว้างทั้งหมดของหน้าจอ */
-  margin: 0 auto; /* จัดให้อยู่กึ่งกลาง */
+  width: 100%; 
+  margin: 0 auto; 
 }
