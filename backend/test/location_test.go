@@ -41,6 +41,7 @@ func TestLocation(t *testing.T) {
 			Shelf:             0, // ผิดตรงนี้
 			Block:             1,
 			ZoneID:            1,
+			WarehousesID: 		1,
 			LocationStatusID:  1,
 			EmployeeID:        1,
 		}
@@ -56,6 +57,7 @@ func TestLocation(t *testing.T) {
 		ls := entity.Location{
 			Shelf:             5, // ผิดตรงนี้
 			Block:             1,
+			WarehousesID: 		1,
 			ZoneID:            1,
 			LocationStatusID:  1,
 			EmployeeID:        1,
@@ -72,6 +74,7 @@ func TestLocation(t *testing.T) {
 		ls := entity.Location{
 			Shelf:             1,
 			Block:             0, // ผิดตรงนี้
+			WarehousesID: 		1,
 			ZoneID:            1,
 			LocationStatusID:  1,
 			EmployeeID:        1,
@@ -100,11 +103,29 @@ func TestLocation(t *testing.T) {
 		g.Expect(err.Error()).To(ContainSubstring("Block must be between 1 and 10"))
 	})
 
+	t.Run("WarehousesID is required", func(t *testing.T) {
+		ls := entity.Location{
+			Shelf:             1,
+			Block:             1,
+			ZoneID:            1,
+			WarehousesID: 		0, // ผิดตรงนี้
+			LocationStatusID:  1,
+			EmployeeID:        1,
+		}
+
+		ok, err := govalidator.ValidateStruct(ls)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+		g.Expect(err.Error()).To(ContainSubstring("WarehousesID is required"))
+	})
+
 	t.Run("ZoneID is required", func(t *testing.T) {
 		ls := entity.Location{
 			Shelf:             1,
 			Block:             1,
 			ZoneID:            0, // ผิดตรงนี้
+			WarehousesID: 		1,
 			LocationStatusID:  1,
 			EmployeeID:        1,
 		}
@@ -120,6 +141,7 @@ func TestLocation(t *testing.T) {
 		ls := entity.Location{
 			Shelf:             1,
 			Block:             1,
+			WarehousesID: 		1,
 			ZoneID:            1, 
 			LocationStatusID:  0, // ผิดตรงนี้
 			EmployeeID:        1,
@@ -136,7 +158,8 @@ func TestLocation(t *testing.T) {
 		ls := entity.Location{
 			Shelf:             1,
 			Block:             1,
-			ZoneID:            1, // ผิดตรงนี้
+			WarehousesID: 		1,
+			ZoneID:            1,
 			LocationStatusID:  1,
 			EmployeeID:        0, // ผิดตรงนี้
 		}
@@ -148,18 +171,19 @@ func TestLocation(t *testing.T) {
 		g.Expect(err.Error()).To(ContainSubstring("EmployeeID is required"))
 	})
 
-	// t.Run("Valid Location", func(t *testing.T) {
-	// 	ls := entity.Location{
-	// 		Shelf:             2,
-	// 		Block:             5,
-	// 		ZoneID:            1,
-	// 		LocationStatusID:  1,
-	// 		EmployeeID:        1,
-	// 	}
+	t.Run("Valid Location", func(t *testing.T) {
+		ls := entity.Location{
+			Shelf:             2,
+			Block:             5,
+			WarehousesID: 		1,
+			ZoneID:            1,
+			LocationStatusID:  1,
+			EmployeeID:        1,
+		}
 
-	// 	ok, err := govalidator.ValidateStruct(ls)
+		ok, err := govalidator.ValidateStruct(ls)
 		
-	// 	g.Expect(ok).To(BeTrue())
-	// 	g.Expect(err).To(BeNil())
-	// })
+		g.Expect(ok).To(BeTrue())
+		g.Expect(err).To(BeNil())
+	})
 }

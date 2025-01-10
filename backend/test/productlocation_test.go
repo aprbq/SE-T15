@@ -80,24 +80,18 @@ func TestProductLocation(t *testing.T) {
 		g.Expect(err.Error()).To(ContainSubstring("ProductID is required"))
 	})
 
-	// t.Run(`Sucessfully!`, func(t *testing.T) {
-	// 	ls := entity.ProductLocation{
-	// 		Quantity: 1, 
-	// 		Location: entity.Location{
-	// 			Shelf: 1, 
-	// 			Block: 1,
-	// 			ZoneID: 1,
-	// 			LocationStatusID: 1,
-	// 			EmployeeID: 1,
-	// 		},
-	// 		ProductID: 1,
-	// 	}
+	t.Run(`Sucessfully!`, func(t *testing.T) {
+		ls := entity.ProductLocation{
+			Quantity: 1, 
+			LocationID: 1,
+			ProductID: 1,
+		}
 
-	// 	ok, err := govalidator.ValidateStruct(ls)
+		ok, err := govalidator.ValidateStruct(ls)
 
-	// 	g.Expect(ok).To(BeTrue())
-	// 	g.Expect(err).To(BeNil())
+		g.Expect(ok).To(BeTrue())
+		g.Expect(err).To(BeNil())
 
-	// })
+	})
 
 }
