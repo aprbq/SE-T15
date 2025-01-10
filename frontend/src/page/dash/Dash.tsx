@@ -1,11 +1,16 @@
-import React from "react";
-import { useEffect,useState } from 'react';
-import { Layout, Carousel, Row, Col,message } from "antd";
+import React, { useEffect, useState } from "react";
+import { Layout, Carousel, Row, Col, message, Button } from "antd";
+import { UpOutlined } from "@ant-design/icons";
 import { GetWarehouses,GetAllCustomers,GetAllEmployees,GetAllProduct,GetAllSupplier } from "../../services/https/index";
 import { WarehousesInterface,CustomerInterface,EmployeeInterface,ProductInterface,SupplierInterface } from "../../interfaces/InterfaceFull";
 import "./Dash.css";
 import people_1 from "../../assets/ourteam.jpg";
-import employ from "../../assets/users-gear-solid.svg";
+import employ from "../../assets/teamwork.gif";
+import cus from "../../assets/customer-care.gif";
+import ware from "../../assets/fulfillment.gif";
+import prod from "../../assets/recommendation.gif";
+import suppl from "../../assets/management-consulting.gif";
+
 
 const { Header, Content } = Layout;
 
@@ -16,6 +21,7 @@ const HomePage: React.FC = () => {
   const [customers, setCustomers] = useState<CustomerInterface[]>([]);
   const [employees, setEmployees] = useState<EmployeeInterface[]>([]);
   const [supplier, setSupplier] = useState<SupplierInterface[]>([]);
+  const [showScrollToTop, setShowScrollToTop] = useState(false);
   
   const WarehousesLengt = warehouses.length;
   const CustomersLengt = customers.length;
@@ -23,14 +29,8 @@ const HomePage: React.FC = () => {
   const ProductsLengt = products.length;
   const SupplierLengt = supplier.length;
 
-  console.log("WarehousesLengt: ",WarehousesLengt)
-  console.log("CustomersLengt: ",CustomersLengt) 
-  console.log("EmployeesLengt: ",EmployeesLengt)
-  console.log("ProductsLengt: ",ProductsLengt)
-  console.log("SupplierLengt: ",SupplierLengt)
-
   const carouselContent = [
-    {
+    { 
       image: people_1,
       name: "พิมพ์พิศา พึ่งพัฒน์",
       id: "B6513566",
@@ -67,6 +67,34 @@ const HomePage: React.FC = () => {
     },
   ];  
 
+  const sections = [
+    {
+      image: employ,
+      description: EmployeesLengt,
+      label: "จำนวนพนักงาน", 
+    },
+    {
+      image: cus,
+      description: CustomersLengt,
+      label: "จำนวนลูกค้า", 
+    },
+    {
+      image: ware,
+      description: WarehousesLengt,
+      label: "จำนวนคลังสินค้า",
+    },
+    {
+      image: prod,
+      description: ProductsLengt,
+      label: "จำนวนผลิตภัณฑ์", 
+    },
+    {
+      image: suppl,
+      description: SupplierLengt,
+      label: "จำนวนผู้จัดหา",
+    },
+  ]; 
+
   const getWarehouses = async () => {
     let res = await GetWarehouses();
    
@@ -95,6 +123,10 @@ const HomePage: React.FC = () => {
     }
   };
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const getcustomers = async () => {
     let res = await GetAllCustomers();
     if (res) {
@@ -121,7 +153,7 @@ const HomePage: React.FC = () => {
     } catch (error) {
       messageApi.error("Failed to load suppliers.");
     }
-  };
+  };    
 
   useEffect(() => {
     getWarehouses();
@@ -129,25 +161,12 @@ const HomePage: React.FC = () => {
     getEmployees();
     getAllProduct();
     getSupplier();
+    const handleScroll = () => { 
+      setShowScrollToTop(window.scrollY > 200);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
     }, []);
-
-  const sections = [
-    {
-      image: "../../assets/ourteam.jpg",
-      description:
-        "Our team is committed to delivering the best results through collaboration and innovation.",
-    },
-    {
-      image: "../../assets/ourteam.jpg",
-      description:
-        "We focus on achieving success together with our collective effort and dedication.",
-    },
-    {
-      image: "../../assets/ourteam.jpg",
-      description:
-        "Striving for excellence is at the heart of everything we do.",
-    },
-  ];
 
   return (
     <Layout className="home-layout">
@@ -172,24 +191,37 @@ const HomePage: React.FC = () => {
       </Header>
       <Content className="home-content">
         {sections.map((section, index) => (
-          <Row
-            key={index}
-            className="home-section"
-            style={{ flexDirection: index % 2 === 0 ? "row" : "row-reverse" }}
-          >
-            <Col xs={24} md={12}>
-              <div className="home-section-image">
-                <img src={employ} alt="Section Icon" />
-              </div>
-            </Col>
-            <Col xs={24} md={12}>
-              <div className="home-section-description">
-                <p>{section.description}</p>
-              </div>
-            </Col>
-          </Row>
+          <>
+            <Row
+              key={index}
+              className="home-section"
+              style={{ flexDirection: index % 2 === 0 ? "row" : "row-reverse" }}
+            >
+              <Col xs={24} md={12}>
+                <div className="home-section-image">
+                  <img src={section.image} alt="Section Icon" />
+                </div>
+              </Col>
+              <Col xs={24} md={12}>
+                <div className="home-section-description">
+                  <p className="home-section-value">{section.description}</p>
+                  <p className="home-section-label">{section.label}</p>
+                </div>
+              </Col>
+            </Row>
+            {index < sections.length - 1 && <hr className="home-divider" />}
+          </>
         ))}
       </Content>
+      {showScrollToTop && (
+          <Button
+            type="primary"
+            shape="circle"
+            icon={<UpOutlined />}
+            onClick={scrollToTop}
+            className="scroll-to-top-btn-cus"
+          />
+      )}
     </Layout>
   );
 };

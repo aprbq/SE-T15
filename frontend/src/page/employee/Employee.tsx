@@ -339,7 +339,7 @@ const Employee: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter first name" />
+              <Input placeholder="Enter first name" style={{ width: "134%" }}/>
             </Form.Item>
             <Form.Item
               label="Last Name"
@@ -352,14 +352,14 @@ const Employee: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter last name" />
+              <Input placeholder="Enter last name" style={{ width: "134%" }}/>
             </Form.Item>
             <Form.Item
               label="Gender"
               name="GenderID"
               rules={[{ required: true, message: "Please select a gender!" }]}
             >
-              <Select allowClear placeholder="Select gender">
+              <Select allowClear placeholder="Select gender" style={{ width: "134%" }}>
                 {genders.map((item) => (
                   <Option value={item.ID} key={item.Gender}>
                     {item.Gender}
@@ -375,6 +375,7 @@ const Employee: React.FC = () => {
               <Select
                 allowClear
                 placeholder="Select position"
+                style={{ width: "134%" }}
                 onChange={(value) => {
                   const selectedPosition = positions.find((item) => item.ID === value);
                   if (selectedPosition) {
@@ -394,7 +395,7 @@ const Employee: React.FC = () => {
               name="WarehouseID"
               rules={[{ required: true, message: "Please select a warehouse" }]}
             >
-              <Select allowClear placeholder="Select warehouse">
+              <Select allowClear placeholder="Select warehouse" style={{ width: "134%" }}>
                 {warehouses.map((item) => (
                   <Option key={item.ID} value={item.ID}>
                     {item.Warehouse_name}
@@ -407,7 +408,7 @@ const Employee: React.FC = () => {
               name="StartDate"
               rules={[{ required: true, message: "Please select a start date" }]}
             >
-              <DatePicker style={{ width: "100%" }} />
+              <DatePicker style={{ width: "134%" }} />
             </Form.Item>
             <Form.Item
               label="Phone Number"
@@ -420,7 +421,7 @@ const Employee: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter phone number" />
+              <Input placeholder="Enter phone number" style={{ width: "134%" }}/>
             </Form.Item>
             <Form.Item
               label="Email"
@@ -429,7 +430,7 @@ const Employee: React.FC = () => {
                 { required: true, type: "email", message: "Please enter a valid email" },
               ]}
             >
-              <Input placeholder="Enter email" />
+              <Input placeholder="Enter email" style={{ width: "134%" }}/>
             </Form.Item>
             <Form.Item
               label="Password"
@@ -439,7 +440,7 @@ const Employee: React.FC = () => {
                 { min: 8, message: "Password must be at least 8 characters long" },
               ]}
             >
-              <Input.Password placeholder="Enter password" />
+              <Input.Password placeholder="Enter password" style={{ width: "134%" }}/>
             </Form.Item>
             <Form.Item
               label="Address"
@@ -478,10 +479,10 @@ const Employee: React.FC = () => {
                 </ImgCrop>
               </Form.Item>
             <Form.Item>
-              <div style={{ display: "flex", justifyContent: "flex-end" }}>
+              <div style={{ display: "flex", justifyContent: "flex-end", width: "134%" }}>
                 <Space>
                   <Button onClick={closeAddModal}>CLOSE</Button>
-                  <Button type="primary" htmlType="submit" icon={<PlusOutlined />}>
+                  <Button type="primary" htmlType="submit" icon={<PlusOutlined />} style={{ backgroundColor: '#FF7236', borderColor: '#FF7236' }}>
                     SUBMIT
                   </Button>
                 </Space>
@@ -547,7 +548,7 @@ const Employee: React.FC = () => {
                   )}
                 </div>
 
-                <div>
+                <div style={{ fontSize: "16px" }}>
                   <p>
                     <strong>Name: </strong> {selectedEmployee.E_FirstName} {selectedEmployee.E_LastName}
                   </p>
@@ -594,21 +595,21 @@ const Employee: React.FC = () => {
               name="E_FirstName"
               rules={[{ required: true, message: "Please enter first name" }]}
             >
-              <Input placeholder="Enter first name" />
+              <Input placeholder="Enter first name" style={{ width: "134%" }}/>
             </Form.Item>
             <Form.Item
               label="Last Name"
               name="E_LastName"
               rules={[{ required: true, message: "Please enter last name" }]}
             >
-              <Input placeholder="Enter last name" />
+              <Input placeholder="Enter last name" style={{ width: "134%" }}/>
             </Form.Item>
             <Form.Item
               label="Gender"
               name="GenderID"
               rules={[{ required: true, message: "Please select a gender!" }]}
             >
-              <Select placeholder="Select gender">
+              <Select placeholder="Select gender" style={{ width: "134%" }}>
                 {genders.map((item) => (
                   <Option key={item.ID} value={item.ID}>
                     {item.Gender}
@@ -624,6 +625,7 @@ const Employee: React.FC = () => {
               <Select
                 allowClear
                 placeholder="Select position"
+                style={{ width: "134%" }}
                 onChange={(value) => {
                   const selectedPosition = positions.find((item) => item.ID === value);
                   if (selectedPosition) {
@@ -643,7 +645,7 @@ const Employee: React.FC = () => {
               name="WarehouseID"
               rules={[{ required: true, message: "Please select a warehouse" }]}
             >
-              <Select allowClear placeholder="Select warehouse">
+              <Select allowClear placeholder="Select warehouse" style={{ width: "134%" }}>
                 {warehouses.map((item) => (
                   <Option key={item.ID} value={item.ID}>
                     {item.Warehouse_name}
@@ -656,21 +658,21 @@ const Employee: React.FC = () => {
               name="Number"
               rules={[{ required: true, message: "Please enter phone number" }]}
             >
-              <Input placeholder="Enter phone number" />
+              <Input placeholder="Enter phone number" style={{ width: "134%" }}/>
             </Form.Item>
             <Form.Item
               label="Email"
               name="Email"
               rules={[{ required: true, type: "email", message: "Please enter a valid email!" }]}
             >
-              <Input placeholder="Enter email" />
+              <Input placeholder="Enter email" style={{ width: "134%" }}/>
             </Form.Item>
             <Form.Item
               label="Address"
               name="Address"
               rules={[{ required: true, message: "Please enter an address!" }]}
             >
-              <Input.TextArea placeholder="Enter address" />
+              <Input.TextArea placeholder="Enter address" style={{ width: "134%" }}/>
             </Form.Item>
             <Form.Item label="Avatar" name="Avatar" valuePropName="fileList">
               <ImgCrop rotationSlider>
@@ -698,12 +700,12 @@ const Employee: React.FC = () => {
               </ImgCrop>
             </Form.Item>
             <Form.Item>
-              <Space style={{ float: "right" }}>
+              <Space style={{ display: "flex", justifyContent: "flex-end", width: "134%" }}>
                 <Button onClick={closeEditModal}>CANCEL</Button>
                 <Button danger onClick={handleDeleteEmployee}>
                   DELETE
                 </Button>
-                <Button type="primary" htmlType="submit">
+                <Button type="primary" htmlType="submit" style={{backgroundColor: "#FF7236", borderColor: "#FF7236" , color: "white",}}>
                   SUBMIT
                 </Button>
               </Space>
