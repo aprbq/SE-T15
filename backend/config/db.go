@@ -46,8 +46,9 @@ func SetupDatabase() {
 		&entity.Shipment{},
 		&entity.Order{},
 		&entity.OrderItem{},
-		&entity.Bill{},
+		&entity.Product{},
 		&entity.Transaction{},
+		&entity.Bill{},
 		&entity.InventoryCounts{},
 		&entity.Customer{},
 	)
@@ -262,7 +263,6 @@ func SetupDatabase() {
 		db.FirstOrCreate(&emp, &entity.Employee{Email: emp.Email})
 	}
 
-
 	//----------------WarehouseType-------------//
 	warehouseTypes := []string{"Dry Storage", "Cold Storage", "Hazardous Storage", "Bulk Storage"}
 	for _, wType := range warehouseTypes {
@@ -305,16 +305,16 @@ func SetupDatabase() {
 			WarehouseTypeID:   1,
 			Capacity:          500, // หน่วย: m³ (ลูกบาศก์เมตร)
 			WarehouseStatusID: 1,
-			Address:           "123/4 Sukhumvit 22, Khlong Tan Nuea, Watthana",
-			Zipcode:           "10110",
+			Address:           "234/1 Rama IV Road, Lumphini, Pathum Wan",
+			Zipcode:           "10100",
 			ProvinceID:        3,
 		},
 		{
 			WarehouseName:     "Warehouse B",
-			WarehouseTypeID:   3,
+			WarehouseTypeID:   1,
 			Capacity:          1000,
-			WarehouseStatusID: 4,
-			Address:           "456/7 Sukhumvit 55, Khlong Tan Nuea, Watthana",
+			WarehouseStatusID: 1,
+			Address:           "567/2 Silom Road, Silom, Bang Rak",
 			Zipcode:           "10200",
 			ProvinceID:        3,
 		},
@@ -322,9 +322,72 @@ func SetupDatabase() {
 			WarehouseName:     "Warehouse C",
 			WarehouseTypeID:   4,
 			Capacity:          2000,
-			WarehouseStatusID: 3,
-			Address:           "789/8 Sukhumvit 33, Khlong Tan Nuea, Watthana",
+			WarehouseStatusID: 4,
+			Address:           "890/3 Asoke-Dindaeng Road, Din Daeng, Din Daeng",
 			Zipcode:           "10300",
+			ProvinceID:        3,
+		},
+		{
+			WarehouseName:     "Warehouse D",
+			WarehouseTypeID:   3,
+			Capacity:          3000,
+			WarehouseStatusID: 3,
+			Address:           "123/4 Ratchadaphisek Road, Huai Khwang, Huai Khwang",
+			Zipcode:           "10400",
+			ProvinceID:        3,
+		},
+		{
+			WarehouseName:     "Warehouse E",
+			WarehouseTypeID:   4,
+			Capacity:          4000,
+			WarehouseStatusID: 4,
+			Address:           "456/5 Phetchaburi Road, Makkasan, Ratchathewi",
+			Zipcode:           "10500",
+			ProvinceID:        3,
+		},
+		{
+			WarehouseName:     "Warehouse F",
+			WarehouseTypeID:   1,
+			Capacity:          5000,
+			WarehouseStatusID: 1,
+			Address:           "789/6 Lat Phrao Road, Chom Phon, Chatuchak",
+			Zipcode:           "10600",
+			ProvinceID:        3,
+		},
+		{
+			WarehouseName:     "Warehouse G",
+			WarehouseTypeID:   2,
+			Capacity:          6000,
+			WarehouseStatusID: 2,
+			Address:           "321/7 Sukhumvit 71, Phra Khanong Nuea, Watthana",
+			Zipcode:           "10700",
+			ProvinceID:        3,
+		},
+		{
+			WarehouseName:     "Warehouse H",
+			WarehouseTypeID:   3,
+			Capacity:          7000,
+			WarehouseStatusID: 3,
+			Address:           "654/8 Ramkhamhaeng Road, Hua Mak, Bang Kapi",
+			Zipcode:           "10800",
+			ProvinceID:        3,
+		},
+		{
+			WarehouseName:     "Warehouse I",
+			WarehouseTypeID:   4,
+			Capacity:          8000,
+			WarehouseStatusID: 4,
+			Address:           "987/9 Chaeng Watthana Road, Thung Song Hong, Lak Si",
+			Zipcode:           "10900",
+			ProvinceID:        3,
+		},
+		{
+			WarehouseName:     "Warehouse J",
+			WarehouseTypeID:   1,
+			Capacity:          9000,
+			WarehouseStatusID: 1,
+			Address:           "321/10 Rama IX Road, Bang Kapi, Huai Khwang",
+			Zipcode:           "10110",
 			ProvinceID:        3,
 		},
 	}
@@ -345,6 +408,72 @@ func SetupDatabase() {
 		})
 	}
 
+	//-----------product--------------
+	product := []entity.Product{
+		{
+			ProductName:  "Bag",
+			ProductPrice: 1000,
+			CategoryID:   1,
+		},
+		{
+			ProductName:  "Hat",
+			ProductPrice: 500,
+			CategoryID:   2,
+		},
+		{
+			ProductName:  "Cat",
+			ProductPrice: 1000,
+			CategoryID:   3,
+		},
+		{
+			ProductName:  "Dog",
+			ProductPrice: 500,
+			CategoryID:   1,
+		},
+	}
+
+	for _, product := range product {
+		db.FirstOrCreate(&product, &entity.Product{
+			ProductName: product.ProductName,
+		})
+	}
+
+	Date, _ := time.Parse("2006-01-02", "1988-11-12")
+
+	//-----------Transaction--------------
+	transaction := []entity.Transaction{
+		{
+			TransactionDate:   Date,
+			ProductID:         1,
+			TransactionTypeID: 1,
+			Quantity:          100,
+		},
+		{
+			TransactionDate:   Date,
+			ProductID:         2,
+			TransactionTypeID: 1,
+			Quantity:          100,
+		},
+		{
+			TransactionDate:   Date,
+			ProductID:         3,
+			TransactionTypeID: 1,
+			Quantity:          100,
+		},
+		{
+			TransactionDate:   Date,
+			ProductID:         4,
+			TransactionTypeID: 1,
+			Quantity:          100,
+		},
+	}
+
+	for _, transaction := range transaction {
+		db.FirstOrCreate(&transaction, &entity.Transaction{
+			ProductID: transaction.ProductID,
+		})
+	}
+
 	//รับเข้าหรือจ่ายออกสินค้า
 	transactionTypes := []entity.TransactionType{
 		{TransactionTypeName: "IN"},
@@ -357,6 +486,29 @@ func SetupDatabase() {
 		})
 	}
 
+	//-----------InventoryCounts--------------
+	counts := []entity.InventoryCounts{
+		{
+			ProductID:       1,
+			WarehouseID:     2,
+			CountedQuantity: 500,
+			Remark:          "รับเข้า",
+			TransactionID:   1,
+		},
+		{
+			ProductID:       2,
+			WarehouseID:     2,
+			CountedQuantity: 500,
+			Remark:          "รับเข้า",
+			TransactionID:   2,
+		},
+	}
+
+	for _, count := range counts {
+		db.FirstOrCreate(&count, &entity.InventoryCounts{
+			ProductID: count.ProductID,
+		})
+	}
 	zone := []entity.Zone{
 		{ZoneName: "a"},
 		{ZoneName: "b"},

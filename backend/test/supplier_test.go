@@ -133,18 +133,18 @@ func TestSupplier(t *testing.T) {
 		g.Expect(err.Error()).To(ContainSubstring("EmployeeID is required"))
 	})
 
-	// t.Run("Valid Supplier", func(t *testing.T) {
-	// 	supplier := entity.Supplier{
-	// 		SupplierName:    "ABC Corp",
-	// 		ContactName:     "John Doe",
-	// 		SupplierAddress: "123 Main St",
-	// 		SupplierTel:     "0123456789",
-	// 		SupplierEmail:   "example@example.com",
-	// 		EmployeeID:      1,
-	// 	}
+	t.Run("Valid Supplier", func(t *testing.T) {
+		supplier := entity.Supplier{
+			SupplierName:    "ABC Corp",
+			ContactName:     "John Doe",
+			SupplierAddress: "123 Main St",
+			SupplierTel:     "0123456789",
+			SupplierEmail:   "example@example.com",
+			EmployeeID:      1,
+		}
 
-	// 	ok, err := govalidator.ValidateStruct(supplier)
-	// 	g.Expect(ok).To(BeTrue())
-	// 	g.Expect(err).To(BeNil())
-	// })
+		ok, err := govalidator.ValidateStruct(supplier)
+		g.Expect(ok).To(BeTrue())
+		g.Expect(err).To(BeNil())
+	})
 }

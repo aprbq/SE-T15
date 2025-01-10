@@ -9,7 +9,7 @@
 }
 .front-1{
     font-family: "Nunito", sans-serif;
-    font-weight: 500;
+    font-weight: 600;
     font-style: normal;
 }
 .front-2 {
@@ -142,8 +142,11 @@ color: black;
 }
 
 .table-1 .ant-table-tbody > tr > td {
-    font-size: 12px; /* ขนาดตัวอักษร */
-    color: #333333; /* สีตัวอักษร */
+    font-family: "Oswald", serif; 
+    font-weight: 700;
+    font-size: 24px;
+    font-style: normal;
+    color: #000000; /* กำหนดสีของข้อความ */
     padding: 12px; /* ระยะห่างภายในเซลล์ */
     text-align: center; /* จัดข้อความตรงกลาง */
     transition: background-color 0.3s ease; /* เพิ่มเอฟเฟกต์เวลาโฮเวอร์ */

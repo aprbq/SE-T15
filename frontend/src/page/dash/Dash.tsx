@@ -1,218 +1,197 @@
-import React, { useState, useEffect } from "react";
-import {Layout, Card, Input, Button, Row, Col, Modal, Form } from "antd";
-import {UserOutlined, SearchOutlined, UpOutlined, PlusOutlined } from "@ant-design/icons";
+import React from "react";
+import { useEffect,useState } from 'react';
+import { Layout, Carousel, Row, Col,message } from "antd";
+import { GetWarehouses,GetAllCustomers,GetAllEmployees,GetAllProduct,GetAllSupplier } from "../../services/https/index";
+import { WarehousesInterface,CustomerInterface,EmployeeInterface,ProductInterface,SupplierInterface } from "../../interfaces/InterfaceFull";
 import "./Dash.css";
+import people_1 from "../../assets/ourteam.jpg";
+import employ from "../../assets/users-gear-solid.svg";
 
 const { Header, Content } = Layout;
-//const { Option } = Select;
 
-interface Member {
-  id: number;
-  name: string;
-  role: string;
-  avatar: string;
-  number: string;
-  email: string;
-  address: string;
-  startDate: string;
-  accessLevel: string;
-  gender: string;
-  position: string;
-  warehouse: string;
-}
+const HomePage: React.FC = () => {
+  const [messageApi] = message.useMessage();
+  const [warehouses, setWarehouses] = useState<WarehousesInterface[]>([]);
+  const [products, setProducts] = useState<ProductInterface[]>([]);
+  const [customers, setCustomers] = useState<CustomerInterface[]>([]);
+  const [employees, setEmployees] = useState<EmployeeInterface[]>([]);
+  const [supplier, setSupplier] = useState<SupplierInterface[]>([]);
+  
+  const WarehousesLengt = warehouses.length;
+  const CustomersLengt = customers.length;
+  const EmployeesLengt = employees.length;
+  const ProductsLengt = products.length;
+  const SupplierLengt = supplier.length;
 
-const TeamPage: React.FC = () => {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [showAll, setShowAll] = useState(false);
-  const [showScrollToTop, setShowScrollToTop] = useState(false);
-  const [isModalVisible, setIsModalVisible] = useState(false);
-  const [isAddModalVisible, setIsAddModalVisible] = useState(false);
-  const [selectedMember, setSelectedMember] = useState<Member | null>(null);
-  const [form] = Form.useForm();
+  console.log("WarehousesLengt: ",WarehousesLengt)
+  console.log("CustomersLengt: ",CustomersLengt) 
+  console.log("EmployeesLengt: ",EmployeesLengt)
+  console.log("ProductsLengt: ",ProductsLengt)
+  console.log("SupplierLengt: ",SupplierLengt)
 
-  const teamMembers: Member[] = Array.from({ length: 12 }).map((_, index) => ({
-    id: index,
-    name: `Rory Hong ${index + 1}`,
-    role: index % 2 === 0 ? "Senior" : "Junior",
-    avatar: "https://via.placeholder.com/150",
-    number: `+12345678${index}`,
-    email: `rory.hong${index}@example.com`,
-    address: `123 Example Street ${index}`,
-    startDate: "2022-01-01",
-    accessLevel: index % 2 === 0 ? "Admin" : "User",
-    gender: index % 2 === 0 ? "Male" : "Female",
-    position: index % 2 === 0 ? "Manager" : "Staff",
-    warehouse: `Warehouse ${index + 1}`,
-  }));
+  const carouselContent = [
+    {
+      image: people_1,
+      name: "พิมพ์พิศา พึ่งพัฒน์",
+      id: "B6513566",
+      Sprint_1: "ระบบจัดการสินค้า",
+      Sprint_2: "ระบบรับเข้าและจ่ายออกสินค้า",
+    },
+    {
+      image: people_1,
+      name: "พชนิดา วามะกันต์",
+      id: "B6524449",
+      Sprint_1: "ระบบจัดการคลังสินค้า",
+      Sprint_2: "ระบบการนับสินค้า",
+    },
+    {
+      image: people_1,
+      name: "ศลิษา อัตวีระพัฒน์",
+      id: "B6525873",
+      Sprint_1: "ระบบจัดการพนักงาน",
+      Sprint_2: "ระบบจัดการลูกค้า",
+    },
+    {
+      image: people_1,
+      name: "ไชยโรจน์ สดไธสงค์",
+      id: "B6526320",
+      Sprint_1: "ระบบจัดการตำแหน่งเก็บสินค้า",
+      Sprint_2: "ระบบจัดการซัพพลายเออร์",
+    },
+    {
+      image: people_1,
+      name: "อภิรัตน์ แสงอรุณ",
+      id: "B6534707",
+      Sprint_1: "ระบบจัดการคำสั่งซื้อ",
+      Sprint_2: "ระบบจัดการการขนส่ง",
+    },
+  ];  
 
-  const filteredMembers = teamMembers.filter(
-    (member) =>
-      member.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      member.role.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const getWarehouses = async () => {
+    let res = await GetWarehouses();
+   
+    if (res.status == 200) {
+      setWarehouses(res.data);
+    } else {
+      setWarehouses([]);
+      messageApi.open({
+        type: "error",
+        content: res.data.error,
+      });
+    }
+  };
 
-  const displayedMembers = showAll ? filteredMembers : filteredMembers.slice(0, 8);
+  const getAllProduct = async () => {
+    let res = await GetAllProduct();
+   
+    if (res.status == 200) {
+      setProducts(res.data);
+    } else {
+      setProducts([]);
+      messageApi.open({
+        type: "error",
+        content: res.data.error,
+      });
+    }
+  };
+
+  const getcustomers = async () => {
+    let res = await GetAllCustomers();
+    if (res) {
+      setCustomers(res.data);
+    }
+  };
+
+  const getEmployees = async () => {
+    let res = await GetAllEmployees();
+    console.log("API Response:", res);
+    if (res) {
+      setEmployees(res.data);
+    }
+  };
+
+  const getSupplier = async () => {
+    try {
+      let res = await GetAllSupplier();
+      if (res.status === 200) {
+        setSupplier(res.data);
+      } else {
+        messageApi.error(res.data.error);
+      }
+    } catch (error) {
+      messageApi.error("Failed to load suppliers.");
+    }
+  };
 
   useEffect(() => {
-    const handleScroll = () => {
-      setShowScrollToTop(window.scrollY > 200);
-    };
+    getWarehouses();
+    getcustomers();
+    getEmployees();
+    getAllProduct();
+    getSupplier();
+    }, []);
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const showModal = (member: Member) => {
-    setSelectedMember(member);
-    setIsModalVisible(true);
-  };
-
-  const closeModal = () => {
-    setIsModalVisible(false);
-    setSelectedMember(null);
-  };
-
-  const showAddModal = () => {
-    setIsAddModalVisible(true);
-  };
-
-  const closeAddModal = () => {
-    setIsAddModalVisible(false);
-    form.resetFields();
-  };
-
-  const handleAddMember = (values: any) => {
-    console.log("New Member Data:", values);
-    closeAddModal();
-  };
+  const sections = [
+    {
+      image: "../../assets/ourteam.jpg",
+      description:
+        "Our team is committed to delivering the best results through collaboration and innovation.",
+    },
+    {
+      image: "../../assets/ourteam.jpg",
+      description:
+        "We focus on achieving success together with our collective effort and dedication.",
+    },
+    {
+      image: "../../assets/ourteam.jpg",
+      description:
+        "Striving for excellence is at the heart of everything we do.",
+    },
+  ];
 
   return (
-    <Layout className="team-layout">
-      <Header className="team-header">
-        <div className="team-title">
-            <h1>OUR TEAM</h1>
-            <p>
-            If you're stressed about work, don’t quit just yet<br />
-            because if you do, you'll end up stressing about money too.
-            </p>
-        </div>
-      </Header>
-
-
-      <Content className="team-content">
-        <div className="team-info">
-          <UserOutlined className="team-info-icon" />
-          <span className="team-info-count">{teamMembers.length}</span>
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            className="add-btn"
-            onClick={showAddModal}
-          />
-        </div>
-
-        <div className="search-bar">
-          <Input
-            placeholder="Search by name or role"
-            suffix={<SearchOutlined />}
-            className="search-input"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-        </div>
-
-        <Row gutter={[24, 24]} className="team-cards">
-          {displayedMembers.map((member) => (
-            <Col span={6} key={member.id}>
-              <Card
-                className="team-card"
-                cover={
-                  <div
-                    className="card-image"
-                    style={{ backgroundImage: `url(${member.avatar})` }}
-                    onClick={() => showModal(member)}
-                  />
-                }
-              >
-                <Card.Meta
-                  title={member.name}
-                  description={member.role}
-                  className="card-meta"
-                />
-              </Card>
-            </Col>
-          ))}
-        </Row>
-
-        {!showAll && filteredMembers.length > 8 && (
-          <div className="show-all-container" onClick={() => setShowAll(true)}>
-            <img 
-              src="../../../src/assets/down-arrows.png" 
-              alt="Logout" 
-              className="logout-icon-1"
-            />
+    <Layout className="home-layout">
+      <Header className="home-header">
+      <Carousel autoplay>
+        {carouselContent.map((item, index) => (
+          <div key={index} className="home-carousel-slide">
+            <div className="carousel-content-container">
+              <div className="carousel-image">
+                <img src={item.image} alt={item.name} />
+              </div>
+              <div className="carousel-description">
+                <h2>{item.name}</h2>
+                <p>รหัสนักศึกษา: {item.id}</p>
+                <p>Sprint 1: {item.Sprint_1}</p>
+                <p>Sprint 2: {item.Sprint_2}</p>
+              </div>
+            </div>
           </div>
-        )}
-
-        {showScrollToTop && (
-          <Button
-            type="primary"
-            shape="circle"
-            icon={<UpOutlined />}
-            onClick={scrollToTop}
-            className="scroll-to-top-btn"
-          />
-        )}
-
-        {/* Add Member Modal */}
-        <Modal
-          title="Add New Member"
-          visible={isAddModalVisible}
-          onCancel={closeAddModal}
-          footer={null}
-        >
-          <Form form={form} layout="vertical" onFinish={handleAddMember}>
-            <Form.Item
-              label="First Name"
-              name="firstName"
-              rules={[{ required: true, message: "Please enter first name" }]}
-            >
-              <Input />
-            </Form.Item>
-            {/* Remaining Form Fields */}
-          </Form>
-        </Modal>
-
-        {/* Member Details Modal */}
-        <Modal
-          title="Member Details"
-          visible={isModalVisible}
-          onCancel={closeModal}
-          footer={[
-            <Button key="close" onClick={closeModal}>
-              Close
-            </Button>,
-            <Button key="edit" type="primary">
-              Edit
-            </Button>,
-          ]}
-        >
-          {selectedMember && (
-            <>
-              <p>
-                <strong>Name:</strong> {selectedMember.name}
-              </p>
-              {/* Remaining Member Details */}
-            </>
-          )}
-        </Modal>
+        ))}
+      </Carousel>
+      </Header>
+      <Content className="home-content">
+        {sections.map((section, index) => (
+          <Row
+            key={index}
+            className="home-section"
+            style={{ flexDirection: index % 2 === 0 ? "row" : "row-reverse" }}
+          >
+            <Col xs={24} md={12}>
+              <div className="home-section-image">
+                <img src={employ} alt="Section Icon" />
+              </div>
+            </Col>
+            <Col xs={24} md={12}>
+              <div className="home-section-description">
+                <p>{section.description}</p>
+              </div>
+            </Col>
+          </Row>
+        ))}
       </Content>
     </Layout>
   );
 };
 
-export default TeamPage;
+export default HomePage;

@@ -36,16 +36,46 @@ const TableLocation: React.FC = () => {
 
   console.log("l: " ,l)
 
-  const handleFormChange = (changedValues: any,) => {
+  const handleFormChange = async (changedValues: any) => {
     if (changedValues.LocationStatusID !== undefined) {
-      const isDisabled = changedValues.LocationStatusID === 2 ||  changedValues.LocationStatusID === 3;
+      const isDisabled = changedValues.LocationStatusID === 2 || changedValues.LocationStatusID === 3;
       setIsProductAndQuantityDisabled(isDisabled);
+  
       if (isDisabled) {
-        // Reset ProductName and Quantity if LocationStatusID = 2
+        // Reset ProductName and Quantity if LocationStatusID = 2 or 3
         form.setFieldsValue({ ProductID: undefined, Quantity: undefined });
+      } else if (changedValues.LocationStatusID === 1) {
+        // Fetch and populate data when LocationStatusID is 1
+        try {
+          const location = selectedCell?.location; // Get current location
+          if (location && location.ID) {
+            const productLocationRes = await GetProductLocationByLocationId(location.ID.toString());
+            
+            if (productLocationRes.status === 200 && productLocationRes.data) {
+              const productLocation = productLocationRes.data;
+  
+              // Populate form with existing data
+              form.setFieldsValue({
+                ProductID: productLocation.ProductID,
+                Quantity: productLocation.Quantity,
+                LocationStatusID: 1, // Ensure the status remains as 1
+              });
+            } else {
+              // Reset values if no data is found
+              form.setFieldsValue({
+                ProductID: undefined,
+                Quantity: undefined,
+                LocationStatusID: 1,
+              });
+            }
+          }
+        } catch (error) {
+          console.error("Error fetching ProductLocation:", error);
+        }
       }
     }
   };
+  
 
   const getProduct = async () => {
     let res = await GetAllProduct();
@@ -127,10 +157,6 @@ const TableLocation: React.FC = () => {
             } else {
               messageApi.error("Failed to add product location");
             }
-
-            // รีเฟรชข้อมูล Location
-            await fetchLocations();
-            setCurrentShelf(newLocation.Shelf ?? null);
           }
         } else {
           messageApi.error("Failed to add location");
@@ -140,6 +166,8 @@ const TableLocation: React.FC = () => {
         messageApi.error("An error occurred while saving the location");
       } finally {
         setIsModalOpen(false);
+        await fetchLocations();
+        setCurrentShelf(newLocation.Shelf ?? null);
         form.resetFields();
       }
     }
@@ -493,14 +521,13 @@ const TableLocation: React.FC = () => {
             cursor: "pointer",
             transition: "background-color 0.3s, transform 0.2s",
           }}
-          className="front-4"
         >
           {location ? (
             <>
-              <div className="font-4">LocationID : {location.ID}</div>
-              <div className="font-4">ProductName:  {location.ProductLocation && location.ProductLocation.length > 0 &&location.ProductLocation[0].Product &&location.ProductLocation[0].Product.ProductName ? location.ProductLocation[0].Product.ProductName : "None"}</div>
-              <div className="font-4" >Quantity : {location.ProductLocation && location.ProductLocation.length > 0? location.ProductLocation[0].Quantity : 0}</div>
-              <div className="font-4">Status : {locationstatus.find(status => status.ID === location.LocationStatusID)?.StatusName || "Unknown"}</div>
+              <div className="font-4" style={{color: "red",fontSize:"16px"}}>LocationID : {location.ID}</div>
+              <div className="font-4" style={{color: "black",fontSize:"14px"}}>Product Name:  {location.ProductLocation && location.ProductLocation.length > 0 &&location.ProductLocation[0].Product &&location.ProductLocation[0].Product.ProductName ? location.ProductLocation[0].Product.ProductName : "None"}</div>
+              <div className="font-4" style={{color: "black",fontSize:"14px"}}>Quantity : {location.ProductLocation && location.ProductLocation.length > 0? location.ProductLocation[0].Quantity : 0}</div>
+              <div className="font-4" style={{color: "black",fontSize:"14px"}}>Status : {locationstatus.find(status => status.ID === location.LocationStatusID)?.StatusName || "Unknown"}</div>
             </>
           ) : (
             <div className="font-4">Empty</div>
@@ -585,7 +612,7 @@ const TableLocation: React.FC = () => {
         label="Quantity"
         rules={[{ required: !isProductAndQuantityDisabled, message: "Please enter quantity" }]}
       >
-        <InputNumber min={1} disabled={isProductAndQuantityDisabled} style={{ width: "100%" }} />
+        <InputNumber min={1} max={1000000} disabled={isProductAndQuantityDisabled} style={{ width: "100%" }} />
       </Form.Item>
     </Form>
 </Modal>

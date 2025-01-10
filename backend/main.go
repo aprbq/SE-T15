@@ -8,6 +8,7 @@ import (
 	"github.com/sut67/team15/config"
 	"github.com/sut67/team15/controller"
 	"github.com/sut67/team15/controller/bill"
+	"github.com/sut67/team15/controller/count"
 	"github.com/sut67/team15/controller/location"
 	"github.com/sut67/team15/controller/order"
 	"github.com/sut67/team15/controller/shipment"
@@ -32,7 +33,6 @@ func main() {
 
 	// r.POST("/signup", controller.SignUpEmployees)
 	r.POST("/signin", controller.SignInEmployees)
-	r.POST("/warehouses-create", warehouse.CreateWarehouse)
 
 	router := r.Group("/")
 	{
@@ -58,6 +58,13 @@ func main() {
 		router.GET("/warehouses", warehouse.GetAllWarehouses)
 		router.GET("/warehouse/:id", warehouse.GetWarehouse)
 		router.DELETE("/warehouse/:id", warehouse.DeleteWarehouse)
+		router.GET("/available-warehouses", warehouse.GetAvailableWarehouses)
+
+		router.GET("/counts", count.GetAllCounts)
+		router.PUT("/count/:id", count.UpdateCount)
+		router.GET("/count/:id", count.GetCount)
+		router.DELETE("/counts/:id", count.DeleteCount)
+		router.GET("/available-product", count.GetAvailableProducts)
 
 		router.GET("/bill/:id", bill.GetBillByOrderID)
 
@@ -107,6 +114,9 @@ func main() {
 	r.GET("/transaction/:id", transaction.GetTransactionByID)
 
 
+	r.POST("/count-create", count.CreateCount)
+
+	r.POST("/warehouses-create", warehouse.CreateWarehouse)
 	r.GET("/warehouseTypes", warehouse.GetAllWarehouseTypes)
 	r.GET("/warehouseStatuses", warehouse.GetAllWarehouseStatuses)
 	r.GET("/provinces", warehouse.GetAllProvinces)

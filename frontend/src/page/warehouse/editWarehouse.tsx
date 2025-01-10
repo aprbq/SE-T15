@@ -9,13 +9,8 @@ import {
   message,
   InputNumber,
   Select,
-  Typography,
 } from "antd";
 import { 
-  DatabaseOutlined, 
-  PushpinOutlined, 
-  TagsOutlined, 
-  InfoCircleOutlined, 
   CloseOutlined,
   SaveOutlined
 } from '@ant-design/icons';
@@ -24,8 +19,8 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { 
   GetWarehouseTypes, GetWarehouseStatuses, GetProvince, UpdateWarehousesById, GetWarehousesById
 } from '../../services/https';
+import { Activity, Building2, Database, MapPin, TagIcon, Warehouse, Map, Mail, } from "lucide-react";
 
-const { Title } = Typography;
 
 function PageWarehouseEdit() {
   const navigate = useNavigate();
@@ -111,298 +106,281 @@ function PageWarehouseEdit() {
   return (
     <div>
     {contextHolder}
-    <Card 
-    hoverable 
-    style={{ 
-      maxWidth: '600px', 
-      margin: '0 auto', 
-      borderRadius: '12px', 
-      boxShadow: '0 8px 16px rgba(0,0,0,0.1)',
-      background: 'linear-gradient(to right, #f5f7fa 0%, #f5f7fa 100%)'
-    }}
-  >
-    <div style={{ 
-      textAlign: 'center', 
-      marginBottom: '24px' 
-    }}>
-      <DatabaseOutlined 
-        style={{ 
-          fontSize: '48px', 
-          color: '#FF7F50',
-          marginBottom: '16px' 
-        }} 
-      />
-      <Title 
-        level={3} 
-        style={{ 
-          color: '#FF7F50',
-          marginBottom: '8px' 
-        }}
-      >
-        Edit Warehouse
-      </Title>
-      <Typography.Text 
-        type="secondary" 
-        style={{ 
-          fontSize: '14px' 
-        }}
-      >
-        Fill in the details for your new warehouse location
-      </Typography.Text>
-    </div>
-    <Form 
-      name="basic"
-      form={form}
-      layout="vertical"
-      onFinish={onFinish}
-      autoComplete="off"
-      requiredMark="optional"
-    >
-      {/* Warehouse Name */}
-      <Form.Item
-        label={
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <InfoCircleOutlined style={{ color: '#FF7F50' }} />
-            Warehouse Name
-          </div>
-        }
-        name="warehouse_name"
-        rules={[{ 
-          required: true, 
-          message: 'Please input the warehouse name!' 
-        }]}
-      >
-        <Input 
-          placeholder="Enter warehouse name" 
-          style={{ 
-            borderRadius: '8px',
-            boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+      <Card
+          hoverable
+          style={{
+            maxWidth: "600px",
+            margin: "0 auto",
+            marginTop: "10px",
+            marginBottom: "10px",
+            borderRadius: "12px",
+            boxShadow: "0 8px 16px rgba(0,0,0,0.1)",
+            background: "linear-gradient(to right, #f5f7fa 0%, #f5f7fa 100%)",
+            padding: "24px", // เพิ่ม padding
           }}
-        />
-      </Form.Item>
-
-      {/* Type and Status Row */}
-      <Row gutter={16}>
-        <Col span={12}>
-          <Form.Item
-            label={
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <TagsOutlined style={{ color: '#FF7F50' }} />
-                Type
+        >
+          {/* Header */}
+          <div className="text-center mb-8">
+              <div className="inline-flex justify-center items-center w-16 h-16 bg-orange-100 rounded-full mb-3">
+                <Warehouse className="w-8 h-8" style={{ color: '#FF7F50' }} />
               </div>
-            }
-            name="warehouse_type_id"
-            rules={[{ 
-              required: true, 
-              message: 'Please select warehouse type!' 
-            }]}
-          >
-            <Select 
-              placeholder="Select Type" 
-              style={{ 
-                width: '100%',
-                borderRadius: '8px'
-              }}
-            >
-              {warehouseType.map((item) => (
-                <Select.Option 
-                  value={item?.ID} 
-                >
-                  {item?.warehouse_type}
-                </Select.Option>
-              ))}
-            </Select>
-          </Form.Item>
-        </Col>
-        <Col span={12}>
-          <Form.Item
-            label={
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <TagsOutlined style={{ color: '#FF7F50' }} />
-                Status
-              </div>
-            }
-            name="warehouse_status_id"
-            rules={[{ 
-              required: true, 
-              message: 'Please select warehouse status!' 
-            }]}
-          >
-            <Select 
-              placeholder="Select Status" 
-              style={{ 
-                width: '100%',
-                borderRadius: '8px'
-              }}
-            >
-              {warehouseStatus.map((item) => (
-                <Select.Option 
-                  value={item?.ID} 
-                >
-                  {item?.warehouse_status}
-                </Select.Option>
-              ))}
-            </Select>
-          </Form.Item>
-        </Col>
-      </Row>
+              <h2 className="text-2xl font-bold text-gray-900">Edit Warehouse</h2>
+              <p className="text-gray-500 mt-1">Fill in the details for your new warehouse location</p>
+            </div>
 
-      {/* Capacity */}
-      <Form.Item
-        label={
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <DatabaseOutlined style={{ color: '#FF7F50' }} />
-            Capacity
-          </div>
-        }
-        name="capacity"
-        rules={[
-          { required: true, message: "Please input the warehouse capacity!" },
-          {
-            validator: (_, value) => {
-              if (value <= 0) {
-                return Promise.reject(new Error("Capacity must be a positive number!"));
+      <Form 
+        name="basic"
+        form={form}
+        layout="vertical"
+        onFinish={onFinish}
+        autoComplete="off"
+        requiredMark="optional"
+      >
+        {/* Warehouse Name */}
+        <Form.Item
+          label={
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Building2 className="w-4 h-4" style={{ color: '#FF7F50' }} />
+              Warehouse Name
+            </div>
+          }
+          name="warehouse_name"
+          rules={[{ 
+            required: true, 
+            message: 'Please input the warehouse name!' 
+          }]}
+        >
+          <Input 
+            placeholder="Enter warehouse name" 
+            style={{ 
+              borderRadius: '8px',
+              boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+            }}
+          />
+        </Form.Item>
+
+        {/* Type and Status Row */}
+        <Row gutter={16}>
+          <Col span={12}>
+            <Form.Item
+              label={
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <TagIcon className="w-4 h-4" style={{ color: '#FF7F50' }} />
+                  Type
+                </div>
               }
-              return Promise.resolve();
-            },
-          },
-        ]}   
-      >
-        <InputNumber 
-          min={0} 
-          defaultValue={0} 
-          style={{ 
-            width: '100%',
-            borderRadius: '8px'
-          }} 
-        />
-      </Form.Item>
-
-      {/* Address */}
-      <Form.Item
-        label={
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <PushpinOutlined style={{ color: '#FF7F50' }} />
-            Address
-          </div>
-        }
-        name="address"
-        rules={[{ 
-          required: true, 
-          message: 'Please input the warehouse address!' 
-        }]}
-      >
-        <Input 
-          style={{ 
-            width: '100%',
-            borderRadius: '8px',
-            boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
-          }} 
-          placeholder="Enter full address"
-        />
-      </Form.Item>
-
-      {/* Province and Zipcode */}
-      <Row gutter={16}>
-        <Col span={12}>
-          <Form.Item
-            label={
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <PushpinOutlined style={{ color: '#FF7F50' }} />
-                Province
-              </div>
-            }
-            name="province_id"
-            rules={[{ 
-              required: true, 
-              message: 'Please select the province!' 
-            }]}
-          >
-            <Select 
-              placeholder="Select Province" 
-              style={{ 
-                width: '100%',
-                borderRadius: '8px'
-              }}
-            >
-              {province.map((item) => (
-                <Select.Option 
-                  value={item?.ID} 
-                  key={item?.ID}
-                >
-                  {item?.province}
-                </Select.Option>
-              ))}
-            </Select>
-          </Form.Item>
-        </Col>
-        <Col span={12}>
-          <Form.Item
-            label={
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <PushpinOutlined style={{ color: '#FF7F50' }} />
-                Zipcode
-              </div>
-            }
-            name="zipcode"
-            rules={[
-              { 
+              name="warehouse_type_id"
+              rules={[{ 
                 required: true, 
-                message: 'Please input the zipcode!' 
-              },
-              { 
-                pattern: /^\d{5}$/, 
-                message: 'Zipcode must be 5 digits!' 
-              },
-            ]}
-          >
-            <Input 
-              placeholder="Enter 5-digit zipcode" 
-              type="text" 
-              style={{ 
-                width: '100%',
-                borderRadius: '8px',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
-              }}
-            />
-          </Form.Item>
-        </Col>
+                message: 'Please select warehouse type!' 
+              }]}
+            >
+              <Select 
+                placeholder="Select Type" 
+                style={{ 
+                  width: '100%',
+                  borderRadius: '8px'
+                }}
+              >
+                {warehouseType.map((item) => (
+                  <Select.Option 
+                    value={item?.ID} 
+                  >
+                    {item?.warehouse_type}
+                  </Select.Option>
+                ))}
+              </Select>
+            </Form.Item>
+          </Col>
+          <Col span={12}>
+            <Form.Item
+              label={
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Activity className="w-4 h-4" style={{ color: '#FF7F50' }} />
+                  Status
+                </div>
+              }
+              name="warehouse_status_id"
+              rules={[{ 
+                required: true, 
+                message: 'Please select warehouse status!' 
+              }]}
+            >
+              <Select 
+                placeholder="Select Status" 
+                style={{ 
+                  width: '100%',
+                  borderRadius: '8px'
+                }}
+              >
+                {warehouseStatus.map((item) => (
+                  <Select.Option 
+                    value={item?.ID} 
+                  >
+                    {item?.warehouse_status}
+                  </Select.Option>
+                ))}
+              </Select>
+            </Form.Item>
+          </Col>
         </Row>
-{/* Button Row */}
-        <Row gutter={16} style={{ marginTop: '17px' }}>
+
+        {/* Capacity */}
+        <Form.Item
+          label={
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Database className="w-4 h-4" style={{ color: '#FF7F50' }} />
+              Capacity
+            </div>
+          }
+          name="capacity"
+          rules={[
+            { required: true, message: "Please input the warehouse capacity!" },
+            {
+              validator: (_, value) => {
+                if (value <= 0) {
+                  return Promise.reject(new Error("Capacity must be a positive number!"));
+                }
+                return Promise.resolve();
+              },
+            },
+          ]}   
+        >
+          <InputNumber 
+            min={0} 
+            defaultValue={0} 
+            style={{ 
+              width: '100%',
+              borderRadius: '8px'
+            }} 
+          />
+        </Form.Item>
+
+        {/* Address */}
+        <Form.Item
+          label={
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <MapPin className="w-4 h-4" style={{ color: '#FF7F50' }} />
+              Address
+            </div>
+          }
+          name="address"
+          rules={[{ 
+            required: true, 
+            message: 'Please input the warehouse address!' 
+          }]}
+        >
+          <Input 
+            style={{ 
+              width: '100%',
+              borderRadius: '8px',
+              boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+            }} 
+            placeholder="Enter full address"
+          />
+        </Form.Item>
+
+        {/* Province and Zipcode */}
+        <Row gutter={16}>
           <Col span={12}>
-          <Link to="/warehouse">
-            <Button 
-              block 
-              icon={<CloseOutlined />}
-              style={{ 
-                borderRadius: '8px',
-                height: '40px'
-              }}
+            <Form.Item
+              label={
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Map className="w-4 h-4" style={{ color: '#FF7F50' }} />
+                  Province
+                </div>
+              }
+              name="province_id"
+              rules={[{ 
+                required: true, 
+                message: 'Please select the province!' 
+              }]}
             >
-              Close
-            </Button>
-            </Link>
+              <Select 
+                placeholder="Select Province" 
+                style={{ 
+                  width: '100%',
+                  borderRadius: '8px'
+                }}
+              >
+                {province.map((item) => (
+                  <Select.Option 
+                    value={item?.ID} 
+                    key={item?.ID}
+                  >
+                    {item?.province}
+                  </Select.Option>
+                ))}
+              </Select>
+            </Form.Item>
           </Col>
           <Col span={12}>
-            <Button 
-              block 
-              type="primary" 
-              htmlType="submit" 
-              icon={<SaveOutlined />}
-              style={{ 
-                borderRadius: '8px',
-                height: '40px',
-                backgroundColor: '#FF7F50', 
-                borderColor: '#FF7F50'
-              }}
+            <Form.Item
+              label={
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Mail className="w-4 h-4" style={{ color: '#FF7F50' }} />
+                  Zipcode
+                </div>
+              }
+              name="zipcode"
+              rules={[
+                { 
+                  required: true, 
+                  message: 'Please input the zipcode!' 
+                },
+                { 
+                  pattern: /^\d{5}$/, 
+                  message: 'Zipcode must be 5 digits!' 
+                },
+              ]}
             >
-              Save
-            </Button>
+              <Input 
+                placeholder="Enter 5-digit zipcode" 
+                type="text" 
+                style={{ 
+                  width: '100%',
+                  borderRadius: '8px',
+                  boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+                }}
+              />
+            </Form.Item>
           </Col>
-      </Row>
-    </Form>
-  </Card>
+          </Row>
+        {/* Button Row */}
+          <Row gutter={16} style={{ marginTop: '17px' }}>
+            <Col span={12}>
+            <Link to="/warehouse">
+              <Button 
+                block 
+                icon={<CloseOutlined />}
+                style={{ 
+                  borderRadius: '8px',
+                  height: '40px'
+                }}
+              >
+                Close
+              </Button>
+              </Link>
+            </Col>
+            <Col span={12}>
+              <Button 
+                block 
+                type="primary" 
+                htmlType="submit" 
+                icon={<SaveOutlined />}
+                style={{ 
+                  borderRadius: '8px',
+                  height: '40px',
+                  backgroundColor: '#FF7F50', 
+                  borderColor: '#FF7F50'
+                }}
+              >
+                Save
+              </Button>
+            </Col>
+        </Row>
+      </Form>
+    </Card>
   </div>
   );
 }

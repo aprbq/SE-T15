@@ -1,4 +1,4 @@
-import { EmployeeInterface, CustomerInterface,LocationInterface, WarehousesInterface,ProductLocationInterface,SupplierInterface, OrderInterface} from "../../interfaces/InterfaceFull";
+import { EmployeeInterface, CustomerInterface,LocationInterface, WarehousesInterface,ProductLocationInterface,SupplierInterface, OrderInterface, InventoryCountsInterface, OrderSaveInterface} from "../../interfaces/InterfaceFull";
 import { SignInInterface } from "../../interfaces/SignIn";
 import axios from "axios";
 
@@ -115,9 +115,9 @@ async function GetOrderStatus() {
 
 }
 
-async function UpdateOrderItem(id: string, data: SupplierInterface) {
+async function UpdateOrderItemByOrderId(id: string, data: OrderSaveInterface) {
   return await axios
-    .put(`${apiUrl}/order/${id}`, data ,requestOptions)
+    .put(`${apiUrl}/orderitem/${id}`, data ,requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
@@ -353,6 +353,54 @@ async function CreateWarehouse(data: WarehousesInterface) {
     .catch((e) => e.response);
 }
 
+async function CreateInventoryCounts(data: InventoryCountsInterface) {
+  return await axios
+    .post(`${apiUrl}/count-create`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+async function GetCounts() {
+  return await axios
+    .get(`${apiUrl}/counts`,requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetCountsById(id: string) {
+  return await axios
+    .get(`${apiUrl}/count/${id}`,requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function UpdateCountsById(id: string, data: InventoryCountsInterface) {
+  return await axios
+    .put(`${apiUrl}/count/${id}`, data ,requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetAvailableProducts() {
+  return await axios
+    .get(`${apiUrl}/available-product`,requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetAvailableWarehouses() {
+  return await axios
+    .get(`${apiUrl}/available-warehouses`,requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function DeleteCountsById(id: string) {
+  return await axios
+    .delete(`${apiUrl}/counts/${id}` ,requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
 //------------Employee----------//
 
 async function GetAllEmployees() {
@@ -520,6 +568,14 @@ export {
   UpdateWarehousesById,
   DeleteWarehousesById,
   CreateWarehouse,
+
+  CreateInventoryCounts,
+  GetCounts,
+  GetAvailableProducts,
+  DeleteCountsById,
+  GetCountsById,
+  UpdateCountsById,
+  GetAvailableWarehouses,
   
   GetAllOrder,
   GetOrderStatus,
@@ -528,7 +584,7 @@ export {
   CreateOrder,
   GetOrderLatest,
   GetOrderById,
-  UpdateOrderItem,
+  UpdateOrderItemByOrderId,
   DeleteOrderById,
   
   GetAllShipment,
