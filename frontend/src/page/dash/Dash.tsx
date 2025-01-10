@@ -4,6 +4,8 @@ import { Layout, Carousel, Row, Col,message } from "antd";
 import { GetWarehouses,GetAllCustomers,GetAllEmployees,GetAllProduct,GetAllSupplier } from "../../services/https/index";
 import { WarehousesInterface,CustomerInterface,EmployeeInterface,ProductInterface,SupplierInterface } from "../../interfaces/InterfaceFull";
 import "./Dash.css";
+import people_1 from "../../assets/ourteam.jpg";
+import employ from "../../assets/users-gear-solid.svg";
 
 const { Header, Content } = Layout;
 
@@ -28,11 +30,42 @@ const HomePage: React.FC = () => {
   console.log("SupplierLengt: ",SupplierLengt)
 
   const carouselContent = [
-    "Welcome to Our Team!",
-    "Collaborate",
-    "Together We Achieve More",
-    "Striving for Success",
-  ];
+    {
+      image: people_1,
+      name: "พิมพ์พิศา พึ่งพัฒน์",
+      id: "B6513566",
+      Sprint_1: "ระบบจัดการสินค้า",
+      Sprint_2: "ระบบรับเข้าและจ่ายออกสินค้า",
+    },
+    {
+      image: people_1,
+      name: "พชนิดา วามะกันต์",
+      id: "B6524449",
+      Sprint_1: "ระบบจัดการคลังสินค้า",
+      Sprint_2: "ระบบการนับสินค้า",
+    },
+    {
+      image: people_1,
+      name: "ศลิษา อัตวีระพัฒน์",
+      id: "B6525873",
+      Sprint_1: "ระบบจัดการพนักงาน",
+      Sprint_2: "ระบบจัดการลูกค้า",
+    },
+    {
+      image: people_1,
+      name: "ไชยโรจน์ สดไธสงค์",
+      id: "B6526320",
+      Sprint_1: "ระบบจัดการตำแหน่งเก็บสินค้า",
+      Sprint_2: "ระบบจัดการซัพพลายเออร์",
+    },
+    {
+      image: people_1,
+      name: "อภิรัตน์ แสงอรุณ",
+      id: "B6534707",
+      Sprint_1: "ระบบจัดการคำสั่งซื้อ",
+      Sprint_2: "ระบบจัดการการขนส่ง",
+    },
+  ];  
 
   const getWarehouses = async () => {
     let res = await GetWarehouses();
@@ -81,7 +114,7 @@ const HomePage: React.FC = () => {
     try {
       let res = await GetAllSupplier();
       if (res.status === 200) {
-        setSupplier(res.data);// Initialize filtered list
+        setSupplier(res.data);
       } else {
         messageApi.error(res.data.error);
       }
@@ -89,9 +122,6 @@ const HomePage: React.FC = () => {
       messageApi.error("Failed to load suppliers.");
     }
   };
-
-
-
 
   useEffect(() => {
     getWarehouses();
@@ -103,17 +133,17 @@ const HomePage: React.FC = () => {
 
   const sections = [
     {
-      image: "../../assets/image1.jpg",
+      image: "../../assets/ourteam.jpg",
       description:
         "Our team is committed to delivering the best results through collaboration and innovation.",
     },
     {
-      image: "../../assets/image2.jpg",
+      image: "../../assets/ourteam.jpg",
       description:
         "We focus on achieving success together with our collective effort and dedication.",
     },
     {
-      image: "../../assets/image3.jpg",
+      image: "../../assets/ourteam.jpg",
       description:
         "Striving for excellence is at the heart of everything we do.",
     },
@@ -122,15 +152,23 @@ const HomePage: React.FC = () => {
   return (
     <Layout className="home-layout">
       <Header className="home-header">
-        <Carousel autoplay dotPosition="bottom">
-          {carouselContent.map((text, index) => (
-            <div key={index} className="home-carousel-slide">
-              <div className="home-carousel-content">
-                <h2>{text}</h2>
+      <Carousel autoplay>
+        {carouselContent.map((item, index) => (
+          <div key={index} className="home-carousel-slide">
+            <div className="carousel-content-container">
+              <div className="carousel-image">
+                <img src={item.image} alt={item.name} />
+              </div>
+              <div className="carousel-description">
+                <h2>{item.name}</h2>
+                <p>รหัสนักศึกษา: {item.id}</p>
+                <p>Sprint 1: {item.Sprint_1}</p>
+                <p>Sprint 2: {item.Sprint_2}</p>
               </div>
             </div>
-          ))}
-        </Carousel>
+          </div>
+        ))}
+      </Carousel>
       </Header>
       <Content className="home-content">
         {sections.map((section, index) => (
@@ -141,7 +179,7 @@ const HomePage: React.FC = () => {
           >
             <Col xs={24} md={12}>
               <div className="home-section-image">
-                <img src={section.image} alt={`Section ${index + 1}`} />
+                <img src={employ} alt="Section Icon" />
               </div>
             </Col>
             <Col xs={24} md={12}>

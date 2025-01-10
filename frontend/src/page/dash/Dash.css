@@ -1,14 +1,14 @@
 /* Layout styles */
 .home-layout {
   min-height: 100vh;
-  background-color: #f0f2f5; /* สีพื้นหลัง */
+  background-color: #f0f2f5; 
 }
 
 .home-header {
   position: relative;
   height: 370px;
   background-color: #f0f2f5;
-  width: 100%; /* กว้างเต็มจอ */
+  width: 100%; 
   margin: 0;
   padding: 0;
 }
@@ -18,15 +18,61 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: rgba(16, 81, 95, 0.8); /* สีน้ำเงินโทนจาง */
+  background: linear-gradient(45deg, #FF7236, #072E36, #10515F, #82B440);
+  background-size: 400% 400%;
+  animation: gradientAnimation 8s ease infinite;
   color: white;
 }
 
-.home-carousel-content h2 {
-  font-size: 48px;
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.carousel-content-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  margin-left: 250px;
+}
+
+.carousel-description {
+  flex: 1;
+  padding: 20px;
+  color: white;
   font-family: "Bree Serif", serif;
+  text-align: left;
+}
+
+.carousel-description h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.carousel-description p {
+  font-size: 18px;
+  margin: 5px 0;
+}
+
+.carousel-image {
+  flex: 1;
   text-align: center;
-  margin: 0;
+}
+
+.carousel-image img {
+  width: 80%;
+  max-width: 500px;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
 .ant-carousel .slick-dots li button {
@@ -34,7 +80,7 @@
 }
 
 .ant-carousel .slick-dots li.slick-active button {
-  background: #1890ff;
+  background: #ffff;
 }
 
 /* Content section styles */
@@ -66,8 +112,4 @@
 .ant-carousel {
   width: 100%; /* ใช้ความกว้างทั้งหมดของหน้าจอ */
   margin: 0 auto; /* จัดให้อยู่กึ่งกลาง */
-}
-
-.ant-carousel .slick-slide {
-  width: 100vw; /* ความกว้างของสไลด์เท่ากับขนาดหน้าจอ */
 }
