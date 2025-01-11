@@ -427,3 +427,41 @@ func UpdateOrder(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, gin.H{"message": "Updated successful"})
 }
+
+func UpdateOrderStatus(c *gin.Context) {
+	orderID := c.Param("id") // ดึง OrderID จาก URL parameter
+
+	// Struct สำหรับรับข้อมูล JSON
+	var input struct {
+		OrderStatusID uint `json:"order_status_id" binding:"required"` // รับค่า status ใหม่
+	}
+
+	// ตรวจสอบว่าข้อมูล JSON ที่ส่งมาถูกต้องหรือไม่
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid input"})
+		return
+	}
+
+	// เชื่อมต่อกับฐานข้อมูล
+	db := config.DB()
+
+	// ค้นหา Order ตาม OrderID
+	var order entity.Order
+	if err := db.Where("id = ?", orderID).First(&order).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Order not found"})
+		return
+	}
+
+	// อัปเดตสถานะของ Order
+	order.OrderStatusID = input.OrderStatusID
+	if err := db.Save(&order).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update order status"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message":      "Order status updated successfully",
+		"order_id":     order.ID,
+		"order_status": order.OrderStatusID,
+	})
+}
