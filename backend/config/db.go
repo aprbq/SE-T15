@@ -75,7 +75,7 @@ func SetupDatabase() {
 			Price:         100.00,
 			OrderStatusID: 1,
 			EmployeeID:    1,
-			ShipmentID:    1,
+			ShipmentID:    new(uint), // สร้าง pointer ให้ ShipmentID
 			CustomerID:    1,
 		},
 		{
@@ -83,7 +83,7 @@ func SetupDatabase() {
 			Price:         500.00,
 			OrderStatusID: 2,
 			EmployeeID:    1,
-			ShipmentID:    3,
+			ShipmentID:    new(uint), // สร้าง pointer ให้ ShipmentID
 			CustomerID:    4,
 		},
 		{
@@ -91,7 +91,7 @@ func SetupDatabase() {
 			Price:         1100.00,
 			OrderStatusID: 3,
 			EmployeeID:    3,
-			ShipmentID:    2,
+			ShipmentID:    new(uint), // สร้าง pointer ให้ ShipmentID
 			CustomerID:    2,
 		},
 	}
