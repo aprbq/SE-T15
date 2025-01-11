@@ -122,6 +122,29 @@ async function UpdateOrderItemByOrderId(id: string, data: OrderSaveInterface) {
     .catch((e) => e.response);
 }
 
+async function UpdateStatusByOrderId(id: string, data: OrderInterface) {
+  console.log("Payload sent to API: ", data);
+  try {
+    // ทำการส่งคำขอ PUT ไปยัง API
+    const res = await axios.put(`${apiUrl}/orderstatus/${id}`, data, requestOptions);
+
+    // ตรวจสอบผลลัพธ์เมื่อสำเร็จ
+    return res;
+  } catch (e: unknown) {
+    // ตรวจสอบว่า e เป็นประเภท AxiosError หรือไม่
+    if (axios.isAxiosError(e)) {
+      // ข้อผิดพลาดจาก API (Axios)
+      console.error("Error response from API:", e.response);
+      return e.response;
+    } else {
+      // ข้อผิดพลาดอื่น ๆ ที่ไม่ใช่จาก Axios
+      console.error("Error:", e);
+      throw new Error("An error occurred while updating the order status.");
+    }
+  }
+}
+
+
 async function DeleteOrderById(id: string) {
 
   return await axios
@@ -585,6 +608,7 @@ export {
   GetOrderLatest,
   GetOrderById,
   UpdateOrderItemByOrderId,
+  UpdateStatusByOrderId,
   DeleteOrderById,
   
   GetAllShipment,

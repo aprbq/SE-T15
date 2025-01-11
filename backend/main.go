@@ -70,6 +70,7 @@ func main() {
 
 		router.GET("/order", order.GetOrder)
 		router.PUT("/orderitem/:id", order.UpdateOrderitemByOrderId)
+		router.PUT("/orderstatus/:id", order.UpdateOrderStatus)
 		router.PUT("/order/:id", order.UpdateOrder)
 		router.GET("/orderlatest", order.GetLatestOrder)
 		router.GET("/customerorder", order.GetCustomers)
@@ -112,7 +113,6 @@ func main() {
 	r.PUT("/transaction/:id", transaction.UpdateTransaction)
 	r.GET("/transactiontype", transaction.GetTransactionType)
 	r.GET("/transaction/:id", transaction.GetTransactionByID)
-
 
 	r.POST("/count-create", count.CreateCount)
 

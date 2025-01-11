@@ -1,13 +1,13 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Plus, FileText, Receipt, ArrowRightFromLine, Trash2  } from 'lucide-react';
 import { message, Modal } from "antd";
-import { GetAllOrder, GetOrderStatus, DeleteOrderById, GetAllProductOrder } from "../../../services/https";
+import { GetAllOrder, GetOrderStatus, DeleteOrderById, GetAllProductOrder, UpdateStatusByOrderId } from "../../../services/https";
 import { Link } from 'react-router-dom';
 import { StatusBadge } from './StatusBadge';
 import { StatusSelect } from './StatusSelect';
 import { SearchBar } from './SearchBar';
 //import { Order } from '../interfaces/order'
-import { OrderInterface, FilterOptions, OrderStatusInterface,ProductOrderInterface } from '../../../interfaces/InterfaceFull';
+import { OrderInterface, FilterOptions, OrderStatusInterface,ProductOrderInterface, OrderSaveInterface } from '../../../interfaces/InterfaceFull';
 
 const { confirm } = Modal;
 
@@ -141,6 +141,51 @@ const OrderList: React.FC = () => {
     return product ? product.ProductName : 'Unknown Product';
   };
 
+  const handleSubmitStatusUpdate = () => {
+    if (selectedStatus && selectedStatusId) {
+      updateOrderStatus(String(selectedStatus.ID), selectedStatusId, selectedStatus);
+    }
+  };
+  console.log("selectedStatus: ",selectedStatus);
+  
+  const updateOrderStatus = async (orderId: string, newStatusId: string, value: OrderInterface) => {
+    const id = Number(newStatusId)
+    console.log("orderstatus data: ", orderStatus[id-1]);
+    
+    const payload: OrderInterface = {
+      ...value,
+      OrderStatusID: id,
+      OrderStatus: orderStatus[id-1],
+    };
+    console.log("payload status update: ", payload);
+    
+    try {
+      const res = await UpdateStatusByOrderId(orderId, payload); // Assuming UpdateOrderStatus is defined in your API services
+      
+      // ตรวจสอบว่า res มีค่าหรือไม่
+      if (res && res.status === 200) {
+        message.success("Order status updated successfully");
+        // Reload orders to reflect status change
+        await getOrder();
+        setIsEditStatusModalVisible(false); // Close the modal after update
+      } else {
+        message.error("Failed to update order status");
+        if (res && res.data) {
+          message.error(res.data.error);
+        } else {
+          message.error("Unknown error occurred");
+        }
+      }
+    } catch (e) {
+      console.error("Error updating order status:", e);
+      message.error("An error occurred while updating the order status");
+    }
+  };
+  
+  const handleStatusChange = (value: string) => {
+    setSelectedStatusId(value); // Update the selected status
+  };
+
   useEffect(() => {
     setLoading(true)
     setTimeout(() => {
@@ -198,7 +243,6 @@ const OrderList: React.FC = () => {
                   </option>
                 ))}
               </select>
-
             </div>
 
             {/* Orders Table */}
@@ -434,38 +478,39 @@ const OrderList: React.FC = () => {
 >
   {selectedStatus ? (
     <div className="space-y-2">
-      <p className="text-lg font-semibold">แก้ไขสถานะ <span className="text-blue-600">"{selectedStatus.Number}"</span></p>
-      
-      {/* Order Items */}
+      <p className="text-lg font-semibold">
+        แก้ไขสถานะ <span className="text-blue-600">"{selectedStatus.Number}"</span>
+      </p>
+
       <div className="space-y-2">
         <StatusSelect
           status={orderStatus}
+          order={selectedOrder || null}
           selectedStatusId={selectedStatusId}
-          onSelectStatus={(id: string) => {
-            console.log("Selected Status ID: ", id);  // Log ดูค่าเมื่อเลือกสถานะ
-            setSelectedStatusId(id);  // อัพเดท selectedStatusId
-          }}
+          onSelectStatus={handleStatusChange} // Set selected status ID when a new status is selected
         />
       </div>
 
-      {/* เพิ่มปุ่มส่งข้อมูล */}
-      <div className="flex justify-end mt-4">
+      <div className="flex justify-end space-x-4 mt-4">
         <button
-          className="bg-blue-600 text-white py-2 px-4 rounded-md"
-          onClick={() => {
-            console.log("Submitted Status ID: ", selectedStatusId); // Log เมื่อกดปุ่ม Submit
-            // เพิ่มการส่งข้อมูลไปที่ server หรือทำการอัปเดตที่นี่
-            setIsEditStatusModalVisible(false);  // ปิด modal หลังจากกดส่งข้อมูล
-          }}
+          onClick={() => setIsEditStatusModalVisible(false)}
+          className="px-4 py-2 bg-gray-500 text-white rounded-lg"
         >
-          Submit
+          ยกเลิก
+        </button>
+        <button
+          onClick={handleSubmitStatusUpdate} // Submit status update
+          className="px-4 py-2 bg-blue-600 text-white rounded-lg"
+        >
+          บันทึก
         </button>
       </div>
     </div>
   ) : (
-    <p className="text-center text-gray-500">No order status available.</p>
+    <p className="text-center text-gray-500">No order selected.</p>
   )}
 </Modal>
+
 
     </>
   );
