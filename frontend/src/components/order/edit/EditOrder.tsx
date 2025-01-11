@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Package, ArrowLeft } from "lucide-react";
+import { FilePenLine , ArrowLeft } from "lucide-react";
 import { message } from "antd";
 import { ProductCard } from "../create/ProductCard";
 import { OrderSummary } from "../create/OrderSummary";
@@ -70,7 +70,7 @@ export default function EditOrder() {
     getOrderItems(); // ดึงข้อมูล OrderItem เมื่อโหลดหน้า
   }, []);
 
-  console.log("order: ", order);
+  console.log("order edit: ", order);
   console.log("selectedProducts: ", selectedProducts);
 
   const handleAddProduct = (productId: number) => {
@@ -155,8 +155,8 @@ export default function EditOrder() {
           <Link to="/order" className="p-2 hover:bg-gray rounded-lg transition-colors">
             <ArrowLeft className="h-6 w-6" />
           </Link>
-          <Package className="w-8 h-8 text-blue-600" />
-          <h1 className="text-2xl font-bold text-gray-900">Edit Order</h1>
+          <FilePenLine className="w-8 h-8 text-blue-600" />
+          <h1 className="text-2xl font-bold text-gray-900">Edit <span className="text-blue-600">"{order?.Number}"</span></h1>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

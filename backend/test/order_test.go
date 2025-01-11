@@ -20,16 +20,16 @@ func TestOrder(t *testing.T) {
 	}))
 
 	g := NewGomegaWithT(t)
-
 	t.Run(`invalid number format`, func(t *testing.T) {
 		order := entity.Order{
-			Number:        "O0000000001", //ผิดตรงนี้
+			Number:        "O0000000001", // ผิดตรงนี้
 			Price:         1000.00,
 			OrderStatusID: 1,
 			EmployeeID:    1,
-			ShipmentID:    1,
+			ShipmentID:    new(uint), // สร้าง pointer ไปยัง uint
 			CustomerID:    1,
 		}
+		*order.ShipmentID = 1 // กำหนดค่า 1 ให้กับ pointer
 
 		ok, err := govalidator.ValidateStruct(order)
 
@@ -41,12 +41,13 @@ func TestOrder(t *testing.T) {
 	t.Run(`negative price value`, func(t *testing.T) {
 		order := entity.Order{
 			Number:        "O0000001",
-			Price:         -100, //ผิดตรงนี้
+			Price:         -100, // ผิดตรงนี้
 			OrderStatusID: 1,
 			EmployeeID:    1,
-			ShipmentID:    1,
+			ShipmentID:    new(uint), // สร้าง pointer ไปยัง uint
 			CustomerID:    1,
 		}
+		*order.ShipmentID = 1 // กำหนดค่า 1 ให้กับ pointer
 
 		ok, err := govalidator.ValidateStruct(order)
 
@@ -58,12 +59,13 @@ func TestOrder(t *testing.T) {
 	t.Run(`price is required`, func(t *testing.T) {
 		order := entity.Order{
 			Number:        "O0000001",
-			Price:         0, //ผิดตรงนี้
+			Price:         0, // ผิดตรงนี้
 			OrderStatusID: 1,
 			EmployeeID:    1,
-			ShipmentID:    1,
+			ShipmentID:    new(uint), // สร้าง pointer ไปยัง uint
 			CustomerID:    1,
 		}
+		*order.ShipmentID = 1 // กำหนดค่า 1 ให้กับ pointer
 
 		ok, err := govalidator.ValidateStruct(order)
 
@@ -71,7 +73,6 @@ func TestOrder(t *testing.T) {
 		g.Expect(err).NotTo(BeNil())
 		g.Expect(err.Error()).To(ContainSubstring("Price is required"))
 	})
-
 }
 
 func TestBill(t *testing.T) {

@@ -19,7 +19,7 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
   }, 0);
 
   return (
-    <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-100">
+    <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-100 hover:bg-slate-200">
       <div className="flex items-center gap-2 mb-4">
         <ShoppingCart className="w-5 h-5 text-blue-600" />
         <h2 className="font-medium">Order Summary</h2>

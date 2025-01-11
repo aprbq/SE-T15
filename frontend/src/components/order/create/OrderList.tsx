@@ -7,7 +7,7 @@ import { StatusBadge } from './StatusBadge';
 import { StatusSelect } from './StatusSelect';
 import { SearchBar } from './SearchBar';
 //import { Order } from '../interfaces/order'
-import { OrderInterface, FilterOptions, OrderStatusInterface,ProductOrderInterface, OrderSaveInterface } from '../../../interfaces/InterfaceFull';
+import { OrderInterface, FilterOptions, OrderStatusInterface,ProductOrderInterface } from '../../../interfaces/InterfaceFull';
 
 const { confirm } = Modal;
 
@@ -107,13 +107,17 @@ const OrderList: React.FC = () => {
 
   const showDeleteConfirm = (id: string, order: OrderInterface) => {
     confirm({
-      title: `คุณแน่ใจหรือว่าต้องการลบ "${order.Number}"`,
+      title: (
+        <span>
+          คุณแน่ใจหรือว่าต้องการลบ <span className="text-blue-700">"{order.Number}"</span>
+        </span>
+      ),
       content: "การลบจะไม่สามารถยกเลิกได้",
       okText: "ยืนยัน",
       okType: "danger",
       cancelText: "ยกเลิก",
       onOk() {
-        deleteOrderById(id);
+        deleteOrderById(id); // Assuming deleteOrderById is defined elsewhere
       },
       onCancel() {
         console.log("ยกเลิกการลบ");
