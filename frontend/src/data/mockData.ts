@@ -1,86 +1,56 @@
-import { Product } from '../interfaces/order';
-
-export const products: Product[] = [
+// Mock data for testing
+import { OrderInterface } from "../interfaces/InterfaceFull";
+export const mockOrders: OrderInterface[] = [
   {
-    id: '1',
-    name: 'Wireless Mouse',
-    category: 'Peripherals',
-    price: 25,
-    stockLevel: 15,
+    ID: 1,
+    Number: "ORD-2024-001",
+    Price: 1500.00,
+    OrderStatusID: 1,
+    OrderStatus: { ID: 1, OrderName: "Pending" },
+    OrderItem: [
+      { ID: 1, Quantity: 2, Price: 750.00, OrderID: 1, ProductID: 101 },
+      { ID: 2, Quantity: 3, Price: 750.00, OrderID: 1, ProductID: 102 }
+    ],
+    EmployeeID: 1,
+    Employee: { ID: 1, E_FirstName: "John Doe" },
+    CustomerID: 1,
+    Customer: { ID: 1, FirstName: "Acme Corporation" },
+    ShipmentID: 1,
+    Shipment: {
+      ID: 1,
+      Number: "SHP-2024-001",
+      DeliveryDate: "2024-03-20",
+      Quantity: 5,
+      ShipStatusID: 1,
+      ShipStatus: { ID: 1, ShipName: "Pending" },
+      EmployeeID: 1,
+      Employee: { ID: 1, E_FirstName: "John Doe" }
+    }
   },
   {
-    id: '2',
-    name: 'Mechanical Keyboard',
-    category: 'Peripherals',
-    price: 80,
-    stockLevel: 12,
-  },
-  {
-    id: '3',
-    name: 'Gaming Laptop',
-    category: 'Computers',
-    price: 1500,
-    stockLevel: 5,
-  },
-  {
-    id: '4',
-    name: 'Smartphone Stand',
-    category: 'Accessories',
-    price: 10,
-    stockLevel: 20,
-  },
-  {
-    id: '5',
-    name: 'USB-C Hub',
-    category: 'Accessories',
-    price: 30,
-    stockLevel: 8,
-  },
-  {
-    id: '6',
-    name: '4K Monitor',
-    category: 'Display',
-    price: 300,
-    stockLevel: 6,
+    ID: 2,
+    Number: "ORD-2024-002",
+    Price: 2300.00,
+    OrderStatusID: 2,
+    OrderStatus: { ID: 2, OrderName: "Processing" },
+    OrderItem: [
+      { ID: 3, Quantity: 1, Price: 1000.00, OrderID: 2, ProductID: 103 },
+      { ID: 4, Quantity: 2, Price: 1300.00, OrderID: 2, ProductID: 104 }
+    ],
+    EmployeeID: 2,
+    Employee: { ID: 2, E_FirstName: "Jane Smith" },
+    CustomerID: 2,
+    Customer: { ID: 2, FirstName: "TechCorp Inc" },
+    ShipmentID: 2,
+    Shipment: {
+      ID: 2,
+      Number: "SHP-2024-002",
+      DeliveryDate: "2024-03-21",
+      Quantity: 3,
+      ShipStatusID: 1,
+      ShipStatus: { ID: 1, ShipName: "Pending" },
+      EmployeeID: 2,
+      Employee: { ID: 2, E_FirstName: "Jane Smith" }
+    }
   }
 ];
-
-
-// export const customers: Customer[] = [
-//   {
-//     id: '1',
-//     name: 'Suranaree University of Technology',
-//     email: 'se@test.com',
-//     address: {
-//       street: 'Maha Witthayalai Rd',
-//       city: 'Nakhon Ratchasima',
-//       state: 'Mueang Nakhon Ratchasima District',
-//       zipCode: '30000',
-//       country: 'Thailand'
-//     }
-//   },
-//   {
-//     id: '2',
-//     name: 'Robotics Corp',
-//     email: 'purchasing@roboticscorp.com',
-//     address: {
-//       street: '456 Automation Road',
-//       city: 'Boston',
-//       state: 'MA',
-//       zipCode: '02108',
-//       country: 'United States'
-//     }
-//   },
-//   {
-//     id: '3',
-//     name: 'Future Electronics',
-//     email: 'sales@futureelectronics.com',
-//     address: {
-//       street: '789 Circuit Avenue',
-//       city: 'Austin',
-//       state: 'TX',
-//       zipCode: '73301',
-//       country: 'United States'
-//     }
-//   }
-// ];

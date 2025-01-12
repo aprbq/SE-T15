@@ -15,7 +15,8 @@ import Warehouse from "./page/warehouse/warehouse";
 import PageWarehouseCreate from "./page/warehouse/createWarehouse";
 import PageWarehouseEdit from "./page/warehouse/editWarehouse";
 import OrderList from "./components/order/create/OrderList";
-import Shipment from "./page/shipment/shipment";
+import ShipmentList from "./components/shipment/ShipmentList";
+import NewShipment from "./components/shipment/create/NewShipment";
 import EditOrder from "./components/order/edit/EditOrder";
 import NewOrderMain from './page/order/NewOrderMain';
 import Product from './page/Product/ProductUI';
@@ -50,7 +51,8 @@ const App: React.FC = () => {
           <Route path="warehouse/create" element={<PrivateRoute><PageWarehouseCreate /></PrivateRoute>} />
           <Route path="warehouse/edit/:id" element={<PrivateRoute><PageWarehouseEdit /></PrivateRoute>} />
           <Route path="order" element={<PrivateRoute><OrderList /></PrivateRoute>} />
-          <Route path="shipment" element={<PrivateRoute><Shipment /></PrivateRoute>} />
+          <Route path="shipment" element={<PrivateRoute><ShipmentList /></PrivateRoute>} />
+          <Route path="shipment/newshipment" element={<PrivateRoute><NewShipment /></PrivateRoute>} />
           <Route path="order/neworder" element={<PrivateRoute><NewOrderMain /></PrivateRoute>} />
           <Route path="order/edit/:id" element={<PrivateRoute><EditOrder /></PrivateRoute>} />
           <Route path="product" element={<PrivateRoute><Product /></PrivateRoute>} />
