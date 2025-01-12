@@ -4,7 +4,7 @@ import { Package, Calendar, MapPin, Truck, Trash2 } from 'lucide-react';
 interface ShipmentCardProps {
   id: string;
   status: 'pending' | 'in-transit' | 'delivered';
-  destination: string;
+  destination: string | null;
   date: string;
   items: number;
   onDelete?: () => void;

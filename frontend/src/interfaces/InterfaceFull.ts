@@ -79,7 +79,7 @@ export interface OrderInterface {
 	OrderStatus: OrderStatusInterface;
 	OrderItem: OrderItemInterface[];
 	EmployeeID?: number;
-	Employee: EmployeeInterface;
+	Employee: EmployeeShipmentInterface;
 	ShipmentID?: number;
 	Shipment: ShipmentInterface;
 	CustomerID: number;
@@ -130,7 +130,7 @@ export interface ShipmentInterface {
 	ShipStatusID: number;
 	ShipStatus: ShipmentStatus;
 	EmployeeID: number;
-	Employee: EmployeeInterface;
+	Employee: EmployeeShipmentInterface;
 }   
 
 export interface CustomerShipmentInterface {
@@ -144,6 +144,25 @@ export interface CustomerShipmentInterface {
 	Address?: string;
 	GenderID?: number;
 	Gender?: GendersInterface;
+  }
+
+  export interface EmployeeShipmentInterface {
+	ID: number;
+	E_FirstName: string;
+	E_LastName: string;
+	Avatar: string;
+	Number: string;
+	Email: string;
+	Password: string;
+	Address: string;
+	StartDate: string;
+	AccessLevel: string;
+	GenderID: number;
+	Gender: GendersInterface;
+	PositionID: string;
+	Position: PositionsInterface;
+	WarehouseID: string;
+	Warehouse: WarehousesInterface;
   }
 
 //=====================Location==================//
