@@ -12,12 +12,12 @@ export const SelectedOrderCard: React.FC<SelectedOrderCardProps> = ({
   onRemove,
 }) => {
   return (
-    <div className="flex items-center justify-between bg-white/10 backdrop-blur-lg rounded-lg p-3 border border-white/20 hover:bg-white/15 transition-all duration-200">
+    <div className="flex items-center justify-between bg-white backdrop-blur-lg rounded-lg p-3 border border-black hover:bg-zinc-300 transition-all duration-200">
       <div className="flex items-center space-x-3">
-        <Package className="w-4 h-4 text-cyan-400" />
+        <Package className="w-4 h-4 text-blue-600" />
         <div>
-          <div className="text-white/80 font-medium text-sm">{order.Number}</div>
-          <div className="text-white/60 text-xs">{order.Customer.FirstName}</div>
+          <div className="text-blue-600 font-medium text-sm">#{order.Number}</div>
+          <div className="text-blue-600 text-xs">{order.Customer.FirstName}</div>
         </div>
       </div>
       <button

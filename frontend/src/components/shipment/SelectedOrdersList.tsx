@@ -15,7 +15,7 @@ export const SelectedOrdersList: React.FC<SelectedOrdersListProps> = ({
 }) => {
   if (orders.length === 0) {
     return (
-      <div className="flex items-center justify-center h-32 text-white/60">
+      <div className="flex items-center justify-center h-32 text-black">
         {emptyMessage}
       </div>
     );

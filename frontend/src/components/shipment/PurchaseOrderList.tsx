@@ -17,20 +17,21 @@ export const PurchaseOrderList: React.FC<PurchaseOrderListProps> = ({
 }) => {
   if (orders.length === 0) {
     return (
-      <div className="flex items-center justify-center h-32 text-white/60">
+      <div className="flex items-center justify-center h-32 text-black">
         {emptyMessage}
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 gap-3">
+    <div className="grid grid-cols-1 gap-3 border-black">
       {orders.map((order) => (
         <PurchaseOrderCard
           key={order.ID}
           order={order}
           onAction={onOrderAction}
           actionType={actionType}
+          
         />
       ))}
     </div>

@@ -32,29 +32,29 @@ const NewShipment: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900">
+    <div className="min-h-screen bg-white">
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">Create New Shipment</h1>
-          <p className="text-white/60">Select orders to include in the shipment</p>
+          <h1 className="text-3xl font-bold text-blue-600 mb-2">Create New Shipment</h1>
+          <p className="text-blue-400">Select orders to include in the shipment</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Available Orders */}
           <div>
             <div className="mb-4">
-              <h2 className="text-xl font-semibold text-white mb-4">Available Orders</h2>
+              <h2 className="text-xl font-semibold text-black mb-4">Available Orders</h2>
               <div className="relative max-w-md mb-6">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/40 w-5 h-5" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black w-5 h-5" />
                 <input
                   type="text"
                   placeholder="Search orders..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                  className="w-full pl-10 pr-4 py-2 bg-white border border-black rounded-lg text-white placeholder-black focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
-              <div className="bg-white/5 rounded-xl p-4">
+              <div className="rounded-xl p-4">
                 <PurchaseOrderList
                   orders={filteredOrders}
                   onOrderAction={handleAddOrder}
@@ -67,8 +67,8 @@ const NewShipment: React.FC = () => {
 
           {/* Selected Orders */}
           <div>
-            <h2 className="text-xl font-semibold text-white mb-4">Selected Orders</h2>
-            <div className="bg-white/5 rounded-xl p-4">
+            <h2 className="text-xl font-semibold text-black mb-4">Selected Orders</h2>
+            <div className="bg-zinc-100 rounded-xl p-4">
               <SelectedOrdersList
                 orders={selectedOrders}
                 onRemoveOrder={handleRemoveOrder}
@@ -82,9 +82,9 @@ const NewShipment: React.FC = () => {
           <button
             onClick={handleCreateShipment}
             disabled={selectedOrders.length === 0}
-            className={`flex items-center space-x-2 px-6 py-3 rounded-lg text-white transition-all duration-200
+            className={`flex items-center space-x-2 px-6 py-3 rounded-lg text-black transition-all duration-200
               ${selectedOrders.length > 0 
-                ? 'bg-cyan-500 hover:bg-cyan-600' 
+                ? 'bg-blue-500 hover:bg-blue-600' 
                 : 'bg-gray-500 cursor-not-allowed'}`}
           >
             <span>Create Shipment</span>
