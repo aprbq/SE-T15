@@ -48,13 +48,13 @@ export const NewShipmentForm: React.FC = () => {
 
   return (
     <form onSubmit={handleSubmit} className="max-w-2xl mx-auto">
-      <div className="bg-white/10 backdrop-blur-lg rounded-xl p-8 border border-white/20">
+      <div className="bg-black rounded-xl p-8 border border-black">
         <div className="flex items-center space-x-3 mb-6">
-          <Package className="w-6 h-6 text-cyan-400" />
-          <h2 className="text-2xl font-bold text-white">Create New Shipment</h2>
+          <Package className="w-6 h-6 text-blue-600" />
+          <h2 className="text-2xl font-bold text-blue-500">Create New Shipment</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-black border-8">
           <InputField
             label="Destination"
             value={formData.destination}

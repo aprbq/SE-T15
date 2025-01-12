@@ -21,14 +21,14 @@ export const PurchaseOrderCard: React.FC<PurchaseOrderCardProps> = ({
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative bg-white/10 backdrop-blur-lg rounded-xl p-4 border border-white/20 transition-all duration-300 hover:bg-white/15"
+      className="relative bg-white backdrop-blur-lg rounded-xl p-4 border border-black transition-all duration-300 hover:bg-white/15"
     >
       {isHovered && (
         <button
           onClick={() => onAction(order)}
           className={`absolute top-2 right-2 p-1.5 rounded-lg transition-all duration-200 ${
             actionType === 'add' 
-              ? 'bg-cyan-500 hover:bg-cyan-600' 
+              ? 'bg-blue-500 hover:bg-blue-600' 
               : 'bg-red-500 hover:bg-red-600'
           }`}
         >
@@ -42,25 +42,25 @@ export const PurchaseOrderCard: React.FC<PurchaseOrderCardProps> = ({
       
       <div className="flex items-center space-x-2 mb-3">
         <Package className="w-4 h-4 text-cyan-400" />
-        <span className="text-white/80 font-medium text-sm">{order.Number}</span>
+        <span className="text-blue-600 font-medium text-sm">{order.Number}</span>
       </div>
       
       <div className="space-y-2">
-        <div className="flex items-center space-x-2 text-white/70 text-sm">
+        <div className="flex items-center space-x-2 text-black text-sm">
           <User className="w-3.5 h-3.5" />
           <span>{order.Customer.FirstName}</span>
         </div>
-        <div className="flex items-center space-x-2 text-white/70 text-sm">
+        <div className="flex items-center space-x-2 text-black text-sm">
           <Calendar className="w-3.5 h-3.5" />
           <span>{order.Shipment.DeliveryDate}</span>
         </div>
-        <div className="flex items-center space-x-2 text-white/70 text-sm">
+        <div className="flex items-center space-x-2 text-black text-sm">
           <Box className="w-3.5 h-3.5" />
           <span>{totalItems} items</span>
         </div>
         <div className="mt-2 text-sm">
-          <div className="text-white/60">Status: {order.OrderStatus.OrderName}</div>
-          <div className="text-white/60">Price: ${order.Price.toFixed(2)}</div>
+          <div className="text-black">Status: {order.OrderStatus.OrderName}</div>
+          <div className="text-black">Price: ${order.Price.toFixed(2)}</div>
         </div>
       </div>
     </div>
