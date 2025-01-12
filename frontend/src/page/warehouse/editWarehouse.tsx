@@ -149,6 +149,8 @@ function PageWarehouseEdit() {
             required: true, 
             message: 'Please input the warehouse name!' 
           }]}
+          style={{ width: "100%" }}             
+
         >
           <Input 
             placeholder="Enter warehouse name" 
@@ -174,6 +176,8 @@ function PageWarehouseEdit() {
                 required: true, 
                 message: 'Please select warehouse type!' 
               }]}
+              style={{ width: "100%" }}             
+
             >
               <Select 
                 placeholder="Select Type" 
@@ -205,6 +209,7 @@ function PageWarehouseEdit() {
                 required: true, 
                 message: 'Please select warehouse status!' 
               }]}
+              style={{ width: "100%" }}             
             >
               <Select 
                 placeholder="Select Status" 
@@ -245,6 +250,7 @@ function PageWarehouseEdit() {
               },
             },
           ]}   
+          style={{ width: "100%" }}             
         >
           <InputNumber 
             min={0} 
@@ -269,10 +275,10 @@ function PageWarehouseEdit() {
             required: true, 
             message: 'Please input the warehouse address!' 
           }]}
+          style={{ width: "100%" }}             
         >
           <Input 
             style={{ 
-              width: '100%',
               borderRadius: '8px',
               boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
             }} 
@@ -295,11 +301,12 @@ function PageWarehouseEdit() {
                 required: true, 
                 message: 'Please select the province!' 
               }]}
+              style={{ width: "100%" }}             
+
             >
               <Select 
                 placeholder="Select Province" 
                 style={{ 
-                  width: '100%',
                   borderRadius: '8px'
                 }}
               >
@@ -333,12 +340,12 @@ function PageWarehouseEdit() {
                   message: 'Zipcode must be 5 digits!' 
                 },
               ]}
+              style={{ width: "100%" }}             
             >
               <Input 
                 placeholder="Enter 5-digit zipcode" 
                 type="text" 
                 style={{ 
-                  width: '100%',
                   borderRadius: '8px',
                   boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
                 }}

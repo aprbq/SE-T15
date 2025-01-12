@@ -114,6 +114,7 @@ function InventoryCountEdit() {
           maxWidth: "600px",
           margin: "0 auto",
           marginTop: "10px",
+          marginBottom: "10px",
           borderRadius: "12px",
           boxShadow: "0 8px 16px rgba(0,0,0,0.1)",
           background: "linear-gradient(to right, #f5f7fa 0%, #f5f7fa 100%)",
@@ -146,6 +147,8 @@ function InventoryCountEdit() {
             </div>
           }
           rules={[{ required: true, message: "Please select a product!" }]}
+          style={{ width: "100%" }}             
+
         >
           <Select
             placeholder="Select product"
@@ -170,6 +173,8 @@ function InventoryCountEdit() {
               </div>
             }
             rules={[{ required: true, message: "Please select a warehouse!" }]}
+          style={{ width: "100%" }}             
+
           >
             <Select
               placeholder="Select warehouse"
@@ -193,6 +198,8 @@ function InventoryCountEdit() {
               </div>
             }
             rules={[{ required: true, message: "Please enter the counted quantity!" }]}
+          style={{ width: "100%" }}             
+
           >
             <InputNumber
               min={0}
@@ -210,6 +217,8 @@ function InventoryCountEdit() {
                 Remarks
               </div>
             }
+          style={{ width: "100%" }}             
+
           >
             <TextArea
               rows={4}

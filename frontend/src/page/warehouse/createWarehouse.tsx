@@ -125,6 +125,7 @@ function PageWarehouseCreate() {
               </div>
             }
             rules={[{ required: true, message: "Please input the warehouse name!" }]}
+            style={{ width: "100%" }} // เพิ่มความกว้างเต็มของ Form.Item
           >
             <Input
               placeholder="Enter warehouse name"
@@ -147,11 +148,11 @@ function PageWarehouseCreate() {
                   </div>
                 }
                 rules={[{ required: true, message: "Please select warehouse type!" }]}
+                style={{ width: "100%" }} 
               >
                 <Select
                   placeholder="Select Type"
                   style={{
-                    width: "100%",
                     borderRadius: "8px",
                   }}
                 >
@@ -173,11 +174,11 @@ function PageWarehouseCreate() {
                   </div>
                 }
                 rules={[{ required: true, message: "Please select warehouse status!" }]}
+                style={{ width: "100%" }} 
               >
                 <Select
                   placeholder="Select Status"
                   style={{
-                    width: "100%",
                     borderRadius: "8px",
                   }}
                 >
@@ -213,7 +214,8 @@ function PageWarehouseCreate() {
                   return Promise.resolve();
                 },
               },
-            ]}            
+            ]}
+            style={{ width: "100%" }}             
           >
             <InputNumber
               min={0}
@@ -237,6 +239,7 @@ function PageWarehouseCreate() {
               </div>
             }
             rules={[{ required: true, message: "Please input the warehouse address!" }]}
+            style={{ width: "100%" }} 
           >
             <Input
               style={{
@@ -260,11 +263,11 @@ function PageWarehouseCreate() {
                   </div>
                 }
                 rules={[{ required: true, message: "Please select the province!" }]}
+                style={{ width: "100%" }} 
               >
                 <Select
                   placeholder="Select Province"
                   style={{
-                    width: "100%",
                     borderRadius: "8px",
                   }}
                 >
@@ -292,12 +295,12 @@ function PageWarehouseCreate() {
                     message: "Zipcode must be 5 digits!",
                   },
                 ]}
+                style={{ width: "100%" }} 
               >
                 <Input
                   placeholder="Enter 5-digit zipcode"
                   type="text"
                   style={{
-                    width: "100%",
                     borderRadius: "8px",
                     boxShadow: "0 2px 4px rgba(0,0,0,0.05)",
                   }}
