@@ -594,4 +594,31 @@ func SetupDatabase() {
 	for _, cust := range customers {
 		db.FirstOrCreate(&cust, &entity.Customer{Email: cust.Email})
 	}
+
+
+	// ตัวอย่างข้อมูล Supplier
+	suppliers := []entity.Supplier{
+		{
+			SupplierName:    "ABC Supplies",
+			ContactName:     "Alice Smith",
+			SupplierAddress: "123 Market Street, Bangkok",
+			SupplierTel:     "0812345678",
+			SupplierEmail:   "alice@abcsupplies.com",
+			EmployeeID:      1,
+		},
+		{
+			SupplierName:    "XYZ Distributors",
+			ContactName:     "Bob Johnson",
+			SupplierAddress: "456 Commerce Road, Chiang Mai",
+			SupplierTel:     "0898765432",
+			SupplierEmail:   "bob@xyzdistributors.com",
+			EmployeeID:      1,
+		},
+	}
+
+	for _, suppliers := range suppliers {
+		db.FirstOrCreate(&suppliers, &entity.Supplier{ 
+			SupplierName: suppliers.SupplierName,
+		})
+	}
 }
