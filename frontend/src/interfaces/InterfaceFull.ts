@@ -83,7 +83,7 @@ export interface OrderInterface {
 	ShipmentID?: number;
 	Shipment: ShipmentInterface;
 	CustomerID: number;
-	Customer: CustomerInterface;
+	Customer: CustomerShipmentInterface;
 }
 
 export interface OrderSaveInterface {
@@ -132,6 +132,20 @@ export interface ShipmentInterface {
 	EmployeeID: number;
 	Employee: EmployeeInterface;
 }   
+
+export interface CustomerShipmentInterface {
+	ID: number;
+	FirstName: string;
+	LastName?: string;
+	Avatar?: string;
+	Number?: string;
+	Email?: string;
+	Password?: string;
+	Address?: string;
+	GenderID?: number;
+	Gender?: GendersInterface;
+  }
+
 //=====================Location==================//
 export interface LocationInterface {
 	ID?: number;
