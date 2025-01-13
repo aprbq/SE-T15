@@ -1,4 +1,4 @@
-import { EmployeeInterface, CustomerInterface,LocationInterface, WarehousesInterface,ProductLocationInterface,SupplierInterface, OrderInterface, InventoryCountsInterface, OrderSaveInterface} from "../../interfaces/InterfaceFull";
+import { EmployeeInterface, CustomerInterface,LocationInterface, WarehousesInterface,ProductLocationInterface,SupplierInterface, OrderInterface, InventoryCountsInterface, OrderSaveInterface, ShipmentInterface} from "../../interfaces/InterfaceFull";
 import { SignInInterface } from "../../interfaces/SignIn";
 import axios from "axios";
 
@@ -28,6 +28,13 @@ async function SignIn(data: SignInInterface) {
 }
 
 //------------Shipment----------//
+async function CreateShipment(data: ShipmentInterface) {
+  return await axios
+    .post(`${apiUrl}/createshipment`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
 async function GetAllShipment() {
 
   return await axios
@@ -43,6 +50,15 @@ async function GetShipmentStatus() {
   return await axios
 
     .get(`${apiUrl}/shipmentstatus`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+async function GetOrderWithNoShipment() {
+
+  return await axios
+
+    .get(`${apiUrl}/shipmentorder`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 
@@ -144,7 +160,6 @@ async function UpdateStatusByOrderId(id: string, data: OrderInterface) {
   }
 }
 
-
 async function DeleteOrderById(id: string) {
 
   return await axios
@@ -154,6 +169,7 @@ async function DeleteOrderById(id: string) {
     .catch((e) => e.response);
 
 }
+
 //------------Location----------//
 
 async function GetAllLocation() {
@@ -613,6 +629,8 @@ export {
   
   GetAllShipment,
   GetShipmentStatus,
+  GetOrderWithNoShipment,
+  CreateShipment,
 
   GetGender,
   GetPositions,

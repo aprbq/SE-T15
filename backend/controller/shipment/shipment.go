@@ -2,10 +2,12 @@ package shipment
 
 import (
 	"net/http"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/sut67/team15/config"
 	"github.com/sut67/team15/entity"
+	"gorm.io/gorm"
 )
 
 func GetShipment(c *gin.Context) {
@@ -34,4 +36,93 @@ func GetShipmentStatus(c *gin.Context) {
 	db.Find(&shipStatus)
 
 	c.JSON(http.StatusOK, &shipStatus)
+}
+
+func DeleteShipmentStatusById(c *gin.Context) {
+	db := config.DB()
+	id := c.Param("id") // รับ ID จาก URL Parameters
+
+	// ตรวจสอบว่า ShipmentStatus มีอยู่จริงหรือไม่
+	var shipStatus entity.ShipStatus
+	if err := db.First(&shipStatus, id).Error; err != nil {
+		// ถ้าไม่เจอ ให้ส่งสถานะ 404 และข้อความแสดงข้อผิดพลาดกลับไป
+		c.JSON(http.StatusNotFound, gin.H{"error": "ShipmentStatus not found"})
+		return
+	}
+
+	// ลบ ShipmentStatus แบบ Hard Delete
+	if err := db.Unscoped().Delete(&shipStatus).Error; err != nil {
+		// ถ้ามีข้อผิดพลาดระหว่างการลบ ส่งสถานะ 500 และข้อความแสดงข้อผิดพลาดกลับไป
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to delete ShipmentStatus"})
+		return
+	}
+
+	// ส่งข้อความสำเร็จกลับไป
+	c.JSON(http.StatusOK, gin.H{"message": "ShipmentStatus permanently deleted"})
+}
+
+func GetOrdersWithStatusAndNoShipment(c *gin.Context) {
+	var orders []entity.Order
+	db := config.DB()
+
+	// ดึงข้อมูลตามเงื่อนไข OrderStatusID = 3 และ ShipmentID = NULL
+	results := db.Session(&gorm.Session{NewDB: true}).
+		Where("order_status_id = ? AND shipment_id IS NULL", 3).
+		Preload("OrderItem").
+		Preload("OrderStatus").
+		Preload("Employee").
+		Preload("Shipment").
+		Preload("Customer").
+		Find(&orders)
+
+	// ตรวจสอบ error
+	if results.Error != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": results.Error.Error()})
+		return
+	}
+
+	// ส่งข้อมูลกลับในรูปแบบ JSON
+	c.JSON(http.StatusOK, orders)
+}
+
+func CreateShipment(c *gin.Context) {
+	var shipment entity.Shipment
+
+	// Bind JSON request body to shipment struct
+	if err := c.ShouldBindJSON(&shipment); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	// ตรวจสอบว่า DeliveryDate ถูกส่งมาหรือไม่ หากไม่ส่งมา ให้เป็น NULL
+	if shipment.DeliveryDate.IsZero() {
+		shipment.DeliveryDate = time.Time{} // Set to NULL (zero value for time.Time)
+	}
+
+	// Validate the data (ตัวอย่าง: ตรวจสอบว่า Number และ Quantity ถูกต้อง)
+	if shipment.Number == "" || shipment.Quantity <= 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid shipment data"})
+		return
+	}
+
+	// Begin a transaction
+	db := config.DB()
+
+	// Save the shipment
+	if err := db.Create(&shipment).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create shipment", "details": err.Error()})
+		return
+	}
+
+	// Update orders' shipment ID (assuming orders are part of the shipment)
+	// for _, order := range shipment.Order {
+	// 	order.ShipmentID = &shipment.ID
+	// 	if err := db.Save(&order).Error; err != nil {
+	// 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to associate orders with shipment", "details": err.Error()})
+	// 		return
+	// 	}
+	// }
+
+	// Return the created shipment with the associated orders
+	c.JSON(http.StatusOK, gin.H{"shipment": shipment})
 }
