@@ -1,96 +1,19 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, Filter, Plus } from 'lucide-react';
 import { ShipmentCard } from '../shipment/ShipmentCard';
 import { ShipmentStats } from '../shipment/ShipmentStats';
 import { ShipmentInterface, ShipmentStatus } from '../../interfaces/InterfaceFull';
+import { GetAllShipment, GetShipmentStatus } from '../../services/https';
+import { message } from 'antd';
+import dayjs from 'dayjs'; // For date formatting
 
 const ShipmentList = () => {
   const navigate = useNavigate();
-  const [searchQuery, setSearchQuery] = React.useState('');
-  const [shipments, setShipments] = React.useState<ShipmentInterface[]>([
-    {
-        ID: 1,
-        Number: "SHP-2024-001",
-        DeliveryDate: "2024-03-15",
-        Quantity: 12,
-        ShipStatusID: 1,
-        ShipStatus: { ID: 1, ShipName: "In Transit" },
-        EmployeeID: 1,
-        Employee: {
-          ID: 1,
-          E_FirstName: "John",
-          E_LastName: "Doe",
-          Avatar: "john_doe_avatar.png",
-          Number: "12345",
-          Email: "john.doe@example.com",
-          Password: "securepassword123",
-          Address: "123 Main Street, City, Country",
-          StartDate: "2022-01-15",
-          AccessLevel: "Manager",
-          GenderID: 1,
-          Gender: { ID: 1, GenderName: "Male" },
-          PositionID: "P001",
-          Position: { ID: "P001", PositionName: "Logistics Manager" },
-          WarehouseID: "W001",
-          Warehouse: { ID: "W001", WarehouseName: "Main Warehouse" },
-        },
-      },
-      {
-        ID: 2,
-        Number: "SHP-2024-002",
-        DeliveryDate: "2024-03-16",
-        Quantity: 8,
-        ShipStatusID: 2,
-        ShipStatus: { ID: 2, ShipName: "Pending" },
-        EmployeeID: 2,
-        Employee: {
-          ID: 2,
-          E_FirstName: "Jane",
-          E_LastName: "Smith",
-          Avatar: "jane_smith_avatar.png",
-          Number: "67890",
-          Email: "jane.smith@example.com",
-          Password: "securepassword456",
-          Address: "456 Oak Avenue, City, Country",
-          StartDate: "2023-05-20",
-          AccessLevel: "Supervisor",
-          GenderID: 2,
-          Gender: { ID: 2, GenderName: "Female" },
-          PositionID: "P002",
-          Position: { ID: "P002", PositionName: "Supervisor" },
-          WarehouseID: "W002",
-          Warehouse: { ID: "W002", WarehouseName: "Secondary Warehouse" },
-        },
-      },
-      {
-        ID: 3,
-        Number: "SHP-2024-003",
-        DeliveryDate: "2024-03-14",
-        Quantity: 15,
-        ShipStatusID: 3,
-        ShipStatus: { ID: 3, ShipName: "Delivered" },
-        EmployeeID: 3,
-        Employee: {
-          ID: 3,
-          E_FirstName: "Mike",
-          E_LastName: "Johnson",
-          Avatar: "mike_johnson_avatar.png",
-          Number: "11223",
-          Email: "mike.johnson@example.com",
-          Password: "securepassword789",
-          Address: "789 Pine Road, City, Country",
-          StartDate: "2021-08-10",
-          AccessLevel: "Worker",
-          GenderID: 1,
-          Gender: { ID: 1, GenderName: "Male" },
-          PositionID: "P003",
-          Position: { ID: 3, PositionName: "Worker" },
-          WarehouseID: "W003",
-          Warehouse: { ID: 3, WarehouseName: "Third Warehouse" },
-        },
-      },
-  ]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [shipmentStatus, setShipmentStatus] = useState<ShipmentStatus[]>([]);
+  const [messageApi] = message.useMessage();
+  const [shipments, setShipments] = useState<ShipmentInterface[]>([]);
 
   const handleDeleteShipment = (shipmentId: number) => {
     if (window.confirm('Are you sure you want to delete this shipment?')) {
@@ -98,12 +21,84 @@ const ShipmentList = () => {
     }
   };
 
-  const getStatusType = (shipStatus: ShipmentStatus): 'pending' | 'in-transit' | 'delivered' => {
-    const status = shipStatus.ShipName.toLowerCase();
-    if (status === 'in transit') return 'in-transit';
-    if (status === 'delivered') return 'delivered';
-    return 'pending';
+  // const getStatusType = (shipStatus: ShipmentStatus): 'pending' | 'in-transit' | 'delivered' => {
+  //   const status = shipStatus.ShipName.toLowerCase();
+  //   if (status === 'in transit') return 'in-transit';
+  //   if (status === 'delivered') return 'delivered';
+  //   return 'pending';
+  // };
+
+  // if (shipments.length > 0 && shipments[0].ShipStatus && shipments[0].ShipStatus.ShipName) {
+  //   console.log("getStatusType:", getStatusType(shipments[0].ShipStatus));
+  // } else {
+  //   console.log("No shipments available or missing ShipStatus/ShipName.");
+  // }
+  
+  
+  const getShipment = async () => {
+    try {
+      const res = await GetAllShipment();
+      if (res.status === 200) {
+        // Map over the shipments to transform the data
+        const updatedShipments = res.data.map((shipment: ShipmentInterface) => ({
+          ...shipment,
+          ShipStatus: {
+            ...shipment.ShipStatus,
+            ShipName: shipment.ShipStatus.ShipName, // Map `ship_name` to `ShipName`
+          },
+          DeliveryDate: dayjs(shipment.DeliveryDate).format('YYYY-MM-DD'), // Format the delivery date
+        }));
+        setShipments(updatedShipments);
+      } else {
+        setShipments([]);
+        messageApi.open({
+          type: "error",
+          content: res.data.error || "An error occurred while fetching shipments.",
+        });
+      }
+    } catch (error) {
+      setShipments([]);
+      messageApi.open({
+        type: "error",
+        content: "Failed to fetch shipments. Please try again later.",
+      });
+    }
   };
+
+  const getShipmentStatus = async () => {
+    try {
+        const res = await GetShipmentStatus();
+        if (res.status === 200) {
+            // Map ShipName from API response
+            const updatedStatuses = res.data.map((status: any) => ({
+                ...status,
+                ShipName: status.ShipName, // Keep or transform ShipName as needed
+            }));
+            setShipmentStatus(updatedStatuses);
+        } else {
+            setShipmentStatus([]);
+            messageApi.open({
+                type: "error",
+                content: res.data?.error || "เกิดข้อผิดพลาดในการดึงสถานะออเดอร์",
+            });
+        }
+    } catch (error) {
+        setShipmentStatus([]);
+        messageApi.open({
+            type: "error",
+            content: "ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้",
+        });
+    }
+};
+
+  
+  useEffect(() => {
+    getShipment();
+    getShipmentStatus();
+  }, []);
+  console.log("shipmentStatus:", shipmentStatus);
+  
+  console.log("shipments:", shipments);
 
   return (
     <div className="min-h-screen bg-white">
@@ -145,15 +140,16 @@ const ShipmentList = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {shipments.map((shipment) => (
-            <ShipmentCard 
-              key={shipment.ID}
-              id={shipment.Number}
-              status={getStatusType(shipment.ShipStatus)}
-              destination={shipment.Employee.E_FirstName}
-              date={shipment.DeliveryDate}
-              items={shipment.Quantity}
-              onDelete={() => handleDeleteShipment(shipment.ID!)}
-            />
+            <ShipmentCard
+            key={shipment.ID}
+            number={shipment.Number}
+            status={shipment.ShipStatus.ShipName}
+            destination={shipment.Employee.E_FirstName}
+            date={shipment.DeliveryDate}
+            items={shipment.Quantity}// แสดง 0 หากไม่มีข้อมูล
+            onDelete={() => handleDeleteShipment(shipment.ID!)}
+        />
+            
           ))}
         </div>
       </div>

@@ -67,7 +67,6 @@ func main() {
 		router.GET("/available-product", count.GetAvailableProducts)
 
 		router.GET("/bill/:id", bill.GetBillByOrderID)
-
 		router.GET("/order", order.GetOrder)
 		router.PUT("/orderitem/:id", order.UpdateOrderitemByOrderId)
 		router.PUT("/orderstatus/:id", order.UpdateOrderStatus)
@@ -79,8 +78,11 @@ func main() {
 		router.GET("/order/:id", order.GetOrderById)
 		router.POST("/order", order.CreateOrder)
 		router.DELETE("/order/:id", order.DeleteOrderByID)
+		router.DELETE("/shipmentstatus/:id", shipment.DeleteShipmentStatusById)
 		router.GET("/shipment", shipment.GetShipment)
 		router.GET("/shipmentstatus", shipment.GetShipmentStatus)
+		router.GET("/shipmentorder", shipment.GetOrdersWithStatusAndNoShipment)
+		router.POST("/createshipment", shipment.CreateShipment)
 
 		router.GET("/location", location.GetAllLocation)
 		router.GET("/productlocation", location.GetAllProductLocation)

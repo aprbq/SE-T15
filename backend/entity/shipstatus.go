@@ -6,7 +6,7 @@ import (
 
 type ShipStatus struct {
 	gorm.Model
-	ShipName string `json:"ship_name"`
+	ShipName string
 
 	Shipment []Shipment `gorm:"foreignKey:ShipStatusID"`
 }

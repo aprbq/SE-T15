@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Package, Calendar, MapPin, Truck, Trash2 } from 'lucide-react';
 
 interface ShipmentCardProps {
-  id: string;
-  status: 'pending' | 'in-transit' | 'delivered';
+  number: string;
+  status: string;
   destination: string | null;
   date: string;
   items: number;
@@ -13,27 +13,33 @@ interface ShipmentCardProps {
 const statusColors = {
   'pending': 'bg-yellow-500',
   'in-transit': 'bg-blue-500',
-  'delivered': 'bg-green-500'
+  'delivered': 'bg-green-500',
 };
 
 const statusLabels = {
   'pending': 'Pending',
   'in-transit': 'In Transit',
-  'delivered': 'Delivered'
+  'delivered': 'Delivered',
 };
 
 export const ShipmentCard: React.FC<ShipmentCardProps> = ({
-  id,
+  number,
   status,
   destination,
   date,
   items,
-  onDelete
+  onDelete,
 }) => {
   const [isHovered, setIsHovered] = useState(false);
 
+  const getStatusColor = (status: string) =>
+    statusColors[status as keyof typeof statusColors] || 'bg-gray-500';
+
+  const getStatusLabel = (status: string) =>
+    statusLabels[status as keyof typeof statusLabels] || 'Unknown';
+
   return (
-    <div 
+    <div
       className="relative bg-zinc-100 backdrop-blur-lg rounded-xl p-6 hover:bg-zinc-300 transition-all duration-300 border border-black"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -41,13 +47,17 @@ export const ShipmentCard: React.FC<ShipmentCardProps> = ({
       <div className="flex justify-between items-start mb-4">
         <div className="flex items-center space-x-2">
           <Package className="w-5 h-5 text-black" />
-          <span className="text-blue-700 font-medium">#{id}</span>
+          <span className="text-blue-700 font-medium">#{number}</span>
         </div>
-        <span className={`px-3 py-1 rounded-full text-xs font-medium ${statusColors[status]} bg-opacity-20 text-black`}>
-          {statusLabels[status]}
+        <span
+          className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(
+            status
+          )} bg-opacity-20 text-black`}
+        >
+          {getStatusLabel(status)}
         </span>
       </div>
-      
+
       <div className="space-y-3">
         <div className="flex items-center space-x-3 text-black">
           <MapPin className="w-4 h-4" />
@@ -76,4 +86,4 @@ export const ShipmentCard: React.FC<ShipmentCardProps> = ({
       )}
     </div>
   );
-}
+};

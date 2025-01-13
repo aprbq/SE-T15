@@ -59,7 +59,7 @@ func SetupDatabase() {
 	GenderFemale := entity.Genders{Gender: "Female"}
 	db.FirstOrCreate(&GenderFemale, &entity.Genders{Gender: "Female"})
 
-	shipStatus := []string{"pending", "processing", "completed"}
+	shipStatus := []string{"pending", "in-transit", "delivered"}
 	for _, sStatus := range shipStatus {
 		db.FirstOrCreate(&entity.ShipStatus{ShipName: sStatus}, &entity.ShipStatus{ShipName: sStatus})
 	}
@@ -595,7 +595,6 @@ func SetupDatabase() {
 		db.FirstOrCreate(&cust, &entity.Customer{Email: cust.Email})
 	}
 
-
 	// ตัวอย่างข้อมูล Supplier
 	suppliers := []entity.Supplier{
 		{
@@ -617,7 +616,7 @@ func SetupDatabase() {
 	}
 
 	for _, suppliers := range suppliers {
-		db.FirstOrCreate(&suppliers, &entity.Supplier{ 
+		db.FirstOrCreate(&suppliers, &entity.Supplier{
 			SupplierName: suppliers.SupplierName,
 		})
 	}
