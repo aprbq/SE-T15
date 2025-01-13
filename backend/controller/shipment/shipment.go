@@ -114,15 +114,31 @@ func CreateShipment(c *gin.Context) {
 		return
 	}
 
-	// Update orders' shipment ID (assuming orders are part of the shipment)
-	// for _, order := range shipment.Order {
-	// 	order.ShipmentID = &shipment.ID
-	// 	if err := db.Save(&order).Error; err != nil {
-	// 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to associate orders with shipment", "details": err.Error()})
-	// 		return
-	// 	}
-	// }
+	//Update orders' shipment ID (assuming orders are part of the shipment)
+	for _, order := range shipment.Order {
+		order.ShipmentID = &shipment.ID
+		if err := db.Save(&order).Error; err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to associate orders with shipment", "details": err.Error()})
+			return
+		}
+	}
 
 	// Return the created shipment with the associated orders
 	c.JSON(http.StatusOK, gin.H{"shipment": shipment})
+}
+
+func GetLatestShipment(c *gin.Context) {
+	db := config.DB()
+
+	// ดึงข้อมูล Shipment ล่าสุด โดยเรียงจากมากไปน้อยตามเวลาการสร้าง (created_at)
+	var shipment entity.Shipment
+	if err := db.Order("created_at desc").First(&shipment).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Shipment not found"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Latest shipment retrieved successfully",
+		"data":    shipment,
+	})
 }
