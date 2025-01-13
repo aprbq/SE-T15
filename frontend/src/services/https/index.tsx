@@ -45,6 +45,16 @@ async function GetAllShipment() {
 
 }
 
+async function GetShipmentLatest() {
+
+  return await axios
+
+    .get(`${apiUrl}/shipmentlatest`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
 async function GetShipmentStatus() {
 
   return await axios
@@ -101,6 +111,7 @@ async function GetOrderLatest() {
     .catch((e) => e.response);
 
 }
+
 async function GetAllProductOrder() {
 
   return await axios
@@ -629,6 +640,7 @@ export {
   
   GetAllShipment,
   GetShipmentStatus,
+  GetShipmentLatest,
   GetOrderWithNoShipment,
   CreateShipment,
 

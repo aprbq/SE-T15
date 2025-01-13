@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { SelectedOrdersList } from '../SelectedOrdersList';
 import axios from 'axios';
 //import { mockOrders } from '../../../data/mockData';
-import { GetOrderWithNoShipment, CreateShipment } from '../../../services/https';
+import { GetOrderWithNoShipment, CreateShipment, GetShipmentLatest } from '../../../services/https';
 import { message } from 'antd';
 
 const NewShipment: React.FC = () => {
@@ -14,6 +14,7 @@ const NewShipment: React.FC = () => {
   const [messageApi] = message.useMessage();
   const [loading, setLoading] = useState(false);
   const accountid = localStorage.getItem("id");
+  const [shipmentlatest, setShipmentLatest] = useState<ShipmentInterface[]>([]);
   const navigate = useNavigate(); // Initialize navigate
   const [selectedOrders, setSelectedOrders] = useState<OrderInterface[]>([]);
   const [orders, setOrders] = useState<OrderInterface[]>([]); 
@@ -24,6 +25,26 @@ const NewShipment: React.FC = () => {
      order.Customer.FirstName.toLowerCase().includes(searchQuery.toLowerCase()))
   );
 
+  const GenNumber = (shipmentlatest: any) => {
+    // ถ้าไม่มี orderlatest 
+    if (!shipmentlatest || !shipmentlatest.data || !shipmentlatest.data.Number) {
+      console.error("Invalid data received for the latest order.");
+      return;
+    }
+    
+    // ถ้ามี ดึง number ของ shipment ล่าสุดมา
+    const lastOrderNumber = shipmentlatest.data.Number;
+    
+    // ตัด 'S' ออกแล้วแปลงส่วนที่เหลือเป็นตัวเลข
+    const numberPart = lastOrderNumber.substring(1);
+    const lastNumber = parseInt(numberPart, 10);
+  
+    // บวกไป 1
+    const newOrderNumber = `S${(lastNumber + 1).toString().padStart(7, '0')}`;
+  
+    return newOrderNumber;  // คืนค่าหมายเลขใหม่
+  };
+
   const handleAddOrder = (order: OrderInterface) => {
     setSelectedOrders([...selectedOrders, order]);
   };
@@ -32,15 +53,15 @@ const NewShipment: React.FC = () => {
     setSelectedOrders(selectedOrders.filter(o => o.ID !== order.ID));
   };
 
-  const onFinish = async (value: Partial<OrderInterface>) => {
+  const onFinish = async () => {
     const payload = {
-      ...value,
-      Number: "S0000007",
-      DeliveryDate: null,
-      Quantity: 2,
-      ShipStatusID: 1,
+      Number: GenNumber(shipmentlatest),
+      DeliveryDate: new Date().toISOString(), // ใช้วันที่ที่ถูกต้อง
+      Quantity: selectedOrders.length,
+      ShipStatusID: 1, // ระบุสถานะการจัดส่ง
       EmployeeID: Number(accountid),
-    };
+      Order: selectedOrders, // ส่งข้อมูลทั้งหมดของ Order ที่เลือก
+  };
     console.log("payload: ", payload);
     
     try {
@@ -66,18 +87,13 @@ const NewShipment: React.FC = () => {
     }
   };
   
-
   const handleCreateShipment = () => {
     if (selectedOrders.length === 0) {
       alert('Please select at least one order');
       return;
     }
     //console.log('Creating shipment with orders:', selectedOrders);
-    const value: Partial<OrderInterface> = {
-            // Include any default values required by OrderSaveInterface
-        };
-    
-    onFinish(value);
+    onFinish();
   };
 
   const getOrderWithNoShipment = async () => {
@@ -102,12 +118,26 @@ const NewShipment: React.FC = () => {
     }
   };
 
+  const getLatestShipment = async () => {
+    let res = await GetShipmentLatest();
+    if (res.status === 200) {
+      setShipmentLatest(res.data);
+    } else {
+      setShipmentLatest([]);
+      messageApi.open({
+        type: "error",
+        content: res.data.error,
+      });
+    }
+  };
+
   useEffect(() => {
       setLoading(true)
       setTimeout(() => {
         setLoading(false)
       }, 500)
       getOrderWithNoShipment();
+      getLatestShipment();
     }, []);
 
     console.log("orders: ", orders);

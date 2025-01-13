@@ -133,6 +133,17 @@ export interface ShipmentInterface {
 	Employee: EmployeeShipmentInterface;
 }   
 
+export interface ShipmentSaveInterface {
+	ID?: number;
+	Number: string;
+	DeliveryDate: string;
+	Quantity: number;
+	ShipStatusID: number;
+	ShipStatus: ShipmentStatus;
+	EmployeeID: number;
+	Employee: EmployeeShipmentInterface;
+}   
+
 export interface CustomerShipmentInterface {
 	ID: number;
 	FirstName: string;
