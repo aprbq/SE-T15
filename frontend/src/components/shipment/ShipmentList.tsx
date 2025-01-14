@@ -230,7 +230,7 @@ const updateshipmentStatus = async (shipmentId: string, newStatusId: string, val
           <div className="space-y-2">
             <StatusSelect
               status={shipmentStatus}
-              shipment={selectedShipment || null}
+              shipment={selectedShipment}
               selectedStatusId={selectedStatusId}
               onSelectStatus={handleStatusChange} // Set selected status ID when a new status is selected
             />

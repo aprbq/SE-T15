@@ -69,7 +69,7 @@ export const ShipmentCard: React.FC<ShipmentCardProps> = ({
         </div>
         <div className="flex items-center space-x-3 text-black">
           <Calendar className="w-4 h-4" />
-          <span>{date}</span>
+          <span>{date === '0001-01-01' ? 'ยังจัดส่งไม่สำเร็จ' : date}</span>
         </div>
         <div className="flex items-center space-x-3 text-black">
           <Truck className="w-4 h-4" />
