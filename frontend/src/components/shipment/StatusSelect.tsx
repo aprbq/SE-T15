@@ -5,8 +5,8 @@ import { ShipmentInterface, ShipmentStatus } from '../../interfaces/InterfaceFul
 interface StatusSelectProps {
   status: ShipmentStatus[];
   shipment: ShipmentInterface | null;
-  selectedStatusId: string;  // Update to string to match the value of the `select`
-  onSelectStatus: (statusId: string) => void;  // Expect string as input
+  selectedStatusId: string; 
+  onSelectStatus: (statusId: string) => void;  
 }
 
 export const StatusSelect: React.FC<StatusSelectProps> = ({
