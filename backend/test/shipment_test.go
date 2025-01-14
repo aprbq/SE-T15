@@ -37,4 +37,20 @@ func TestShipment(t *testing.T) {
 		g.Expect(err).NotTo(BeNil())
 		g.Expect(err.Error()).To(ContainSubstring(fmt.Sprintf("Number: %s does not validate as matches(^[S]\\d{7}$)", shipment.Number)))
 	})
+
+	t.Run("negative quantity value", func(t *testing.T) {
+		shipment := entity.Shipment{
+			Number:       "S1234567",
+			DeliveryDate: time.Now(),
+			Quantity:     -5, // ผิดตรงนี้
+			ShipStatusID: 1,
+			EmployeeID:   1,
+		}
+
+		ok, err := govalidator.ValidateStruct(shipment)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+		g.Expect(err.Error()).To(ContainSubstring("Quantity must be greater than zero"))
+	})
 }
