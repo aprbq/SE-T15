@@ -53,4 +53,19 @@ func TestShipment(t *testing.T) {
 		g.Expect(err).NotTo(BeNil())
 		g.Expect(err.Error()).To(ContainSubstring("Quantity must be greater than zero"))
 	})
+
+	t.Run("delivery date is required", func(t *testing.T) {
+		shipment := entity.Shipment{
+			Number:       "S1234567",
+			Quantity:     10,
+			ShipStatusID: 1,
+			EmployeeID:   1,
+		}
+
+		ok, err := govalidator.ValidateStruct(shipment)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+		g.Expect(err.Error()).To(ContainSubstring("Deliverydate is required"))
+	})
 }
