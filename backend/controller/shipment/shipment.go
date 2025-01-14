@@ -96,9 +96,7 @@ func CreateShipment(c *gin.Context) {
 	}
 
 	// ตรวจสอบว่า DeliveryDate ถูกส่งมาหรือไม่ หากไม่ส่งมา ให้เป็น NULL
-	if shipment.DeliveryDate.IsZero() {
-		shipment.DeliveryDate = time.Time{} // Set to NULL (zero value for time.Time)
-	}
+	shipment.DeliveryDate = time.Time{} // Set to NULL (zero value for time.Time)
 
 	// Validate the data (ตัวอย่าง: ตรวจสอบว่า Number และ Quantity ถูกต้อง)
 	if shipment.Number == "" || shipment.Quantity <= 0 {
@@ -149,15 +147,12 @@ func UpdateShipmentStatus(c *gin.Context) {
 
 	// Struct สำหรับรับข้อมูล JSON
 	var input entity.Shipment // ใช้โครงสร้างเดียวกับ Order
-
+	fmt.Println("input backend:", input)
 	// ตรวจสอบว่าข้อมูล JSON ที่ส่งมาถูกต้องหรือไม่
 	if err := c.ShouldBindJSON(&input); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid input"})
 		return
 	}
-
-	// Log ข้อมูลที่รับมาจาก client
-	fmt.Println("Received input:", input)
 
 	// เชื่อมต่อกับฐานข้อมูล
 	db := config.DB()
@@ -169,6 +164,9 @@ func UpdateShipmentStatus(c *gin.Context) {
 		return
 	}
 
+	if input.ShipStatusID == 3 {
+		shipment.DeliveryDate = time.Now()
+	}
 	// Log ข้อมูลที่ได้จากฐานข้อมูล
 	fmt.Println("Found Shipment:", shipment)
 
