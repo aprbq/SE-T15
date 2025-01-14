@@ -84,6 +84,7 @@ func main() {
 		router.GET("/shipmentorder", shipment.GetOrdersWithStatusAndNoShipment)
 		router.GET("/shipmentlatest", shipment.GetLatestShipment)
 		router.POST("/createshipment", shipment.CreateShipment)
+		router.PUT("/shipmentstatus/:id", shipment.UpdateShipmentStatus)
 
 		router.GET("/location", location.GetAllLocation)
 		router.GET("/productlocation", location.GetAllProductLocation)

@@ -4,10 +4,11 @@ import { Package, Calendar, MapPin, Truck, Trash2 } from 'lucide-react';
 interface ShipmentCardProps {
   number: string;
   status: string;
-  destination: string | null;
+  destination: string;
   date: string;
   items: number;
   onDelete?: () => void;
+  onEditStatus?: () => void;
 }
 
 const statusColors = {
@@ -29,6 +30,7 @@ export const ShipmentCard: React.FC<ShipmentCardProps> = ({
   date,
   items,
   onDelete,
+  onEditStatus,
 }) => {
   const [isHovered, setIsHovered] = useState(false);
 
@@ -49,13 +51,15 @@ export const ShipmentCard: React.FC<ShipmentCardProps> = ({
           <Package className="w-5 h-5 text-black" />
           <span className="text-blue-700 font-medium">#{number}</span>
         </div>
-        <span
-          className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(
-            status
-          )} bg-opacity-20 text-black`}
-        >
-          {getStatusLabel(status)}
-        </span>
+        <button onClick={onEditStatus}>
+          <span
+            className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(
+              status
+            )} bg-opacity-20 text-black`}
+          >
+            {getStatusLabel(status)}
+          </span>
+        </button>
       </div>
 
       <div className="space-y-3">

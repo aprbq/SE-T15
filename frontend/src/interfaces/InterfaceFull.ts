@@ -127,6 +127,7 @@ export interface ShipmentInterface {
 	Number: string;
 	DeliveryDate: string;
 	Quantity: number;
+	Order: OrderInterface;
 	ShipStatusID: number;
 	ShipStatus: ShipmentStatus;
 	EmployeeID: number;

@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Search, ArrowRight } from 'lucide-react';
+import { Search, ArrowRight, ArrowLeft } from 'lucide-react';
 import { OrderInterface, ShipmentInterface } from "../../../interfaces/InterfaceFull";
 import { PurchaseOrderList } from '../PurchaseOrderList';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { SelectedOrdersList } from '../SelectedOrdersList';
 import axios from 'axios';
 //import { mockOrders } from '../../../data/mockData';
@@ -149,16 +149,18 @@ const NewShipment: React.FC = () => {
       </div> :
       <div className="min-h-screen bg-white">
         <div className="container mx-auto px-4 py-8">
-          <div className="mb-8">
+          <div className="flex items-center gap-3 mb-8">
+          <Link to="/shipment" className="p-2 hover:bg-gray rounded-lg transition-colors">
+            <ArrowLeft className="h-6 w-6" />
+          </Link>
             <h1 className="text-3xl font-bold text-blue-600 mb-2">Create New Shipment</h1>
-            <p className="text-blue-400">Select orders to include in the shipment</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Available Orders */}
             <div>
-              <div className="mb-4">
-                <h2 className="text-xl font-semibold text-black mb-4">Available Orders</h2>
+              <div className="mb-4 mx-14">
+                <h2 className="text-xl font-semibold text-black mb-4 ">Available Orders</h2>
                 <div className="relative max-w-md mb-6">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black w-5 h-5" />
                   <input

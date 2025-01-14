@@ -1,6 +1,7 @@
 package shipment
 
 import (
+	"fmt"
 	"net/http"
 	"time"
 
@@ -140,5 +141,50 @@ func GetLatestShipment(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
 		"message": "Latest shipment retrieved successfully",
 		"data":    shipment,
+	})
+}
+
+func UpdateShipmentStatus(c *gin.Context) {
+	shipmentID := c.Param("id") // ดึง OrderID จาก URL parameter
+
+	// Struct สำหรับรับข้อมูล JSON
+	var input entity.Shipment // ใช้โครงสร้างเดียวกับ Order
+
+	// ตรวจสอบว่าข้อมูล JSON ที่ส่งมาถูกต้องหรือไม่
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid input"})
+		return
+	}
+
+	// Log ข้อมูลที่รับมาจาก client
+	fmt.Println("Received input:", input)
+
+	// เชื่อมต่อกับฐานข้อมูล
+	db := config.DB()
+
+	// ค้นหา Order ตาม OrderID
+	var shipment entity.Shipment
+	if err := db.Where("id = ?", shipmentID).First(&shipment).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Shipment not found"})
+		return
+	}
+
+	// Log ข้อมูลที่ได้จากฐานข้อมูล
+	fmt.Println("Found Shipment:", shipment)
+
+	// อัปเดตสถานะของ Order
+	shipment.ShipStatusID = input.ShipStatusID
+	if err := db.Save(&shipment).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update shipment status"})
+		return
+	}
+
+	// Log ข้อมูลหลังจากที่ได้ทำการอัปเดต
+	fmt.Println("Updated Shipment:", shipment)
+
+	c.JSON(http.StatusOK, gin.H{
+		"message":      "Shipment status updated successfully",
+		"order_id":     shipment.ID,
+		"order_status": shipment.ShipStatusID,
 	})
 }
