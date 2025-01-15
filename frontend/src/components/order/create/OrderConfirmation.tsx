@@ -279,10 +279,11 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
 
   const navigate = useNavigate();
   const handleHomeClick = () => {
-    onReset();
-    onClose();
+    onReset();  // Reset selected products and customer data
+    onClose();  // Close the modal
     navigate("/order");
-  };
+};
+
 
   useEffect(() => {
     getOrder();
@@ -294,15 +295,15 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
       <div className="p-6">
         {/* Modal content */}
         <div ref={printRef}>
-          <div className="space-y-4">
-            <div className="bg-gray-50 p-4 rounded-lg">
+          <div className="space-y-2">
+          <h3 className="font-medium mb-2 text-xl text-blue-600">Order Details</h3>
+            <div className="bg-gray-50 px-4 rounded-lg">
               <h3 className="font-medium mb-2">Customer Details</h3>
               <div className="space-y-1">
-                <p className="font-medium text-gray-900">Name: {customer?.FirstName} {customer?.LastName}</p>
-                <p className="text-gray-600">Email : {customer?.Email}</p>
-                <div className="mt-2 text-gray-600">
-                  <p>{customer.Address}</p>
-                </div>
+                <p className="font-medium text-gray-900 mt-2">Name: {customer.FirstName} {customer.LastName}</p>
+                <p className="text-gray-600 mt-2">Email : {customer.Email}</p>
+                <p className="mt-2 text-gray-600">Address: {customer.Address}</p>
+                <p className="mt-2 text-gray-600">Phone: {customer.Number}</p>
               </div>
             </div>
 
@@ -321,9 +322,9 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
                 })}
               </div>
               <div className="mt-4 pt-4 border-t border-gray-200">
-                <div className="flex justify-between font-medium">
+                <div className="flex justify-between font-medium text-lg ">
                   <span>Total Amount</span>
-                  <span>฿{total.toFixed(2)}</span>
+                  <span className='text-blue-600'>฿{total.toFixed(2)}</span>
                 </div>
               </div>
             </div>

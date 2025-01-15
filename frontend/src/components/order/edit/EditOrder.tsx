@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { FilePenLine , ArrowLeft } from "lucide-react";
 import { message } from "antd";
-import { ProductCard } from "../create/ProductCard";
+import { ProductCard } from "./ProductCardEdit";
 import { OrderSummary } from "../create/OrderSummary";
 import { OrderConfirmation } from "../create/OrderConfirmation";
 import { Link, useParams } from "react-router-dom";
@@ -163,18 +163,22 @@ export default function EditOrder() {
           <div className="lg:col-span-2 space-y-4">
             <h2 className="text-lg font-medium text-gray-900 mb-4">Available Products</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
-              {products.map((product) => (
-                <ProductCard
-                  key={product.ID}
-                  product={product}
-                  quantity={
-                    selectedProducts.find((item) => item.ProductID === product.ID)?.Quantity || 0
-                  }
-                  onAdd={() => handleAddProduct(product.ID)}
-                  onRemove={() => handleRemoveProduct(product.ID)}
-                />
-              ))}
-            </div>
+                {products
+                  .filter((product) =>
+                    selectedProducts.some((item) => item.ProductID === product.ID) // กรองเฉพาะสินค้าที่มีใน selectedProducts
+                  )
+                  .map((product) => (
+                    <ProductCard
+                      key={product.ID}
+                      product={product}
+                      quantity={
+                        selectedProducts.find((item) => item.ProductID === product.ID)?.Quantity || 0
+                      }
+                      onAdd={() => handleAddProduct(product.ID)}
+                      onRemove={() => handleRemoveProduct(product.ID)}
+                    />
+                  ))}
+              </div>
           </div>
 
           <div className="space-y-4">

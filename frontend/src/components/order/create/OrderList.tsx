@@ -172,6 +172,9 @@ const OrderList: React.FC = () => {
         // Reload orders to reflect status change
         await getOrder();
         setIsEditStatusModalVisible(false); // Close the modal after update
+        setSelectedStatusId('');
+        setSelectedStatus(null);
+
       } else {
         message.error("Failed to update order status");
         if (res && res.data) {
@@ -294,11 +297,13 @@ const OrderList: React.FC = () => {
 
                       {/* Status */}
                       <td className="p-4">
-                        <button
-                          onClick={() => showStatus(order)}
-                        >
+                        {order.OrderStatus.OrderName !== 'completed' ? (
+                          <button onClick={() => showStatus(order)}>
+                            <StatusBadge status={order.OrderStatus.OrderName || 'Unknown'} />
+                          </button>
+                        ) : (
                           <StatusBadge status={order.OrderStatus.OrderName || 'Unknown'} />
-                        </button>
+                        )}
                       </td>
 
                       {/* Created By */}
@@ -498,7 +503,7 @@ const OrderList: React.FC = () => {
       <div className="flex justify-end space-x-4 mt-4">
         <button
           onClick={() => setIsEditStatusModalVisible(false)}
-          className="px-4 py-2 bg-gray-500 text-white rounded-lg"
+          className="px-4 py-2 bg-zinc-100 text-black rounded-lg"
         >
           ยกเลิก
         </button>
