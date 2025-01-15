@@ -11,15 +11,15 @@ type Order struct {
 
 	OrderItem []OrderItem `gorm:"foreignKey:OrderID"`
 
-	OrderStatusID uint
-	OrderStatus   OrderStatus `gorm:"foreignKey:OrderStatusID"`
+	OrderStatusID uint        `valid:"required~OrderStatusID is required"`
+	OrderStatus   OrderStatus `gorm:"foreignKey:OrderStatusID" valid:"-"`
 
-	EmployeeID uint
-	Employee   Employee `gorm:"foreignKey:EmployeeID"`
+	EmployeeID uint     `valid:"required~EmployeeID is required"`
+	Employee   Employee `gorm:"foreignKey:EmployeeID" valid:"-"`
 
 	ShipmentID *uint    `gorm:"default:NULL"`
 	Shipment   Shipment `gorm:"foreignKey:ShipmentID"`
 
-	CustomerID uint
-	Customer   Customer `gorm:"foreignKey:CustomerID"`
+	CustomerID uint     `valid:"required~CustomerID is required"`
+	Customer   Customer `gorm:"foreignKey:CustomerID" valid:"-"`
 }

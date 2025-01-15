@@ -87,4 +87,34 @@ func TestOrderItem(t *testing.T) {
 		g.Expect(err).NotTo(BeNil())
 		g.Expect(err.Error()).To(ContainSubstring("Price is required"))
 	})
+
+	t.Run(`OrderID is required`, func(t *testing.T) {
+		orderItem := entity.OrderItem{
+			Quantity:  100,
+			Price:     1000.00,
+			OrderID:   0, //ผิดตรงนี้
+			ProductID: 1,
+		}
+
+		ok, err := govalidator.ValidateStruct(orderItem)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+		g.Expect(err.Error()).To(ContainSubstring("OrderID is required"))
+	})
+
+	t.Run(`ProductID is required`, func(t *testing.T) {
+		orderItem := entity.OrderItem{
+			Quantity:  100,
+			Price:     1000.00,
+			OrderID:   2,
+			ProductID: 0, //ผิดตรงนี้
+		}
+
+		ok, err := govalidator.ValidateStruct(orderItem)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+		g.Expect(err.Error()).To(ContainSubstring("ProductID is required"))
+	})
 }
