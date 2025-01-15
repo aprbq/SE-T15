@@ -9,9 +9,9 @@ type OrderItem struct {
 	Quantity int     `valid:"required~Quantity is required,greaterzeroint~Quantity must be greater than zero."`
 	Price    float32 `valid:"required~Price is required,greaterzerofloat~Price cannot be negative."`
 
-	OrderID uint  `valid:"required~Order is required"`
-	Order   Order `gorm:"foriegnKey:OrderID"`
+	OrderID uint  `valid:"required~OrderID is required"`
+	Order   Order `gorm:"foriegnKey:OrderID" valid:"-"`
 
-	ProductID uint    `valid:"required~Product is required"`
-	Product   Product `gorm:"foriegnKey:ProductID"`
+	ProductID uint    `valid:"required~ProductID is required"`
+	Product   Product `gorm:"foriegnKey:ProductID" valid:"-"`
 }

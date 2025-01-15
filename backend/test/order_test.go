@@ -20,6 +20,25 @@ func TestOrder(t *testing.T) {
 	}))
 
 	g := NewGomegaWithT(t)
+
+	t.Run(`Number is required`, func(t *testing.T) {
+		order := entity.Order{
+			Number:        "", // ผิดตรงนี้
+			Price:         1000.00,
+			OrderStatusID: 1,
+			EmployeeID:    1,
+			ShipmentID:    new(uint), // สร้าง pointer ไปยัง uint
+			CustomerID:    1,
+		}
+		*order.ShipmentID = 1 // กำหนดค่า 1 ให้กับ pointer
+
+		ok, err := govalidator.ValidateStruct(order)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+		g.Expect(err.Error()).To(ContainSubstring("Number is required"))
+	})
+
 	t.Run(`invalid number format`, func(t *testing.T) {
 		order := entity.Order{
 			Number:        "O0000000001", // ผิดตรงนี้
@@ -72,6 +91,60 @@ func TestOrder(t *testing.T) {
 		g.Expect(ok).NotTo(BeTrue())
 		g.Expect(err).NotTo(BeNil())
 		g.Expect(err.Error()).To(ContainSubstring("Price is required"))
+	})
+
+	t.Run(`OrderStatusID is required`, func(t *testing.T) {
+		order := entity.Order{
+			Number:        "O0000001",
+			Price:         100.00,
+			OrderStatusID: 0, // ผิดตรงนี้
+			EmployeeID:    1,
+			ShipmentID:    new(uint), // สร้าง pointer ไปยัง uint
+			CustomerID:    1,
+		}
+		*order.ShipmentID = 1 // กำหนดค่า 1 ให้กับ pointer
+
+		ok, err := govalidator.ValidateStruct(order)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+		g.Expect(err.Error()).To(ContainSubstring("OrderStatusID is required"))
+	})
+
+	t.Run(`EmployeeID is required`, func(t *testing.T) {
+		order := entity.Order{
+			Number:        "O0000001",
+			Price:         100.00,
+			OrderStatusID: 2,
+			EmployeeID:    0,         // ผิดตรงนี้
+			ShipmentID:    new(uint), // สร้าง pointer ไปยัง uint
+			CustomerID:    1,
+		}
+		*order.ShipmentID = 1 // กำหนดค่า 1 ให้กับ pointer
+
+		ok, err := govalidator.ValidateStruct(order)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+		g.Expect(err.Error()).To(ContainSubstring("EmployeeID is required"))
+	})
+
+	t.Run(`CustomerID is required`, func(t *testing.T) {
+		order := entity.Order{
+			Number:        "O0000001",
+			Price:         100.00,
+			OrderStatusID: 2,
+			EmployeeID:    3,
+			ShipmentID:    new(uint), // สร้าง pointer ไปยัง uint
+			CustomerID:    0,         // ผิดตรงนี้
+		}
+		*order.ShipmentID = 1 // กำหนดค่า 1 ให้กับ pointer
+
+		ok, err := govalidator.ValidateStruct(order)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+		g.Expect(err.Error()).To(ContainSubstring("CustomerID is required"))
 	})
 }
 
