@@ -91,9 +91,6 @@ func CreateOrder(c *gin.Context) {
 		return
 	}
 
-	// พิมพ์ข้อมูลที่ได้รับจาก request เพื่อดูว่าเป็นอะไร
-	fmt.Printf("Received Order: %+v\n", order)
-
 	db := config.DB()
 
 	// ตรวจสอบว่ามี Employee ที่ใช้ได้หรือไม่
@@ -374,9 +371,6 @@ func UpdateOrderStatus(c *gin.Context) {
 		return
 	}
 
-	// Log ข้อมูลที่รับมาจาก client
-	fmt.Println("Received input:", input)
-
 	// เชื่อมต่อกับฐานข้อมูล
 	db := config.DB()
 
@@ -387,9 +381,6 @@ func UpdateOrderStatus(c *gin.Context) {
 		return
 	}
 
-	// Log ข้อมูลที่ได้จากฐานข้อมูล
-	fmt.Println("Found Order:", order)
-
 	// อัปเดตสถานะของ Order
 	order.OrderStatusID = input.OrderStatusID
 	order.ShipmentID = nil
@@ -397,9 +388,6 @@ func UpdateOrderStatus(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update order status"})
 		return
 	}
-
-	// Log ข้อมูลหลังจากที่ได้ทำการอัปเดต
-	fmt.Println("Updated Order:", order)
 
 	c.JSON(http.StatusOK, gin.H{
 		"message":      "Order status updated successfully",

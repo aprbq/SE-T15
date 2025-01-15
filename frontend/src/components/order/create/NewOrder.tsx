@@ -120,6 +120,15 @@ export function NewOrder() {
     });
   };
   
+  const handleReset = () => {
+    setSelectedCustomerId("");  // Reset the selected customer
+    setSelectedProducts([]);    // Reset the selected products
+  };
+
+  const handleCloseAndReset = () => {
+    setIsConfirmationOpen(false);  // ปิด Modal
+    handleReset(); // รีเซ็ตข้อมูลทั้งหมด
+  };
 
   const onFinish = async (value: Partial<OrderSaveInterface>) => {
     // สร้าง payload โดยใช้ข้อมูลจาก value
@@ -235,14 +244,11 @@ const handleCheckout = () => {
 
       <OrderConfirmation
         isOpen={isConfirmationOpen}
-        onClose={() => setIsConfirmationOpen(false)}
+        onClose={handleCloseAndReset}
         selectedProducts={selectedProducts}
         products={products}
         customer={customers.find(c => c.ID.toString() === selectedCustomerId) || { ID: 0 }}
-        onReset={() => {
-          setSelectedCustomerId("");
-          setSelectedProducts([]);
-        }}
+        onReset={handleReset}
       />
     </div>
   );
