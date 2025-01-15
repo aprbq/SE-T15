@@ -12,11 +12,11 @@ type Shipment struct {
 	DeliveryDate time.Time `valid:"required~Deliverydate is required"`
 	Quantity     int       `valid:"required~Quantity is required,greaterzeroint~Quantity must be greater than zero."`
 
-	ShipStatusID uint
-	ShipStatus   ShipStatus `gorm:"foriegnKey:ShipStatusID"`
+	ShipStatusID uint       `valid:"required~ShipStatusID is required"`
+	ShipStatus   ShipStatus `gorm:"foriegnKey:ShipStatusID" valid:"-"`
 
-	EmployeeID uint
-	Employee   Employee `gorm:"foriegnKey:EmployeeID"`
+	EmployeeID uint     `valid:"required~EmployeeID is required"`
+	Employee   Employee `gorm:"foriegnKey:EmployeeID" valid:"-"`
 
 	Order []Order `gorm:"foreignKey:ShipmentID"`
 }
