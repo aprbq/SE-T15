@@ -86,6 +86,33 @@ func GetOrdersWithStatusAndNoShipment(c *gin.Context) {
 	c.JSON(http.StatusOK, orders)
 }
 
+func GetOrderByShipmentId(c *gin.Context) {
+	var orders []entity.Order
+
+	// รับค่า shipment_id จาก URL parameter
+	shipmentID := c.Param("id")
+	if shipmentID == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Shipment ID is required"})
+		return
+	}
+
+	// เชื่อมต่อฐานข้อมูล
+	db := config.DB()
+
+	// ดึงข้อมูล Order ที่มี ShipmentID ตรงกับ shipment_id ที่รับมา พร้อมข้อมูลที่เกี่ยวข้อง
+	result := db.Preload("OrderItem").Preload("OrderStatus").Preload("Employee").
+		Preload("Shipment").Preload("Customer").Where("shipment_id = ?", shipmentID).Find(&orders)
+
+	// ถ้ามี error หรือไม่พบข้อมูล
+	if result.Error != nil || len(orders) == 0 {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Orders not found for the given shipment ID", "message": result.Error.Error()})
+		return
+	}
+
+	// ส่งข้อมูลกลับในรูปแบบ JSON
+	c.JSON(http.StatusOK, gin.H{"orders": orders})
+}
+
 func CreateShipment(c *gin.Context) {
 	var shipment entity.Shipment
 
@@ -185,4 +212,32 @@ func UpdateShipmentStatus(c *gin.Context) {
 		"order_id":     shipment.ID,
 		"order_status": shipment.ShipStatusID,
 	})
+}
+
+func DeleteShipment(c *gin.Context) {
+	// Get shipment ID from the URL
+	shipmentID := c.Param("id")
+
+	db := config.DB()
+
+	// Check if shipment exists
+	var shipment entity.Shipment
+	if err := db.First(&shipment, shipmentID).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "shipment not found"})
+		return
+	}
+
+	// Set shipment_id to NULL in orders linked to this shipment
+	if err := db.Model(&entity.Order{}).Where("shipment_id = ?", shipmentID).Update("shipment_id", nil).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to update orders"})
+		return
+	}
+
+	// Delete the shipment
+	if err := db.Delete(&shipment).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to delete shipment"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "Shipment deleted successfully"})
 }

@@ -45,6 +45,16 @@ async function GetAllShipment() {
 
 }
 
+async function GetOrderByShipmentId(id: string) {
+
+  return await axios
+
+    .get(`${apiUrl}/shipmentorder/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
 async function GetShipmentLatest() {
 
   return await axios
@@ -95,6 +105,17 @@ async function UpdateStatusByShipmentId(id: string, data: ShipmentInterface) {
     }
   }
 }
+
+async function DeleteShipmentById(id: string) {
+
+  return await axios
+
+    .delete(`${apiUrl}/shipment/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
+
 //------------Order----------//
 
 async function CreateOrder(data: OrderInterface) {
@@ -663,9 +684,11 @@ export {
   GetAllShipment,
   GetShipmentStatus,
   GetShipmentLatest,
+  GetOrderByShipmentId,
   GetOrderWithNoShipment,
   CreateShipment,
   UpdateStatusByShipmentId,
+  DeleteShipmentById,
 
   GetGender,
   GetPositions,

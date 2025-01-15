@@ -9,6 +9,7 @@ interface ShipmentCardProps {
   items: number;
   onDelete?: () => void;
   onEditStatus?: () => void;
+  onDetails?: () => void;
 }
 
 const statusColors = {
@@ -31,6 +32,7 @@ export const ShipmentCard: React.FC<ShipmentCardProps> = ({
   items,
   onDelete,
   onEditStatus,
+  onDetails,
 }) => {
   const [isHovered, setIsHovered] = useState(false);
 
@@ -49,7 +51,10 @@ export const ShipmentCard: React.FC<ShipmentCardProps> = ({
       <div className="flex justify-between items-start mb-4">
         <div className="flex items-center space-x-2">
           <Package className="w-5 h-5 text-black" />
-          <span className="text-blue-700 font-medium">#{number}</span>
+          <button onClick={onDetails}>  
+            <span className="text-blue-700 font-medium">#{number}</span>
+          </button>
+          
         </div>
         <button onClick={onEditStatus}>
           <span

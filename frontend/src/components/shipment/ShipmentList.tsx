@@ -5,35 +5,72 @@ import { ShipmentCard } from '../shipment/ShipmentCard';
 import { ShipmentStats } from '../shipment/ShipmentStats';
 import { StatusSelect } from './StatusSelect'; // Import the StatusSelect component
 import { ShipmentInterface, ShipmentStatus, CustomerInterface } from '../../interfaces/InterfaceFull';
-import { GetAllShipment, GetShipmentStatus, GetAllCustomerOrder, UpdateStatusByShipmentId } from '../../services/https';
+import { GetAllShipment, GetShipmentStatus, GetAllCustomerOrder, UpdateStatusByShipmentId, DeleteShipmentById } from '../../services/https';
 import { message, Modal } from 'antd';
 import dayjs from 'dayjs'; // For date formatting
 
 const ShipmentList = () => {
   const navigate = useNavigate();
-  
   const [searchQuery, setSearchQuery] = useState('');
   const [customers, setCustomers] = useState<CustomerInterface[]>([]); 
   const [shipmentStatus, setShipmentStatus] = useState<ShipmentStatus[]>([]);
   const [messageApi] = message.useMessage();
   const [loading, setLoading] = useState(false);
   const [shipments, setShipments] = useState<ShipmentInterface[]>([]);
+  //const [orderShipments, setOrderShipments] = useState<OrderInterface[]>([]);
   const [selectedStatusId, setSelectedStatusId] = useState<string>("");
   const [selectedStatus, setSelectedStatus] = useState<ShipmentInterface | null>(null);
   const [isEditModalVisible, setIsEditModalVisible] = useState(false);
   const [selectedShipment, setSelectedShipment] = useState<ShipmentInterface | null>(null);
-
+  const [isDetailModalVisible, setIsDetailModalVisible] = useState(false);
+  const { confirm } = Modal;
+  //console.log("orderShipments: ", orderShipments);
+  
   const showEditStatus = (shipment: ShipmentInterface) => {
     setSelectedStatus(shipment);
     setIsEditModalVisible(true);
   };
 
-  const handleDeleteShipment = (shipmentId: number) => {
-    if (window.confirm('Are you sure you want to delete this shipment?')) {
-      setShipments(shipments.filter(shipment => shipment.ID !== shipmentId));
+  const getCustomerById = (customerId: number, customers: CustomerInterface[]) => {
+    const customer = customers.find(customer => customer.ID === customerId);
+    return customer; // คืนค่าลูกค้าหรือ null ถ้าไม่พบ
+  };
+
+  const showShipmentDetails = (shipment: ShipmentInterface) => {
+    setSelectedShipment(shipment);
+    setIsDetailModalVisible(true);
+    };
+
+  const deleteShipmentById = async (id: string) => {
+    let res = await DeleteShipmentById(id);
+    if (res.status == 200) {
+      message.success("Delete shipment successfully");
+      await getShipment();
+    } else {
+      message.success("Delete shipment fail!");
     }
   };
-  
+
+  const showDeleteConfirm = (id: string, shipment: ShipmentInterface) => {
+      confirm({
+        title: (
+          <span>
+            คุณแน่ใจหรือว่าต้องการลบ <span className="text-blue-700">"{shipment.Number}"</span>
+          </span>
+        ),
+        content: "การลบจะไม่สามารถยกเลิกได้",
+        okText: "ยืนยัน",
+        okType: "danger",
+        cancelText: "ยกเลิก",
+        onOk() {
+          deleteShipmentById(id); // Assuming deleteOrderById is defined elsewhere
+        },
+        onCancel() {
+          console.log("ยกเลิกการลบ");
+        },
+      });
+    };
+
   const getShipment = async () => {
     try {
       const res = await GetAllShipment();
@@ -43,7 +80,7 @@ const ShipmentList = () => {
           ...shipment,
           ShipStatus: {
             ...shipment.ShipStatus,
-            ShipName: shipment.ShipStatus.ShipName, // Map `ship_name` to `ShipName`
+            ShipName: shipment.ShipStatus.ShipName, // Map ship_name to ShipName
           },
           DeliveryDate: dayjs(shipment.DeliveryDate).format('YYYY-MM-DD'), // Format the delivery date
         }));
@@ -63,6 +100,7 @@ const ShipmentList = () => {
       });
     }
   };
+    
 
   const getShipmentStatus = async () => {
     try {
@@ -108,10 +146,14 @@ const handleStatusChange = (value: string) => {
 };
 
 const handleSubmitStatusUpdate = () => {
-  if (selectedStatus && selectedStatusId) {
+  if (selectedStatus && selectedStatusId && selectedShipment) {
+    // ตรวจสอบให้มั่นใจว่า selectedShipment ไม่ใช่ null ก่อน
     updateshipmentStatus(String(selectedStatus.ID), selectedStatusId, selectedShipment);
+  } else {
+    message.error("Please select a shipment first.");
   }
 };
+
 const updateshipmentStatus = async (shipmentId: string, newStatusId: string, value: ShipmentInterface) => {
   const id = Number(newStatusId)
   console.log("shipmentStatus data: ", shipmentStatus[id-1]);
@@ -206,8 +248,9 @@ const updateshipmentStatus = async (shipmentId: string, newStatusId: string, val
                 destination={`${shipment.Employee.E_FirstName} ${shipment.Employee.E_LastName}`}
                 date={shipment.DeliveryDate}
                 items={shipment.Quantity || 0} // แสดง 0 หากไม่มีข้อมูล
-                onDelete={() => handleDeleteShipment(shipment.ID!)}
+                onDelete={() => showDeleteConfirm(String(shipment.ID), shipment)}
                 onEditStatus={() => showEditStatus(shipment)}
+                onDetails={() => showShipmentDetails(shipment)}
             />
         ))}
           </div>
@@ -255,6 +298,72 @@ const updateshipmentStatus = async (shipmentId: string, newStatusId: string, val
         <p className="text-center text-gray-500">No order selected.</p>
       )}
     </Modal>
+    <Modal
+  title={null}
+  visible={isDetailModalVisible}
+  onCancel={() => setIsDetailModalVisible(false)}
+  footer={null}
+  className="rounded-lg"
+>
+  {selectedShipment ? (
+    <div className="space-y-6 p-6 bg-white rounded-lg">
+      <p className="text-2xl font-semibold text-zinc-600">Detail Shipment <span className="text-blue-600">"{selectedShipment.Number}"</span></p>
+
+      {/* Shipment Items with Customer Info */}
+      <div className="space-y-4">
+        <p className="text-xl font-medium text-blue-600">Shipment Items:</p>
+        {selectedShipment.Order?.map((item, index) => {
+          const customer = getCustomerById(item.CustomerID, customers); // ดึงข้อมูลลูกค้าจาก CustomerID
+          return (
+            <div key={index} className="p-4 border-b border-gray-300 bg-blue-50 rounded-lg bg-gray-50 hover:bg-gray-100">
+              <div className="flex justify-between items-center text-gray-700">
+                <span>{item.Number}</span>
+                <span className="font-medium text-blue-600 text-lg" >฿{item.Price.toFixed(2)}</span>
+              </div>
+
+              {/* Customer Information for each Order */}
+              {customer && (  
+                <div className="mt-3 space-y-2 pl-4">
+                  <div className="flex justify-between text-sm text-gray-600">
+                    <span className="font-semibold">Customer Name:</span>
+                    <span className="text-gray-800">{customer.FirstName} {customer.LastName}</span>
+                  </div>
+                  <div className="flex justify-between text-sm text-gray-600">
+                    <span className="font-semibold">Email:</span>
+                    <span className="text-gray-800">{customer.Email}</span>
+                  </div>
+                  <div className="flex justify-between text-sm text-gray-600">
+                    <span className="font-semibold">Phone:</span>
+                    <span className="text-gray-800">{customer.Number}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Employee Create */}
+      <div className="flex justify-start space-x-4">
+        <p className="font-medium text-gray-700">Employee Create:</p>
+        <span className="text-gray-800">{selectedShipment.Employee.E_FirstName} {selectedShipment.Employee.E_LastName}</span>
+      </div>
+
+      {/* Shipment Status */}
+      <div className="flex justify-start space-x-4">
+        <p className="font-medium text-gray-700">Shipment Status:</p>
+        <span className="text-gray-800 font-semibold">{selectedShipment.ShipStatus.ShipName}</span>
+      </div>
+
+      <hr className="my-6 border-t-2 border-gray-300" />
+    </div>
+  ) : (
+    <p className="text-center text-gray-500">No order details available.</p>
+  )}
+</Modal>
+
+
+
     </>
   );
 };
