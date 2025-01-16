@@ -1,11 +1,11 @@
 import { Layout, Typography, Input, Button, Card, Space, Row, Col,Table, message} from 'antd';
-import { SearchOutlined, DatabaseOutlined, DeleteTwoTone, PlusOutlined, EditTwoTone} from '@ant-design/icons';
+import { SearchOutlined, DatabaseOutlined, PlusOutlined, EditTwoTone} from '@ant-design/icons';
 import count1 from "../../assets/count1.png";
 import { InventoryCountsInterface } from '../../interfaces/InterfaceFull';
 import type { ColumnsType } from 'antd/es/table';
 import { Link, useNavigate } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
-import { DeleteCountsById, GetCounts } from '../../services/https';
+import { GetCounts } from '../../services/https';
 const { Header, Content } = Layout;
 const { Title, Text } = Typography;
 
@@ -16,23 +16,6 @@ function PageCount() {
   const [count, setcounts] = useState<InventoryCountsInterface[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   
-
-  const deleteCountById = async (id: string) => {
-    let res = await DeleteCountsById(id);
-    if (res.status == 200) {
-      messageApi.open({
-        type: "success",
-        content: res.data.message,
-      });
-      await getCounts();
-    } else {
-      messageApi.open({
-        type: "error",
-        content: res.data.error,
-      });
-    }
-  };
-
   const getCounts = async () => {
     let res = await GetCounts();
    
@@ -70,6 +53,7 @@ function PageCount() {
     setSearchQuery(value);
   };
 
+  
   const columns: ColumnsType<InventoryCountsInterface> = [
     {
       title: 'ID',
@@ -116,10 +100,7 @@ function PageCount() {
         
         <Space size="middle">
           <Button onClick={() => navigate(`/count/edit/${record.ID}`)}>
-            <EditTwoTone twoToneColor="#10515F" /></Button>
-        {/*  <Button onClick={() => deleteCountById(record.ID)}>
-            <DeleteTwoTone twoToneColor="#FF7236" />
-          </Button>*/}
+            <EditTwoTone twoToneColor="#FF7F50" /></Button>
         </Space>
           )
     },
@@ -217,9 +198,9 @@ function PageCount() {
                   icon={<PlusOutlined />}
                   size="large"
                   style={{ 
-                    background: '#FF7236',
+                    background: '#fa541c',
                     borderRadius: '4px',
-                    width: '240px',
+                    width: '230px',
                     height: '50px',
                     marginTop: '-50px',
                     marginBottom: '20px',

@@ -239,7 +239,7 @@ function InventoryCountEdit() {
                     height: "40px",
                   }}
                 >
-                  Cancel
+                  Close
                 </Button>
               </Link>
             </Col>
