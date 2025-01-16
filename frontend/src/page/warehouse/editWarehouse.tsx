@@ -99,7 +99,7 @@ function PageWarehouseEdit() {
 
   useEffect(() => {
     fetchInitialData();
-    getWarehouseById(id);//=========
+    getWarehouseById(id);
   }, []);
 
   
@@ -125,7 +125,7 @@ function PageWarehouseEdit() {
                 <Warehouse className="w-8 h-8" style={{ color: '#FF7F50' }} />
               </div>
               <h2 className="text-2xl font-bold text-gray-900">Edit Warehouse</h2>
-              <p className="text-gray-500 mt-1">Fill in the details for your new warehouse location</p>
+              <p className="text-gray-500 mt-1">Edit the details for your warehouse</p>
             </div>
 
       <Form 
