@@ -158,7 +158,7 @@ func GetLatestShipment(c *gin.Context) {
 
 	// ดึงข้อมูล Shipment ล่าสุด โดยเรียงจากมากไปน้อยตามเวลาการสร้าง (created_at)
 	var shipment entity.Shipment
-	if err := db.Order("created_at desc").First(&shipment).Error; err != nil {
+	if err := db.Unscoped().Order("created_at desc").First(&shipment).Error; err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "Shipment not found"})
 		return
 	}

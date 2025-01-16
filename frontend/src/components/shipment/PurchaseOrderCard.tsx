@@ -26,7 +26,7 @@ export const PurchaseOrderCard: React.FC<PurchaseOrderCardProps> = ({
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative bg-white backdrop-blur-lg rounded-xl p-4 border border-black transition-all duration-300 hover:bg-white/15"
+      className="relative bg-white backdrop-blur-lg rounded-xl p-4 shadow-lg hover:shadow-2xl transition-shadow duration-300 border border-blue-500"
     >
       {isHovered && (
         <button
