@@ -53,6 +53,18 @@ func SetupDatabase() {
 		&entity.Customer{},
 	)
 
+	initializeSequence := func(tableName string, startSeq int) {
+		var result map[string]interface{}
+		db.Raw("SELECT name FROM sqlite_sequence WHERE name = ?", tableName).Scan(&result)
+
+		if len(result) == 0 {
+			db.Exec("INSERT INTO sqlite_sequence (name, seq) VALUES (?, ?)", tableName, startSeq)
+		} else {
+			db.Exec("UPDATE sqlite_sequence SET seq = ? WHERE name = ?", startSeq, tableName)
+		}
+	}
+	initializeSequence("inventory_counts", 200) // เริ่มที่ 201
+
 	GenderMale := entity.Genders{Gender: "Male"}
 	db.FirstOrCreate(&GenderMale, &entity.Genders{Gender: "Male"})
 
