@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Row, Col, message, Input, Modal, Table,Button } from "antd";
+import { House  } from "lucide-react";
 import { SearchOutlined } from '@ant-design/icons';
 import { useNavigate } from "react-router-dom";
 import {
@@ -208,7 +209,7 @@ const DashboardLocation: React.FC = () => {
             onClick={showModal}
             icon={<SearchOutlined />}
             style={{ marginTop: "20px",marginLeft:"5px",zIndex:"1",borderRadius:"6px" }}
-            className="btn-1"
+            className="btn-2"
           >
             Search
           </Button>
@@ -266,20 +267,20 @@ const DashboardLocation: React.FC = () => {
                       ></div>
                     </div>
 
-                    <div style={{ textAlign: "center",fontSize:"18px",margin:"10px",backgroundColor:"white",borderRadius:"8px" }}className="font-3">
-                      <h3>{warehouse.warehouse_name}</h3>
+                    <div style={{textAlign: "center",justifyContent:"center",fontSize:"18px",backgroundColor:"#212f3c",borderRadius:"8px",width:"200px",margin: "0 auto",marginBottom:"5px",color:"#fff" }}className="font-3">
+                      <h3 style={{display:"flex",paddingLeft:"40px"}}><House style={{paddingRight:"5px"}}/>{warehouse.warehouse_name}</h3>
                     </div>
-                    <div style={{ display: "flex", justifyContent: "space-between",fontSize:"14px",paddingRight:"30px",paddingLeft:"30px" }} className="font-3">
+                    <div style={{ display: "flex",alignItems: "center",justifyContent:"space-between",fontSize:"12px",paddingRight:"30px",paddingLeft:"30px",backgroundColor:"#d7dbdd",borderRadius:"8px",padding:"10px",width:"200px",margin: "0 auto" }} className="font-3">
                       <div>
-                        <h4 style={{color:"#F5EED8"}}>Space Totals: {totalSpaces}</h4>
-                        <h4 style={{color:"#fff59d"}}>Space Use: {usedSpaces}</h4>
+                        <h1 >Space Totals: {totalSpaces}</h1>
+                        <h1 >Space Use: {usedSpaces}</h1>
                       </div>
-                      <div>
-                        <h4 style={{color:"#ffcc80"}}>Space Broken: {brokenSpaces}</h4>
-                        <h4 style={{color:"#a3e9a4"}}>Space Free: {freeSpaces}</h4>
+                      <div >
+                        <h1>Space Broken: {brokenSpaces}</h1>
+                        <h1>Space Free: {freeSpaces}</h1>
                       </div>
                     </div>
-                  </div>
+                    </div>
                 </Col>
               );
             })}
