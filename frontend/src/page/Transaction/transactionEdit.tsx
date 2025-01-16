@@ -25,11 +25,12 @@ const TransactionEdit = () => {
     const fetchTransaction = async () => {
       try {
         const response = await axios.get(`http://localhost:8000/transaction/${id}`);
-        setTransaction(response.data);
-        form.setFieldsValue({
+        const transactionData = {
           ...response.data,
-          TransactionDate: dayjs(response.data.TransactionDate).format("DD-MM-YYYY HH:mm:ss"),
-        });
+          TransactionDate: dayjs(response.data.TransactionDate).format("YYYY-MM-DDTHH:mm"), // ให้ตรงกับรูปแบบ datetime-local
+        };
+        setTransaction(transactionData);
+        form.setFieldsValue(transactionData); // เติมข้อมูลในฟอร์ม
       } catch (error) {
         message.error("Failed to load transaction details");
       }
@@ -56,23 +57,33 @@ const TransactionEdit = () => {
     fetchTransaction();
     fetchTransactionTypes();
     fetchProducts();
-  }, [id]);
+  }, [id,form]);
 
   const handleSubmit = async (values: any) => {
-    setLoading(true);
+    const formattedDate = new Date(values.TransactionDate).toISOString();
+  
+    const payload = {
+      ...values,
+      Quantity: parseInt(values.Quantity, 10), // แปลง Quantity เป็น int
+      TransactionDate: formattedDate,
+    };
+  
+    console.log("Payload before submission:", payload);
+  
     try {
-      const formattedDate = new Date(values.TransactionDate).toISOString();
-      console.log("dsjkvn,dfjv",formattedDate)
-      await axios.put(`http://localhost:8000/transaction/${id}`, {
-        ...values,
-        TransactionDate: formattedDate,
-      });
+      await axios.put(`http://localhost:8000/transaction/${id}`, payload);
       message.success("Transaction updated successfully");
       navigate("/transaction");
     } catch (error) {
-      message.error("Failed to update transaction");
-    } finally {
-      setLoading(false);
+      const err = error as any;
+  
+      if (axios.isAxiosError(err)) {
+        console.error("Axios error:", err.response?.data || err.message);
+        message.error(err.response?.data?.message || "Failed to update transaction");
+      } else {
+        console.error("Unexpected error:", err);
+        message.error("An unexpected error occurred");
+      }
     }
   };
 
@@ -91,27 +102,18 @@ const TransactionEdit = () => {
             onFinish={handleSubmit}
             initialValues={transaction}
           >
-            <Form.Item
-              label="Quantity"
-              name="Quantity"
-              rules={[{ required: true, message: "Please enter the quantity" }]}
-            >
-              <Input type="number" placeholder="Enter quantity" />
-            </Form.Item>
+          <Form.Item
+            label="Quantity"
+            name="Quantity"
+            rules={[{ required: true, message: "Please enter the quantity" }]}
+          >
+            <Input
+              type="number"
+              min={1}
+              placeholder="Enter quantity"
+            />
+          </Form.Item>
 
-            {/* <Form.Item
-              label="Product"
-              name="ProductID"
-              rules={[{ required: true, message: "Please select a product" }]}
-            >
-              <Select placeholder="Select Product">
-                {products.map((product) => (
-                  <Select.Option key={product.ID} value={product.ID}>
-                    {product.ProductName}
-                  </Select.Option>
-                ))}
-              </Select>
-            </Form.Item> */}
 
             <Form.Item
               label="Product"

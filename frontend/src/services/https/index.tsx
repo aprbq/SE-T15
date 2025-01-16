@@ -1,4 +1,4 @@
-import { EmployeeInterface, CustomerInterface,LocationInterface, WarehousesInterface,ProductLocationInterface,SupplierInterface, OrderInterface, InventoryCountsInterface, OrderSaveInterface, ShipmentInterface} from "../../interfaces/InterfaceFull";
+import { EmployeeInterface, CustomerInterface,LocationInterface, WarehousesInterface,ProductLocationInterface,SupplierInterface, OrderInterface, InventoryCountsInterface, OrderSaveInterface, ShipmentInterface,ProductInterface} from "../../interfaces/InterfaceFull";
 import { SignInInterface } from "../../interfaces/SignIn";
 import axios from "axios";
 
@@ -387,12 +387,13 @@ async function GetAllProduct() {
     .catch((e) => e.response);
 
 }
-async function UpdateProduct(id: string, data: SupplierInterface) {
+async function UpdateProduct(id: string, data: ProductInterface) {
   return await axios
-    .put(`${apiUrl}/product/${id}`, data ,requestOptions)
+    .put(`http://localhost:8000/product/${id}`, data)
     .then((res) => res)
-    .catch((e) => e.response);
+    .catch((err) => err.response);
 }
+
 
 async function DeleteProductById(id: string) {
 

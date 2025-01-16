@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { Table, Button, message, Modal, Form, Input, Select, Layout,Typography, Row, Col, Space} from "antd";
+import { Table, Button, message, Modal, Form, Input, Select, Layout, Typography, Row, Col, Space } from "antd";
 import { CategoryInterface } from "../../interfaces/Category";
-import { EmployeeInterface, SupplierInterface } from "../../interfaces/InterfaceFull"
+import { EmployeeInterface, SupplierInterface } from "../../interfaces/InterfaceFull";
 import { DeleteProductById, GetAllSupplier } from "../../services/https/index";
 import { GetAllEmployees } from "../../services/https/index";
 import '../Product/product.css';
 import w1 from "../../assets/w1.png";
-import { AppstoreOutlined, SearchOutlined,PlusCircleOutlined, EditTwoTone, DeleteTwoTone } from "@ant-design/icons";
+import { AppstoreOutlined, SearchOutlined, PlusCircleOutlined, EditTwoTone, DeleteTwoTone, CloseOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 
 
@@ -18,7 +18,7 @@ interface ProductInterface {
   ID: number;
   ProductName: string;
   ProductPrice: number;
-  CategoryID: number; // รับ CategoryID จาก Backend
+  CategoryID: number;
   SupplierID?: number;
   EmployeeID?: number;
 }
@@ -27,17 +27,14 @@ const ProductTable = () => {
   const [products, setProducts] = useState<ProductInterface[]>([]);
   const [categories, setCategories] = useState<CategoryInterface[]>([]);
   const [supplier, setSupplier] = useState<SupplierInterface[]>([]);
+  const [filteredProducts, setFilteredProducts] = useState<ProductInterface[]>([]);
   const [loading, setLoading] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
-  const [filteredSupplier, setFilteredSupplier] = useState<SupplierInterface[]>([]);
-  const [employee,setEmployee] = useState<EmployeeInterface[]>([]);
+  const [employee, setEmployee] = useState<EmployeeInterface[]>([]);
+  const [searchKeyword, setSearchKeyword] = useState<string>('');
   const EmployeeID = Number(localStorage.getItem("id"));
   const navigate = useNavigate();
   const [messageApi, contextHolder] = message.useMessage();
-  
-
-
-  
 
   const [form] = Form.useForm();
 
@@ -46,6 +43,7 @@ const ProductTable = () => {
     try {
       const response = await axios.get("http://localhost:8000/product");
       setProducts(response.data);
+      setFilteredProducts(response.data); // Initialize filtered products with all products
     } catch (error) {
       message.error("Failed to fetch products");
     } finally {
@@ -67,7 +65,6 @@ const ProductTable = () => {
       let res = await GetAllSupplier();
       if (res.status === 200) {
         setSupplier(res.data);
-        setFilteredSupplier(res.data); // Initialize filtered list
       } else {
         message.error(res.data.error);
       }
@@ -75,6 +72,7 @@ const ProductTable = () => {
       message.error("Failed to load suppliers.");
     }
   };
+
   const getEmployee = async () => {
     try {
       let res = await GetAllEmployees();
@@ -84,7 +82,7 @@ const ProductTable = () => {
         message.error(res.data.error);
       }
     } catch (error) {
-      message.error("Failed to load suppliers.");
+      message.error("Failed to load employees.");
     }
   };
 
@@ -95,6 +93,20 @@ const ProductTable = () => {
     getEmployee();
   }, []);
 
+  const handleSearch = (value: string) => {
+    setSearchKeyword(value);
+    const filteredData = products.filter(product => {
+      const productNameMatch = product.ProductName.toLowerCase().includes(value.toLowerCase());
+      const supplierMatch = supplier.some(sup => sup.ID === product.SupplierID && (sup.SupplierName && sup.SupplierName.toLowerCase().includes(value.toLowerCase())));
+      const productIdMatch = product.ID.toString().includes(value);
+      const categoryMatch = categories.some(cat => cat.ID === product.CategoryID && (cat.NameCategory && cat.NameCategory.toLowerCase().includes(value.toLowerCase())));
+      return productNameMatch || supplierMatch || productIdMatch || categoryMatch;
+    });
+    setFilteredProducts(filteredData);
+  };
+  
+  
+
   const showModal = () => {
     setIsModalVisible(true);
   };
@@ -102,29 +114,6 @@ const ProductTable = () => {
   const handleCancel = () => {
     setIsModalVisible(false);
     form.resetFields();
-  };
-
-  const handleDelete = (id: string) => {
-    Modal.confirm({
-      title: "Are you sure you want to delete this product?",
-      content: "This action cannot be undone.",
-      okText: "Yes, Delete",
-      okType: "danger",
-      cancelText: "Cancel",//
-      onOk: async () => {
-        try {
-          const res = await DeleteProductById(id);
-          if (res.status === 200) {
-            messageApi.success("Supplier deleted successfully.");
-            getSupplier();
-          } else {
-            messageApi.error(res.data.error);
-          }
-        } catch (error) {
-          messageApi.error("Failed to delete supplier.");
-        }
-      },
-    });
   };
 
   const handleSubmit = async (values: { ProductName: string; ProductPrice: string; CategoryID: number; SupplierID: number; EmployeeID: number}) => {
@@ -141,8 +130,7 @@ const ProductTable = () => {
       message.success(`Product created successfully: ${response.data.data.ProductName}`);
       form.resetFields();
       setIsModalVisible(false);
-      
-      
+
       setProducts(prevProducts => [response.data.data, ...prevProducts]);
 
     } catch (error: unknown) {
@@ -156,35 +144,34 @@ const ProductTable = () => {
     }
   };
 
-  // คอลัมน์ของตารางสินค้า
   const columns = [
     {
       title: "ID",
       dataIndex: "ID",
       key: "ID",
-      sorter: (a: ProductInterface, b: ProductInterface) => a.ID - b.ID, // เรียงIDจากน้อยไปมาก
+      sorter: (a: ProductInterface, b: ProductInterface) => a.ID - b.ID,
     },
     {
       title: "ProductName",
       dataIndex: "ProductName",
       key: "ProductName",
       sorter: (a: ProductInterface, b: ProductInterface) =>
-      a.ProductName.localeCompare(b.ProductName), // เรียงตัวอักษร
+      a.ProductName.localeCompare(b.ProductName),
     },
     {
       title: "Price",
       dataIndex: "ProductPrice",
       key: "ProductPrice",
       render: (price: number) => `${price.toLocaleString()} ฿`,
-      sorter: (a: ProductInterface, b: ProductInterface) => a.ProductPrice - b.ProductPrice, // เรียงราคาจากน้อยไปมาก
+      sorter: (a: ProductInterface, b: ProductInterface) => a.ProductPrice - b.ProductPrice,
     },
     {
       title: "Category",
       dataIndex: "CategoryID",
       key: "CategoryID",
       render: (categoryId: number) => {
-        const category = categories.find((cat) => cat.ID === categoryId); // หาชื่อประเภทจาก CategoryID
-        return category ? category.NameCategory : "ไม่ทราบประเภท"; // แสดงชื่อประเภท หรือข้อความ fallback
+        const category = categories.find((cat) => cat.ID === categoryId);
+        return category ? category.NameCategory : "ไม่ทราบประเภท";
       },
     },
     {
@@ -192,8 +179,8 @@ const ProductTable = () => {
       dataIndex: "SupplierID",
       key: "SupplierID",
       render: (supplierID: number) => {
-        const suppliers = supplier.find((sup) => sup.ID === supplierID); // หาชื่อประเภทจาก CategoryID
-        return suppliers ? suppliers.SupplierName : "ไม่ทราบผู้ผลิต"; // แสดงชื่อประเภท หรือข้อความ fallback
+        const suppliers = supplier.find((sup) => sup.ID === supplierID);
+        return suppliers ? suppliers.SupplierName : "ไม่ทราบผู้ผลิต";
       },
     },
     {
@@ -201,8 +188,8 @@ const ProductTable = () => {
       dataIndex: "EmployeeID",
       key: "EmployeeID",
       render: (employeeID: number) => {
-        const employees = employee.find((emp) => emp.ID === employeeID); // หาชื่อประเภทจาก CategoryID
-        return employees ? employees.E_FirstName : "ไม่พบ"; // แสดงชื่อประเภท หรือข้อความ fallback
+        const employees = employee.find((emp) => emp.ID === employeeID);
+        return employees ? employees.E_FirstName : "ไม่พบ";
       },
     },
     {
@@ -214,9 +201,6 @@ const ProductTable = () => {
           <Button onClick={() => navigate(`/productEdit/${record.ID}`)}>
             <EditTwoTone twoToneColor="#10515F" />
           </Button>
-          <Button onClick={() => handleDelete(record.ID?.toString() || "")}>
-            <DeleteTwoTone twoToneColor="#FF7236" />
-          </Button>
         </Space>
       ),
     },
@@ -224,174 +208,171 @@ const ProductTable = () => {
 
   return (
     <div>
-  <Layout style={{ minHeight: '100vh', background: '#FFFFFF' }}>
-    {contextHolder}
-    <Header
-      style={{
-        background: `url(${w1}) no-repeat center center`,
-        backgroundSize: 'cover',
-        margin: 0,
-        padding: 0,
-        width: '100vw',
-        height: '40vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}
-    >
-      <div
-        style={{
-          textAlign: 'center',
-          color: 'white',
-          maxWidth: '800px',
-          padding: '0 24px',
-        }}
-      >
-        <Row gutter={[16, 16]} align="middle" justify="center">
-          <Col span={24}>
-            <AppstoreOutlined
-              style={{
-                fontSize: '64px',
-                color: 'rgba(255,255,255,0.7)',
-                marginBottom: '16px',
-              }}
-            />
-            <Title
-              level={1}
-              style={{
-                color: 'white',
-                marginBottom: '16px',
-                textShadow: '2px 2px 4px rgba(0,0,0,0.3)',
-              }}
-            >
-              PRODUCT MANAGEMENT
-            </Title>
-
-            <Text
-              style={{
-                color: 'rgba(255,255,255,0.85)',
-                fontSize: '16px',
-                display: 'block',
-                marginBottom: '24px',
-              }}
-            >
-              Optimize your inventory, streamline operations, and drive efficiency
-            </Text>
-
-            <Space.Compact style={{ width: '100%', maxWidth: '600px' }}>
-              <Input.Search
-                placeholder="Search Product,Supplier,Category"
-                enterButton={
-                  <Button
-                    type="primary"
-                    icon={<SearchOutlined />}
-                    style={{
-                      backgroundColor: '#FF7236',
-                      borderColor: '#FF7236',
-                    }}
-                  >
-                    Search
-                  </Button>
-                }
-                size="large"
-                style={{ borderRadius: '4px' }}
-              />
-            </Space.Compact>
-          </Col>
-        </Row>
-      </div>
-    </Header>
-
-    {/* ส่วนของปุ่มและตารางสินค้า */}
-    <div style={{ padding: '20px' }}>
-      <div style={{ marginBottom: '10px', textAlign: 'right' }}>
-      
-        <Button type="primary"  onClick={showModal} style={{backgroundColor: '#FF7236',borderColor: '#FF7236'}} >
-          Add Product
-          <PlusCircleOutlined
-           style={{
-            fontSize: '25px',
-            color: '#ffffff',
-            
+      <Layout style={{ minHeight: '100vh', background: '#FFFFFF' }}>
+        {contextHolder}
+        <Header
+          style={{
+            background: `url(${w1}) no-repeat center center`,
+            backgroundSize: 'cover',
+            margin: 0,
+            padding: 0,
+            width: '100vw',
+            height: '40vh',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
+        >
+          <div
+            style={{
+              textAlign: 'center',
+              color: 'white',
+              maxWidth: '800px',
+              padding: '0 24px',
+            }}
+          >
+            <Row gutter={[16, 16]} align="middle" justify="center">
+              <Col span={24}>
+                <AppstoreOutlined
+                  style={{
+                    fontSize: '64px',
+                    color: 'rgba(255,255,255,0.7)',
+                    marginBottom: '16px',
+                  }}
+                />
+                <Title
+                  level={1}
+                  style={{
+                    color: 'white',
+                    marginBottom: '16px',
+                    textShadow: '2px 2px 4px rgba(0,0,0,0.3)',
+                  }}
+                >
+                  PRODUCT MANAGEMENT
+                </Title>
+
+                <Text
+                  style={{
+                    color: 'rgba(255,255,255,0.85)',
+                    fontSize: '16px',
+                    display: 'block',
+                    marginBottom: '24px',
+                  }}
+                >
+                  Optimize your inventory, streamline operations, and drive efficiency
+                </Text>
+
+                <Space.Compact style={{ width: '100%', maxWidth: '600px' }}>
+                  <Input.Search
+                    placeholder="Search Product, Supplier, Category"
+                    enterButton={
+                      <Button
+                        type="primary"
+                        icon={<SearchOutlined />}
+                        style={{
+                          backgroundColor: '#FF7236',
+                          borderColor: '#FF7236',
+                        }}
+                      >
+                        Search
+                      </Button>
+                    }
+                    size="large"
+                    style={{ borderRadius: '4px' }}
+                    onSearch={handleSearch}
+                  />
+                </Space.Compact>
+              </Col>
+            </Row>
+          </div>
+        </Header>
+
+        <div style={{ padding: '20px' }}>
+          <div style={{ marginBottom: '10px', textAlign: 'center' }}>
+            <Button type="primary" onClick={showModal} style={{ backgroundColor: '#FF7236', borderColor: '#FF7236' }}>
+              Add Product
+              <PlusCircleOutlined style={{ fontSize: '25px' }} />
+            </Button>
+          </div>
+
+          <Table
+            columns={columns}
+            dataSource={filteredProducts}
+            rowKey="ID"
+            loading={loading}
+            pagination={{ pageSize: 10 }}
           />
-        </Button>
-      
-      </div>
+        </div>
+      </Layout>
 
-      {/* ตารางสินค้า */}
-      <Table
-        columns={columns}
-        dataSource={products}
-        rowKey="ID"
-        loading={loading}
-        pagination={{ pageSize: 10 }}
-      />
+      {/* Modal for Adding Product */}
+      <Modal
+        title="Add New Product"
+        visible={isModalVisible}
+        onCancel={handleCancel}
+        footer={null}
+        closable={false}
+      >
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            height: '100%',
+          }}
+        >
+          <Form
+            form={form}
+            onFinish={handleSubmit}
+            layout="vertical"
+            style={{ width: '100%', maxWidth: '300px' }}
+          >
+            <Form.Item label="ProductName" name="ProductName" rules={[{ required: true, message: 'กรุณาใส่ชื่อสินค้า' }]}>
+              <Input placeholder="ProductName" />
+            </Form.Item>
+
+            <Form.Item label="Price" name="ProductPrice" rules={[{ required: true, message: 'กรุณาใส่ราคา' }]}>
+              <Input type="number" placeholder="Price" />
+            </Form.Item>
+
+            <Form.Item label="Category" name="CategoryID" rules={[{ required: true, message: 'กรุณาเลือกประเภทสินค้า' }]}>
+              <Select placeholder="เลือกประเภทสินค้า">
+                {categories.map((category) => (
+                  <Select.Option key={category.ID} value={category.ID}>
+                    {category.NameCategory}
+                  </Select.Option>
+                ))}
+              </Select>
+            </Form.Item>
+
+            <Form.Item label="Supplier" name="SupplierID" rules={[{ required: true, message: 'Please Select Supplier' }]}>
+              <Select placeholder="Select Supplier">
+                {supplier.map((supplier) => (
+                  <Select.Option key={supplier.ID} value={supplier.ID}>
+                    {supplier.SupplierName}
+                  </Select.Option>
+                ))}
+              </Select>
+            </Form.Item>
+
+            <Form.Item style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <Button type="default" htmlType="button" loading={loading} style={{ width: '48%', marginRight: '4%', borderColor: '#FF7236' }} onClick={handleCancel}>
+                Cancel
+              </Button>
+              <Button
+                type="primary"
+                htmlType="submit"
+                loading={loading}
+                style={{ width: '48%', left: '75%', backgroundColor: '#FF7236', borderColor: '#FF7236' }}
+              >
+                Add Product
+              </Button>
+            </Form.Item>
+          </Form>
+        </div>
+      </Modal>
     </div>
-  </Layout>
-
-  {/* Modal เพิ่มสินค้า */}
-  <Modal
-    title="Add New Product"
-    visible={isModalVisible}
-    onCancel={handleCancel}
-    footer={null}
-  >
-    <Form form={form} onFinish={handleSubmit} layout="vertical">
-      <Form.Item
-        label="ProductName"
-        name="ProductName"
-        rules={[{ required: true, message: 'กรุณาใส่ชื่อสินค้า' }]}
-      >
-        <Input placeholder="ProductName" />
-      </Form.Item>
-
-      <Form.Item
-        label="Price"
-        name="ProductPrice"
-        rules={[{ required: true, message: 'กรุณาใส่ราคา' }]}
-      >
-        <Input type="number" placeholder="Price" />
-      </Form.Item>
-
-      <Form.Item
-        label="Category"
-        name="CategoryID"
-        rules={[{ required: true, message: 'กรุณาเลือกประเภทสินค้า' }]}
-      >
-        <Select placeholder="เลือกประเภทสินค้า">
-          {categories.map((category: CategoryInterface) => (
-            <Select.Option key={category.ID} value={category.ID}>
-              {category.NameCategory}
-            </Select.Option>
-          ))}
-        </Select>
-      </Form.Item>
-
-      <Form.Item
-        label="Supplier"
-        name="SupplierID"
-        rules={[{ required: true, message: 'Please Select Supplier' }]}
-      >
-        <Select placeholder="Select Supplier">
-          {supplier.map((supplier: SupplierInterface) => (
-            <Select.Option key={supplier.ID} value={supplier.ID}>
-              {supplier.SupplierName}
-            </Select.Option>
-          ))}
-        </Select>
-      </Form.Item>
-
-      <Form.Item>
-        <Button type="primary" htmlType="submit" loading={loading} block>
-          Add Product
-        </Button>
-      </Form.Item>
-    </Form>
-  </Modal>
-</div>
-
-
   );
 };
 

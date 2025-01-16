@@ -161,36 +161,70 @@ func DeleteAllProducts(c *gin.Context) {
 // }
 
 // UpdateProduct function
+// func UpdateProduct(c *gin.Context) {
+//     var productOLD entity.Product
+//     productID := c.Param("id")
+//     db := config.DB()
+
+//     // ค้นหา Product เดิม
+//     if err := db.First(&productOLD, productID).Error; err != nil {
+//         c.JSON(http.StatusNotFound, gin.H{"error": "Product not found"})
+//         return
+//     }
+
+//     // รับข้อมูลใหม่
+//     var updatedProduct entity.Product
+//     if err := c.ShouldBindJSON(&updatedProduct); err != nil {
+//         c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid payload"})
+//         return
+//     }
+
+//     // ตรวจสอบค่าที่เปลี่ยน
+//     productOLD.ProductName = updatedProduct.ProductName
+//     productOLD.ProductPrice = updatedProduct.ProductPrice
+//     productOLD.CategoryID = updatedProduct.CategoryID
+//     productOLD.SupplierID = updatedProduct.SupplierID
+//     //productOLD.EmployeeID = updatedProduct.EmployeeID // บันทึก EmployeeID
+
+//     // บันทึกการเปลี่ยนแปลง
+//     if err := db.Save(&productOLD).Error; err != nil {
+//         c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update Product"})
+//         return
+//     }
+
+//     c.JSON(http.StatusOK, gin.H{"message": "Product updated successfully", "data": productOLD})
+// }
+
+
 func UpdateProduct(c *gin.Context) {
-    var productOLD entity.Product
-    productID := c.Param("id")
-    db := config.DB()
+	var productOLD entity.Product
+	productID := c.Param("id")
+	db := config.DB()
 
-    // ค้นหา Product เดิม
-    if err := db.First(&productOLD, productID).Error; err != nil {
-        c.JSON(http.StatusNotFound, gin.H{"error": "Product not found"})
-        return
-    }
+	// ค้นหา Product เดิม
+	if err := db.First(&productOLD, productID).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Product not found"})
+		return
+	}
 
-    // รับข้อมูลใหม่
-    var updatedProduct entity.Product
-    if err := c.ShouldBindJSON(&updatedProduct); err != nil {
-        c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid payload"})
-        return
-    }
+	// รับข้อมูลใหม่
+	var updatedProduct entity.Product
+	if err := c.ShouldBindJSON(&updatedProduct); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid payload"})
+		return
+	}
 
-    // ตรวจสอบค่าที่เปลี่ยน
-    productOLD.ProductName = updatedProduct.ProductName
-    productOLD.ProductPrice = updatedProduct.ProductPrice
-    productOLD.CategoryID = updatedProduct.CategoryID
-    productOLD.SupplierID = updatedProduct.SupplierID
-    productOLD.EmployeeID = updatedProduct.EmployeeID // บันทึก EmployeeID
+	// อัปเดตค่าต่าง ๆ
+	productOLD.ProductName = updatedProduct.ProductName
+	productOLD.ProductPrice = updatedProduct.ProductPrice
+	productOLD.CategoryID = updatedProduct.CategoryID
+	productOLD.SupplierID = updatedProduct.SupplierID
 
-    // บันทึกการเปลี่ยนแปลง
-    if err := db.Save(&productOLD).Error; err != nil {
-        c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update Product"})
-        return
-    }
+	// บันทึกการเปลี่ยนแปลง
+	if err := db.Save(&productOLD).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update product"})
+		return
+	}
 
-    c.JSON(http.StatusOK, gin.H{"message": "Product updated successfully", "data": productOLD})
+	c.JSON(http.StatusOK, gin.H{"message": "Product updated successfully", "data": productOLD})
 }

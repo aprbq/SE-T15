@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { Table, Button, message, Modal, Form, Input, Select, Layout, Typography, Row, Col, Space } from "antd";
+import { Table, Button, message, Modal, Form, Input, Select, Layout, Typography, Row, Col, Space, Tag } from "antd";
 import w1 from "../../assets/w1.png";
 import { AppstoreOutlined, SearchOutlined, PlusCircleOutlined, EditTwoTone } from "@ant-design/icons";
 import { TransactionType } from "../../interfaces/transactionType"
@@ -144,7 +144,22 @@ const TransactionTable = () => {
       key: "TransactionTypeID",
       render: (transactionTypeID: number) => {
         const transactionType = transactionTypes.find((type) => type.ID === transactionTypeID);
-        return transactionType ? transactionType.TransactionTypeName : "Unknown";
+        const typeName = transactionType ? transactionType.TransactionTypeName : "Unknown";
+    
+        // กำหนดสีตามประเภท IN หรือ OUT
+        let color = "default";
+        if (typeName === "IN") {
+          color = "green";
+        } else if (typeName === "OUT") {
+          color = "red";
+        }
+    
+        // ตกแต่ง Tag
+        return (
+          <Tag color={color} style={{ borderRadius: "8px", fontWeight: "bold" }}>
+            {typeName}
+          </Tag>
+        );
       },
     },
     {
