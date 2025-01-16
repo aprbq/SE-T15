@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Layout, Card, Input, Button, Row, Col, Modal, Form, message, Select, Upload, Space, DatePicker } from "antd";
+import { Layout, Card, Input, Button, Row, Col, Modal, Form, message, Select, Upload, Space, DatePicker, Tag } from "antd";
 import { SearchOutlined, UpOutlined, PlusOutlined } from "@ant-design/icons";
 import { EmployeeInterface, GendersInterface, PositionsInterface, WarehousesInterface } from "../../interfaces/InterfaceFull";
 import { GetAllEmployees, CreateEmployee, GetGender, GetPositions, GetWarehouses, DeleteEmployeeById, UpdateEmployeeById } from "../../services/https/index";
@@ -20,12 +20,15 @@ const Employee: React.FC = () => {
   const [warehouses, setWarehouses] = useState<WarehousesInterface[]>([]);
   const [messageApi, contextHolder] = message.useMessage();
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedTagsEmployee, setSelectedTagsEmployee] = useState<string[]>([]);
   const [showScrollToTop, setShowScrollToTop] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [fileList, setFileList] = useState<UploadFile[]>([]);
   const [selectedEmployee, setSelectedEmployee] = useState<EmployeeInterface | null>(null);
   const [isAddModalVisible, setIsAddModalVisible] = useState(false);
   const [isEditModalVisible, setIsEditModalVisible] = useState(false);
+  const [showAllPositions, setShowAllPositions] = useState(false);
+  const [showAllWarehouses, setShowAllWarehouses] = useState(false);
   const [form] = Form.useForm();
 
   const getEmployees = async () => {
@@ -68,14 +71,51 @@ const Employee: React.FC = () => {
     setFileList(newFileList);
   };
 
-  const filteredEmployees = employees.filter(
-    (employee) =>
-      employee.E_FirstName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      employee.E_LastName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      employee.Position?.Position.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredEmployees = employees.filter((employee) => {
+    const matchesSearch = employee.E_FirstName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      employee.E_LastName?.toLowerCase().includes(searchQuery.toLowerCase());
+
+    const matchesTags = selectedTagsEmployee.every((tag) =>
+      employee.Position?.Position.toLowerCase().includes(tag.toLowerCase()) ||
+      employee.Warehouse?.warehouse_name.toLowerCase().includes(tag.toLowerCase())
+    );
+
+    return matchesSearch && matchesTags;
+  });
 
   const displayedEmployees = filteredEmployees;
+
+
+
+  const handleShowAll = (type: 'positions' | 'warehouses') => {
+    if (type === 'positions') {
+      setShowAllPositions(!showAllPositions);
+    } else {
+      setShowAllWarehouses(!showAllWarehouses);
+    }
+  };
+
+  const handleTagClick = (tag: string) => {
+    const isTagSelected = selectedTagsEmployee.includes(tag);
+    if (isTagSelected) {
+      setSelectedTagsEmployee(selectedTagsEmployee.filter((item) => item !== tag));
+    } else {
+      setSelectedTagsEmployee([...selectedTagsEmployee, tag]);
+    }
+  };
+
+  const renderTags = (tags: string[], type: 'positions' | 'warehouses') => {
+    const limitedTags = type === 'positions' ? tags.slice(0, showAllPositions ? tags.length : 5) : tags.slice(0, showAllWarehouses ? tags.length : 5);
+    return limitedTags.map((tag) => (
+      <Tag
+        key={tag}
+        color={selectedTagsEmployee.includes(tag) ? '#FF7236' : '#10515F'}
+        onClick={() => handleTagClick(tag)}
+      >
+        #{tag}
+      </Tag>
+    ));
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -123,41 +163,36 @@ const Employee: React.FC = () => {
   };
 
   const onFinish = async (values: EmployeeInterface) => {
-    // ตรวจสอบว่าอัปโหลดไฟล์รูปประจำตัวหรือยัง
     if (fileList.length === 0) {
       message.error("กรุณาอัปโหลดรูปประจำตัว!");
       return;
     }
 
-    // อ่าน URL ของรูปภาพจากไฟล์ที่อัปโหลด
     const avatarUrl = fileList[0].thumbUrl || fileList[0].url;
     if (!avatarUrl) {
       message.error("ไม่สามารถอ่านไฟล์รูปได้!");
       return;
     }
 
-    // กำหนดค่า Avatar จากไฟล์ที่อัปโหลด
     values.Avatar = avatarUrl;
 
-    // ค้นหาตำแหน่งงานที่เลือก และตั้งค่า AccessLevel อัตโนมัติ
     const selectedPosition = positions.find(
       (position) => position.ID === values.PositionID
     );
     if (selectedPosition) {
-      values.AccessLevel = selectedPosition.Position; // กำหนดค่า AccessLevel
+      values.AccessLevel = selectedPosition.Position;
     } else {
       message.error("กรุณาเลือกตำแหน่งงานที่ถูกต้อง!");
       return;
     }
 
-    // เรียก API เพื่อสร้างข้อมูลพนักงาน
     const res = await CreateEmployee(values);
     if (res) {
       message.success("บันทึกข้อมูลสำเร็จ");
-      await getEmployees(); // อัปเดตข้อมูลพนักงานใหม่
-      form.resetFields(); // รีเซ็ตฟอร์ม
-      setFileList([]); // รีเซ็ตไฟล์ที่อัปโหลด
-      closeAddModal(); // ปิด Modal
+      await getEmployees();
+      form.resetFields();
+      setFileList([]);
+      closeAddModal();
     } else {
       message.error("เกิดข้อผิดพลาด!");
     }
@@ -212,15 +247,15 @@ const Employee: React.FC = () => {
       okType: "danger",
       cancelText: "Cancel",
       onOk: async () => {
-        const res = await DeleteEmployeeById(String(selectedEmployee?.ID)); // Call API to delete customer
+        const res = await DeleteEmployeeById(String(selectedEmployee?.ID));
         if (res && res.status === 200) {
           messageApi.success("Employee deleted successfully");
           await getEmployees();
-          closeEditModal(); // Close the modal
+          closeEditModal();
           closeModal();
         } else {
           const errorMessage = res?.data?.message || "Failed to delete employee";
-          messageApi.error(errorMessage); // Show error message
+          messageApi.error(errorMessage);
         }
       },
       onCancel: () => {
@@ -246,8 +281,8 @@ const Employee: React.FC = () => {
 
   return (
     <Layout className="team-layout">
-      <Header className="team-header">
-        <div className="team-title">
+      <Header className="team-header-em">
+        <div className="team-title-em">
           <h1>OUR TEAM</h1>
           <p>
             If you're stressed about work, don’t quit just yet<br />
@@ -257,9 +292,9 @@ const Employee: React.FC = () => {
       </Header>
 
       <Content className="team-content">
-        <div className="team-info">
-          <img src={staff} alt="Team Icon" className="team-info-icon" />
-          <span className="team-info-count">{employees.length}</span>
+        <div className="team-info-em">
+          <img src={staff} alt="Team Icon" className="team-info-icon-em" />
+          <span className="team-info-count-em">{employees.length}</span>
           <Button
             type="primary"
             icon={<PlusOutlined />}
@@ -271,24 +306,44 @@ const Employee: React.FC = () => {
           </Button>
         </div>
 
-        <div className="search-bar">
+        <div className="search-bar-em">
           <Input
-            placeholder="Search by name or position"
+            placeholder="Search by firstname or lastname"
             suffix={<SearchOutlined />}
-            className="search-input"
+            className="search-input-em"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
 
-        <Row gutter={[24, 24]} className="team-cards">
+
+        <div className="tag-search-em">
+          <div className="tags-container-em">
+            <div className="left-container">
+              {renderTags(positions.map((position) => position.Position), 'positions')}
+              {!showAllPositions && positions.length > 5 && (
+                <button className="show-more" onClick={() => handleShowAll('positions')}>...</button>
+              )}
+            </div>
+            <div className="right-container">
+              {renderTags(warehouses.map((warehouse) => warehouse.warehouse_name), 'warehouses')}
+              {!showAllWarehouses && warehouses.length > 5 && (
+                <button className="show-more" onClick={() => handleShowAll('warehouses')}>...</button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="tag-divider-cus"></div>
+
+        <Row gutter={[24, 24]} className="team-cards-em">
           {displayedEmployees.map((employee) => (
             <Col span={6} key={employee.ID}>
               <Card
-                className="team-card"
+                className="team-card-em"
                 cover={
                   <div
-                    className="card-image"
+                    className="card-image-em"
                     style={{ backgroundImage: `url(${employee.Avatar})` }}
                     onClick={() => showModal(employee)}
                   />
@@ -297,7 +352,7 @@ const Employee: React.FC = () => {
                 <Card.Meta
                   title={`${employee.E_FirstName} ${employee.E_LastName}`}
                   description={employee.Position?.Position}
-                  className="card-meta"
+                  className="card-meta-em"
                 />
               </Card>
             </Col>

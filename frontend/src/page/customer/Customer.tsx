@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Layout, Card, Input, Button, Row, Col, Modal, Form, message, Select, Upload, Space } from "antd";
+import { Layout, Card, Input, Button, Row, Col, Modal, Form, message, Select, Upload, Space, Tag } from "antd";
 import { SearchOutlined, UpOutlined, PlusOutlined, UploadOutlined } from "@ant-design/icons";
 import { CustomerInterface, GendersInterface } from "../../interfaces/InterfaceFull";
 import { GetAllCustomers, GetGender, CreateCustomer, UpdateCustomersById, DeleteCustomersById } from "../../services/https/index";
@@ -18,6 +18,7 @@ const Customer: React.FC = () => {
   const [genders, setGenders] = useState<GendersInterface[]>([]);
   const [fileList, setFileList] = useState<UploadFile[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedGender, setSelectedGender] = useState<string>("");
   const [showScrollToTop, setShowScrollToTop] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [selectedCustomers, setSelectedCustomers] = useState<CustomerInterface | null>(null);
@@ -94,14 +95,22 @@ const Customer: React.FC = () => {
     }
   };
 
-  const filteredCustomers = customers.filter(
-    (customer) =>
+  const filteredCustomers = customers.filter((customer) => {
+    const queryMatch =
       customer.FirstName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
       customer.LastName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      customer.Number?.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+      customer.Number?.toLowerCase().includes(searchQuery.toLowerCase());
+
+    const genderMatch = selectedGender === "" || `#${customer.Gender?.Gender}` === selectedGender;
+
+    return queryMatch && genderMatch;
+  });
 
   const displayedCustomers = filteredCustomers;
+
+  const handleTagClick = (tag: string) => {
+    setSelectedGender(tag === selectedGender ? "" : tag);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -233,20 +242,35 @@ const Customer: React.FC = () => {
           <Input
             placeholder="Search by name or number"
             suffix={<SearchOutlined />}
-            className="search-input"
+            className="search-input-cus"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
+        <div className="tag-container">
+          {genders.map((gender) => (
+            <Tag
+              key={gender.ID}
+              color={selectedGender === `#${gender.Gender}` ? '#FF7236' : '#10515F'}
+              onClick={() => handleTagClick(`#${gender.Gender}`)}
+              style={{ cursor: 'pointer', fontWeight: 'bold', borderRadius: '20px', padding: '8px 20px' }}
+              className={selectedGender === `#${gender.Gender}` ? '#FF7236' : ''}
+            >
+              #{gender.Gender}
+            </Tag>
+          ))}
+        </div>
 
-        <Row gutter={[24, 24]} className="team-cards">
+        <div className="tag-divider-cus"></div>
+
+        <Row gutter={[24, 24]} className="team-cards-cus">
           {displayedCustomers.map((customer) => (
             <Col span={6} key={customer.ID}>
               <Card
-                className="team-card"
+                className="team-card-cus"
                 cover={
                   <div
-                    className="card-image"
+                    className="card-image-cus"
                     style={{ backgroundImage: `url(${customer.Avatar})` }}
                     onClick={() => showModal(customer)}
                   />
@@ -255,7 +279,7 @@ const Customer: React.FC = () => {
                 <Card.Meta
                   title={`${customer.FirstName} ${customer.LastName}`}
                   description={customer.Number}
-                  className="card-meta"
+                  className="card-meta-cus"
                 />
               </Card>
             </Col>
