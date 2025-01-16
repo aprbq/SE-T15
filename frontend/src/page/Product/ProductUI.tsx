@@ -110,7 +110,7 @@ const ProductTable = () => {
       content: "This action cannot be undone.",
       okText: "Yes, Delete",
       okType: "danger",
-      cancelText: "Cancel",
+      cancelText: "Cancel",//
       onOk: async () => {
         try {
           const res = await DeleteProductById(id);
