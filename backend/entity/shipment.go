@@ -8,7 +8,7 @@ import (
 
 type Shipment struct {
 	gorm.Model
-	Number       string    `valid:"required~NumberShipment is required, matches(^[S]\\d{7}$)"`
+	Number       string    `gorm:"uniqueIndex" valid:"required~NumberShipment is required, matches(^[S]\\d{7}$)"`
 	DeliveryDate time.Time `valid:"required~Deliverydate is required"`
 	Quantity     int       `valid:"required~Quantity is required,greaterzeroint~Quantity must be greater than zero."`
 

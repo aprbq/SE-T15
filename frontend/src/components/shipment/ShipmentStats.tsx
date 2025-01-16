@@ -1,60 +1,63 @@
 import React from 'react';
 import { Package, Truck, Clock, CheckCircle } from 'lucide-react';
+import { ShipmentInterface } from '../../interfaces/InterfaceFull';
 
 interface StatCardProps {
   icon: React.ReactNode;
   label: string;
   value: string;
-  change: string;
-  trend: 'up' | 'down';
 }
 
-const StatCard: React.FC<StatCardProps> = ({ icon, label, value, change, trend }) => (
-  <div className="bg-zinc-100 backdrop-blur-lg rounded-xl p-6 border border-zinc-100">
-    <div className="flex items-center justify-between">
-      <div className="text-blue-600">{icon}</div>
-      <span className={`${trend === 'up' ? 'text-green-500' : 'text-red-500'}`}>
-        {change}
-      </span>
+interface ShipmentStatsProps {
+  shipments: ShipmentInterface[]; // Add shipments prop with the ShipmentInterface type
+}
+
+const StatCard: React.FC<StatCardProps> = ({ icon, label, value }) => (
+  <div className="relative bg-gradient-to-r from-blue-500 to-blue-700 text-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-shadow duration-300 border border-blue-500">
+    {/* ไอคอน */}
+    <div className="absolute top-4 right-4 text-white bg-blue-600 p-2 rounded-full shadow-md">
+      {icon}
     </div>
-    <div className="mt-4">
-      <h3 className="text-3xl font-bold text-blue-500">{value}</h3>
-      <p className="text-black text-sm mt-1">{label}</p>
+
+    {/* ข้อมูล */}
+    <div className="flex flex-col items-start justify-between">
+      <h3 className="text-4xl font-extrabold tracking-tight">{value}</h3>
+      <p className="text-lg mt-2">{label}</p>
     </div>
+
+    {/* แถบไฮไลต์ */}
+    <div className="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-r from-green-400 via-yellow-500 to-red-500 rounded-b-xl"></div>
   </div>
 );
 
-export const ShipmentStats: React.FC = () => {
+export const ShipmentStats: React.FC<ShipmentStatsProps> = ({ shipments }) => {
+  const totalStatus = shipments.length;
+  const totalStatus1 = shipments.filter((shipment) => shipment.ShipStatusID === 1).length;
+  const totalStatus2 = shipments.filter((shipment) => shipment.ShipStatusID === 2).length;
+  const totalStatus3 = shipments.filter((shipment) => shipment.ShipStatusID === 3).length;
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       <StatCard
         icon={<Package className="w-6 h-6" />}
         label="Total Shipments"
-        value="2,847"
-        change="+12.5%"
-        trend="up"
+        value={String(totalStatus)}
       />
       <StatCard
         icon={<Truck className="w-6 h-6" />}
         label="In Transit"
-        value="384"
-        change="+8.2%"
-        trend="up"
+        value={String(totalStatus2)}
       />
       <StatCard
         icon={<Clock className="w-6 h-6" />}
         label="Pending"
-        value="167"
-        change="-5.1%"
-        trend="down"
+        value={String(totalStatus1)}
       />
       <StatCard
         icon={<CheckCircle className="w-6 h-6" />}
         label="Delivered"
-        value="2,296"
-        change="+15.3%"
-        trend="up"
+        value={String(totalStatus3)}
       />
     </div>
   );
-}
+};

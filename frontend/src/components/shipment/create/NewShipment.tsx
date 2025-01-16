@@ -24,7 +24,7 @@ const NewShipment: React.FC = () => {
     (order.Number.toLowerCase().includes(searchQuery.toLowerCase()) ||
      order.Customer.FirstName.toLowerCase().includes(searchQuery.toLowerCase()))
   );
-
+  
   const GenNumber = (shipmentlatest: any) => {
     // ถ้าไม่มี orderlatest 
     if (!shipmentlatest || !shipmentlatest.data || !shipmentlatest.data.Number) {
@@ -34,6 +34,7 @@ const NewShipment: React.FC = () => {
     
     // ถ้ามี ดึง number ของ shipment ล่าสุดมา
     const lastOrderNumber = shipmentlatest.data.Number;
+    console.log("lastOrderNumber: ", lastOrderNumber);
     
     // ตัด 'S' ออกแล้วแปลงส่วนที่เหลือเป็นตัวเลข
     const numberPart = lastOrderNumber.substring(1);
@@ -156,7 +157,7 @@ const NewShipment: React.FC = () => {
             <h1 className="text-3xl font-bold text-blue-600 mb-2">Create New Shipment</h1>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[2.5fr_1fr] gap-8">
             {/* Available Orders */}
             <div>
               <div className="mb-4 mx-14">

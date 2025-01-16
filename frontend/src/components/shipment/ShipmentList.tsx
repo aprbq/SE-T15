@@ -101,7 +101,6 @@ const ShipmentList = () => {
     }
   };
     
-
   const getShipmentStatus = async () => {
     try {
         const res = await GetShipmentStatus();
@@ -175,7 +174,9 @@ const updateshipmentStatus = async (shipmentId: string, newStatusId: string, val
       message.success("Shipment status updated successfully");
       // Reload shipment to reflect status change
       await getShipment();
-      setIsEditModalVisible(false); // Close the modal after update
+      setIsEditModalVisible(false);
+      setSelectedStatus(null);
+      setSelectedStatusId(""); 
     } else {
       message.error("Failed to update shipment status");
       if (res && res.data) {
@@ -224,7 +225,7 @@ const updateshipmentStatus = async (shipmentId: string, newStatusId: string, val
             </button>
           </div>
 
-          <ShipmentStats />
+          <ShipmentStats shipments={shipments}/>
 
           <div className="mt-12 mb-8">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center space-y-4 md:space-y-0">
