@@ -22,10 +22,8 @@ export const StatusSelect: React.FC<StatusSelectProps> = ({
       setDefaultStatusId(String(shipment.ShipStatus.ShipName)); // ใช้ ID ของ `order` เป็นค่าเริ่มต้น
       onSelectStatus(String(status[0].ID));
     }
-  }, [status, selectedStatusId, shipment, onSelectStatus]);
-  
-  console.log("shipment status select: ",selectedStatusId);
-  
+  }, [shipment, selectedStatusId, onSelectStatus]);
+
   return (
     <>
       <div className="flex items-center gap-2 mb-2">

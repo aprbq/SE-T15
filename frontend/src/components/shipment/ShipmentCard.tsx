@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Package, Calendar, MapPin, Truck, Trash2 } from 'lucide-react';
+import { Package, Calendar, User, Truck, Trash2 } from 'lucide-react';
 
 interface ShipmentCardProps {
   number: string;
@@ -49,10 +49,10 @@ export const ShipmentCard: React.FC<ShipmentCardProps> = ({
       onMouseLeave={() => setIsHovered(false)}
     >
       <div className="flex justify-between items-start mb-4">
-        <div className="flex items-center space-x-2">
-          <Package className="w-5 h-5 text-black" />
+        <div className="flex items-center space-x-2 text-lg">
+          <Package className="w-5 h-5 text-blue-600" />
           <button onClick={onDetails}>  
-            <span className="text-blue-700 font-medium">#{number}</span>
+            <span className="text-blue-700 font-medium " >#{number}</span>
           </button>
           
         </div>
@@ -69,7 +69,7 @@ export const ShipmentCard: React.FC<ShipmentCardProps> = ({
 
       <div className="space-y-3">
         <div className="flex items-center space-x-3 text-black">
-          <MapPin className="w-4 h-4" />
+          <User className="w-4 h-4" />
           <span>{destination}</span>
         </div>
         <div className="flex items-center space-x-3 text-black">

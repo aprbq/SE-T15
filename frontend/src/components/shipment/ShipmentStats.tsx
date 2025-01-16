@@ -10,9 +10,9 @@ interface StatCardProps {
 }
 
 const StatCard: React.FC<StatCardProps> = ({ icon, label, value, change, trend }) => (
-  <div className="bg-zinc-100 backdrop-blur-lg rounded-xl p-6 border border-black">
+  <div className="bg-zinc-100 backdrop-blur-lg rounded-xl p-6 border border-zinc-100">
     <div className="flex items-center justify-between">
-      <div className="text-black">{icon}</div>
+      <div className="text-blue-600">{icon}</div>
       <span className={`${trend === 'up' ? 'text-green-500' : 'text-red-500'}`}>
         {change}
       </span>

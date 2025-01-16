@@ -241,3 +241,26 @@ func DeleteShipment(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"message": "Shipment deleted successfully"})
 }
+
+func CountShipmentByStatus(c *gin.Context) {
+	type StatusCount struct {
+		ShipStatusID uint  `json:"ship_status_id"` // ID ของสถานะ
+		Count        int64 `json:"count"`          // จำนวน Shipment ในสถานะนั้น
+	}
+
+	var statusCounts []StatusCount
+	db := config.DB() // ดึงการตั้งค่า DB จาก config
+
+	// Query สำหรับนับ Shipment ตามสถานะ
+	if err := db.Table("shipments").
+		Select("ship_status_id, COUNT(*) as count").
+		Group("ship_status_id").
+		Scan(&statusCounts).Error; err != nil {
+		// ส่ง error ถ้าการ Query ล้มเหลว
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	// ส่งข้อมูลในรูปแบบ JSON
+	c.JSON(http.StatusOK, gin.H{"data": statusCounts})
+}

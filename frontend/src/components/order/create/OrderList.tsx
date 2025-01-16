@@ -150,7 +150,8 @@ const OrderList: React.FC = () => {
       updateOrderStatus(String(selectedStatus.ID), selectedStatusId, selectedStatus);
     }
   };
-  console.log("selectedStatus: ",selectedStatus);
+
+  console.log("selectedorder: ",selectedStatus);
   
   const updateOrderStatus = async (orderId: string, newStatusId: string, value: OrderInterface) => {
     const id = Number(newStatusId)
