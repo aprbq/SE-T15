@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { Layout, Card, Input, Button, Row, Col, Modal, Form, message, Select, Upload, Space, DatePicker } from "antd";
-import {SearchOutlined, UpOutlined, PlusOutlined } from "@ant-design/icons";
-import {EmployeeInterface, GendersInterface, PositionsInterface, WarehousesInterface} from "../../interfaces/InterfaceFull";
-import {GetAllEmployees, CreateEmployee, GetGender, GetPositions, GetWarehouses, DeleteEmployeeById, UpdateEmployeeById} from "../../services/https/index";
+import { SearchOutlined, UpOutlined, PlusOutlined } from "@ant-design/icons";
+import { EmployeeInterface, GendersInterface, PositionsInterface, WarehousesInterface } from "../../interfaces/InterfaceFull";
+import { GetAllEmployees, CreateEmployee, GetGender, GetPositions, GetWarehouses, DeleteEmployeeById, UpdateEmployeeById } from "../../services/https/index";
 import type { GetProp, UploadFile, UploadProps } from "antd";
 import ImgCrop from "antd-img-crop";
 import dayjs from "dayjs";
@@ -40,21 +40,21 @@ const Employee: React.FC = () => {
     let res = await GetGender();
     if (res && Array.isArray(res.data)) {
       setGenders(res.data);
-    } 
+    }
   };
 
   const getPosition = async () => {
     let res = await GetPositions();
     if (res && Array.isArray(res.data)) {
       setPositions(res.data);
-    } 
+    }
   };
 
   const getWarehouses = async () => {
     let res = await GetWarehouses();
     if (res && Array.isArray(res.data)) {
       setWarehouses(res.data);
-    } 
+    }
   };
 
   useEffect(() => {
@@ -63,9 +63,9 @@ const Employee: React.FC = () => {
     getPosition();
     getWarehouses();
   }, []);
-  
+
   const onChange: UploadProps["onChange"] = ({ fileList: newFileList }) => {
-      setFileList(newFileList);
+    setFileList(newFileList);
   };
 
   const filteredEmployees = employees.filter(
@@ -128,17 +128,17 @@ const Employee: React.FC = () => {
       message.error("กรุณาอัปโหลดรูปประจำตัว!");
       return;
     }
-  
+
     // อ่าน URL ของรูปภาพจากไฟล์ที่อัปโหลด
     const avatarUrl = fileList[0].thumbUrl || fileList[0].url;
     if (!avatarUrl) {
       message.error("ไม่สามารถอ่านไฟล์รูปได้!");
       return;
     }
-  
+
     // กำหนดค่า Avatar จากไฟล์ที่อัปโหลด
     values.Avatar = avatarUrl;
-  
+
     // ค้นหาตำแหน่งงานที่เลือก และตั้งค่า AccessLevel อัตโนมัติ
     const selectedPosition = positions.find(
       (position) => position.ID === values.PositionID
@@ -149,7 +149,7 @@ const Employee: React.FC = () => {
       message.error("กรุณาเลือกตำแหน่งงานที่ถูกต้อง!");
       return;
     }
-  
+
     // เรียก API เพื่อสร้างข้อมูลพนักงาน
     const res = await CreateEmployee(values);
     if (res) {
@@ -161,51 +161,48 @@ const Employee: React.FC = () => {
     } else {
       message.error("เกิดข้อผิดพลาด!");
     }
-  };  
+  };
 
   const handleEditSubmit = async (values: EmployeeInterface) => {
-    // ตรวจสอบว่าเลือก Position หรือไม่
     if (!values.PositionID) {
       messageApi.error("กรุณาเลือกตำแหน่งงาน");
       return;
     }
-  
-    // ตั้งค่า AccessLevel อัตโนมัติจากตำแหน่ง
+
     const selectedPosition = positions.find((item) => item.ID === values.PositionID);
     if (selectedPosition) {
       values.AccessLevel = selectedPosition.Position;
     }
-  
-    // ตรวจสอบว่า Avatar ถูกอัปโหลดหรือยัง
-    const avatarUrl = fileList[0]?.thumbUrl || fileList[0]?.url;
-    if (avatarUrl) {
-      values.Avatar = avatarUrl;
-    } else {
+
+    const avatarUrl = fileList?.[0]?.thumbUrl || fileList?.[0]?.url;
+    if (!avatarUrl) {
       messageApi.error("กรุณาอัปโหลดรูปภาพ");
       return;
     }
+    values.Avatar = avatarUrl;
 
-    const res = await UpdateEmployeeById(String(selectedEmployee?.ID), values);
-    if (res && res.status === 200) {
-      messageApi.success("ข้อมูลพนักงานได้รับการอัปเดตสำเร็จ");
-  
-      // อัปเดตข้อมูลใน state หรือ UI
-      setSelectedEmployee((prev) => ({
-        ...prev,
-        ...values,
-        Gender: genders.find((gender) => gender.ID === values.GenderID),
-        Position: positions.find((position) => position.ID === values.PositionID),
-        Warehouse: warehouses.find((warehouse) => warehouse.ID === values.WarehouseID),
-      }));
-  
-      // เรียกฟังก์ชันเพื่อโหลดข้อมูลใหม่
-      await getEmployees();
-      closeEditModal();
-    } else {
-      const errorMessage = res?.data?.message || "เกิดข้อผิดพลาดในการอัปเดตข้อมูล";
-      messageApi.error(errorMessage);
+    try {
+      const res = await UpdateEmployeeById(String(selectedEmployee?.ID || ''), values);
+      if (res && res.status === 200) {
+        messageApi.success("ข้อมูลพนักงานได้รับการอัปเดตสำเร็จ");
+        setSelectedEmployee((prev) => ({
+          ...prev,
+          ...values,
+          Gender: genders.find((gender) => gender.ID === values.GenderID),
+          Position: positions.find((position) => position.ID === values.PositionID),
+          Warehouse: warehouses.find((warehouse) => warehouse.ID === values.WarehouseID),
+        }));
+        await getEmployees();
+        closeEditModal();
+      } else {
+        const errorMessage = res?.data?.message || "เกิดข้อผิดพลาดในการอัปเดตข้อมูล";
+        messageApi.error(errorMessage);
+      }
+    } catch (error) {
+      messageApi.error("เกิดข้อผิดพลาดในการอัปเดตข้อมูล");
+      console.error(error);
     }
-  };    
+  };
 
   const handleDeleteEmployee = () => {
     Modal.confirm({
@@ -233,19 +230,19 @@ const Employee: React.FC = () => {
   };
 
   const onPreview = async (file: UploadFile) => {
-      let src = file.url as string;
-      if (!src) {
-        src = await new Promise((resolve) => {
-          const reader = new FileReader();
-          reader.readAsDataURL(file.originFileObj as FileType);
-          reader.onload = () => resolve(reader.result as string);
-        });
-      }
-      const image = new Image();
-      image.src = src;
-      const imgWindow = window.open(src);
-      imgWindow?.document.write(image.outerHTML);
-    };
+    let src = file.url as string;
+    if (!src) {
+      src = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file.originFileObj as FileType);
+        reader.onload = () => resolve(reader.result as string);
+      });
+    }
+    const image = new Image();
+    image.src = src;
+    const imgWindow = window.open(src);
+    imgWindow?.document.write(image.outerHTML);
+  };
 
   return (
     <Layout className="team-layout">
@@ -325,7 +322,7 @@ const Employee: React.FC = () => {
           }
           visible={isAddModalVisible}
           onCancel={closeAddModal}
-          footer={null} 
+          footer={null}
         >
           <Form form={form} layout="vertical" onFinish={onFinish} onFinishFailed={onFinishFailed}>
             <Form.Item
@@ -339,7 +336,7 @@ const Employee: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter first name" style={{ width: "134%" }}/>
+              <Input placeholder="Enter first name" style={{ width: "134%" }} />
             </Form.Item>
             <Form.Item
               label="Last Name"
@@ -352,7 +349,7 @@ const Employee: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter last name" style={{ width: "134%" }}/>
+              <Input placeholder="Enter last name" style={{ width: "134%" }} />
             </Form.Item>
             <Form.Item
               label="Gender"
@@ -398,7 +395,7 @@ const Employee: React.FC = () => {
               <Select allowClear placeholder="Select warehouse" style={{ width: "134%" }}>
                 {warehouses.map((item) => (
                   <Option key={item.ID} value={item.ID}>
-                    {item.Warehouse_name}
+                    {item.warehouse_name}
                   </Option>
                 ))}
               </Select>
@@ -421,7 +418,7 @@ const Employee: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter phone number" style={{ width: "134%" }}/>
+              <Input placeholder="Enter phone number" style={{ width: "134%" }} />
             </Form.Item>
             <Form.Item
               label="Email"
@@ -430,7 +427,7 @@ const Employee: React.FC = () => {
                 { required: true, type: "email", message: "Please enter a valid email" },
               ]}
             >
-              <Input placeholder="Enter email" style={{ width: "134%" }}/>
+              <Input placeholder="Enter email" style={{ width: "134%" }} />
             </Form.Item>
             <Form.Item
               label="Password"
@@ -440,7 +437,7 @@ const Employee: React.FC = () => {
                 { min: 8, message: "Password must be at least 8 characters long" },
               ]}
             >
-              <Input.Password placeholder="Enter password" style={{ width: "134%" }}/>
+              <Input.Password placeholder="Enter password" style={{ width: "134%" }} />
             </Form.Item>
             <Form.Item
               label="Address"
@@ -450,34 +447,34 @@ const Employee: React.FC = () => {
               <Input.TextArea placeholder="Enter address" />
             </Form.Item>
             <Form.Item
-                label="Avatar"
-                name="Avatar"
-                valuePropName="fileList"
-              >
-                <ImgCrop rotationSlider>
-                  <Upload
-                    fileList={fileList}
-                    onChange={({ fileList: newFileList }) => {
-                      setFileList(newFileList.slice(-1)); 
-                    }}
-                    onPreview={onPreview}
-                    beforeUpload={(file) => {
-                      setFileList([file]); 
-                      return false; 
-                    }}
-                    maxCount={1}
-                    multiple={false}
-                    listType="picture-card"
-                  >
-                    {fileList.length < 1 && (
-                      <div>
-                        <PlusOutlined />
-                        <div style={{ marginTop: 8 }}>Upload</div>
-                      </div>
-                    )}
-                  </Upload>
-                </ImgCrop>
-              </Form.Item>
+              label="Avatar"
+              name="Avatar"
+              valuePropName="fileList"
+            >
+              <ImgCrop rotationSlider>
+                <Upload
+                  fileList={fileList}
+                  onChange={({ fileList: newFileList }) => {
+                    setFileList(newFileList.slice(-1));
+                  }}
+                  onPreview={onPreview}
+                  beforeUpload={(file) => {
+                    setFileList([file]);
+                    return false;
+                  }}
+                  maxCount={1}
+                  multiple={false}
+                  listType="picture-card"
+                >
+                  {fileList.length < 1 && (
+                    <div>
+                      <PlusOutlined />
+                      <div style={{ marginTop: 8 }}>Upload</div>
+                    </div>
+                  )}
+                </Upload>
+              </ImgCrop>
+            </Form.Item>
             <Form.Item>
               <div style={{ display: "flex", justifyContent: "flex-end", width: "134%" }}>
                 <Space>
@@ -493,7 +490,7 @@ const Employee: React.FC = () => {
 
         <Modal
           title={
-            <div style={{fontSize: "20px", fontWeight: "bold" }}>
+            <div style={{ fontSize: "20px", fontWeight: "bold" }}>
               Profile
             </div>
           }
@@ -508,7 +505,7 @@ const Employee: React.FC = () => {
               type="primary"
               style={{ backgroundColor: "#FF7236", borderColor: "#FF7236" }}
               onClick={() => {
-                form.setFieldsValue(selectedEmployee); 
+                form.setFieldsValue(selectedEmployee);
                 showEditModal();
               }}
             >
@@ -528,8 +525,8 @@ const Employee: React.FC = () => {
                       style={{ width: "auto", height: "300px", borderRadius: "10px", objectFit: "cover" }}
                       onError={(e) => {
                         (e.target as HTMLImageElement).onerror = null;
-                        (e.target as HTMLImageElement).src = "https://via.placeholder.com/150"; 
-                      }}  
+                        (e.target as HTMLImageElement).src = "https://via.placeholder.com/150";
+                      }}
                     />
                   ) : (
                     <div
@@ -559,7 +556,7 @@ const Employee: React.FC = () => {
                     <strong>Position: </strong> {selectedEmployee.Position?.Position}
                   </p>
                   <p>
-                    <strong>Warehouse: </strong> {selectedEmployee.Warehouse?.Warehouse_name}
+                    <strong>Warehouse: </strong> {selectedEmployee.Warehouse?.warehouse_name}
                   </p>
                   <p>
                     <strong>Phone Number: </strong> {selectedEmployee.Number}
@@ -595,14 +592,14 @@ const Employee: React.FC = () => {
               name="E_FirstName"
               rules={[{ required: true, message: "Please enter first name" }]}
             >
-              <Input placeholder="Enter first name" style={{ width: "134%" }}/>
+              <Input placeholder="Enter first name" style={{ width: "134%" }} />
             </Form.Item>
             <Form.Item
               label="Last Name"
               name="E_LastName"
               rules={[{ required: true, message: "Please enter last name" }]}
             >
-              <Input placeholder="Enter last name" style={{ width: "134%" }}/>
+              <Input placeholder="Enter last name" style={{ width: "134%" }} />
             </Form.Item>
             <Form.Item
               label="Gender"
@@ -648,7 +645,7 @@ const Employee: React.FC = () => {
               <Select allowClear placeholder="Select warehouse" style={{ width: "134%" }}>
                 {warehouses.map((item) => (
                   <Option key={item.ID} value={item.ID}>
-                    {item.Warehouse_name}
+                    {item.warehouse_name}
                   </Option>
                 ))}
               </Select>
@@ -656,23 +653,28 @@ const Employee: React.FC = () => {
             <Form.Item
               label="Phone Number"
               name="Number"
-              rules={[{ required: true, message: "Please enter phone number" }]}
+              rules={[{ required: true, message: "Please enter phone number" },
+              {
+                pattern: /^[0]\d{9}$/,
+                message: "Phone number must be exactly 10 digits and start with '0'!",
+              },
+              ]}
             >
-              <Input placeholder="Enter phone number" style={{ width: "134%" }}/>
+              <Input placeholder="Enter phone number" style={{ width: "134%" }} />
             </Form.Item>
             <Form.Item
               label="Email"
               name="Email"
               rules={[{ required: true, type: "email", message: "Please enter a valid email!" }]}
             >
-              <Input placeholder="Enter email" style={{ width: "134%" }}/>
+              <Input placeholder="Enter email" style={{ width: "134%" }} />
             </Form.Item>
             <Form.Item
               label="Address"
               name="Address"
               rules={[{ required: true, message: "Please enter an address!" }]}
             >
-              <Input.TextArea placeholder="Enter address" style={{ width: "134%" }}/>
+              <Input.TextArea placeholder="Enter address" style={{ width: "134%" }} />
             </Form.Item>
             <Form.Item label="Avatar" name="Avatar" valuePropName="fileList">
               <ImgCrop rotationSlider>
@@ -705,7 +707,7 @@ const Employee: React.FC = () => {
                 <Button danger onClick={handleDeleteEmployee}>
                   DELETE
                 </Button>
-                <Button type="primary" htmlType="submit" style={{backgroundColor: "#FF7236", borderColor: "#FF7236" , color: "white",}}>
+                <Button type="primary" htmlType="submit" style={{ backgroundColor: "#FF7236", borderColor: "#FF7236", color: "white", }}>
                   SUBMIT
                 </Button>
               </Space>

@@ -11,9 +11,9 @@ export interface EmployeeInterface {
 	AccessLevel?: string;
 	GenderID?: number;
 	Gender?: GendersInterface;
-	PositionID?: string;
+	PositionID?: number;
 	Position?: PositionsInterface;
-	WarehouseID?: string;
+	WarehouseID?: number;
 	Warehouse?: WarehousesInterface;
   }
 
