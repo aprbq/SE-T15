@@ -126,7 +126,7 @@ function InventoryCountEdit() {
             Edit Inventory Count
           </Typography.Title>
           <Typography.Text className="text-gray-500">
-            Fill in the details for your new inventory count details
+            Edit the details for your inventory count
           </Typography.Text>
         </div>
 

@@ -9,7 +9,6 @@ import {
   message,
   InputNumber,
   Select,
-  Typography,
 } from "antd";
 import {
   CloseOutlined,
@@ -105,7 +104,7 @@ function PageWarehouseCreate() {
               <Warehouse className="w-8 h-8 text-blue-600" />
             </div>
             <h2 className="text-2xl font-bold text-gray-900">Create Warehouse</h2>
-            <p className="text-gray-500 mt-1">Enter warehouse details below</p>
+            <p className="text-gray-500 mt-1">Fill in the details for your new warehouse</p> 
           </div>
 
         <Form
