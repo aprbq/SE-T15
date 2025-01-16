@@ -62,6 +62,7 @@ const TransactionEdit = () => {
     setLoading(true);
     try {
       const formattedDate = new Date(values.TransactionDate).toISOString();
+      console.log("dsjkvn,dfjv",formattedDate)
       await axios.put(`http://localhost:8000/transaction/${id}`, {
         ...values,
         TransactionDate: formattedDate,

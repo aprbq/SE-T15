@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { Layout, Card, Input, Button, Row, Col, Modal, Form, message, Select, Upload, Space } from "antd";
 import { SearchOutlined, UpOutlined, PlusOutlined, UploadOutlined } from "@ant-design/icons";
-import {CustomerInterface, GendersInterface} from "../../interfaces/InterfaceFull";
-import {GetAllCustomers, GetGender, CreateCustomer, UpdateCustomersById, DeleteCustomersById} from "../../services/https/index";
+import { CustomerInterface, GendersInterface } from "../../interfaces/InterfaceFull";
+import { GetAllCustomers, GetGender, CreateCustomer, UpdateCustomersById, DeleteCustomersById } from "../../services/https/index";
 import type { GetProp, UploadFile, UploadProps } from "antd";
 import ImgCrop from "antd-img-crop";
 import rating from "../../assets/rating.png";
@@ -36,7 +36,7 @@ const Customer: React.FC = () => {
     let res = await GetGender();
     if (res && Array.isArray(res.data)) {
       setGenders(res.data);
-    } 
+    }
   };
 
   useEffect(() => {
@@ -73,15 +73,15 @@ const Customer: React.FC = () => {
       message.error("กรุณาอัปโหลดรูปประจำตัว!");
       return;
     }
-  
+
     const avatarUrl = fileList[0].thumbUrl || fileList[0].url;
     if (!avatarUrl) {
       message.error("ไม่สามารถอ่านไฟล์รูปได้!");
       return;
     }
-  
+
     values.Avatar = avatarUrl;
-  
+
     const res = await CreateCustomer(values);
     if (res) {
       message.success("บันทึกข้อมูลสำเร็จ");
@@ -92,8 +92,8 @@ const Customer: React.FC = () => {
     } else {
       message.error("เกิดข้อผิดพลาด!");
     }
-  };  
-  
+  };
+
   const filteredCustomers = customers.filter(
     (customer) =>
       customer.FirstName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -104,7 +104,7 @@ const Customer: React.FC = () => {
   const displayedCustomers = filteredCustomers;
 
   useEffect(() => {
-    const handleScroll = () => { 
+    const handleScroll = () => {
       setShowScrollToTop(window.scrollY > 200);
     };
     window.addEventListener("scroll", handleScroll);
@@ -137,7 +137,7 @@ const Customer: React.FC = () => {
   const showEditModal = () => {
     setIsEditModalVisible(true);
   };
-  
+
   const closeEditModal = () => {
     setIsEditModalVisible(false);
     form.resetFields();
@@ -145,19 +145,19 @@ const Customer: React.FC = () => {
 
   const handleEditSubmit = async (values: CustomerInterface) => {
     let avatarUrl = selectedCustomers?.Avatar;
-    
+
     if (fileList.length > 0) {
       const file = fileList[0];
-      avatarUrl = file.thumbUrl || file.url ;
-      
+      avatarUrl = file.thumbUrl || file.url;
+
       if (!avatarUrl) {
         message.error("Unable to read the uploaded file. Please try again.");
         return;
       }
     }
-  
+
     values.Avatar = avatarUrl;
-  
+
     const res = await UpdateCustomersById(String(selectedCustomers?.ID), values);
     if (res && res.status === 200) {
       messageApi.success("Customer updated successfully");
@@ -165,7 +165,7 @@ const Customer: React.FC = () => {
         ...prev,
         ...values,
         Gender: genders.find((gender) => gender.ID === values.GenderID),
-       
+
       }));
 
       await getcustomers();
@@ -175,7 +175,7 @@ const Customer: React.FC = () => {
       messageApi.error(errorMessage);
     }
   };
-  
+
 
   const handleDeleteCustomer = () => {
     Modal.confirm({
@@ -188,12 +188,12 @@ const Customer: React.FC = () => {
         const res = await DeleteCustomersById(String(selectedCustomers?.ID)); // Call API to delete customer
         if (res && res.status === 200) {
           messageApi.success("Customer deleted successfully");
-          await getcustomers(); 
-          closeEditModal(); 
+          await getcustomers();
+          closeEditModal();
           closeModal();
         } else {
           const errorMessage = res?.data?.message || "Failed to delete customer";
-          messageApi.error(errorMessage); 
+          messageApi.error(errorMessage);
         }
       },
       onCancel: () => {
@@ -201,7 +201,7 @@ const Customer: React.FC = () => {
       },
     });
   };
-   
+
 
   return (
     <Layout className="customer-layout">
@@ -209,25 +209,25 @@ const Customer: React.FC = () => {
         <div className="customer-title">
           <h1>CUSTOMER</h1>
           <p>
-           Customer success is our mission.
+            Customer success is our mission.
           </p>
         </div>
       </Header>
 
       <Content className="team-content">
-      <div className="team-info">
-        <img src={rating} alt="Cus Icon" className="customer-info-icon" />
-        <span className="team-info-count-cus">{customers.length}</span>
-        <Button
-          type="primary"
-          icon={<PlusOutlined />}
-          className="add-btn"
-          style={{ backgroundColor: "#FF7236", borderColor: "#FF7236" }} 
-          onClick={showAddModal}
-        >
-          ADD
-        </Button>
-      </div>
+        <div className="team-info">
+          <img src={rating} alt="Cus Icon" className="customer-info-icon" />
+          <span className="team-info-count-cus">{customers.length}</span>
+          <Button
+            type="primary"
+            icon={<PlusOutlined />}
+            className="add-btn"
+            style={{ backgroundColor: "#FF7236", borderColor: "#FF7236" }}
+            onClick={showAddModal}
+          >
+            ADD
+          </Button>
+        </div>
 
         <div className="search-bar-cus">
           <Input
@@ -280,132 +280,132 @@ const Customer: React.FC = () => {
           }
           visible={isAddModalVisible}
           onCancel={closeAddModal}
-          footer={null} 
+          footer={null}
         >
           <Form form={form} layout="vertical" onFinish={onFinish} onFinishFailed={onFinishFailed}>
-              <Form.Item
-                label="First Name"
-                name="FirstName"
-                rules={[
-                  { required: true, message: "Please enter first name" },
-                  {
-                    pattern: /^[A-Za-z\s]+$/,
-                    message: "First name can only contain letters",
-                  },
-                ]}
-              >
-                <Input placeholder="Enter first name" style={{ width: "134%" }}/>
-              </Form.Item>
-              <Form.Item
-                label="Last Name"
-                name="LastName"
-                rules={[
-                  { required: true, message: "Please enter last name" },
-                  {
-                    pattern: /^[A-Za-z\s]+$/,
-                    message: "Last name can only contain letters",
-                  },]}
-              >
-                <Input placeholder="Enter last name" style={{ width: "134%" }}/>
-              </Form.Item>
-              <Form.Item
-                label="Gender"
-                name="GenderID"
-                rules={[{ required: true, message: "Please select a gender!" }]}
-              >
-                <Select allowClear placeholder="Select gender" style={{ width: "134%" }}>
-                  {genders.map((item) => (
-                    <Option value={item.ID} key={item.Gender}>
-                      {item.Gender}
-                    </Option>
-                  ))}
-                </Select>
-              </Form.Item>
-              <Form.Item
-                label="Phone Number"
-                name="Number"
-                rules={[
-                  { required: true, message: "Please enter Phone Number" },
-                  {
-                    pattern: /^[0]\d{9}$/,
-                    message: "Phone number must be exactly 10 digits and start with '0'!",
-                  },
-                ]}
-              >
-                <Input placeholder="Enter last name" style={{ width: "134%" }}/>
-              </Form.Item>
-              <Form.Item
-                label="Email"
-                name="Email"
-                rules={[
-                  { required: true, type: "email", message: "Please enter a valid email!" },
-                ]}
-              >
-                <Input placeholder="Enter email" style={{ width: "134%" }}/>
-              </Form.Item>
-              <Form.Item
-                label="Password"
-                name="Password"
-                rules={[
-                  { required: true, message: "Please enter a password!" },
-                  { min: 8, message: "Password must be at least 8 characters long" },
-                ]}
-              >
-                <Input.Password placeholder="Enter password" style={{ width: "134%" }}/>
-              </Form.Item>
-              <Form.Item
-                label="Address"
-                name="Address"
-                rules={[{ required: true, message: "Please enter an address!" }]}
-              >
-                <Input.TextArea placeholder="Enter address" />
-              </Form.Item>
-              <Form.Item
-                label="Avatar"
-                name="Avatar"
-                valuePropName="fileList"
-              >
-                <ImgCrop rotationSlider>
-                  <Upload
-                    id={"Avatar"}
-                    fileList={fileList}
-                    onChange={({ fileList: newFileList }) => {
-                      setFileList(newFileList.slice(-1)); 
-                    }}
-                    onPreview={onPreview}
-                    beforeUpload={(file) => {
-                      setFileList([file]); 
-                      return false; 
-                    }}
-                    maxCount={1}
-                    multiple={false}
-                    listType="picture-card"
-                  >
-                    {fileList.length < 1 && (
-                      <div>
-                        <PlusOutlined />
-                        <div style={{ marginTop: 8 }}>Upload</div>
-                      </div>
-                    )}
-                  </Upload>
-                </ImgCrop>
-              </Form.Item>
-              <Form.Item>
-                <div style={{ display: "flex", justifyContent: "flex-end", width: "134%" }}> 
-                  <Space>
-                    <Button onClick={closeAddModal}>CLOSE</Button>
-                    <Button type="primary" htmlType="submit" icon={<PlusOutlined />} style={{ backgroundColor: '#FF7236', borderColor: '#FF7236' }}>
-                      SUBMIT
-                    </Button>
-                  </Space>
-                </div>
-              </Form.Item>
+            <Form.Item
+              label="First Name"
+              name="FirstName"
+              rules={[
+                { required: true, message: "Please enter first name" },
+                {
+                  pattern: /^[A-Za-z\s]+$/,
+                  message: "First name can only contain letters",
+                },
+              ]}
+            >
+              <Input placeholder="Enter first name" style={{ width: "134%" }} />
+            </Form.Item>
+            <Form.Item
+              label="Last Name"
+              name="LastName"
+              rules={[
+                { required: true, message: "Please enter last name" },
+                {
+                  pattern: /^[A-Za-z\s]+$/,
+                  message: "Last name can only contain letters",
+                },]}
+            >
+              <Input placeholder="Enter last name" style={{ width: "134%" }} />
+            </Form.Item>
+            <Form.Item
+              label="Gender"
+              name="GenderID"
+              rules={[{ required: true, message: "Please select a gender!" }]}
+            >
+              <Select allowClear placeholder="Select gender" style={{ width: "134%" }}>
+                {genders.map((item) => (
+                  <Option value={item.ID} key={item.Gender}>
+                    {item.Gender}
+                  </Option>
+                ))}
+              </Select>
+            </Form.Item>
+            <Form.Item
+              label="Phone Number"
+              name="Number"
+              rules={[
+                { required: true, message: "Please enter Phone Number" },
+                {
+                  pattern: /^[0]\d{9}$/,
+                  message: "Phone number must be exactly 10 digits and start with '0'!",
+                },
+              ]}
+            >
+              <Input placeholder="Enter last name" style={{ width: "134%" }} />
+            </Form.Item>
+            <Form.Item
+              label="Email"
+              name="Email"
+              rules={[
+                { required: true, type: "email", message: "Please enter a valid email!" },
+              ]}
+            >
+              <Input placeholder="Enter email" style={{ width: "134%" }} />
+            </Form.Item>
+            <Form.Item
+              label="Password"
+              name="Password"
+              rules={[
+                { required: true, message: "Please enter a password!" },
+                { min: 8, message: "Password must be at least 8 characters long" },
+              ]}
+            >
+              <Input.Password placeholder="Enter password" style={{ width: "134%" }} />
+            </Form.Item>
+            <Form.Item
+              label="Address"
+              name="Address"
+              rules={[{ required: true, message: "Please enter an address!" }]}
+            >
+              <Input.TextArea placeholder="Enter address" />
+            </Form.Item>
+            <Form.Item
+              label="Avatar"
+              name="Avatar"
+              valuePropName="fileList"
+            >
+              <ImgCrop rotationSlider>
+                <Upload
+                  id={"Avatar"}
+                  fileList={fileList}
+                  onChange={({ fileList: newFileList }) => {
+                    setFileList(newFileList.slice(-1));
+                  }}
+                  onPreview={onPreview}
+                  beforeUpload={(file) => {
+                    setFileList([file]);
+                    return false;
+                  }}
+                  maxCount={1}
+                  multiple={false}
+                  listType="picture-card"
+                >
+                  {fileList.length < 1 && (
+                    <div>
+                      <PlusOutlined />
+                      <div style={{ marginTop: 8 }}>Upload</div>
+                    </div>
+                  )}
+                </Upload>
+              </ImgCrop>
+            </Form.Item>
+            <Form.Item>
+              <div style={{ display: "flex", justifyContent: "flex-end", width: "134%" }}>
+                <Space>
+                  <Button onClick={closeAddModal}>CLOSE</Button>
+                  <Button type="primary" htmlType="submit" icon={<PlusOutlined />} style={{ backgroundColor: '#FF7236', borderColor: '#FF7236' }}>
+                    SUBMIT
+                  </Button>
+                </Space>
+              </div>
+            </Form.Item>
           </Form>
         </Modal>
 
         <Modal
           title={
-            <div style={{fontSize: "20px", fontWeight: "bold" }}>
+            <div style={{ fontSize: "20px", fontWeight: "bold" }}>
               Profile
             </div>
           }
@@ -416,13 +416,13 @@ const Customer: React.FC = () => {
               CLOSE
             </Button>,
             <Button
-            key="edit"
-            type="primary"
-            style={{ backgroundColor: "#FF7236", borderColor: "#FF7236" }}
-            onClick={() => {
-              form.setFieldsValue(selectedCustomers); 
-              showEditModal();
-            }}
+              key="edit"
+              type="primary"
+              style={{ backgroundColor: "#FF7236", borderColor: "#FF7236" }}
+              onClick={() => {
+                form.setFieldsValue(selectedCustomers);
+                showEditModal();
+              }}
             >
               EDIT
             </Button>
@@ -434,14 +434,15 @@ const Customer: React.FC = () => {
               <div>
                 {selectedCustomers.Avatar ? (
                   <img
-                    src={selectedCustomers.Avatar} 
+                    src={selectedCustomers.Avatar}
                     alt="Customer Avatar"
-                    style={{width: "auto", height: "300px", borderRadius: "10px", objectFit: "cover",
+                    style={{
+                      width: "auto", height: "300px", borderRadius: "10px", objectFit: "cover",
                     }}
                     onError={(e) => {
                       (e.target as HTMLImageElement).onerror = null;
-                      (e.target as HTMLImageElement).src = "https://via.placeholder.com/150"; 
-                    }}                    
+                      (e.target as HTMLImageElement).src = "https://via.placeholder.com/150";
+                    }}
                   />
                 ) : (
                   <div
@@ -496,14 +497,14 @@ const Customer: React.FC = () => {
               name="FirstName"
               rules={[{ required: true, message: "Please enter first name" }]}
             >
-              <Input placeholder="Enter first name" style={{ width: "134%" }}/>
+              <Input placeholder="Enter first name" style={{ width: "134%" }} />
             </Form.Item>
             <Form.Item
               label="Last Name"
               name="LastName"
               rules={[{ required: true, message: "Please enter last name" }]}
             >
-              <Input placeholder="Enter last name" style={{ width: "134%" }}/>
+              <Input placeholder="Enter last name" style={{ width: "134%" }} />
             </Form.Item>
             <Form.Item
               label="Gender"
@@ -521,29 +522,33 @@ const Customer: React.FC = () => {
             <Form.Item
               label="Phone Number"
               name="Number"
-              rules={[{ required: true, message: "Please enter phone number" }]}
+              rules={[{ required: true, message: "Please enter phone number" }, {
+                pattern: /^[0]\d{9}$/,
+                message: "Phone number must be exactly 10 digits and start with '0'!",
+              },
+              ]}
             >
-              <Input placeholder="Enter phone number" style={{ width: "134%" }}/>
+              <Input placeholder="Enter phone number" style={{ width: "134%" }} />
             </Form.Item>
             <Form.Item
               label="Email"
               name="Email"
               rules={[{ required: true, type: "email", message: "Please enter a valid email!" }]}
             >
-              <Input placeholder="Enter email" style={{ width: "134%" }}/>
+              <Input placeholder="Enter email" style={{ width: "134%" }} />
             </Form.Item>
             <Form.Item
               label="Address"
               name="Address"
               rules={[{ required: true, message: "Please enter an address!" }]}
             >
-              <Input.TextArea placeholder="Enter address" style={{ width: "134%" }}/>
+              <Input.TextArea placeholder="Enter address" style={{ width: "134%" }} />
             </Form.Item>
 
-            <Form.Item label="Avatar" name="Avatar" valuePropName="fileList">  
+            <Form.Item label="Avatar" name="Avatar" valuePropName="fileList">
               <ImgCrop rotationSlider>
                 <Upload
-                  fileList={fileList} 
+                  fileList={fileList}
                   onChange={({ fileList: newFileList }) => {
                     setFileList(newFileList.slice(-1));
                   }}
@@ -566,10 +571,10 @@ const Customer: React.FC = () => {
               </ImgCrop>
             </Form.Item>
             <Form.Item>
-              <Space style={{ display: "flex", justifyContent: "flex-end", width: "134%" }}> 
+              <Space style={{ display: "flex", justifyContent: "flex-end", width: "134%" }}>
                 <Button onClick={closeEditModal}>CANCEL</Button>
-                <Button danger onClick={handleDeleteCustomer}>DELETE</Button> 
-                <Button type="primary" htmlType="submit"  style={{backgroundColor: "#FF7236", borderColor: "#FF7236" , color: "white",}}>
+                <Button danger onClick={handleDeleteCustomer}>DELETE</Button>
+                <Button type="primary" htmlType="submit" style={{ backgroundColor: "#FF7236", borderColor: "#FF7236", color: "white", }}>
                   SUBMIT
                 </Button>
               </Space>
