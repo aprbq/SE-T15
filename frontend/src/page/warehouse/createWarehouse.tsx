@@ -219,7 +219,7 @@ function PageWarehouseCreate() {
             <InputNumber
               min={0}
               max={10000}
-              defaultValue={0}
+              //defaultValue={0}
               style={{
                 width: "100%",
                 borderRadius: "8px",

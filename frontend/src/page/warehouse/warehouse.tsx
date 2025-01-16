@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Layout, Typography, Input, Button, Card, Space, Row, Col, Tag,Table, message} from 'antd';
+import { Layout, Typography, Input, Button, Card, Space, Row, Col, Tag,Table, message, Popconfirm} from 'antd';
 import { SearchOutlined, DeleteTwoTone, EditTwoTone, PlusOutlined} from '@ant-design/icons';
 import w1 from "../../assets/w1.png";
 import { WarehousesInterface } from '../../interfaces/InterfaceFull';
@@ -73,7 +73,7 @@ function PageWarehouse() {
   };
 
   const columns: ColumnsType<WarehousesInterface> = [
-    {
+    { 
       title: 'ID',
       dataIndex: 'ID',
       key: 'id',
@@ -102,20 +102,15 @@ function PageWarehouse() {
       render: (record) => {
         const type = record?.warehouse_type?.warehouse_type;
         let color = 'black';
-        //let symbol = '';
     
         if (type === 'Cold Storage') {
           color = 'blue';
-          //symbol = '❄️'; // สัญลักษณ์หิมะ
         } else if (type === 'Dry Storage') {
           color = 'green';
-          //symbol = '🏜️'; // สัญลักษณ์ทะเลทราย
         } else if (type === 'Hazardous Storage') {
           color = 'red';
-          //symbol = '☢️'; // สัญลักษณ์อันตราย
         } else if (type === 'Bulk Storage') {
           color = 'orange';
-          //symbol = '📦'; // สัญลักษณ์กล่อง
         }
     
         return (
@@ -153,7 +148,7 @@ function PageWarehouse() {
       render: (record) => {
         const status = record?.warehouse_status?.warehouse_status;
         let color = 'black';
-        let icon = <ContainerOutlined />; // ไอคอนเริ่มต้น
+        let icon = <ContainerOutlined />; 
     
         if (status === 'Available') {
           color = 'green'; // สีเขียว
@@ -199,15 +194,29 @@ function PageWarehouse() {
       key: 'action',
       width: 140,
       render: (record) => (
-        
         <Space size="middle">
           <Button onClick={() => navigate(`/warehouse/edit/${record.ID}`)}>
-            <EditTwoTone twoToneColor="#10515F" /></Button>
-          <Button onClick={() => deleteWarehouseById(record.ID)}>
-            <DeleteTwoTone twoToneColor="#FF7236" />
+            <EditTwoTone twoToneColor="#FF7F50" />
           </Button>
+          <Popconfirm
+            title="Delete Warehouse"
+            description="Are you sure you want to delete this warehouse?"
+            onConfirm={() => deleteWarehouseById(record.ID)}
+            okText="Yes"
+            cancelText="No"
+            okButtonProps={{ 
+              style: { 
+                backgroundColor: '#f5222d',
+                borderColor: '#f5222d'
+              } 
+            }}
+          >
+            <Button>
+              <DeleteTwoTone twoToneColor="#f5222d" />
+            </Button>
+          </Popconfirm>
         </Space>
-        )
+      )
     },
   ];
 
@@ -236,14 +245,13 @@ function PageWarehouse() {
           }}>
       <Row gutter={[16, 16]} align="middle" justify="center">
         <Col span={24}>
-          {/* เพิ่มขนาดและการจัดตำแหน่ง */}
           <Warehouse className="w-[70px] h-[70px] text-white mb-4 mx-auto"/>
           <Title 
             level={1} 
             style={{ 
               color: 'white', 
               marginBottom: '16px',
-              textShadow: '2px 2px 4px rgba(0,0,0,0.3)' 
+              textShadow: '2px 2px 4px rgba(0,0,0,0.3)',
             }}
           >
             WAREHOUSE MANAGEMENT
@@ -259,7 +267,6 @@ function PageWarehouse() {
           >
             Add, remove, edit, and improve your warehouses
           </Text>
-                
                 <Space.Compact style={{ width: '100%', maxWidth: '600px' }}>
                   <Input.Search
                     placeholder="Search warehouses..."
@@ -298,14 +305,13 @@ function PageWarehouse() {
               icon={<PlusOutlined />}
               size="large"
               style={{ 
-                background: '#FF7236', //10515F
+                background: '#fa541c', 
                 borderRadius: '4px',
-                width: '240px',
+                width: '230px',
                 height: '50px',
                 marginTop: '-50px',
                 marginBottom: '20px',
               }}
-              // onClick={handleAddWarehouse}
             >
               New Warehouse
             </Button>

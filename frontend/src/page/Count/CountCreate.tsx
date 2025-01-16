@@ -31,7 +31,6 @@ function InventoryCountCreate() {
   const [messageApi, contextHolder] = message.useMessage();
   const [products, setProducts] = useState<ProductInterface[]>([]);
   const [warehouses, setWarehouses] = useState<WarehousesInterface[]>([]);
-
   // Fetch Initial Data
   const getProducts = async () => {
     let res = await GetAvailableProducts();
@@ -175,7 +174,7 @@ function InventoryCountCreate() {
             <InputNumber
               min={0}
               max={20000}
-              defaultValue={0}
+              //defaultValue={0}
               placeholder="Enter quantity"
               style={{ width: "100%" }}
             />
@@ -212,7 +211,7 @@ function InventoryCountCreate() {
                     height: "40px",
                   }}
                 >
-                  Cancel
+                  Close
                 </Button>
               </Link>
             </Col>
