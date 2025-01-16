@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { SearchOutlined, EditTwoTone, DeleteTwoTone } from "@ant-design/icons";
 import { SupplierInterface } from "../../interfaces/InterfaceFull";
 import { GetAllSupplier, DeleteSupplierById } from "../../services/https/index";
+import { ArrowUpFromLine } from 'lucide-react';
 
 import "./supplier.css";
 
@@ -162,7 +163,7 @@ const Supplier: React.FC = () => {
                     zIndex: "1",
                     borderRadius: "6px",
                   }}
-                  className="btn-1"
+                  className="btn-2"
                 >
                   Search
                 </Button>
@@ -175,10 +176,11 @@ const Supplier: React.FC = () => {
                     marginRight: "10px",
                     borderRadius: "6px",
                   }}
-                  className="btn-1"
+                  className="btn-2"
                   onClick={() => navigate(`/SupplierCreate`)}
                 >
                   Create
+                  <ArrowUpFromLine size={16} />
                 </Button>
               </div>
             </div>

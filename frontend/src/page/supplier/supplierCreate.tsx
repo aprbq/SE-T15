@@ -3,6 +3,7 @@ import { Button, Form, Input, message } from "antd";
 import { useNavigate } from "react-router-dom";
 import { SupplierInterface } from "../../interfaces/InterfaceFull";
 import { CreateSupplier } from "../../services/https/index";
+import { ArrowLeftFromLine } from 'lucide-react';
 
 import "./supplier.css";
 
@@ -36,8 +37,9 @@ const SupplierCreate: React.FC = () => {
       {contextHolder}
       <div style={{display: "flex", width:"100%"}}>
         <div style={{marginRight:"140px"}}>
-            <Button style={{borderRadius:"8px"}} type="primary" className="btn-1"
+            <Button style={{borderRadius:"8px"}} type="primary" className="btn-2"
                 onClick={() => navigate(`/Supplier`)}>
+                <ArrowLeftFromLine size={16} />
                 BACK
             </Button>
         </div>
@@ -101,11 +103,11 @@ const SupplierCreate: React.FC = () => {
             style={{width:"100%"}}
             rules={[{ required: true, message: "Please enter the supplier address" }]}
           >
-            <Input placeholder="Enter supplier address" className="input-field" />
+            <Input.TextArea placeholder="Enter address" className="input-field" style={{ width: "100%" }}/>
           </Form.Item>
 
           <Form.Item style={{width:"100%"}}>
-            <Button style={{width:"100%",borderRadius:"8px"}}type="primary" htmlType="submit" className="btn-1">
+            <Button style={{width:"100%",borderRadius:"8px"}}type="primary" htmlType="submit" className="btn-2">
               Create Supplier
             </Button>
           </Form.Item>
