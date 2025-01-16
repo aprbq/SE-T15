@@ -398,9 +398,9 @@ func SetupDatabase() {
 	}
 
 	category := []entity.Category{
-		{NameCategory: "AAA"},
-		{NameCategory: "CCC"},
-		{NameCategory: "DDD"},
+		{NameCategory: "Costume"},
+		{NameCategory: "Musical instrument"},
+		{NameCategory: "Electrical Appliances"},
 	}
 	for _, category := range category {
 		db.FirstOrCreate(&category, &entity.Category{
@@ -414,21 +414,29 @@ func SetupDatabase() {
 			ProductName:  "Bag",
 			ProductPrice: 1000,
 			CategoryID:   1,
+			EmployeeID: 3,
+			SupplierID: 2,
 		},
 		{
 			ProductName:  "Hat",
 			ProductPrice: 500,
-			CategoryID:   2,
-		},
-		{
-			ProductName:  "Cat",
-			ProductPrice: 1000,
-			CategoryID:   3,
-		},
-		{
-			ProductName:  "Dog",
-			ProductPrice: 500,
 			CategoryID:   1,
+			EmployeeID: 3,
+			SupplierID: 1,
+		},
+		{
+			ProductName:  "Computer",
+			ProductPrice: 1200,
+			CategoryID:   3,
+			EmployeeID: 3,
+			SupplierID: 2,
+		},
+		{
+			ProductName:  "Guitar",
+			ProductPrice: 3000,
+			CategoryID:   1,
+			EmployeeID: 3,
+			SupplierID: 1,
 		},
 	}
 

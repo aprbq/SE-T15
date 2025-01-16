@@ -387,6 +387,22 @@ async function GetAllProduct() {
     .catch((e) => e.response);
 
 }
+async function UpdateProduct(id: string, data: SupplierInterface) {
+  return await axios
+    .put(`${apiUrl}/product/${id}`, data ,requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function DeleteProductById(id: string) {
+
+  return await axios
+
+    .delete(`${apiUrl}/product/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+
+}
 
 //------------warehouse----------//
 
@@ -652,6 +668,8 @@ export {
   DeleteSupplierById,
 
   GetAllProduct,
+  UpdateProduct,
+  DeleteProductById,
 
   GetProvince,
   GetWarehouseTypes,

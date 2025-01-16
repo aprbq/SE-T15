@@ -111,9 +111,12 @@ func main() {
 	}
 	r.GET("/category", controller.GetCategory)
 	r.GET("/product", controller.GetProduct)
+	r.GET("/product/:id", controller.GetProductByID)
 	r.POST("/product", controller.CreateProduct)
-	//r.DELETE("/product/:id", controller.DeleteProduct)
+	r.DELETE("/product/:id", controller.DeleteProduct)
+	r.PUT("/product/:id", controller.UpdateProduct)
 	r.DELETE("/product", controller.DeleteAllProducts)
+
 
 	r.GET("/transaction", transaction.GetAllTransaction)
 	r.POST("/transaction", transaction.CreateTransaction)

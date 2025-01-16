@@ -222,6 +222,12 @@ export interface SupplierInterface {
 	SupplierEmail?: string;
 	EmployeeID?: number;
 }
+
+//=====================category==================//
+export interface CategoryInterface {
+    ID?: number;
+    NameCategory?: string;
+}
 //=====================product==================//
 export interface ProductInterface {
 	ID?: number;
