@@ -26,7 +26,7 @@ func TestWarehouse(t *testing.T) {
 		warehouse := entity.Warehouses{
 			WarehouseName:     "Warehouse A",
 			WarehouseTypeID:   3,
-			Capacity:          500.00,
+			Capacity:          500,
 			WarehouseStatusID: 1,
 			Address:           "123/4 Sukhumvit 22, Khlong Tan Nuea, Watthana",
 			Zipcode:           "10110",
@@ -44,7 +44,7 @@ func TestWarehouse(t *testing.T) {
 		warehouse := entity.Warehouses{
 			WarehouseName:     "", // ผิดตรงนี้
 			WarehouseTypeID:   3,
-			Capacity:          500.00,
+			Capacity:          500,
 			WarehouseStatusID: 1,
 			Address:           "123/4 Sukhumvit 22, Khlong Tan Nuea, Watthana",
 			Zipcode:           "10110",
@@ -62,7 +62,7 @@ func TestWarehouse(t *testing.T) {
 		warehouse := entity.Warehouses{
 			WarehouseName:     "Warehouse A",
 			WarehouseTypeID:   3,
-			Capacity:          -500.00, // ผิดตรงนี้
+			Capacity:          -500, // ผิดตรงนี้
 			WarehouseStatusID: 1,
 			Address:           "123/4 Sukhumvit 22, Khlong Tan Nuea, Watthana",
 			Zipcode:           "10110",
@@ -74,6 +74,39 @@ func TestWarehouse(t *testing.T) {
 		g.Expect(ok).NotTo(BeTrue())
 		g.Expect(err).NotTo(BeNil())
 		g.Expect(err.Error()).To(ContainSubstring("positive"))
+	})
+
+	t.Run(`Capacity exceeds maximum allowed value`, func(t *testing.T) {
+		inventory := entity.Warehouses{
+			WarehouseName:     "Warehouse A",
+			WarehouseTypeID:   3,
+			Capacity:          15000, // invalid, exceeds 10,000
+			WarehouseStatusID: 1,
+			Address:           "123/4 Sukhumvit 22, Khlong Tan Nuea, Watthana",
+			Zipcode:           "10110",
+			ProvinceID:        3,
+		}
+
+		ok, err := govalidator.ValidateStruct(inventory)
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+		g.Expect(err.Error()).To(Equal("Capacity exceeds maximum allowed value"))
+	})
+
+	t.Run(`Capacity is within the valid range`, func(t *testing.T) {
+		inventory := entity.Warehouses{
+			WarehouseName:     "Warehouse A",
+			WarehouseTypeID:   3,
+			Capacity:          5000, // valid, within 0-10,000
+			WarehouseStatusID: 1,
+			Address:           "123/4 Sukhumvit 22, Khlong Tan Nuea, Watthana",
+			Zipcode:           "10110",
+			ProvinceID:        3,
+		}
+
+		ok, err := govalidator.ValidateStruct(inventory)
+		g.Expect(ok).To(BeTrue())
+		g.Expect(err).To(BeNil())
 	})
 
 	t.Run(`Address is required`, func(t *testing.T) {
