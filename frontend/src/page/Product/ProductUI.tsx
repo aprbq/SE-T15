@@ -3,11 +3,12 @@ import axios from "axios";
 import { Table, Button, message, Modal, Form, Input, Select, Layout,Typography, Row, Col, Space} from "antd";
 import { CategoryInterface } from "../../interfaces/Category";
 import { EmployeeInterface, SupplierInterface } from "../../interfaces/InterfaceFull"
-import { GetAllSupplier } from "../../services/https/index";
+import { DeleteProductById, GetAllSupplier } from "../../services/https/index";
 import { GetAllEmployees } from "../../services/https/index";
 import '../Product/product.css';
 import w1 from "../../assets/w1.png";
-import { AppstoreOutlined, SearchOutlined,PlusCircleOutlined } from "@ant-design/icons";
+import { AppstoreOutlined, SearchOutlined,PlusCircleOutlined, EditTwoTone, DeleteTwoTone } from "@ant-design/icons";
+import { useNavigate } from "react-router-dom";
 
 
 const { Header, Content } = Layout;
@@ -28,10 +29,13 @@ const ProductTable = () => {
   const [supplier, setSupplier] = useState<SupplierInterface[]>([]);
   const [loading, setLoading] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
-  const [, contextHolder] = message.useMessage();
   const [filteredSupplier, setFilteredSupplier] = useState<SupplierInterface[]>([]);
   const [employee,setEmployee] = useState<EmployeeInterface[]>([]);
   const EmployeeID = Number(localStorage.getItem("id"));
+  const navigate = useNavigate();
+  const [messageApi, contextHolder] = message.useMessage();
+  
+
 
   
 
@@ -98,6 +102,29 @@ const ProductTable = () => {
   const handleCancel = () => {
     setIsModalVisible(false);
     form.resetFields();
+  };
+
+  const handleDelete = (id: string) => {
+    Modal.confirm({
+      title: "Are you sure you want to delete this product?",
+      content: "This action cannot be undone.",
+      okText: "Yes, Delete",
+      okType: "danger",
+      cancelText: "Cancel",//
+      onOk: async () => {
+        try {
+          const res = await DeleteProductById(id);
+          if (res.status === 200) {
+            messageApi.success("Supplier deleted successfully.");
+            getSupplier();
+          } else {
+            messageApi.error(res.data.error);
+          }
+        } catch (error) {
+          messageApi.error("Failed to delete supplier.");
+        }
+      },
+    });
   };
 
   const handleSubmit = async (values: { ProductName: string; ProductPrice: string; CategoryID: number; SupplierID: number; EmployeeID: number}) => {
@@ -177,6 +204,21 @@ const ProductTable = () => {
         const employees = employee.find((emp) => emp.ID === employeeID); // หาชื่อประเภทจาก CategoryID
         return employees ? employees.E_FirstName : "ไม่พบ"; // แสดงชื่อประเภท หรือข้อความ fallback
       },
+    },
+    {
+      title: "Action",
+      key: "action",
+      width: 140,
+      render: (record: ProductInterface) => (
+        <Space size="middle">
+          <Button onClick={() => navigate(`/productEdit/${record.ID}`)}>
+            <EditTwoTone twoToneColor="#10515F" />
+          </Button>
+          <Button onClick={() => handleDelete(record.ID?.toString() || "")}>
+            <DeleteTwoTone twoToneColor="#FF7236" />
+          </Button>
+        </Space>
+      ),
     },
   ];
 
