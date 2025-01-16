@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Package, Calendar, User, Plus, Trash2, Box } from 'lucide-react';
 import { OrderInterface } from '../../interfaces/InterfaceFull';
+import { formatDate } from '../../utils/dateUtils';
 
 interface PurchaseOrderCardProps {
   order: OrderInterface;
@@ -16,6 +17,10 @@ export const PurchaseOrderCard: React.FC<PurchaseOrderCardProps> = ({
   const [isHovered, setIsHovered] = useState(false);
 
   const totalItems = order.OrderItem.reduce((sum, item) => sum + item.Quantity, 0);
+  console.log("order: ", order);
+
+  // Convert the CreatedAt string to a Date object
+  const createdAtDate = new Date(order.CreatedAt);
 
   return (
     <div
@@ -39,28 +44,27 @@ export const PurchaseOrderCard: React.FC<PurchaseOrderCardProps> = ({
           )}
         </button>
       )}
-      
+
       <div className="flex items-center space-x-2 mb-3">
-        <Package className="w-4 h-4 text-cyan-400" />
-        <span className="text-blue-600 font-medium text-sm">{order.Number}</span>
+        <Package className="w-5 h-5 text-blue-600" />
+        <span className="text-blue-600 font-medium text-lg">#{order.Number}</span>
       </div>
-      
+
       <div className="space-y-2">
         <div className="flex items-center space-x-2 text-black text-sm">
           <User className="w-3.5 h-3.5" />
-          <span>{order.Customer.FirstName}</span>
+          <span>{order.Customer.FirstName} {order.Customer.LastName}</span>
         </div>
         <div className="flex items-center space-x-2 text-black text-sm">
           <Calendar className="w-3.5 h-3.5" />
-          <span>{order.Shipment.DeliveryDate}</span>
+          <span>{formatDate(createdAtDate)}</span>
         </div>
         <div className="flex items-center space-x-2 text-black text-sm">
           <Box className="w-3.5 h-3.5" />
           <span>{totalItems} items</span>
         </div>
         <div className="mt-2 text-sm">
-          <div className="text-black">Status: {order.OrderStatus.OrderName}</div>
-          <div className="text-black">Price: ${order.Price.toFixed(2)}</div>
+          <div className="text-black font-medium">Price: ${order.Price.toFixed(2)}</div>
         </div>
       </div>
     </div>

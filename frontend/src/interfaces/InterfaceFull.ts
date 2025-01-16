@@ -72,6 +72,7 @@ export interface OrderItemUpdateInterface {
 }
 
 export interface OrderInterface {
+	CreatedAt: string; 
 	ID?: number;
 	Number: string;
 	Price: number;

@@ -7,7 +7,7 @@ import { StatusSelect } from './StatusSelect'; // Import the StatusSelect compon
 import { ShipmentInterface, ShipmentStatus, CustomerInterface } from '../../interfaces/InterfaceFull';
 import { GetAllShipment, GetShipmentStatus, GetAllCustomerOrder, UpdateStatusByShipmentId, DeleteShipmentById } from '../../services/https';
 import { message, Modal } from 'antd';
-import dayjs from 'dayjs'; // For date formatting
+//import dayjs from 'dayjs'; // For date formatting
 
 const ShipmentList = () => {
   const navigate = useNavigate();
@@ -82,7 +82,7 @@ const ShipmentList = () => {
             ...shipment.ShipStatus,
             ShipName: shipment.ShipStatus.ShipName, // Map ship_name to ShipName
           },
-          DeliveryDate: dayjs(shipment.DeliveryDate).format('YYYY-MM-DD'), // Format the delivery date
+          //DeliveryDate: dayjs(shipment.DeliveryDate).format('YYYY-MM-DD'), // Format the delivery date
         }));
         setShipments(updatedShipments);
       } else {
@@ -146,14 +146,15 @@ const handleStatusChange = (value: string) => {
 };
 
 const handleSubmitStatusUpdate = () => {
-  if (selectedStatus && selectedStatusId && selectedShipment) {
+  if (selectedStatus && selectedStatusId) {
     // ตรวจสอบให้มั่นใจว่า selectedShipment ไม่ใช่ null ก่อน
-    updateshipmentStatus(String(selectedStatus.ID), selectedStatusId, selectedShipment);
+    updateshipmentStatus(String(selectedStatus.ID), selectedStatusId, selectedStatus);
   } else {
     message.error("Please select a shipment first.");
   }
 };
-
+  console.log("selectedShipment: ", selectedStatus);
+  
 const updateshipmentStatus = async (shipmentId: string, newStatusId: string, value: ShipmentInterface) => {
   const id = Number(newStatusId)
   console.log("shipmentStatus data: ", shipmentStatus[id-1]);
@@ -163,6 +164,7 @@ const updateshipmentStatus = async (shipmentId: string, newStatusId: string, val
     ShipStatusID: id,
     ShipStatus: shipmentStatus[id-1],
   };
+  
   console.log("payload status update: ", payload);
   
   try {
