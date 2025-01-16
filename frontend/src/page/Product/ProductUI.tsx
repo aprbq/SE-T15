@@ -116,7 +116,7 @@ const ProductTable = () => {
           const res = await DeleteProductById(id);
           if (res.status === 200) {
             messageApi.success("Supplier deleted successfully.");
-            getSupplier(); // Refresh
+            getSupplier();
           } else {
             messageApi.error(res.data.error);
           }
