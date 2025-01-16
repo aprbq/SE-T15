@@ -24,7 +24,7 @@ export const PurchaseOrderList: React.FC<PurchaseOrderListProps> = ({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-3 border-black">
+    <div className="grid grid-cols-2 gap-3 border-black ">
       {orders.map((order) => (
         <PurchaseOrderCard
           key={order.ID}

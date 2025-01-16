@@ -6,7 +6,7 @@ import (
 
 type Order struct {
 	gorm.Model
-	Number string  `valid:"required~Number is required, matches(^[O]\\d{7}$)"`
+	Number string  `gorm:"uniqueIndex"  valid:"required~Number is required, matches(^[O]\\d{7}$)"`
 	Price  float32 `valid:"required~Price is required,greaterzerofloat~Price cannot be negative."`
 
 	OrderItem []OrderItem `gorm:"foreignKey:OrderID"`
