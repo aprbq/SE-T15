@@ -3,47 +3,79 @@
 }
 
 .customer-header {
-    background: url('../../assets/customer.webp') no-repeat center center;
-    background-size: cover;
-    position: relative;
-    color: white;
-    padding: 40px 20px;
-    text-align: center;
-    height: 370px;
+  background: url('../../assets/customer.webp') no-repeat center center;
+  background-size: cover;
+  position: relative;
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
 }
-  
+
 .customer-header::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(16, 81, 95, 0.65);
-    z-index: 1;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(16, 81, 95, 0.5);
+  z-index: 1;
+  transition: background-color 0.3s ease;
+}
+
+.customer-header:hover::before {
+  background: rgba(16, 81, 95, 0.8);
 }
 
 .customer-title {
-    position: relative;
-    z-index: 2;
-    text-align: left; 
-    padding-left: 20px; 
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  animation: fadeInUp 1s ease-out;
 }
-  
+
 .customer-title h1 {
-  font-size: 64px;
+  font-size: 56px;
   font-family: "Bree Serif", serif;
-  margin-bottom: 10px;
-  margin-top: 110px;
-  margin-left: 950px;
+  margin: 0;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: transform 0.3s ease-in-out;
 }
 
 .customer-title p {
-  font-size: 24px;
+  font-size: 20px;
   font-family: "Bree Serif", serif;
   line-height: 1.6;
   margin-top: 20px;
-  margin-left: 980px;
+  font-weight: 300;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.customer-title:hover h1 {
+  transform: translateY(-5px);
+}
+
+.customer-title:hover p {
+  opacity: 1;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .team-content {
@@ -54,67 +86,156 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
+  gap: 20px;
 }
 
 .customer-info-icon {
   font-size: 48px;
-  margin-right: 30px;
-  width: 90px;
+  margin-right: 20px;
+  width: 80px;
+  height: 80px;
   object-fit: contain;
 }
 
 .team-info-count-cus {
   font-size: 48px;
-  margin-right: 15px;
+  font-weight: bold;
+  color: #333;
+  margin-right: 20px;
+  text-align: center;
 }
 
 .add-btn {
-  margin-left: 10px;
+  background-color: #FF7236;
+  border-color: #FF7236;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 8px 20px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.add-btn:hover {
+  background-color: #e05c29;
+  border-color: #e05c29;
+  transform: scale(1.05);
+}
+
+.add-btn:focus {
+  box-shadow: 0 0 10px rgba(255, 114, 54, 0.5);
 }
 
 .search-bar-cus {
   margin-bottom: 20px;
-  margin-top: 40px;
+  margin-top: 35px;
   text-align: center;
 }
 
-.search-input {
+.search-input-cus {
   max-width: 500px;
   width: 100%;
+  padding: 10px 16px;
+  border-radius: 30px;
+  border: 1px solid #ccc;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
 }
 
-.team-cards {
+.search-input-cus:focus {
+  border-color: #FF7236;
+  box-shadow: 0 0 8px rgba(255, 114, 54, 0.6);
+}
+
+.search-input-cus .ant-input-suffix {
+  color: #FF7236;
+}
+
+.tag-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.tag-item {
+  background-color: #FF7236;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.tag-item.active {
+  background-color: #FF5a00;
+}
+
+.tag-item:hover {
+  background-color: #FF5a00;
+}
+
+.tag-divider-cus {
+  width: 100%;
+  border-bottom: 2px solid rgba(16, 81, 95, 0.65);
+  margin: 35px 0;
+}
+
+.team-cards-cus {
   margin-top: 20px;
 }
 
-.team-card {
-  border-radius: 10px;
+.team-card-cus {
+  border-radius: 12px;
   overflow: hidden;
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-card-cus:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 .ant-card-body {
-  padding: 0 !important; 
+  padding: 0 !important;
 }
 
-.card-image {
-    height: 200px;
-    background-size: cover;
-    background-position: center;
-    border-radius: 10px 10px 0 0;
-    cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease; 
-}
-.card-image:hover {
-    transform: scale(1.05); 
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
+.card-image-cus {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px 12px 0 0;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.card-meta {
+.card-image-cus:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.card-meta-cus {
   text-align: center;
   background-color: #fff;
   padding: 15px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card-meta-cus .ant-card-meta-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.card-meta-cus .ant-card-meta-description {
+  font-size: 14px;
+  color: #777;
 }
 
 .scroll-to-top-btn-cus {
@@ -123,24 +244,44 @@
   right: 25px;
   z-index: 1000;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-  background-color: #FF7236 !important; 
-  border: none; 
-  color: #fff; 
+  background-color: #FF7236 !important;
+  border: none;
+  color: #fff;
 }
 
 .scroll-to-top-btn-cus:hover {
-  background-color: #E65A25; 
-}  
+  background-color: #E65A25;
+}
 
 .ant-modal {
-    border-radius: 10px;
+  border-radius: 10px;
+}
+
+.ant-modal-title {
+  font-family: "Bree Serif", serif;
+}
+
+.ant-modal-body {
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .customer-header {
+    padding: 40px 15px;
+    height: 300px;
   }
-  
-  .ant-modal-title {
-    font-family: "Bree Serif", serif;
+
+  .customer-title h1 {
+    font-size: 36px;
   }
-  
-  .ant-modal-body {
-    font-size: 16px;
+
+  .team-info {
+    flex-direction: column;
+    align-items: flex-start;
   }
-  
+
+  .search-input-cus {
+    width: 100%;
+    max-width: none;
+  }
+}
