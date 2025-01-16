@@ -6,10 +6,11 @@ import (
 
 type Warehouses struct {
 	gorm.Model
-	WarehouseName string  `valid:"required~WarehouseName is required" gorm:"unique;not null" json:"warehouse_name"`
-	Capacity      float64 `valid:"required~Capacity is required, positive~Capacity must be positive" json:"capacity"`
-	Address       string  `valid:"required~Address is required" json:"address"`
-	Zipcode       string  `valid:"required~Zipcode is required, stringlength(5|5)" json:"zipcode"`
+	WarehouseName string `valid:"required~WarehouseName is required" gorm:"unique;not null" json:"warehouse_name"`
+	//Capacity      float64 `valid:"required~Capacity is required, positive~Capacity must be positive" json:"capacity"`
+	Capacity float64 `valid:"required~Capacity is required, positive~Capacity must be positive, range(0|10000)~Capacity exceeds maximum allowed value" json:"capacity"`
+	Address  string  `valid:"required~Address is required" json:"address"`
+	Zipcode  string  `valid:"required~Zipcode is required, stringlength(5|5)" json:"zipcode"`
 
 	ProvinceID uint      `valid:"required~Province is required" json:"province_id"`
 	Province   Provinces `gorm:"foreignKey: ProvinceID" json:"province"`

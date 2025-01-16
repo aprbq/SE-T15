@@ -8,7 +8,7 @@ type InventoryCounts struct {
 	ProductName     Product     `gorm:"foreignKey:ProductID" valid:"-"` // เพิ่ม valid:"-"
 	WarehouseID     uint        `valid:"required~Warehouse is required"`
 	WarehouseName   Warehouses  `gorm:"foreignKey:WarehouseID" json:"warehouse_name" valid:"-"` // เพิ่ม valid:"-"
-	CountedQuantity uint        `valid:"required~CountedQuantity is required" json:"counted_quantity"`
+	CountedQuantity uint        `valid:"required~CountedQuantity is required,range(1|20000)~CountedQuantity exceeds maximum allowed value" json:"counted_quantity"`
 	Remark          string      `json:"remark"`
 	TransactionID   uint        `valid:"required~Transaction is required"`
 	Transaction     Transaction `gorm:"foreignKey:TransactionID" valid:"-"` // เพิ่ม valid:"-"
