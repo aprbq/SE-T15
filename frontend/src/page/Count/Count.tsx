@@ -69,8 +69,8 @@ function PageCount() {
     {
       title: 'Product',
       key: 'ProductName',
-      render: (record) => <>{record?.ProductName?.ProductName}</>,
-    },  
+      render: (record) => <span style={{ fontWeight: '600' }}>{record?.ProductName?.ProductName}</span>,
+    },     
     {
       title: "Warehouse",
       key: "warehouse_name",
@@ -82,7 +82,7 @@ function PageCount() {
       key: "counted_quantity",
       sorter: (a, b) => (a.counted_quantity || 0) - (b.counted_quantity || 0),
       render: (counted_quantity) => (
-        <span >
+        <span style={{ fontWeight: '600' }} >
           {counted_quantity}
         </span>
       ),
@@ -169,7 +169,8 @@ function PageCount() {
                       icon={<SearchOutlined />}
                       style={{ 
                         backgroundColor: '#10515F', 
-                        borderColor: '#10515F' 
+                        borderColor: '#10515F' ,
+                        fontWeight: '600'
                       }}
                     >
                       Search 
@@ -204,6 +205,7 @@ function PageCount() {
                     height: '50px',
                     marginTop: '-50px',
                     marginBottom: '20px',
+                    fontWeight: '600'
                   }}
                 >
                   New Count
@@ -211,16 +213,32 @@ function PageCount() {
               </div>
               </Link>
           <Card>
-            <Table
+          <Table
               columns={columns}
               dataSource={filteredCounts}
               pagination={{ pageSize: 10 }}
               rowKey="ID"
               style={{background: '#FFFFFF'}}
+              components={{
+                header: {
+                  cell: (props: any) => (
+                    <th
+                      {...props}
+                      style={{
+                        ...props.style,
+                        backgroundColor: '#10515F',
+                        color: 'white',
+                        fontWeight: '700',
+                        padding: '16px 8px',
+                      }}
+                    />
+                  ),
+                },
+              }}
             />
           </Card>
-      </Content>
-    </Layout>
+        </Content>
+      </Layout>
     </div>
   );
 }
