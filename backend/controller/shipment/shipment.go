@@ -1,7 +1,6 @@
 package shipment
 
 import (
-	"fmt"
 	"net/http"
 	"time"
 
@@ -174,7 +173,6 @@ func UpdateShipmentStatus(c *gin.Context) {
 
 	// Struct สำหรับรับข้อมูล JSON
 	var input entity.Shipment // ใช้โครงสร้างเดียวกับ Order
-	fmt.Println("input backend:", input)
 	// ตรวจสอบว่าข้อมูล JSON ที่ส่งมาถูกต้องหรือไม่
 	if err := c.ShouldBindJSON(&input); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid input"})
@@ -194,8 +192,6 @@ func UpdateShipmentStatus(c *gin.Context) {
 	if input.ShipStatusID == 3 {
 		shipment.DeliveryDate = time.Now()
 	}
-	// Log ข้อมูลที่ได้จากฐานข้อมูล
-	fmt.Println("Found Shipment:", shipment)
 
 	// อัปเดตสถานะของ Order
 	shipment.ShipStatusID = input.ShipStatusID
@@ -203,9 +199,6 @@ func UpdateShipmentStatus(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update shipment status"})
 		return
 	}
-
-	// Log ข้อมูลหลังจากที่ได้ทำการอัปเดต
-	fmt.Println("Updated Shipment:", shipment)
 
 	c.JSON(http.StatusOK, gin.H{
 		"message":      "Shipment status updated successfully",
