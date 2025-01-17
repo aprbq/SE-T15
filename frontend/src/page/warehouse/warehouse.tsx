@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Layout, Typography, Input, Button, Card, Space, Row, Col, Tag,Table, message, Popconfirm} from 'antd';
+import { Layout, Typography, Input, Button, Card, Space, Row, Col,Table, message, Popconfirm} from 'antd';
 import { SearchOutlined, DeleteTwoTone, EditTwoTone, PlusOutlined} from '@ant-design/icons';
 import w1 from "../../assets/w1.png";
 import { WarehousesInterface } from '../../interfaces/InterfaceFull';
@@ -9,7 +9,6 @@ import { Link, useNavigate } from "react-router-dom";
 import {  Warehouse } from 'lucide-react';
 const { Header, Content } = Layout;
 const { Title, Text } = Typography;
-import { CheckCircleOutlined, CloseCircleOutlined, ExclamationCircleOutlined, ContainerOutlined } from '@ant-design/icons';
 
 function PageWarehouse() {
   const navigate = useNavigate();
@@ -101,33 +100,19 @@ function PageWarehouse() {
       key: 'warehouse_type',
       render: (record) => {
         const type = record?.warehouse_type?.warehouse_type;
-        let color = 'black';
-    
-        if (type === 'Cold Storage') {
-          color = 'blue';
-        } else if (type === 'Dry Storage') {
-          color = 'green';
-        } else if (type === 'Hazardous Storage') {
-          color = 'red';
-        } else if (type === 'Bulk Storage') {
-          color = 'orange';
-        }
-    
         return (
-          <Tag bordered={false} color={color}>
-           {type}
-          </Tag>
+          <span style={{ fontWeight: '600' }}>
+            {type}
+          </span>
         );
       },
     
-       // เพิ่มฟิลเตอร์
-       filters: [
+      filters: [
         { text: 'Cold Storage', value: 'Cold Storage' },
         { text: 'Dry Storage', value: 'Dry Storage' },
         { text: 'Hazardous Storage', value: 'Hazardous Storage' },
         { text: 'Bulk Storage', value: 'Bulk Storage' },
       ],
-      // กรองข้อมูลตามสถานะที่เลือก
       onFilter: (value, record) => record?.warehouse_type?.warehouse_type.indexOf(value) === 0,
     },    
     {
@@ -148,38 +133,32 @@ function PageWarehouse() {
       render: (record) => {
         const status = record?.warehouse_status?.warehouse_status;
         let color = 'black';
-        let icon = <ContainerOutlined />; 
     
         if (status === 'Available') {
-          color = 'green'; // สีเขียว
-          icon = <CheckCircleOutlined style={{ color }} />;
+          color = '#52c41a'; 
         } else if (status === 'Full') {
-          color = 'red'; // สีแดง
-          icon = <CloseCircleOutlined style={{ color }} />;
+          color = '#f5222d'; 
         } else if (status === 'Nearly Full') {
-          color = 'orange'; // สีส้ม
-          icon = <ExclamationCircleOutlined style={{ color }} />;
+          color = '#ffc53d'; 
         } else if (status === 'Empty') {
-          color = 'blue'; // สีน้ำเงิน
-          icon = <ContainerOutlined style={{ color }} />;
+          color = '#1677ff'; 
         }
     
         return (
-          <Tag bordered={false} color={color}>
-           {icon} {status}
-          </Tag>
+          <span style={{ color: color, fontWeight: '600' }}>
+            {status}
+          </span>
         );
       },
-       // เพิ่มฟิลเตอร์
-       filters: [
+    
+      filters: [
         { text: 'Available', value: 'Available' },
         { text: 'Full', value: 'Full' },
         { text: 'Nearly Full', value: 'Nearly Full' },
         { text: 'Empty', value: 'Empty' },
       ],
-      // กรองข้อมูลตามสถานะที่เลือก
       onFilter: (value, record) => record?.warehouse_status?.warehouse_status.indexOf(value) === 0,
-    },
+    },     
     {
       title: 'Address',
       key: 'address',
@@ -276,7 +255,8 @@ function PageWarehouse() {
                         icon={<SearchOutlined />}
                         style={{ 
                           backgroundColor: '#10515F', 
-                          borderColor: '#10515F' 
+                          borderColor: '#10515F' ,
+                          fontWeight: '600'
                         }}
                       >
                         Search
@@ -311,6 +291,7 @@ function PageWarehouse() {
                 height: '50px',
                 marginTop: '-50px',
                 marginBottom: '20px',
+                fontWeight: '600'
               }}
             >
               New Warehouse
@@ -324,6 +305,22 @@ function PageWarehouse() {
                 pagination={{ pageSize: 10 }}
                 rowKey="ID"
                 style={{background: '#FFFFFF'}}
+                components={{
+                  header: {
+                    cell: (props: any) => (
+                      <th
+                        {...props}
+                        style={{
+                          ...props.style,
+                          backgroundColor: '#10515F',
+                          color: 'white',
+                          fontWeight: '700',
+                          padding: '16px 8px',
+                        }}
+                      />
+                    ),
+                  },
+                }}
               />
             </Card>
         </Content>
