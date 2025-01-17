@@ -634,7 +634,7 @@ const Employee: React.FC = () => {
         <Modal
           title={
             <div style={{ textAlign: "center", fontSize: "24px", fontWeight: "bold" }}>
-              Edit Customer
+              Edit Employee
             </div>
           }
           visible={isEditModalVisible}
