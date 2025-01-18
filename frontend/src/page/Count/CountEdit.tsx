@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { PackageSearch, Warehouse, ClipboardList, MessageSquare,  } from "lucide-react";
+import { PackageSearch, Warehouse, ClipboardList, MessageSquare } from "lucide-react";
 import {
   Button,
   Col,
@@ -23,7 +23,7 @@ import {
   GetCountsById,
   UpdateCountsById,
 } from "../../services/https";
-import { InventoryCountsInterface,ProductInterface,WarehousesInterface} from "../../interfaces/InterfaceFull";
+import { InventoryCountsInterface, ProductInterface, WarehousesInterface } from "../../interfaces/InterfaceFull";
 
 const { TextArea } = Input;
 
@@ -33,16 +33,19 @@ function InventoryCountEdit() {
   const [messageApi, contextHolder] = message.useMessage();
   const [products, setProducts] = useState<ProductInterface[]>([]);
   const [warehouses, setWarehouses] = useState<WarehousesInterface[]>([]);
+  const [, setSelectedWarehouse] = useState<string>("");
+  const [, setSelectedProduct] = useState<string>("");
+
   const [form] = Form.useForm();
 
   // Fetch Initial Data
   const getProducts = async () => {
     let res = await GetAvailableProducts();
     if (res && res.data && res.data.length > 0) {
-      setProducts(res.data); // ถ้ามีข้อมูลสินค้าก็จะ set ใน state
+      setProducts(res.data);
     } else {
-      setProducts([]); // หรือไม่ต้องตั้งค่าอะไรเลยก็ได้
-      message.error("No products available."); // แจ้งเตือนถ้าไม่มีข้อมูล
+      setProducts([]);
+      message.error("No products available.");
     }
   };
 
@@ -58,16 +61,16 @@ function InventoryCountEdit() {
   const getCountById = async (id: string) => {
     let res = await GetCountsById(id);
     if (res.status == 200) {
+      
       form.setFieldsValue({
-        ProductID: res.data.ProductName?.ID,
-        WarehouseID: res.data.warehouse_name?.ID,
+        ProductID: res.data.ProductName?.ProductName,
+        WarehouseID: res.data.warehouse_name?.warehouse_name, 
         counted_quantity: res.data.counted_quantity,
         remark: res.data.remark,
       });
-       // Disable the ProductID field to make it uneditable
+      setSelectedWarehouse(res.data.warehouse_name?.ID);
+      setSelectedProduct(res.data.ProductName?.ID);
       form.getFieldInstance('ProductID')?.setDisabled(true);
-      console.log("Count Data:", res.data);
-
     } else {
       messageApi.open({
         type: "error",
@@ -79,11 +82,19 @@ function InventoryCountEdit() {
     }
   };
 
-
   const onFinish = async (values: InventoryCountsInterface) => {
+    const selectedWarehouseData = warehouses.find(
+      w => w.warehouse_name === values.WarehouseID,
+    );
+    const selectedProductData = warehouses.find(
+      w => w.ProductName === values.ProductID
+    );
     let payload = {
       ...values,
+      WarehouseID: selectedWarehouseData?.ID, 
+      ProductID: selectedProductData?.ID, 
     };
+    
     const res = await UpdateCountsById(id, payload);
     if (res.status == 200) {
       messageApi.open({
@@ -111,15 +122,15 @@ function InventoryCountEdit() {
     <div>
       {contextHolder}
       <Card className="max-w-2xl mx-auto mt-2" style={{
-          maxWidth: "600px",
-          margin: "0 auto",
-          marginTop: "10px",
-          marginBottom: "10px",
-          borderRadius: "12px",
-          boxShadow: "0 8px 16px rgba(0,0,0,0.1)",
-          background: "linear-gradient(to right, #f5f7fa 0%, #f5f7fa 100%)",
-          padding: "24px", // เพิ่ม padding
-        }}>
+        maxWidth: "600px",
+        margin: "0 auto",
+        marginTop: "10px",
+        marginBottom: "10px",
+        borderRadius: "12px",
+        boxShadow: "0 8px 16px rgba(0,0,0,0.1)",
+        background: "linear-gradient(to right, #f5f7fa 0%, #f5f7fa 100%)",
+        padding: "24px",
+      }}>
         <div className="text-center mb-5">
           <ClipboardList className="w-12 h-12 mx-auto mb-3" style={{ color: '#FF7F50' }}/>
           <Typography.Title level={3} className="text-blue-500 mb-2">
@@ -138,32 +149,31 @@ function InventoryCountEdit() {
           requiredMark="optional"
           autoComplete="off"
         >
-        <Form.Item
-          name="ProductID"
-          label={
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <PackageSearch className="w-4 h-4" style={{ color: '#FF7F50' }} />
-              Product
-            </div>
-          }
-          rules={[{ required: true, message: "Please select a product!" }]}
-          style={{ width: "100%" }}             
-
-        >
-          <Select
-            placeholder="Select product"
+          <Form.Item
+            name="ProductID"
+            label={
+              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <PackageSearch className="w-4 h-4" style={{ color: '#FF7F50' }} />
+                Product
+              </div>
+            }
+            rules={[{ required: true, message: "Please select a product!" }]}
             style={{ width: "100%" }}
-            disabled={true}  // This will make the Select field uneditable
-            defaultValue={form.getFieldValue("ProductID")} // Ensure default value is set if it's being populated
           >
-            {products.map((item) => (
-              <Select.Option value={item?.ID} key={item?.ID}>
-                {item?.ProductName}
-              </Select.Option>
-            ))}
-          </Select>
-        </Form.Item>
-          {/* Warehouse Selection */}
+            <Select
+              placeholder="Select product"
+              style={{ width: "100%" }}
+              disabled={true}
+              defaultValue={form.getFieldValue("ProductID")}
+            >
+              {products.map((item) => (
+                <Select.Option value={item?.ID} key={item?.ID}>
+                  {item?.ProductName}
+                </Select.Option>
+              ))}
+            </Select>
+          </Form.Item>
+
           <Form.Item
             name="WarehouseID"
             label={
@@ -173,22 +183,20 @@ function InventoryCountEdit() {
               </div>
             }
             rules={[{ required: true, message: "Please select a warehouse!" }]}
-          style={{ width: "100%" }}             
-
+            style={{ width: "100%" }}
           >
             <Select
               placeholder="Select warehouse"
               style={{ width: "100%" }}
-              >
+            >
               {warehouses.map((item) => (
-                <Select.Option value={item?.ID} key={item?.ID}>
+                <Select.Option value={item?.warehouse_name} key={item?.ID}>
                   {item?.warehouse_name}
                 </Select.Option>
               ))}
             </Select>
           </Form.Item>
 
-          {/* Counted Quantity */}
           <Form.Item
             name="counted_quantity"
             label={
@@ -198,8 +206,7 @@ function InventoryCountEdit() {
               </div>
             }
             rules={[{ required: true, message: "Please enter the counted quantity!" }]}
-          style={{ width: "100%" }}             
-
+            style={{ width: "100%" }}
           >
             <InputNumber
               min={0}
@@ -208,17 +215,15 @@ function InventoryCountEdit() {
             />
           </Form.Item>
 
-          {/* Remarks */}
           <Form.Item
             name="remark"
             label={
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <MessageSquare className="w-4 h-4" style={{ color: '#FF7F50' }} /> 
+                <MessageSquare className="w-4 h-4" style={{ color: '#FF7F50' }} />
                 Remarks
               </div>
             }
-          style={{ width: "100%" }}             
-
+            style={{ width: "100%" }}
           >
             <TextArea
               rows={4}
@@ -227,7 +232,6 @@ function InventoryCountEdit() {
             />
           </Form.Item>
 
-          {/* Buttons */}
           <Row gutter={16} style={{ marginTop: "24px" }}>
             <Col span={12}>
               <Link to="/count">
@@ -256,7 +260,7 @@ function InventoryCountEdit() {
                   borderColor: "#FF7F50",
                 }}
               >
-                Save 
+                Save
               </Button>
             </Col>
           </Row>
