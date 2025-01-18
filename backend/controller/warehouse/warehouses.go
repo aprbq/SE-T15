@@ -86,28 +86,19 @@ func DeleteWarehouse(c *gin.Context) {
 
 func CreateWarehouse(c *gin.Context) {
 	var warehouse entity.Warehouses
-
-	// Bind the JSON payload to the warehouse struct
 	if err := c.ShouldBindJSON(&warehouse); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Bad request, unable to map payload"})
 		return
 	}
-
-	// Save the warehouse to the database
 	db := config.DB()
 	if result := db.Create(&warehouse); result.Error != nil {
-		// Check if the error is due to UNIQUE constraint
 		if strings.Contains(result.Error.Error(), "UNIQUE constraint failed") {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "Warehouse name already exists"})
 			return
 		}
-
-		// Handle other potential database errors
 		c.JSON(http.StatusInternalServerError, gin.H{"error": result.Error.Error()})
 		return
 	}
-
-	// Return success response with the created warehouse object
 	c.JSON(http.StatusCreated, gin.H{
 		"message": "Warehouse created successfully",
 		"data":    warehouse,

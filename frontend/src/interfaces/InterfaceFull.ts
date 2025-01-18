@@ -270,8 +270,8 @@ export interface WarehouseTypesInterface {
 
 export interface InventoryCountsInterface {
   ID?: number;
+  WarehouseID: any;
   ProductID?: number;
-	WarehouseID?: number;
 	counted_quantity?: number;
 	Remark?: string;
 }
