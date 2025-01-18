@@ -63,7 +63,6 @@ func main() {
 		router.GET("/counts", count.GetAllCounts)
 		router.PUT("/count/:id", count.UpdateCount)
 		router.GET("/count/:id", count.GetCount)
-		router.DELETE("/counts/:id", count.DeleteCount)
 		router.GET("/available-product", count.GetAvailableProducts)
 
 		router.GET("/bill/:id", bill.GetBillByOrderID)
