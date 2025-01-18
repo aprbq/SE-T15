@@ -172,23 +172,25 @@ function PageWarehouseCreate() {
                     Status
                   </div>
                 }
-                rules={[{ required: true, message: "Please select warehouse status!" }]}
-                style={{ width: "100%" }} 
+                rules={[{ required: true, message: "Warehouse status is required!" }]}
+                style={{ width: "100%" }}
+                initialValue={4} 
               >
                 <Select
                   placeholder="Select Status"
                   style={{
                     borderRadius: "8px",
                   }}
+                  value={4} 
+                  disabled 
                 >
-                  {warehouseStatus.map((item) => (
-                    <Select.Option value={item?.ID} key={item?.ID}>
-                      {item?.warehouse_status}
-                    </Select.Option>
-                  ))}
+                  <Select.Option value={4} key={4}>
+                    {warehouseStatus.find((item) => item.ID === 4)?.warehouse_status || "Status Not Found"}
+                  </Select.Option>
                 </Select>
               </Form.Item>
             </Col>
+
           </Row>
 
           {/* Capacity */}

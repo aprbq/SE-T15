@@ -44,15 +44,12 @@ func CreateCount(c *gin.Context) {
 		return
 	}
 
-	// เช็คว่า ProductID นี้มีใน InventoryCounts หรือยัง
 	var existingCount entity.InventoryCounts
 	if err := config.DB().Where("product_id = ?", count.ProductID).First(&existingCount).Error; err == nil {
-		// ถ้ามีข้อมูลแล้ว หมายความว่า ProductID นี้ถูกสร้างแล้ว
 		c.JSON(http.StatusConflict, gin.H{"error": "Product already exists in the inventory"})
 		return
 	}
 
-	// ถ้าไม่มีข้อมูล, ให้ทำการสร้าง
 	db := config.DB()
 	if result := db.Create(&count); result.Error != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": result.Error.Error()})
@@ -63,16 +60,6 @@ func CreateCount(c *gin.Context) {
 		"message": "Count created successfully",
 		"data":    count,
 	})
-}
-
-func DeleteCount(c *gin.Context) {
-	id := c.Param("id")
-	db := config.DB()
-	if tx := db.Exec("DELETE FROM inventory_counts WHERE id = ?", id); tx.RowsAffected == 0 {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "id not found"})
-		return
-	}
-	c.JSON(http.StatusOK, gin.H{"message": "Deleted successful"})
 }
 
 func GetAvailableProducts(c *gin.Context) {
