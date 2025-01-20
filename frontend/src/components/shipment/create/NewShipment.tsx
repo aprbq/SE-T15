@@ -17,32 +17,32 @@ const NewShipment: React.FC = () => {
   const [shipmentlatest, setShipmentLatest] = useState<ShipmentInterface[]>([]);
   const navigate = useNavigate(); // Initialize navigate
   const [selectedOrders, setSelectedOrders] = useState<OrderInterface[]>([]);
-  const [orders, setOrders] = useState<OrderInterface[]>([]); 
+  const [orders, setOrders] = useState<OrderInterface[]>([]);
 
-  const filteredOrders = orders.filter(order => 
+  const filteredOrders = orders.filter(order =>
     !selectedOrders.find(selected => selected.ID === order.ID) &&
     (order.Number.toLowerCase().includes(searchQuery.toLowerCase()) ||
-     order.Customer.FirstName.toLowerCase().includes(searchQuery.toLowerCase()))
+      order.Customer.FirstName.toLowerCase().includes(searchQuery.toLowerCase()))
   );
-  
+
   const GenNumber = (shipmentlatest: any) => {
     // ถ้าไม่มี orderlatest 
     if (!shipmentlatest || !shipmentlatest.data || !shipmentlatest.data.Number) {
       console.error("Invalid data received for the latest order.");
       return;
     }
-    
+
     // ถ้ามี ดึง number ของ shipment ล่าสุดมา
     const lastOrderNumber = shipmentlatest.data.Number;
     console.log("lastOrderNumber: ", lastOrderNumber);
-    
+
     // ตัด 'S' ออกแล้วแปลงส่วนที่เหลือเป็นตัวเลข
     const numberPart = lastOrderNumber.substring(1);
     const lastNumber = parseInt(numberPart, 10);
-  
+
     // บวกไป 1
     const newOrderNumber = `S${(lastNumber + 1).toString().padStart(7, '0')}`;
-  
+
     return newOrderNumber;  // คืนค่าหมายเลขใหม่
   };
 
@@ -62,12 +62,12 @@ const NewShipment: React.FC = () => {
       ShipStatusID: 1, // ระบุสถานะการจัดส่ง
       EmployeeID: Number(accountid),
       Order: selectedOrders, // ส่งข้อมูลทั้งหมดของ Order ที่เลือก
-  };
+    };
     console.log("payload: ", payload);
-    
+
     try {
       const res = await CreateShipment(payload as any);
-      
+
       if (res.status === 200) {
         message.success("Create shipment successfully");
         setSelectedOrders([]);
@@ -87,7 +87,7 @@ const NewShipment: React.FC = () => {
       }
     }
   };
-  
+
   const handleCreateShipment = () => {
     if (selectedOrders.length === 0) {
       alert('Please select at least one order');
@@ -133,27 +133,27 @@ const NewShipment: React.FC = () => {
   };
 
   useEffect(() => {
-      setLoading(true)
-      setTimeout(() => {
-        setLoading(false)
-      }, 500)
-      getOrderWithNoShipment();
-      getLatestShipment();
-    }, []);
+    setLoading(true)
+    setTimeout(() => {
+      setLoading(false)
+    }, 500)
+    getOrderWithNoShipment();
+    getLatestShipment();
+  }, []);
 
-    console.log("orders: ", orders);
-    
+  console.log("orders: ", orders);
+
   return (
-    <> { loading ? 
+    <> {loading ?
       <div className="loading-overlay">
         <img src={"../../../src/assets/loading.gif"} alt="Loading..." />
       </div> :
       <div className="min-h-screen bg-white">
         <div className="container mx-auto px-4 py-8">
           <div className="flex items-center gap-3 mb-8">
-          <Link to="/shipment" className="p-2 hover:bg-gray rounded-lg transition-colors">
-            <ArrowLeft className="h-6 w-6" />
-          </Link>
+            <Link to="/shipment" className="p-2 hover:bg-gray rounded-lg transition-colors">
+              <ArrowLeft className="h-6 w-6" />
+            </Link>
             <h1 className="text-3xl font-bold text-blue-600 mb-2">Create New Shipment</h1>
           </div>
 
@@ -161,7 +161,7 @@ const NewShipment: React.FC = () => {
             {/* Available Orders */}
             <div>
               <div className="mb-4 mx-14">
-                <h2 className="text-xl font-semibold text-black mb-4 ">Available Orders</h2>
+                <h2 className="text-xl font-semibold text-blue-500 mb-4 ">Available Orders</h2>
                 <div className="relative max-w-md mb-6">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black w-5 h-5" />
                   <input
@@ -169,7 +169,7 @@ const NewShipment: React.FC = () => {
                     placeholder="Search orders..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2 bg-white border border-black rounded-lg text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full pl-10 pr-4 py-2 bg-white border border-black rounded-lg text-red-500 placeholder-stone-600 focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
                 <div className="rounded-xl p-4">
@@ -185,7 +185,7 @@ const NewShipment: React.FC = () => {
 
             {/* Selected Orders */}
             <div>
-              <h2 className="text-xl font-semibold text-black mb-4">Selected Orders</h2>
+              <h2 className="text-xl font-semibold text-blue-500 mb-4">Selected Orders</h2>
               <div className="bg-zinc-100 rounded-xl p-4">
                 <SelectedOrdersList
                   orders={selectedOrders}
@@ -201,8 +201,8 @@ const NewShipment: React.FC = () => {
               onClick={handleCreateShipment}
               disabled={selectedOrders.length === 0}
               className={`flex items-center space-x-2 px-6 py-3 rounded-lg text-black transition-all duration-200
-                ${selectedOrders.length > 0 
-                  ? 'bg-blue-500 hover:bg-blue-600' 
+                ${selectedOrders.length > 0
+                  ? 'bg-blue-500 text-white hover:bg-blue-600'
                   : 'bg-gray-500 cursor-not-allowed'}`}
             >
               <span>Create Shipment</span>
@@ -211,9 +211,9 @@ const NewShipment: React.FC = () => {
           </div>
         </div>
       </div>
-      }
+    }
     </>
-    );
+  );
 };
 
 export default NewShipment;

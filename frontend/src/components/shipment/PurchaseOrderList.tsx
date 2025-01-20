@@ -17,7 +17,7 @@ export const PurchaseOrderList: React.FC<PurchaseOrderListProps> = ({
 }) => {
   if (orders.length === 0) {
     return (
-      <div className="flex items-center justify-center h-32 text-black">
+      <div className="flex items-center justify-center h-32 text-black bg-zinc-50 rounded-lg shadow-sm">
         {emptyMessage}
       </div>
     );
@@ -31,7 +31,7 @@ export const PurchaseOrderList: React.FC<PurchaseOrderListProps> = ({
           order={order}
           onAction={onOrderAction}
           actionType={actionType}
-          
+
         />
       ))}
     </div>

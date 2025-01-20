@@ -46,7 +46,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const availableQuantity = productTransaction ? productTransaction.Quantity : 0;
 
   return (
-    <div className="flex items-center p-4 bg-white rounded-lg shadow-[5px_5px_5px_hsla(0,0%,0%,0.083)] border border-gray-100 hover:bg-slate-200 cursor-pointer transform transition-all duration-300">
+    <div className="flex items-center p-4 bg-white rounded-lg shadow-lg hover:bg-slate-100 hover:shadow-2xl transition-shadow duration-300 border border-blue-500 cursor-pointer">
       <div className="flex-1">
         <div className="flex items-center justify-between">
           <h3 className="font-medium text-gray-900 truncate">{product.ProductName}</h3>

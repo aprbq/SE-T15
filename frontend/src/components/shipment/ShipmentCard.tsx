@@ -47,7 +47,7 @@ export const ShipmentCard: React.FC<ShipmentCardProps> = ({
   const isDelivered = status === "delivered";
   return (
     <div
-      className="relative backdrop-blur-lg rounded-xl p-6 hover:bg-zinc-300 shadow-lg hover:shadow-2xl transition-shadow duration-300 border border-blue-500"
+      className="relative backdrop-blur-lg rounded-xl p-6 hover:bg-zinc-300 shadow-lg hover:shadow-2xl transition-shadow duration-300 border border-blue-500 cursor-pointer"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >

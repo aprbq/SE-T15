@@ -11,9 +11,9 @@ import { GetAllProductOrder, GetAllCustomerOrder, CreateOrder, GetOrderLatest } 
 
 export function NewOrder() {
   const [products, setProducts] = useState<ProductOrderInterface[]>([]);
-  const [customers, setCustomers] = useState<CustomerInterface[]>([]); 
+  const [customers, setCustomers] = useState<CustomerInterface[]>([]);
   const [selectedCustomerId, setSelectedCustomerId] = useState<string>("");
-  const [orderlatest, setOrderLatest] = useState<OrderInterface[]>([]); 
+  const [orderlatest, setOrderLatest] = useState<OrderInterface[]>([]);
   const [selectedProducts, setSelectedProducts] = useState<OrderItemInterface[]>([]);
   const [messageApi] = message.useMessage();
   const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
@@ -26,25 +26,25 @@ export function NewOrder() {
       console.error("Invalid data received for the latest order.");
       return;
     }
-    
+
     // ถ้ามี ดึง number ของ order ล่าสุดมา
     const lastOrderNumber = orderlatest.data.Number;
-    
+
     // ตัด 'O' ออกแล้วแปลงส่วนที่เหลือเป็นตัวเลข
     const numberPart = lastOrderNumber.substring(1);
     const lastNumber = parseInt(numberPart, 10);
-  
+
     // บวกไป 1
     const newOrderNumber = `O${(lastNumber + 1).toString().padStart(7, '0')}`;
-  
+
     return newOrderNumber;  // คืนค่าหมายเลขใหม่
   };
-  
+
   const selectedProductsMap = selectedProducts.reduce(
     (acc, item) => ({ ...acc, [item.ProductID!]: item.Quantity }),
     {} as { [productId: number]: number }
   );
-  
+
   const getProductOrder = async () => {
     let res = await GetAllProductOrder();
     if (res.status === 200) {
@@ -89,9 +89,9 @@ export function NewOrder() {
     getCustomerOrder();
     getLatestOrder();
   }, []);
-  console.log("products: ",products);
-  console.log("orderlatest: ",orderlatest);
-  
+  console.log("products: ", products);
+  console.log("orderlatest: ", orderlatest);
+
   const handleAddProduct = (productId: number) => {
     setSelectedProducts((prev) => {
       const existingProduct = prev.find(item => item.ProductID === productId);
@@ -105,7 +105,7 @@ export function NewOrder() {
       return [...prev, { ProductID: productId, Quantity: 1, Price: 0 }];
     });
   };
-  
+
   const handleRemoveProduct = (productId: number) => {
     setSelectedProducts((prev) => {
       const existingProduct = prev.find(item => item.ProductID === productId);
@@ -119,7 +119,7 @@ export function NewOrder() {
       );
     });
   };
-  
+
   const handleReset = () => {
     setSelectedCustomerId("");  // Reset the selected customer
     setSelectedProducts([]);    // Reset the selected products
@@ -141,10 +141,10 @@ export function NewOrder() {
       OrderItem: selectedProducts.map(item => {
         const product = products.find(p => p.ID === item.ProductID); // หาข้อมูลสินค้าจาก ProductID
         const productPrice = product?.ProductPrice || 0; // ใช้ ProductPrice จากข้อมูลสินค้า ถ้าไม่มีให้ใช้ 0
-  
+
         // คำนวณราคาของสินค้าแต่ละตัว
         const price = productPrice * item.Quantity;
-  
+
         return {
           ProductID: item.ProductID,
           Quantity: item.Quantity,
@@ -152,19 +152,19 @@ export function NewOrder() {
         };
       }),
     };
-  
+
     // คำนวณราคารวมทั้งหมด
     const total = payload.OrderItem.reduce((sum, item) => {
       return sum + item.Price;  // รวมราคาทั้งหมด
     }, 0);
-  
+
     // เพิ่มราคารวมลงใน payload
     payload.Price = total;
     console.log("payload: ", payload);
-  
+
     try {
       const res = await CreateOrder(payload as any);
-  
+
       if (res.status === 201) {
         message.success("Create order successfully");
         setTimeout(() => {
@@ -180,25 +180,25 @@ export function NewOrder() {
       });
     }
   };
-  
-const handleCheckout = () => {
+
+  const handleCheckout = () => {
     if (!selectedCustomerId) {
-        message.error("Please select a customer!");
-        return;
+      message.error("Please select a customer!");
+      return;
     }
 
     if (selectedProducts.length === 0) {
-        message.error("Please select at least one product!");
-        return;
+      message.error("Please select at least one product!");
+      return;
     }
-    
+
     const value: Partial<OrderSaveInterface> = {
-        // Include any default values required by OrderSaveInterface
+      // Include any default values required by OrderSaveInterface
     };
 
     onFinish(value);
-    
-};
+
+  };
 
   return (
     <div className="min-h-screen bg-white text-primary-dark">
@@ -208,7 +208,7 @@ const handleCheckout = () => {
             <ArrowLeft className="h-6 w-6" />
           </Link>
           <Package className="w-8 h-8 text-blue-600" />
-          <h1 className="text-2xl font-bold text-gray-900">Create Order Warehouse</h1>
+          <h1 className="text-2xl font-bold text-gray-900 text-blue-600">Create Order Warehouse</h1>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
