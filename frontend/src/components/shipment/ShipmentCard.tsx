@@ -45,6 +45,8 @@ export const ShipmentCard: React.FC<ShipmentCardProps> = ({
   const DeliveryDate = new Date(date);
   // Check if the status is 'delivered' to disable the Edit Status button
   const isDelivered = status === "delivered";
+  const isNotEditable = status === "delivered" || status === "in-transit";
+
   return (
     <div
       className="relative backdrop-blur-lg rounded-xl p-6 hover:bg-zinc-300 shadow-lg hover:shadow-2xl transition-shadow duration-300 border border-blue-500 cursor-pointer"
@@ -88,11 +90,11 @@ export const ShipmentCard: React.FC<ShipmentCardProps> = ({
         </div>
       </div>
 
-      {isHovered && onDelete && !isDelivered && (
+      {isHovered && onDelete && !isNotEditable && (
         <div className="absolute bottom-4 right-4">
           <button
             onClick={onDelete}
-            disabled={isDelivered}
+            disabled={isNotEditable}
             className="p-2 rounded-lg bg-red-500/20 hover:bg-red-500 transition-colors duration-200"
             title="Delete shipment"
           >
