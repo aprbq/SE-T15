@@ -1,13 +1,10 @@
-// import { OrderList } from "../../components/OrderList";
-// //import Loading from "../../components/Loading";
-// const OrderMain = () =>  {
+import { OrderList } from "../../components/order/OrderList";
+const OrderMain = () => {
+  return (
+    <>
+      <OrderList />
+    </>
+  );
+};
 
-//     return (
-//         <>
-//             <OrderList />
-//         </>
-        
-//     )
-// }
-
-// export default OrderMain;
+export default OrderMain;

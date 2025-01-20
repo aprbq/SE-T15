@@ -15,21 +15,21 @@ import {
   DeleteOrderById,
   GetAllProductOrder,
   UpdateStatusByOrderId,
-} from "../../../services/https";
+} from "../../services/https";
 import { Link } from "react-router-dom";
 import { StatusBadge } from "./StatusBadge";
-import { StatusSelect } from "./StatusSelect";
+import { StatusSelect } from "./edit/StatusSelect";
 import { SearchBar } from "./SearchBar";
 import {
   OrderInterface,
   FilterOptions,
   OrderStatusInterface,
   ProductOrderInterface,
-} from "../../../interfaces/InterfaceFull";
+} from "../../interfaces/InterfaceFull";
 
 const { confirm } = Modal;
 
-const OrderList: React.FC = () => {
+export const OrderList: React.FC = () => {
   const [filters, setFilters] = useState<FilterOptions>({
     status: "",
     search: "",
@@ -682,5 +682,3 @@ const OrderList: React.FC = () => {
     </>
   );
 };
-
-export default OrderList;
