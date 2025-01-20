@@ -26,16 +26,15 @@ export const PurchaseOrderCard: React.FC<PurchaseOrderCardProps> = ({
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative bg-white backdrop-blur-lg rounded-xl p-4 shadow-lg hover:shadow-2xl transition-shadow duration-300 border border-blue-500"
+      className="relative bg-white backdrop-blur-lg rounded-xl p-4 shadow-lg hover:bg-slate-100 hover:shadow-2xl transition-shadow duration-300 border border-blue-500 cursor-pointer"
     >
       {isHovered && (
         <button
           onClick={() => onAction(order)}
-          className={`absolute top-2 right-2 p-1.5 rounded-lg transition-all duration-200 ${
-            actionType === 'add' 
-              ? 'bg-blue-500 hover:bg-blue-600' 
-              : 'bg-red-500 hover:bg-red-600'
-          }`}
+          className={`absolute top-2 right-2 p-1.5 rounded-lg transition-all duration-200 ${actionType === 'add'
+            ? 'bg-blue-500 hover:bg-blue-600'
+            : 'bg-red-500 hover:bg-red-600'
+            }`}
         >
           {actionType === 'add' ? (
             <Plus className="w-4 h-4 text-white" />

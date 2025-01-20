@@ -67,7 +67,7 @@ export const OrderList: React.FC = () => {
         );
       const matchesStatus = filters.status
         ? order.OrderStatus?.OrderName.toLowerCase() ===
-          filters.status.toLowerCase()
+        filters.status.toLowerCase()
         : true;
       return matchesSearch && matchesStatus;
     });
@@ -440,11 +440,10 @@ export const OrderList: React.FC = () => {
                 <button
                   onClick={() => handlePageChange(currentPage - 1)}
                   disabled={currentPage === 1}
-                  className={`px-3 py-1 rounded-lg ${
-                    currentPage === 1
-                      ? "bg-gray-300 cursor-not-allowed"
-                      : "bg-blue-400 hover:bg-blue-600"
-                  }`}
+                  className={`px-3 py-1 rounded-lg ${currentPage === 1
+                    ? "bg-gray-300 cursor-not-allowed"
+                    : "bg-blue-400 hover:bg-blue-600"
+                    }`}
                 >
                   <ChevronLeft />
                 </button>
@@ -453,11 +452,10 @@ export const OrderList: React.FC = () => {
                   <button
                     key={i}
                     onClick={() => handlePageChange(i + 1)}
-                    className={`px-3 py-1 rounded-lg ${
-                      currentPage === i + 1
-                        ? "bg-blue-600 text-white"
-                        : "bg-gray-200 hover:bg-gray-300"
-                    }`}
+                    className={`px-3 py-1 rounded-lg ${currentPage === i + 1
+                      ? "bg-blue-600 text-white"
+                      : "bg-gray-200 hover:bg-gray-300"
+                      }`}
                   >
                     {i + 1}
                   </button>
@@ -466,11 +464,10 @@ export const OrderList: React.FC = () => {
                 <button
                   onClick={() => handlePageChange(currentPage + 1)}
                   disabled={currentPage === totalPages}
-                  className={`px-3 py-1 rounded-lg ${
-                    currentPage === totalPages
-                      ? "bg-gray-300 cursor-not-allowed"
-                      : "bg-blue-400 hover:bg-blue-600"
-                  }`}
+                  className={`px-3 py-1 rounded-lg ${currentPage === totalPages
+                    ? "bg-gray-300 cursor-not-allowed"
+                    : "bg-blue-400 hover:bg-blue-600"
+                    }`}
                 >
                   <ChevronRight />
                 </button>
