@@ -318,7 +318,7 @@ const Customer: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter first name" style={{ width: "134%" }} />
+              <Input placeholder="Enter first name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Last Name"
@@ -330,7 +330,7 @@ const Customer: React.FC = () => {
                   message: "Last name can only contain letters",
                 },]}
             >
-              <Input placeholder="Enter last name" style={{ width: "134%" }} />
+              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Gender"
@@ -356,7 +356,7 @@ const Customer: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter last name" style={{ width: "134%" }} />
+              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Email"
@@ -365,7 +365,7 @@ const Customer: React.FC = () => {
                 { required: true, type: "email", message: "Please enter a valid email!" },
               ]}
             >
-              <Input placeholder="Enter email" style={{ width: "134%" }} />
+              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Password"
@@ -375,14 +375,14 @@ const Customer: React.FC = () => {
                 { min: 8, message: "Password must be at least 8 characters long" },
               ]}
             >
-              <Input.Password placeholder="Enter password" style={{ width: "134%" }} />
+              <Input.Password placeholder="Enter password" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Address"
               name="Address"
               rules={[{ required: true, message: "Please enter an address!" }]}
             >
-              <Input.TextArea placeholder="Enter address" />
+              <Input.TextArea placeholder="Enter address" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Avatar"
@@ -417,8 +417,33 @@ const Customer: React.FC = () => {
             <Form.Item>
               <div style={{ display: "flex", justifyContent: "flex-end", width: "134%" }}>
                 <Space>
-                  <Button onClick={closeAddModal}>CLOSE</Button>
-                  <Button type="primary" htmlType="submit" icon={<PlusOutlined />} style={{ backgroundColor: '#FF7236', borderColor: '#FF7236' }}>
+                  <Button
+                    onClick={closeAddModal}
+                    style={{
+                      backgroundColor: "#ccc",
+                      borderColor: "#ccc",
+                      color: "#333",
+                      borderRadius: "30px",
+                      padding: "8px 20px",
+                      fontSize: "16px",
+                      fontWeight: "bold",
+                      transition: "all 0.3s ease",
+                    }}
+                  >CLOSE</Button>
+                  <Button
+                    type="primary"
+                    htmlType="submit"
+                    icon={<PlusOutlined />}
+                    style={{
+                      backgroundColor: "#FF7236",
+                      borderColor: "#FF7236",
+                      color: "#fff",
+                      borderRadius: "30px",
+                      padding: "8px 20px",
+                      fontSize: "16px",
+                      fontWeight: "bold",
+                      transition: "all 0.3s ease",
+                    }}>
                     SUBMIT
                   </Button>
                 </Space>
@@ -436,13 +461,35 @@ const Customer: React.FC = () => {
           visible={isModalVisible}
           onCancel={closeModal}
           footer={[
-            <Button key="close" onClick={closeModal}>
+            <Button
+              key="close"
+              style={{
+                backgroundColor: "#ccc",
+                borderColor: "#ccc",
+                color: "#333",
+                borderRadius: "30px",
+                padding: "8px 20px",
+                fontSize: "16px",
+                fontWeight: "bold",
+                transition: "all 0.3s ease",
+              }}
+              onClick={closeModal}
+            >
               CLOSE
             </Button>,
             <Button
               key="edit"
               type="primary"
-              style={{ backgroundColor: "#FF7236", borderColor: "#FF7236" }}
+              style={{
+                backgroundColor: "#FF7236",
+                borderColor: "#FF7236",
+                color: "#fff",
+                borderRadius: "30px",
+                padding: "8px 20px",
+                fontSize: "16px",
+                fontWeight: "bold",
+                transition: "all 0.3s ease",
+              }}
               onClick={() => {
                 form.setFieldsValue(selectedCustomers);
                 showEditModal();
@@ -521,14 +568,14 @@ const Customer: React.FC = () => {
               name="FirstName"
               rules={[{ required: true, message: "Please enter first name" }]}
             >
-              <Input placeholder="Enter first name" style={{ width: "134%" }} />
+              <Input placeholder="Enter first name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Last Name"
               name="LastName"
               rules={[{ required: true, message: "Please enter last name" }]}
             >
-              <Input placeholder="Enter last name" style={{ width: "134%" }} />
+              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Gender"
@@ -552,21 +599,21 @@ const Customer: React.FC = () => {
               },
               ]}
             >
-              <Input placeholder="Enter phone number" style={{ width: "134%" }} />
+              <Input placeholder="Enter phone number" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Email"
               name="Email"
               rules={[{ required: true, type: "email", message: "Please enter a valid email!" }]}
             >
-              <Input placeholder="Enter email" style={{ width: "134%" }} />
+              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Address"
               name="Address"
               rules={[{ required: true, message: "Please enter an address!" }]}
             >
-              <Input.TextArea placeholder="Enter address" style={{ width: "134%" }} />
+              <Input.TextArea placeholder="Enter address" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
 
             <Form.Item label="Avatar" name="Avatar" valuePropName="fileList">
@@ -596,9 +643,51 @@ const Customer: React.FC = () => {
             </Form.Item>
             <Form.Item>
               <Space style={{ display: "flex", justifyContent: "flex-end", width: "134%" }}>
-                <Button onClick={closeEditModal}>CANCEL</Button>
-                <Button danger onClick={handleDeleteCustomer}>DELETE</Button>
-                <Button type="primary" htmlType="submit" style={{ backgroundColor: "#FF7236", borderColor: "#FF7236", color: "white", }}>
+                <Button
+                  onClick={closeEditModal}
+                  style={{
+                    backgroundColor: "#ccc",
+                    borderColor: "#ccc",
+                    color: "#333",
+                    borderRadius: "30px",
+                    padding: "8px 20px",
+                    fontSize: "16px",
+                    fontWeight: "bold",
+                    transition: "all 0.3s ease",
+                  }}
+                >
+                  CANCEL
+                </Button>
+                <Button
+                  danger
+                  onClick={handleDeleteCustomer}
+                  style={{
+                    backgroundColor: "#FF4D4F",
+                    borderColor: "#FF4D4F",
+                    color: "#fff",
+                    borderRadius: "30px",
+                    padding: "8px 20px",
+                    fontSize: "16px",
+                    fontWeight: "bold",
+                    transition: "all 0.3s ease",
+                  }}
+                >
+                  DELETE
+                </Button>
+                <Button
+                  type="primary"
+                  htmlType="submit"
+                  style={{
+                    backgroundColor: "#FF7236",
+                    borderColor: "#FF7236",
+                    color: "#fff",
+                    borderRadius: "30px",
+                    padding: "8px 20px",
+                    fontSize: "16px",
+                    fontWeight: "bold",
+                    transition: "all 0.3s ease",
+                  }}
+                >
                   SUBMIT
                 </Button>
               </Space>

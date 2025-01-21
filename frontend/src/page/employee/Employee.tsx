@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { Layout, Card, Input, Button, Row, Col, Modal, Form, message, Select, Upload, Space, DatePicker, Tag } from "antd";
-import { SearchOutlined, UpOutlined, PlusOutlined } from "@ant-design/icons";
+import { Layout, Card, Input, Button, Row, Col, Modal, Form, message, Select, Upload, Space, DatePicker } from "antd";
+import { UpOutlined, PlusOutlined } from "@ant-design/icons";
 import { EmployeeInterface, GendersInterface, PositionsInterface, WarehousesInterface } from "../../interfaces/InterfaceFull";
 import { GetAllEmployees, CreateEmployee, GetGender, GetPositions, GetWarehouses, DeleteEmployeeById, UpdateEmployeeById } from "../../services/https/index";
 import type { GetProp, UploadFile, UploadProps } from "antd";
@@ -27,8 +27,6 @@ const Employee: React.FC = () => {
   const [selectedEmployee, setSelectedEmployee] = useState<EmployeeInterface | null>(null);
   const [isAddModalVisible, setIsAddModalVisible] = useState(false);
   const [isEditModalVisible, setIsEditModalVisible] = useState(false);
-  const [showAllPositions, setShowAllPositions] = useState(false);
-  const [showAllWarehouses, setShowAllWarehouses] = useState(false);
   const [form] = Form.useForm();
 
   const getEmployees = async () => {
@@ -75,7 +73,7 @@ const Employee: React.FC = () => {
     const matchesSearch = employee.E_FirstName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
       employee.E_LastName?.toLowerCase().includes(searchQuery.toLowerCase());
 
-    const matchesTags = selectedTagsEmployee.every((tag) =>
+    const matchesTags = selectedTagsEmployee.length === 0 || selectedTagsEmployee.every((tag) =>
       employee.Position?.Position.toLowerCase().includes(tag.toLowerCase()) ||
       employee.Warehouse?.warehouse_name.toLowerCase().includes(tag.toLowerCase())
     );
@@ -85,37 +83,51 @@ const Employee: React.FC = () => {
 
   const displayedEmployees = filteredEmployees;
 
-
-
-  const handleShowAll = (type: 'positions' | 'warehouses') => {
-    if (type === 'positions') {
-      setShowAllPositions(!showAllPositions);
-    } else {
-      setShowAllWarehouses(!showAllWarehouses);
-    }
+  const handleTagChange = (value: string, type: 'positions' | 'warehouses') => {
+    setSelectedTagsEmployee(value ? [value] : []);
   };
 
-  const handleTagClick = (tag: string) => {
-    const isTagSelected = selectedTagsEmployee.includes(tag);
-    if (isTagSelected) {
-      setSelectedTagsEmployee(selectedTagsEmployee.filter((item) => item !== tag));
-    } else {
-      setSelectedTagsEmployee([...selectedTagsEmployee, tag]);
-    }
-  };
-
-  const renderTags = (tags: string[], type: 'positions' | 'warehouses') => {
-    const limitedTags = type === 'positions' ? tags.slice(0, showAllPositions ? tags.length : 5) : tags.slice(0, showAllWarehouses ? tags.length : 5);
-    return limitedTags.map((tag) => (
-      <Tag
-        key={tag}
-        color={selectedTagsEmployee.includes(tag) ? '#FF7236' : '#10515F'}
-        onClick={() => handleTagClick(tag)}
-      >
-        #{tag}
-      </Tag>
-    ));
-  };
+  const renderSearchBarAndDropdowns = () => (
+    <div className="search-bar-em">
+      <input
+        type="text"
+        className="search-input-em"
+        placeholder=" Search Firstname and Lastname"
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+      />
+      <div className="tags-container-bar-em">
+        <div className="left-container-em">
+          <Select
+            allowClear
+            placeholder="Select Position"
+            onChange={(value) => handleTagChange(value, 'positions')}
+            className="dropdown-em dropdown-position-em"
+          >
+            {positions.map((position) => (
+              <Select.Option key={position.ID} value={position.Position}>
+                {position.Position}
+              </Select.Option>
+            ))}
+          </Select>
+        </div>
+        <div className="right-container-em">
+          <Select
+            allowClear
+            placeholder="Select Warehouse"
+            onChange={(value) => handleTagChange(value, 'warehouses')}
+            className="dropdown-em dropdown-warehouse-em"
+          >
+            {warehouses.map((warehouse) => (
+              <Select.Option key={warehouse.id} value={warehouse.warehouse_name}>
+                {warehouse.warehouse_name}
+              </Select.Option>
+            ))}
+          </Select>
+        </div>
+      </div>
+    </div>
+  );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -210,11 +222,11 @@ const Employee: React.FC = () => {
     }
 
     const avatarUrl = fileList?.[0]?.thumbUrl || fileList?.[0]?.url;
-    if (!avatarUrl) {
-      messageApi.error("กรุณาอัปโหลดรูปภาพ");
-      return;
+    if (avatarUrl) {
+      values.Avatar = avatarUrl; 
+    } else {
+      values.Avatar = selectedEmployee?.Avatar;
     }
-    values.Avatar = avatarUrl;
 
     try {
       const res = await UpdateEmployeeById(String(selectedEmployee?.ID || ''), values);
@@ -238,6 +250,7 @@ const Employee: React.FC = () => {
       console.error(error);
     }
   };
+
 
   const handleDeleteEmployee = () => {
     Modal.confirm({
@@ -306,32 +319,9 @@ const Employee: React.FC = () => {
           </Button>
         </div>
 
-        <div className="search-bar-em">
-          <Input
-            placeholder="Search by firstname or lastname"
-            suffix={<SearchOutlined />}
-            className="search-input-em"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-        </div>
-
-
-        <div className="tag-search-em">
-          <div className="tags-container-em">
-            <div className="left-container">
-              {renderTags(positions.map((position) => position.Position), 'positions')}
-              {!showAllPositions && positions.length > 5 && (
-                <button className="show-more" onClick={() => handleShowAll('positions')}>...</button>
-              )}
-            </div>
-            <div className="right-container">
-              {renderTags(warehouses.map((warehouse) => warehouse.warehouse_name), 'warehouses')}
-              {!showAllWarehouses && warehouses.length > 5 && (
-                <button className="show-more" onClick={() => handleShowAll('warehouses')}>...</button>
-              )}
-            </div>
-          </div>
+        <div>
+          {contextHolder}
+          {renderSearchBarAndDropdowns()}
         </div>
 
         <div className="tag-divider-cus"></div>
@@ -391,7 +381,7 @@ const Employee: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter first name" style={{ width: "134%" }} />
+              <Input placeholder="Enter first name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Last Name"
@@ -404,7 +394,7 @@ const Employee: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter last name" style={{ width: "134%" }} />
+              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Gender"
@@ -460,7 +450,7 @@ const Employee: React.FC = () => {
               name="StartDate"
               rules={[{ required: true, message: "Please select a start date" }]}
             >
-              <DatePicker style={{ width: "134%" }} />
+              <DatePicker style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Phone Number"
@@ -473,7 +463,7 @@ const Employee: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter phone number" style={{ width: "134%" }} />
+              <Input placeholder="Enter phone number" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Email"
@@ -482,7 +472,7 @@ const Employee: React.FC = () => {
                 { required: true, type: "email", message: "Please enter a valid email" },
               ]}
             >
-              <Input placeholder="Enter email" style={{ width: "134%" }} />
+              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Password"
@@ -492,14 +482,14 @@ const Employee: React.FC = () => {
                 { min: 8, message: "Password must be at least 8 characters long" },
               ]}
             >
-              <Input.Password placeholder="Enter password" style={{ width: "134%" }} />
+              <Input.Password placeholder="Enter password" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Address"
               name="Address"
               rules={[{ required: true, message: "Please enter address" }]}
             >
-              <Input.TextArea placeholder="Enter address" />
+              <Input.TextArea placeholder="Enter address" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Avatar"
@@ -533,8 +523,33 @@ const Employee: React.FC = () => {
             <Form.Item>
               <div style={{ display: "flex", justifyContent: "flex-end", width: "134%" }}>
                 <Space>
-                  <Button onClick={closeAddModal}>CLOSE</Button>
-                  <Button type="primary" htmlType="submit" icon={<PlusOutlined />} style={{ backgroundColor: '#FF7236', borderColor: '#FF7236' }}>
+                  <Button
+                    onClick={closeAddModal}
+                    style={{
+                      backgroundColor: "#ccc",
+                      borderColor: "#ccc",
+                      color: "#333",
+                      borderRadius: "30px",
+                      padding: "8px 20px",
+                      fontSize: "16px",
+                      fontWeight: "bold",
+                      transition: "all 0.3s ease",
+                    }}
+                  >CLOSE</Button>
+                  <Button
+                    type="primary"
+                    htmlType="submit"
+                    icon={<PlusOutlined />}
+                    style={{
+                      backgroundColor: "#FF7236",
+                      borderColor: "#FF7236",
+                      color: "#fff",
+                      borderRadius: "30px",
+                      padding: "8px 20px",
+                      fontSize: "16px",
+                      fontWeight: "bold",
+                      transition: "all 0.3s ease",
+                    }}>
                     SUBMIT
                   </Button>
                 </Space>
@@ -552,13 +567,35 @@ const Employee: React.FC = () => {
           visible={isModalVisible}
           onCancel={closeModal}
           footer={[
-            <Button key="close" onClick={closeModal}>
+            <Button
+              key="close"
+              style={{
+                backgroundColor: "#ccc",
+                borderColor: "#ccc",
+                color: "#333",
+                borderRadius: "30px",
+                padding: "8px 20px",
+                fontSize: "16px",
+                fontWeight: "bold",
+                transition: "all 0.3s ease",
+              }}
+              onClick={closeModal}
+            >
               CLOSE
             </Button>,
             <Button
               key="edit"
               type="primary"
-              style={{ backgroundColor: "#FF7236", borderColor: "#FF7236" }}
+              style={{
+                backgroundColor: "#FF7236",
+                borderColor: "#FF7236",
+                color: "#fff",
+                borderRadius: "30px",
+                padding: "8px 20px",
+                fontSize: "16px",
+                fontWeight: "bold",
+                transition: "all 0.3s ease",
+              }}
               onClick={() => {
                 form.setFieldsValue(selectedEmployee);
                 showEditModal();
@@ -647,21 +684,21 @@ const Employee: React.FC = () => {
               name="E_FirstName"
               rules={[{ required: true, message: "Please enter first name" }]}
             >
-              <Input placeholder="Enter first name" style={{ width: "134%" }} />
+              <Input placeholder="Enter first name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Last Name"
               name="E_LastName"
               rules={[{ required: true, message: "Please enter last name" }]}
             >
-              <Input placeholder="Enter last name" style={{ width: "134%" }} />
+              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Gender"
               name="GenderID"
               rules={[{ required: true, message: "Please select a gender!" }]}
             >
-              <Select placeholder="Select gender" style={{ width: "134%" }}>
+              <Select placeholder="Select gender" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }}>
                 {genders.map((item) => (
                   <Option key={item.ID} value={item.ID}>
                     {item.Gender}
@@ -715,21 +752,21 @@ const Employee: React.FC = () => {
               },
               ]}
             >
-              <Input placeholder="Enter phone number" style={{ width: "134%" }} />
+              <Input placeholder="Enter phone number" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Email"
               name="Email"
               rules={[{ required: true, type: "email", message: "Please enter a valid email!" }]}
             >
-              <Input placeholder="Enter email" style={{ width: "134%" }} />
+              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
             </Form.Item>
             <Form.Item
               label="Address"
               name="Address"
               rules={[{ required: true, message: "Please enter an address!" }]}
             >
-              <Input.TextArea placeholder="Enter address" style={{ width: "134%" }} />
+              <Input.TextArea placeholder="Enter address" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item label="Avatar" name="Avatar" valuePropName="fileList">
               <ImgCrop rotationSlider>
@@ -758,11 +795,48 @@ const Employee: React.FC = () => {
             </Form.Item>
             <Form.Item>
               <Space style={{ display: "flex", justifyContent: "flex-end", width: "134%" }}>
-                <Button onClick={closeEditModal}>CANCEL</Button>
-                <Button danger onClick={handleDeleteEmployee}>
+                <Button
+                  onClick={closeEditModal}
+                  style={{
+                    backgroundColor: "#ccc",
+                    borderColor: "#ccc",
+                    color: "#333",
+                    borderRadius: "30px",
+                    padding: "8px 20px",
+                    fontSize: "16px",
+                    fontWeight: "bold",
+                    transition: "all 0.3s ease",
+                  }}
+                >CANCEL</Button>
+                <Button
+                  danger
+                  onClick={handleDeleteEmployee}
+                  style={{
+                    backgroundColor: "#FF4D4F",
+                    borderColor: "#FF4D4F",
+                    color: "#fff",
+                    borderRadius: "30px",
+                    padding: "8px 20px",
+                    fontSize: "16px",
+                    fontWeight: "bold",
+                    transition: "all 0.3s ease",
+                  }}
+                >
                   DELETE
                 </Button>
-                <Button type="primary" htmlType="submit" style={{ backgroundColor: "#FF7236", borderColor: "#FF7236", color: "white", }}>
+                <Button
+                  type="primary"
+                  htmlType="submit"
+                  style={{
+                    backgroundColor: "#FF7236",
+                    borderColor: "#FF7236",
+                    color: "#fff",
+                    borderRadius: "30px",
+                    padding: "8px 20px",
+                    fontSize: "16px",
+                    fontWeight: "bold",
+                    transition: "all 0.3s ease",
+                  }}>
                   SUBMIT
                 </Button>
               </Space>
