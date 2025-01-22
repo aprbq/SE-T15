@@ -18,7 +18,7 @@ type Order struct {
 	Employee   Employee `gorm:"foreignKey:EmployeeID" valid:"-"`
 
 	ShipmentID *uint    `gorm:"default:NULL"`
-	Shipment   Shipment `gorm:"foreignKey:ShipmentID"`
+	Shipment   Shipment `gorm:"foreignKey:ShipmentID" valid:"-"` 
 
 	CustomerID uint     `valid:"required~CustomerID is required"`
 	Customer   Customer `gorm:"foreignKey:CustomerID" valid:"-"`

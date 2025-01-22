@@ -117,4 +117,18 @@ func TestOrderItem(t *testing.T) {
 		g.Expect(err).NotTo(BeNil())
 		g.Expect(err.Error()).To(ContainSubstring("ProductID is required"))
 	})
+	
+	t.Run("Valid OrderItem", func(t *testing.T) {
+		orderItem := entity.OrderItem{
+			Quantity:  100,
+			Price:     1000.00,
+			OrderID:   2,
+			ProductID: 3,
+		}
+
+		ok, err := govalidator.ValidateStruct(orderItem)
+		
+		g.Expect(ok).To(BeTrue())
+		g.Expect(err).To(BeNil())
+	})
 }

@@ -146,6 +146,23 @@ func TestOrder(t *testing.T) {
 		g.Expect(err).NotTo(BeNil())
 		g.Expect(err.Error()).To(ContainSubstring("CustomerID is required"))
 	})
+
+	t.Run("Valid Order", func(t *testing.T) {
+		order := entity.Order{
+			Number:        "O0000001",
+			Price:         100.00,
+			OrderStatusID: 2,
+			EmployeeID:    3,
+			ShipmentID:    new(uint), // สร้าง pointer ไปยัง uint
+			CustomerID:    1,         
+		}
+		*order.ShipmentID = 1 // กำหนดค่า 1 ให้กับ pointer
+
+		ok, err := govalidator.ValidateStruct(order)
+		
+		g.Expect(ok).To(BeTrue())
+		g.Expect(err).To(BeNil())
+	})
 }
 
 func TestBill(t *testing.T) {
