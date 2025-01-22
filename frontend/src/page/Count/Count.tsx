@@ -74,8 +74,10 @@ function PageCount() {
     {
       title: "Warehouse",
       key: "warehouse_name",
-      render: (record) => <>{record?.warehouse_name?.warehouse_name}</>,
-    },
+      render: (record) => (
+        <>{record?.warehouse_name?.warehouse_name || "ไม่มีข้อมูล Warehouse"}</>
+      ),
+    },    
     {
       title: "Quantity",
       dataIndex: "counted_quantity",
