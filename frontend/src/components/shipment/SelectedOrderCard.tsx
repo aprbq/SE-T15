@@ -17,7 +17,7 @@ export const SelectedOrderCard: React.FC<SelectedOrderCardProps> = ({
         <Package className="w-4 h-4 text-blue-600" />
         <div>
           <div className="text-blue-600 font-medium text-sm">#{order.Number}</div>
-          <div className="text-blue-600 text-xs">{order.Customer.FirstName}</div>
+          <div className="text-blue-600 text-xs">{order.Customer.FirstName}{" "}{order.Customer.LastName}</div>
         </div>
       </div>
       <button
