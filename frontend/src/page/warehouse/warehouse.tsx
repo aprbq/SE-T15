@@ -119,7 +119,7 @@ function PageWarehouse() {
       title: 'Capacity (m³)',
       dataIndex: 'capacity',
       key: 'capacity',
-      sorter: (a, b) => (a.Capacity || 0) - (b.Capacity || 0),
+      sorter: (a, b) => (a.capacity || 0) - (b.capacity || 0),
       render: (capacity) => (
         <span >
           {capacity} m³
