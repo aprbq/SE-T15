@@ -1,17 +1,17 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import { Table, Button, message, Modal, Form, Input, Select, Layout, Typography, Row, Col, Space } from "antd";
 import { CategoryInterface } from "../../interfaces/Category";
 import { EmployeeInterface, SupplierInterface } from "../../interfaces/InterfaceFull";
-import { DeleteProductById, GetAllSupplier } from "../../services/https/index";
+import { GetAllSupplier } from "../../services/https/index";
 import { GetAllEmployees } from "../../services/https/index";
 import '../Product/product.css';
 import w1 from "../../assets/w1.png";
-import { AppstoreOutlined, SearchOutlined, PlusCircleOutlined, EditTwoTone, DeleteTwoTone, CloseOutlined } from "@ant-design/icons";
+import { AppstoreOutlined, SearchOutlined, PlusCircleOutlined, EditTwoTone } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 
 
-const { Header, Content } = Layout;
+const { Header } = Layout;
 const { Title, Text } = Typography;
 
 interface ProductInterface {
@@ -31,10 +31,10 @@ const ProductTable = () => {
   const [loading, setLoading] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [employee, setEmployee] = useState<EmployeeInterface[]>([]);
-  const [searchKeyword, setSearchKeyword] = useState<string>('');
+  const [, setSearchKeyword] = useState<string>('');
   const EmployeeID = Number(localStorage.getItem("id"));
   const navigate = useNavigate();
-  const [messageApi, contextHolder] = message.useMessage();
+  const [, contextHolder] = message.useMessage();
 
   const [form] = Form.useForm();
 
@@ -287,9 +287,13 @@ const ProductTable = () => {
           </div>
         </Header>
 
-        <div style={{ padding: '20px' }}>
+        <div style={{ padding: '10px' }}>
           <div style={{ marginBottom: '10px', textAlign: 'center' }}>
-            <Button type="primary" onClick={showModal} style={{ backgroundColor: '#FF7236', borderColor: '#FF7236' }}>
+            <Button type="primary" onClick={showModal} 
+              style={{ backgroundColor: '#FF7236', borderColor: '#FF7236',width: '200px', // กำหนดความกว้างของปุ่ม
+                height: '50px', 
+                fontSize: '18px', 
+                borderRadius: '8px', }}>
               Add Product
               <PlusCircleOutlined style={{ fontSize: '25px' }} />
             </Button>
@@ -307,11 +311,13 @@ const ProductTable = () => {
 
       {/* Modal for Adding Product */}
       <Modal
-        title="Add New Product"
+      
+        title={<div style={{ textAlign: "center", fontSize: "24px", fontWeight: "bold",color: '#000000' }}>Add New Product</div>}
         visible={isModalVisible}
         onCancel={handleCancel}
         footer={null}
         closable={false}
+        //bodyStyle={{ backgroundColor: '#f0f0f0' }}
       >
         <div
           style={{
@@ -321,23 +327,25 @@ const ProductTable = () => {
             justifyContent: 'center',
             height: '100%',
           }}
+          
         >
+          
           <Form
             form={form}
             onFinish={handleSubmit}
             layout="vertical"
             style={{ width: '100%', maxWidth: '300px' }}
           >
-            <Form.Item label="ProductName" name="ProductName" rules={[{ required: true, message: 'กรุณาใส่ชื่อสินค้า' }]}>
+            <Form.Item label="ProductName" name="ProductName" rules={[{ required: true, message: 'Please Enter Product Name' }]}>
               <Input placeholder="ProductName" />
             </Form.Item>
 
-            <Form.Item label="Price" name="ProductPrice" rules={[{ required: true, message: 'กรุณาใส่ราคา' }]}>
+            <Form.Item label="Price" name="ProductPrice" rules={[{ required: true, message: 'Please Enter Product Price' }]}>
               <Input type="number" placeholder="Price" />
             </Form.Item>
 
-            <Form.Item label="Category" name="CategoryID" rules={[{ required: true, message: 'กรุณาเลือกประเภทสินค้า' }]}>
-              <Select placeholder="เลือกประเภทสินค้า">
+            <Form.Item label="Category" name="CategoryID" rules={[{ required: true, message: 'Please Select Category' }]}>
+              <Select placeholder="Select Category">
                 {categories.map((category) => (
                   <Select.Option key={category.ID} value={category.ID}>
                     {category.NameCategory}
