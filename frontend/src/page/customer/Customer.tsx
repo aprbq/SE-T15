@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Layout, Card, Input, Button, Row, Col, Modal, Form, message, Select, Upload, Space, Tag } from "antd";
-import { SearchOutlined, UpOutlined, PlusOutlined, DownloadOutlined } from "@ant-design/icons";
+import { SearchOutlined, UpOutlined, PlusOutlined } from "@ant-design/icons";
 import { CustomerInterface, GendersInterface } from "../../interfaces/InterfaceFull";
 import { GetAllCustomers, GetGender, CreateCustomer, UpdateCustomersById, DeleteCustomersById } from "../../services/https/index";
 import type { GetProp, UploadFile, UploadProps } from "antd";
