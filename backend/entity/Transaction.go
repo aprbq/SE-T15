@@ -12,7 +12,7 @@ type Transaction struct {
 	Quantity        int       `valid:"required~Quantity is required,range(1|20000)~Quantity exceeds maximum allowed value" gorm:"not null"`
 	TransactionDate time.Time `valid:"required~Transaction Date is required" gorm:"not null"`
 
-	ProductID uint
+	ProductID uint	`valid:"required~Transaction Product is required"`
 	Product   Product `gorm:"foreignKey:ProductID"`
 
 

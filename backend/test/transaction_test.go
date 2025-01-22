@@ -18,6 +18,7 @@ func TestTransaction(t *testing.T) {
 			ProductID:         1,
 			TransactionDate:   time.Now(),
 			TransactionTypeID: 1,
+			EmployeeID:      3,
 		}
 
 		ok, err := govalidator.ValidateStruct(transaction)
@@ -35,6 +36,7 @@ func TestQuantity(t *testing.T) {
 			ProductID:         1,
 			TransactionDate:   time.Now(),
 			TransactionTypeID: 1,
+			EmployeeID:      3,
 		}
 
 		ok, err := govalidator.ValidateStruct(transaction)
@@ -82,5 +84,23 @@ func TestTransactionTypeID(t *testing.T) {
 		g.Expect(ok).NotTo(BeTrue())
 		g.Expect(err).NotTo(BeNil())
 		g.Expect(err.Error()).To(ContainSubstring("Transaction Type is required"))
+	})
+}
+
+func TestProductID(t *testing.T) {
+	g := NewGomegaWithT(t)
+	t.Run(`Transaction Product is required`, func(t *testing.T) {
+		transaction := entity.Transaction{
+			Quantity:          2000,
+			ProductID:         0,
+			TransactionDate:   time.Now(),
+			TransactionTypeID: 1,
+		}
+
+		ok, err := govalidator.ValidateStruct(transaction)
+
+		g.Expect(ok).NotTo(BeTrue())
+		g.Expect(err).NotTo(BeNil())
+		g.Expect(err.Error()).To(ContainSubstring("Transaction Product is required"))
 	})
 }
