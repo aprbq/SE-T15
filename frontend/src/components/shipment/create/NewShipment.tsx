@@ -63,7 +63,6 @@ const NewShipment: React.FC = () => {
       EmployeeID: Number(accountid),
       Order: selectedOrders, // ส่งข้อมูลทั้งหมดของ Order ที่เลือก
     };
-    console.log("payload: ", payload);
 
     try {
       const res = await CreateShipment(payload as any);
@@ -140,8 +139,6 @@ const NewShipment: React.FC = () => {
     getOrderWithNoShipment();
     getLatestShipment();
   }, []);
-
-  console.log("orders: ", orders);
 
   return (
     <> {loading ?

@@ -177,7 +177,6 @@ const ShipmentList = () => {
       message.error("Please select a shipment first.");
     }
   };
-  console.log("selectedShipment: ", selectedStatus);
 
   const updateshipmentStatus = async (
     shipmentId: string,
@@ -185,15 +184,12 @@ const ShipmentList = () => {
     value: ShipmentInterface
   ) => {
     const id = Number(newStatusId);
-    console.log("shipmentStatus data: ", shipmentStatus[id - 1]);
 
     const payload: ShipmentInterface = {
       ...value,
       ShipStatusID: id,
       ShipStatus: shipmentStatus[id - 1],
     };
-
-    console.log("payload status update: ", payload);
 
     try {
       const res = await UpdateStatusByShipmentId(shipmentId, payload); // Assuming UpdateShipmentStatus is defined in your API services
@@ -245,10 +241,6 @@ const ShipmentList = () => {
     getShipmentStatus();
     getCustomerOrder();
   }, []);
-  console.log("shipmentStatus:", shipmentStatus);
-  //const name = shipments.Employee.E_FirstName
-  console.log("shipments:", shipments);
-  console.log("customers:", customers);
 
   return (
     <>
