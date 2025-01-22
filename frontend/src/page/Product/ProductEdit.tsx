@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { ProductInterface, SupplierInterface, CategoryInterface } from "../../interfaces/InterfaceFull";
 import { GetAllSupplier, UpdateProduct } from "../../services/https/index";
 import axios from "axios";
+import '../Product/product.css';
 
 const ProductEdit: React.FC = () => {
   const navigate = useNavigate();
@@ -77,10 +78,10 @@ const ProductEdit: React.FC = () => {
   }, [id]);
 
   return (
-    <div className="supplier-create-container">
+    <div className="product-create-container">
       {contextHolder}
       <div style={{ display: "flex", width: "100%" }}>
-        <Button style={{ borderRadius: "8px" }} type="primary" onClick={() => navigate("/product")}>
+        <Button style={{ borderRadius: "8px",backgroundColor: '#FF7236' }} type="primary" onClick={() => navigate("/product")}>
           BACK
         </Button>
         <h1 style={{ color: "white", marginLeft: "20px" }}>Edit Product</h1>
@@ -127,7 +128,7 @@ const ProductEdit: React.FC = () => {
           </Select>
         </Form.Item>
         <Form.Item>
-          <Button type="primary" htmlType="submit" style={{ width: "100%", borderRadius: "8px" }}>
+          <Button type="primary" htmlType="submit" style={{ width: "100%", borderRadius: "8px" , backgroundColor: '#FF7236' }}>
             Edit Product
           </Button>
         </Form.Item>

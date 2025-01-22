@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Form, Input, Select, Button, Layout, Typography, message } from "antd";
@@ -6,9 +6,9 @@ import dayjs from "dayjs";
 import { TransactionType } from "../../interfaces/transactionType";
 import { ProductInterface } from "../../interfaces/InterfaceFull";
 import { GetAllProduct } from "../../services/https/index";
+import '../Product/product.css'; // Import your CSS styles for custom styling
 
-const { Header, Content } = Layout;
-const { Title } = Typography;
+const {  } = Typography;
 
 const TransactionEdit = () => {
   const { id } = useParams();
@@ -22,15 +22,19 @@ const TransactionEdit = () => {
   const [form] = Form.useForm();
 
   useEffect(() => {
+    setLoading(true)
+    setTimeout(() => {
+      setLoading(false)
+    }, 500)
     const fetchTransaction = async () => {
       try {
         const response = await axios.get(`http://localhost:8000/transaction/${id}`);
         const transactionData = {
           ...response.data,
-          TransactionDate: dayjs(response.data.TransactionDate).format("YYYY-MM-DDTHH:mm"), // ให้ตรงกับรูปแบบ datetime-local
+          TransactionDate: dayjs(response.data.TransactionDate).format("YYYY-MM-DDTHH:mm"),
         };
         setTransaction(transactionData);
-        form.setFieldsValue(transactionData); // เติมข้อมูลในฟอร์ม
+        form.setFieldsValue(transactionData); 
       } catch (error) {
         message.error("Failed to load transaction details");
       }
@@ -57,110 +61,106 @@ const TransactionEdit = () => {
     fetchTransaction();
     fetchTransactionTypes();
     fetchProducts();
-  }, [id,form]);
+  }, [id, form]);
 
   const handleSubmit = async (values: any) => {
     const formattedDate = new Date(values.TransactionDate).toISOString();
-  
     const payload = {
       ...values,
-      Quantity: parseInt(values.Quantity, 10), // แปลง Quantity เป็น int
+      Quantity: parseInt(values.Quantity, 10), 
       TransactionDate: formattedDate,
     };
-  
-    console.log("Payload before submission:", payload);
-  
+
     try {
       await axios.put(`http://localhost:8000/transaction/${id}`, payload);
       message.success("Transaction updated successfully");
       navigate("/transaction");
     } catch (error) {
       const err = error as any;
-  
+
       if (axios.isAxiosError(err)) {
-        console.error("Axios error:", err.response?.data || err.message);
         message.error(err.response?.data?.message || "Failed to update transaction");
       } else {
-        console.error("Unexpected error:", err);
         message.error("An unexpected error occurred");
       }
     }
   };
 
   return (
-    <Layout style={{ minHeight: "100vh" }}>
-      <Header style={{ backgroundColor: "#001529", padding: "0 20px" }}>
-        <Title style={{ color: "#fff", lineHeight: "64px" }} level={3}>
-          Edit Transaction
-        </Title>
-      </Header>
-      <Content style={{ margin: "20px", padding: "20px", background: "#fff" }}>
-        {transaction ? (
-          <Form
-            form={form}
-            layout="vertical"
-            onFinish={handleSubmit}
-            initialValues={transaction}
-          >
+    <Layout>
+      
+      {loading ? (
+      <div className="loading-overlay">
+        <img src={"../../../src/assets/loading.gif"} alt="Loading..." />
+      </div>
+    ) : transaction ? (
+      <div className="product-create-container"> 
+        <div style={{ display: "flex", width: "100%" }}>
+          <Button style={{ borderRadius: "8px", backgroundColor: '#FF7236' }} type="primary" onClick={() => navigate("/transaction")}>
+            BACK
+          </Button>
+          <h1 style={{ color: "white", marginLeft: "20px" }}>Edit Transaction</h1>
+        </div>
+        <Form
+          form={form}
+          layout="vertical"
+          onFinish={handleSubmit}
+          initialValues={transaction}
+        >
           <Form.Item
             label="Quantity"
             name="Quantity"
             rules={[{ required: true, message: "Please enter the quantity" }]}
           >
-            <Input
-              type="number"
-              min={1}
-              placeholder="Enter quantity"
-            />
+            <Input type="number" min={1} placeholder="Enter quantity" />
           </Form.Item>
 
+          <Form.Item
+            label="Product"
+            name="ProductID"
+            rules={[{ required: true, message: 'Please select the product' }]}
+          >
+            <Select placeholder="Select Product">
+              {products.map((pro: any) => (
+                <Select.Option key={pro.ID} value={pro.ID}>
+                  {pro.ProductName} - {pro.Supplier ? pro.Supplier.SupplierName : "No Supplier"}
+                </Select.Option>
+              ))}
+            </Select>
+          </Form.Item>
 
-            <Form.Item
-              label="Product"
-              name="ProductID"
-              rules={[{ required: true, message: 'Please select the product' }]}
-            >
-              <Select placeholder="Select Product">
-                {products.map((pro: any) => (
-                    <Select.Option key={pro.ID} value={pro.ID}>
-                      {pro.ProductName} - {pro.Supplier ? pro.Supplier.SupplierName : "No Supplier"}
-                    </Select.Option>
-                ))}
-              </Select>
-            </Form.Item>
+          <Form.Item
+            label="Transaction Type"
+            name="TransactionTypeID"
+            rules={[{ required: true, message: "Please select a transaction type" }]}
+          >
+            <Select placeholder="Select Transaction Type">
+              {transactionTypes.map((type) => (
+                <Select.Option key={type.ID} value={type.ID}>
+                  {type.TransactionTypeName}
+                </Select.Option>
+              ))}
+            </Select>
+          </Form.Item>
 
-            <Form.Item
-              label="Transaction Type"
-              name="TransactionTypeID"
-              rules={[{ required: true, message: "Please select a transaction type" }]}
-            >
-              <Select placeholder="Select Transaction Type">
-                {transactionTypes.map((type) => (
-                  <Select.Option key={type.ID} value={type.ID}>
-                    {type.TransactionTypeName}
-                  </Select.Option>
-                ))}
-              </Select>
-            </Form.Item>
+          <Form.Item
+            label="Transaction Date"
+            name="TransactionDate"
+            rules={[{ required: true, message: "Please select a transaction date" }]}
+          >
+            <Input type="datetime-local" />
+          </Form.Item>
 
-            <Form.Item
-              label="Transaction Date"
-              name="TransactionDate"
-              rules={[{ required: true, message: "Please select a transaction date" }]}
-            >
-              <Input type="datetime-local" />
-            </Form.Item>
-
-            <Form.Item>
-              <Button type="primary" htmlType="submit" loading={loading} block>
-                Update Transaction
-              </Button>
-            </Form.Item>
-          </Form>
-        ) : (
-          <p>Loading transaction data...</p>
-        )}
-      </Content>
+          <Form.Item>
+            <Button type="primary" htmlType="submit" block style={{ borderRadius: "8px", backgroundColor: '#FF7236' }}>
+              Update Transaction
+            </Button>
+          </Form.Item>
+        </Form>
+      </div>
+    ) : (
+      <p>Loading transaction data...</p>
+    )}
     </Layout>
   );
 };
