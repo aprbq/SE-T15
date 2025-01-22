@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Layout, Card, Input, Button, Row, Col, Modal, Form, message, Select, Upload, Space, Tag } from "antd";
-import { SearchOutlined, UpOutlined, PlusOutlined, UploadOutlined } from "@ant-design/icons";
+import { SearchOutlined, UpOutlined, PlusOutlined} from "@ant-design/icons";
 import { CustomerInterface, GendersInterface } from "../../interfaces/InterfaceFull";
 import { GetAllCustomers, GetGender, CreateCustomer, UpdateCustomersById, DeleteCustomersById } from "../../services/https/index";
 import type { GetProp, UploadFile, UploadProps } from "antd";
@@ -24,6 +24,7 @@ const Customer: React.FC = () => {
   const [selectedCustomers, setSelectedCustomers] = useState<CustomerInterface | null>(null);
   const [isAddModalVisible, setIsAddModalVisible] = useState(false);
   const [isEditModalVisible, setIsEditModalVisible] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [form] = Form.useForm();
 
   const getcustomers = async () => {
@@ -44,10 +45,6 @@ const Customer: React.FC = () => {
     getcustomers();
     getGender();
   }, []);
-
-  const onChange: UploadProps["onChange"] = ({ fileList: newFileList }) => {
-    setFileList(newFileList);
-  };
 
   const onPreview = async (file: UploadFile) => {
     let src = file.url as string;
@@ -153,39 +150,45 @@ const Customer: React.FC = () => {
   };
 
   const handleEditSubmit = async (values: CustomerInterface) => {
+  
     let avatarUrl = selectedCustomers?.Avatar;
-
+  
     if (fileList.length > 0) {
       const file = fileList[0];
       avatarUrl = file.thumbUrl || file.url;
-
+  
       if (!avatarUrl) {
-        message.error("Unable to read the uploaded file. Please try again.");
+        messageApi.error("ไม่สามารถอ่านไฟล์ที่อัปโหลดได้ โปรดลองใหม่อีกครั้ง");
         return;
       }
     }
-
+  
     values.Avatar = avatarUrl;
+  
+    try {
+      const res = await UpdateCustomersById(String(selectedCustomers?.ID || ''), values);
+  
+      if (res && res.status === 200) {
+        messageApi.success("อัปเดตข้อมูลลูกค้าเสร็จสมบูรณ์");
 
-    const res = await UpdateCustomersById(String(selectedCustomers?.ID), values);
-    if (res && res.status === 200) {
-      messageApi.success("Customer updated successfully");
-      setSelectedCustomers((prev) => ({
-        ...prev,
-        ...values,
-        Gender: genders.find((gender) => gender.ID === values.GenderID),
+        setSelectedCustomers((prev) => ({
+          ...prev,
+          ...values,
+          Gender: genders.find((gender) => gender.ID === values.GenderID),
+        }));
 
-      }));
-
-      await getcustomers();
-      closeEditModal();
-    } else {
-      const errorMessage = res?.data?.message || "Failed to update customer";
-      messageApi.error(errorMessage);
+        await getcustomers();
+        closeEditModal();  
+        setFileList([]);
+      } else {
+        const errorMessage = res?.data?.message || "ไม่สามารถอัปเดตข้อมูลลูกค้าได้";
+        messageApi.error(errorMessage);
+      }
+    } catch (error) {
+      messageApi.error("เกิดข้อผิดพลาดในการอัปเดตข้อมูลลูกค้า โปรดลองใหม่อีกครั้ง");
     }
   };
-
-
+  
   const handleDeleteCustomer = () => {
     Modal.confirm({
       title: "Are you sure you want to delete this customer?",
@@ -194,7 +197,7 @@ const Customer: React.FC = () => {
       okType: "danger",
       cancelText: "Cancel",
       onOk: async () => {
-        const res = await DeleteCustomersById(String(selectedCustomers?.ID)); // Call API to delete customer
+        const res = await DeleteCustomersById(String(selectedCustomers?.ID)); 
         if (res && res.status === 200) {
           messageApi.success("Customer deleted successfully");
           await getcustomers();
@@ -330,7 +333,7 @@ const Customer: React.FC = () => {
                   message: "Last name can only contain letters",
                 },]}
             >
-              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
+              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Gender"
@@ -356,7 +359,7 @@ const Customer: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
+              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Email"
@@ -365,7 +368,7 @@ const Customer: React.FC = () => {
                 { required: true, type: "email", message: "Please enter a valid email!" },
               ]}
             >
-              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
+              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Password"
@@ -375,7 +378,7 @@ const Customer: React.FC = () => {
                 { min: 8, message: "Password must be at least 8 characters long" },
               ]}
             >
-              <Input.Password placeholder="Enter password" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
+              <Input.Password placeholder="Enter password" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Address"
@@ -491,11 +494,16 @@ const Customer: React.FC = () => {
                 transition: "all 0.3s ease",
               }}
               onClick={() => {
-                form.setFieldsValue(selectedCustomers);
-                showEditModal();
+                setLoading(true);
+                setTimeout(() => {
+                  setLoading(false);
+                  form.setFieldsValue(selectedCustomers);
+                  showEditModal();
+                }, 1000);
               }}
+              loading={loading}
             >
-              EDIT
+              {loading ? 'Loading...' : 'EDIT'}
             </Button>
           ]}
           width={800}
@@ -552,6 +560,7 @@ const Customer: React.FC = () => {
             </div>
           )}
         </Modal>
+        {contextHolder}
         <Modal
           title={
             <div style={{ textAlign: "center", fontSize: "24px", fontWeight: "bold" }}>
@@ -606,7 +615,7 @@ const Customer: React.FC = () => {
               name="Email"
               rules={[{ required: true, type: "email", message: "Please enter a valid email!" }]}
             >
-              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
+              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Address"

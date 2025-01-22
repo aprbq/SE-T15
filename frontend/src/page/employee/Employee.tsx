@@ -66,10 +66,6 @@ const Employee: React.FC = () => {
     getWarehouses();
   }, []);
 
-  const onChange: UploadProps["onChange"] = ({ fileList: newFileList }) => {
-    setFileList(newFileList);
-  };
-
   const filteredEmployees = employees.filter((employee) => {
     const matchesSearch = employee.E_FirstName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
       employee.E_LastName?.toLowerCase().includes(searchQuery.toLowerCase());
@@ -85,8 +81,13 @@ const Employee: React.FC = () => {
   const displayedEmployees = filteredEmployees;
 
   const handleTagChange = (value: string, type: 'positions' | 'warehouses') => {
-    setSelectedTagsEmployee(value ? [value] : []);
+    if (type === 'positions') {
+      setSelectedTagsEmployee(value ? [value] : []);
+    } else if (type === 'warehouses') {
+      setSelectedTagsEmployee(value ? [value] : []);
+    }
   };
+  
 
   const renderSearchBarAndDropdowns = () => (
     <div className="employee-search-bar">
@@ -128,7 +129,7 @@ const Employee: React.FC = () => {
         </div>
       </div>
     </div>
-  );  
+  );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -242,6 +243,7 @@ const Employee: React.FC = () => {
         }));
         await getEmployees();
         closeEditModal();
+        setFileList([]);
       } else {
         const errorMessage = res?.data?.message || "เกิดข้อผิดพลาดในการอัปเดตข้อมูล";
         messageApi.error(errorMessage);
@@ -251,7 +253,6 @@ const Employee: React.FC = () => {
       console.error(error);
     }
   };
-
 
   const handleDeleteEmployee = () => {
     Modal.confirm({
@@ -402,7 +403,7 @@ const Employee: React.FC = () => {
               name="GenderID"
               rules={[{ required: true, message: "Please select a gender!" }]}
             >
-              <Select allowClear placeholder="Select gender" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}}>
+              <Select allowClear placeholder="Select gender" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }}>
                 {genders.map((item) => (
                   <Option value={item.ID} key={item.Gender}>
                     {item.Gender}
@@ -464,7 +465,7 @@ const Employee: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter phone number" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
+              <Input placeholder="Enter phone number" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Email"
@@ -605,8 +606,9 @@ const Employee: React.FC = () => {
                   showEditModal();
                 }, 1000);
               }}
+              loading={loading}  
             >
-              EDIT
+              {loading ? 'Loading...' : 'EDIT'} 
             </Button>
           ]}
           width={800}
@@ -689,21 +691,21 @@ const Employee: React.FC = () => {
               name="E_FirstName"
               rules={[{ required: true, message: "Please enter first name" }]}
             >
-              <Input placeholder="Enter first name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
+              <Input placeholder="Enter first name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Last Name"
               name="E_LastName"
               rules={[{ required: true, message: "Please enter last name" }]}
             >
-              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
+              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Gender"
               name="GenderID"
               rules={[{ required: true, message: "Please select a gender!" }]}
             >
-              <Select placeholder="Select gender" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}}>
+              <Select placeholder="Select gender" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }}>
                 {genders.map((item) => (
                   <Option key={item.ID} value={item.ID}>
                     {item.Gender}
@@ -723,7 +725,7 @@ const Employee: React.FC = () => {
                 onChange={(value) => {
                   const selectedPosition = positions.find((item) => item.ID === value);
                   if (selectedPosition) {
-                    form.setFieldsValue({ AccessLevel: selectedPosition.Position }); 
+                    form.setFieldsValue({ AccessLevel: selectedPosition.Position });
                   }
                 }}
               >
@@ -757,14 +759,14 @@ const Employee: React.FC = () => {
               },
               ]}
             >
-              <Input placeholder="Enter phone number" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
+              <Input placeholder="Enter phone number" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Email"
               name="Email"
               rules={[{ required: true, type: "email", message: "Please enter a valid email!" }]}
             >
-              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
+              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Address"
