@@ -201,14 +201,15 @@ const Employee: React.FC = () => {
     }
 
     const res = await CreateEmployee(values);
-    if (res) {
+    console.log("create: ",res)
+    if (res.status == 201) {
       message.success("บันทึกข้อมูลสำเร็จ");
       await getEmployees();
       form.resetFields();
       setFileList([]);
       closeAddModal();
     } else {
-      message.error("เกิดข้อผิดพลาด!");
+      message.error("เกิดข้อผิดพลาด! กรุณาตรวจสอบ email และ phone number");
     }
   };
 

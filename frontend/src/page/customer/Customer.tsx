@@ -81,14 +81,14 @@ const Customer: React.FC = () => {
     values.Avatar = avatarUrl;
 
     const res = await CreateCustomer(values);
-    if (res) {
+    if (res.status == 201) {
       message.success("บันทึกข้อมูลสำเร็จ");
       await getcustomers();
       form.resetFields();
       setFileList([]);
       closeAddModal();
     } else {
-      message.error("เกิดข้อผิดพลาด!");
+      message.error("เกิดข้อผิดพลาด! กรุณาตรวจสอบ email และ phone number");
     }
   };
 
