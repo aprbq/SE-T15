@@ -83,7 +83,7 @@ func SetupDatabase() {
 	orders := []entity.Order{
 		{
 			Number:        "O0000001",
-			Price:         100.00,
+			Price:         3000.00,
 			OrderStatusID: 1,
 			EmployeeID:    1,
 			ShipmentID:    new(uint), // สร้าง pointer ให้ ShipmentID
@@ -91,7 +91,7 @@ func SetupDatabase() {
 		},
 		{
 			Number:        "O0000002",
-			Price:         500.00,
+			Price:         4800.00,
 			OrderStatusID: 2,
 			EmployeeID:    1,
 			ShipmentID:    new(uint), // สร้าง pointer ให้ ShipmentID
@@ -99,7 +99,7 @@ func SetupDatabase() {
 		},
 		{
 			Number:        "O0000003",
-			Price:         1100.00,
+			Price:         12000.00,
 			OrderStatusID: 3,
 			EmployeeID:    3,
 			ShipmentID:    new(uint), // สร้าง pointer ให้ ShipmentID
@@ -116,32 +116,46 @@ func SetupDatabase() {
 	orderitems := []entity.OrderItem{
 		{
 			Quantity:  3,
-			Price:     500.00,
+			Price:     3000.00,
 			OrderID:   1,
 			ProductID: 1,
 		},
 		{
 			Quantity:  4,
-			Price:     900.00,
+			Price:     4800.00,
 			OrderID:   2,
 			ProductID: 3,
 		},
+		{
+			Quantity:  4,
+			Price:     12000.00,
+			OrderID:   3,
+			ProductID: 4,
+		},
 	}
-
+	
 	for _, orderitem := range orderitems {
-		db.FirstOrCreate(&orderitem, &entity.OrderItem{ // Pass `&orderitem` as a pointer
-			Quantity: orderitem.Quantity,
+		// Use OrderID and ProductID as unique keys for identification
+		db.FirstOrCreate(&orderitem, &entity.OrderItem{
+			OrderID:   orderitem.OrderID,
+			ProductID: orderitem.ProductID,
 		})
 	}
+	
 
 	bills := []entity.Bill{
 		{
-			Amount:     3000,
+			Amount:     3000.00,
 			OrderID:    1,
 			CustomerID: 1,
 		},
 		{
-			Amount:     6000,
+			Amount:     4800.00,
+			OrderID:    2,
+			CustomerID: 1,
+		},
+		{
+			Amount:     12000.00,
 			OrderID:    3,
 			CustomerID: 1,
 		},
