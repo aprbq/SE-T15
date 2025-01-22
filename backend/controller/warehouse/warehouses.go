@@ -12,7 +12,7 @@ import (
 func GetAllWarehouses(c *gin.Context) {
 	var warehouses []entity.Warehouses
 	db := config.DB()
-	results := db.Preload("Province").Preload("WarehouseType").Preload("WarehouseStatus").Find(&warehouses)
+	results := db.Preload("WarehouseType").Preload("WarehouseStatus").Preload("Province").Find(&warehouses)
 	if results.Error != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": results.Error.Error()})
 		return
@@ -25,9 +25,8 @@ func GetAvailableWarehouses(c *gin.Context) {
 	var warehouses []entity.Warehouses
 	db := config.DB()
 
-	// เพิ่มเงื่อนไขเพื่อไม่ดึง WarehouseStatusID = 2
-	results := db.Preload("Province").Preload("WarehouseType").Preload("WarehouseStatus").
-		Where("warehouse_status_id != ?", 2). // เงื่อนไขการไม่ดึง WarehouseStatusID = 2
+	results := db.Preload("WarehouseType").Preload("WarehouseStatus").Preload("Province").
+		Where("warehouse_status_id != ?", 2).
 		Find(&warehouses)
 
 	if results.Error != nil {
@@ -41,7 +40,7 @@ func GetWarehouse(c *gin.Context) {
 	ID := c.Param("id")
 	var warehouse entity.Warehouses
 	db := config.DB()
-	results := db.Preload("Province").Preload("WarehouseType").Preload("WarehouseStatus").First(&warehouse, ID)
+	results := db.Preload("WarehouseType").Preload("WarehouseStatus").Preload("Province").First(&warehouse, ID)
 	if results.Error != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": results.Error.Error()})
 		return

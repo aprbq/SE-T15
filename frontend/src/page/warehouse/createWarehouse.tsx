@@ -32,21 +32,21 @@ import { Activity, Building2, Database, MapPin, TagIcon, Warehouse, Map, Mail, }
 function PageWarehouseCreate() {
   const navigate = useNavigate();
   const [messageApi, contextHolder] = message.useMessage();
-  const [warehouseStatus, setWarehouseStatus] = useState<WarehouseStatusesInterface[]>([]);
   const [warehouseType, setWarehouseType] = useState<WarehouseTypesInterface[]>([]);
+  const [warehouseStatus, setWarehouseStatus] = useState<WarehouseStatusesInterface[]>([]);
   const [province, setGetProvince] = useState<ProvinceInterface[]>([]);
 
   // Fetch Initial Data
   const fetchInitialData = async () => {
     try {
-      const [statusRes, typeRes, provinceRes] = await Promise.all([
-        GetWarehouseStatuses(),
+      const [typeRes, statusRes, provinceRes] = await Promise.all([
         GetWarehouseTypes(),
+        GetWarehouseStatuses(),
         GetProvince(),
       ]);
 
-      if (statusRes.status === 200) setWarehouseStatus(statusRes.data);
       if (typeRes.status === 200) setWarehouseType(typeRes.data);
+      if (statusRes.status === 200) setWarehouseStatus(statusRes.data);
       if (provinceRes.status === 200) setGetProvince(provinceRes.data);
     } catch (error) {
       messageApi.open({
