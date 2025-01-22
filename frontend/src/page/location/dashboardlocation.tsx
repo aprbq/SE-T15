@@ -298,7 +298,7 @@ const DashboardLocation: React.FC = () => {
         <Table 
           columns={columns} 
           dataSource={filteredProductLocations}
-          className="table-1"
+          className="table-2-mind"
           rowKey="id" 
         />
       </Modal>
