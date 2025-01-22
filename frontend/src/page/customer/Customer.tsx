@@ -88,7 +88,7 @@ const Customer: React.FC = () => {
       setFileList([]);
       closeAddModal();
     } else {
-      message.error("เกิดข้อผิดพลาด! กรุณาตรวจสอบ email และ phone number");
+      message.error(res.data.error);
     }
   };
 
@@ -181,8 +181,7 @@ const Customer: React.FC = () => {
         closeEditModal();
         setFileList([]);
       } else {
-        const errorMessage = res?.data?.message || "ไม่สามารถอัปเดตข้อมูลลูกค้าได้";
-        messageApi.error(errorMessage);
+        messageApi.error(res.data.error);
       }
     } catch (error) {
       messageApi.error("เกิดข้อผิดพลาดในการอัปเดตข้อมูลลูกค้า โปรดลองใหม่อีกครั้ง");

@@ -155,11 +155,6 @@ const TableLocation: React.FC = () => {
 
   const handleSaveLocation = async (values: LocationInterface) => {
     if (selectedCell && currentShelf !== null) {
-      // ตรวจสอบว่า Quantity อยู่ในช่วงที่ถูกต้อง
-      if (values.Quantity === undefined || values.Quantity < 1 || values.Quantity > 1000000) {
-        messageApi.error("Quantity must be between 1 and 1,000,000.");
-        return; // หยุดการทำงานถ้าค่าไม่ถูกต้อง
-      }
 
       const newLocation: LocationInterface = {
         ...values,
@@ -174,38 +169,77 @@ const TableLocation: React.FC = () => {
       console.log("payload ", newLocation);
 
       try {
-        // Step 1: Save the location first
-        const res = await CreateLocation(newLocation);
-
-        if (res.status === 201) {
-          // Location saved successfully
-          setLocations((prevLocations) => [...prevLocations, newLocation]);
-          messageApi.success("Location added successfully!");
-
-          if (Number(values.LocationStatusID) === 1) {
-            // Step 2: Prepare the ProductLocation payload
-            const productLocationPayload = {
-              ProductID: values.ProductID, // Assuming ProductID is part of values
-              Quantity: values.Quantity, // Assuming Quantity is part of values
-              LocationID: res.data.data, // Use the location ID returned from CreateLocation
-            };
-
-            console.log("productLocationPayload", productLocationPayload);
-
-            // Step 3: Save to ProductLocation table
-            const productLocationRes = await CreateProductLocation(
-              productLocationPayload
-            );
-
-            if (productLocationRes.status === 201) {
-              messageApi.success("Product location added successfully!");
-            } else {
-              messageApi.error("Failed to add product location");
-            }
+        if (Number(values.LocationStatusID) === 1) {
+          // ตรวจสอบว่า Quantity อยู่ในช่วงที่ถูกต้อง
+          if (values.Quantity === undefined || values.Quantity < 1 || values.Quantity > 1000000) {
+            messageApi.error("Quantity must be between 1 and 1,000,000.");
+            return; // หยุดการทำงานถ้าค่าไม่ถูกต้อง
           }
-        } else {
-          messageApi.error("Failed to add location");
+          const res = await CreateLocation(newLocation);
+
+          if (res.status === 201) {
+            // Location saved successfully
+            setLocations((prevLocations) => [...prevLocations, newLocation]);
+            messageApi.success("Location added successfully!");
+
+            if (Number(values.LocationStatusID) === 1) {
+              // Step 2: Prepare the ProductLocation payload
+              const productLocationPayload = {
+                ProductID: values.ProductID, // Assuming ProductID is part of values
+                Quantity: values.Quantity, // Assuming Quantity is part of values
+                LocationID: res.data.data, // Use the location ID returned from CreateLocation
+              };
+
+              console.log("productLocationPayload", productLocationPayload);
+
+              // Step 3: Save to ProductLocation table
+              const productLocationRes = await CreateProductLocation(
+                productLocationPayload
+              );
+
+              if (productLocationRes.status === 201) {
+                messageApi.success("Product location added successfully!");
+              } else {
+                messageApi.error("Failed to add product location");
+              }
+            }
+          } else {
+            messageApi.error("Failed to add location");
+          }
+        }else{
+          const res = await CreateLocation(newLocation);
+
+          if (res.status === 201) {
+            // Location saved successfully
+            setLocations((prevLocations) => [...prevLocations, newLocation]);
+            messageApi.success("Location added successfully!");
+
+            if (Number(values.LocationStatusID) === 1) {
+              // Step 2: Prepare the ProductLocation payload
+              const productLocationPayload = {
+                ProductID: values.ProductID, // Assuming ProductID is part of values
+                Quantity: values.Quantity, // Assuming Quantity is part of values
+                LocationID: res.data.data, // Use the location ID returned from CreateLocation
+              };
+
+              console.log("productLocationPayload", productLocationPayload);
+
+              // Step 3: Save to ProductLocation table
+              const productLocationRes = await CreateProductLocation(
+                productLocationPayload
+              );
+
+              if (productLocationRes.status === 201) {
+                messageApi.success("Product location added successfully!");
+              } else {
+                messageApi.error("Failed to add product location");
+              }
+            }
+          } else {
+            messageApi.error("Failed to add location");
+          }
         }
+        // Step 1: Save the location first
       } catch (error) {
         console.error("Error saving location or product location:", error);
         messageApi.error("An error occurred while saving the location");

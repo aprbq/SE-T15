@@ -209,7 +209,7 @@ const Employee: React.FC = () => {
       setFileList([]);
       closeAddModal();
     } else {
-      message.error("เกิดข้อผิดพลาด! กรุณาตรวจสอบ email และ phone number");
+      message.error(res.data.error);
     }
   };
 
@@ -246,8 +246,7 @@ const Employee: React.FC = () => {
         closeEditModal();
         setFileList([]);
       } else {
-        const errorMessage = res?.data?.message || "เกิดข้อผิดพลาดในการอัปเดตข้อมูล";
-        messageApi.error(errorMessage);
+        messageApi.error(res.data.error);
       }
     } catch (error) {
       messageApi.error("เกิดข้อผิดพลาดในการอัปเดตข้อมูล");
