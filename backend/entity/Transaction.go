@@ -9,17 +9,17 @@ import (
 type Transaction struct {
 	gorm.Model
 
-	Quantity        int       `gorm:"not null"`
-	TransactionDate time.Time `gorm:"not null"`
+	Quantity        int       `valid:"required~Quantity is required,range(1|20000)~Quantity exceeds maximum allowed value" gorm:"not null"`
+	TransactionDate time.Time `valid:"required~Transaction Date is required" gorm:"not null"`
 
 	ProductID uint
 	Product   Product `gorm:"foreignKey:ProductID"`
 
 
-	EmployeeID *uint
+	EmployeeID uint
 	Employee   Employee `gorm:"foreignKey:EmployeeID"`
 
 
-	TransactionTypeID uint
+	TransactionTypeID uint	`valid:"required~Transaction Type is required" gorm:"not null"`
 	TransactionType   TransactionType `gorm:"foreignKey:TransactionTypeID"`
 }
