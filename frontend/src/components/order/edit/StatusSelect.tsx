@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpZA  } from 'lucide-react';
+import { ArrowUpZA } from 'lucide-react';
 import { OrderInterface, OrderStatusInterface } from '../../../interfaces/InterfaceFull';
 
 interface StatusSelectProps {
@@ -23,9 +23,7 @@ export const StatusSelect: React.FC<StatusSelectProps> = ({
       onSelectStatus(String(status[0].ID));
     }
   }, [status, selectedStatusId, order, onSelectStatus]);
-  
-  console.log("order status select: ",selectedStatusId);
-  
+
   return (
     <>
       <div className="flex items-center gap-2 mb-2">

@@ -191,9 +191,9 @@ func GetOrderStatus(c *gin.Context) {
 func GetLatestOrder(c *gin.Context) {
 	db := config.DB()
 
-	// ดึงข้อมูล Order ล่าสุด โดยเรียงจากมากไปน้อยตามเวลาการสร้าง (created_at)
+	// ดึงข้อมูล Order ล่าสุด รวมถึงที่ถูกลบ โดยเรียงจากมากไปน้อยตามเวลาการสร้าง (created_at)
 	var order entity.Order
-	if err := db.Order("created_at desc").First(&order).Error; err != nil {
+	if err := db.Unscoped().Order("created_at desc").First(&order).Error; err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "Order not found"})
 		return
 	}

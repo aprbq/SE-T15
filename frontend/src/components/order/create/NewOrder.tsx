@@ -18,7 +18,6 @@ export function NewOrder() {
   const [messageApi] = message.useMessage();
   const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
   const accountid = localStorage.getItem("id");
-  //const navigate = useNavigate();
 
   const GenNumber = (orderlatest: any) => {
     // ถ้าไม่มี orderlatest 
@@ -89,8 +88,6 @@ export function NewOrder() {
     getCustomerOrder();
     getLatestOrder();
   }, []);
-  console.log("products: ", products);
-  console.log("orderlatest: ", orderlatest);
 
   const handleAddProduct = (productId: number) => {
     setSelectedProducts((prev) => {
@@ -160,7 +157,6 @@ export function NewOrder() {
 
     // เพิ่มราคารวมลงใน payload
     payload.Price = total;
-    console.log("payload: ", payload);
 
     try {
       const res = await CreateOrder(payload as any);
