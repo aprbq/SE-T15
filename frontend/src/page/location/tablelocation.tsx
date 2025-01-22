@@ -155,6 +155,12 @@ const TableLocation: React.FC = () => {
 
   const handleSaveLocation = async (values: LocationInterface) => {
     if (selectedCell && currentShelf !== null) {
+      // ตรวจสอบว่า Quantity อยู่ในช่วงที่ถูกต้อง
+      if (values.Quantity === undefined || values.Quantity < 1 || values.Quantity > 1000000) {
+        messageApi.error("Quantity must be between 1 and 1,000,000.");
+        return; // หยุดการทำงานถ้าค่าไม่ถูกต้อง
+      }
+
       const newLocation: LocationInterface = {
         ...values,
         WarehousesID: Number(warehouseID ?? "0"),
@@ -211,6 +217,7 @@ const TableLocation: React.FC = () => {
       }
     }
   };
+
 
   const fetchLocations = async () => {
     setLoading(true);
@@ -274,6 +281,7 @@ const TableLocation: React.FC = () => {
       onOk: async () => {
         if (selectedCell?.location?.ID) {
           try {
+
             const updatedLocation: LocationInterface = {
               ...values,
               WarehousesID: Number(warehouseID ?? "0"),
@@ -286,27 +294,24 @@ const TableLocation: React.FC = () => {
 
             console.log("Updating payload: ", updatedLocation);
 
-            const res = await UpdateLocationById(
-              selectedCell.location.ID.toString(),
-              updatedLocation
-            );
+            if (Number(values.LocationStatusID) === 1) {
+              if (values.Quantity === undefined || values.Quantity < 1 || values.Quantity > 1000000) {
+                messageApi.error("Quantity must be between 1 and 1,000,000.");
+                return; // หยุดการทำงานถ้าค่าไม่ถูกต้อง
+              }
+              const res = await UpdateLocationById(
+                selectedCell.location.ID.toString(),
+                updatedLocation
+              );
 
-            if (res.status === 200) {
-              messageApi.success("Location updated successfully!");
-
-              // อัปเดต ProductLocation หากสถานะเป็น use (LocationStatusID = 1)
-              if (
-                Number(values.LocationStatusID) === 1 &&
-                values.ProductID &&
-                values.Quantity
-              ) {
+              if (res.status === 200) {
+                messageApi.success("Location updated successfully!");
                 const productLocationPayload = {
                   ProductID: values.ProductID,
                   Quantity: values.Quantity,
                   LocationID: selectedCell.location.ID, // ใช้ LocationID เดิม
                 };
 
-                // ตรวจสอบว่า ProductLocation มีข้อมูลหรือไม่
                 const productLocationRes = await GetProductLocationByLocationId(
                   selectedCell.location.ID.toString()
                 );
@@ -331,9 +336,8 @@ const TableLocation: React.FC = () => {
                   }
                 } else {
                   // ถ้าไม่มีข้อมูล ให้ทำการ Create ใหม่
-                  const productLocationCreateRes = await CreateProductLocation(
-                    productLocationPayload
-                  );
+                  const productLocationCreateRes =
+                    await CreateProductLocation(productLocationPayload);
 
                   if (productLocationCreateRes.status === 201) {
                     messageApi.success(
@@ -343,7 +347,19 @@ const TableLocation: React.FC = () => {
                     messageApi.error("Failed to create Product location.");
                   }
                 }
-              } else {
+
+              }
+              await fetchLocations();
+              setCurrentShelf(updatedLocation.Shelf ?? null);
+            } else {
+              if (Number(values.LocationStatusID) === 2 || Number(values.LocationStatusID) === 3) {
+                const res = await UpdateLocationById(
+                  selectedCell.location.ID.toString(),
+                  updatedLocation
+                );
+                if (res.status === 200) {
+                  messageApi.success("Location updated successfully!");
+                };
                 const productLocationRes2 =
                   await GetProductLocationByLocationId(
                     selectedCell.location.ID.toString()
@@ -359,16 +375,15 @@ const TableLocation: React.FC = () => {
                     );
                   if (productLocationUpdateRes.status === 200) {
                     messageApi.success(
-                      "Product location updated successfully!"
+                      "Product location deleted successfully!"
                     );
                   }
                 }
+                await fetchLocations();
+                setCurrentShelf(updatedLocation.Shelf ?? null);
+              } else {
+                messageApi.error("Failed to update location.");
               }
-              // รีเฟรชข้อมูล Location
-              await fetchLocations();
-              setCurrentShelf(updatedLocation.Shelf ?? null);
-            } else {
-              messageApi.error("Failed to update location.");
             }
 
             setIsModalOpen(false);
@@ -383,6 +398,7 @@ const TableLocation: React.FC = () => {
       },
     });
   };
+
 
   const filteredLocations = locations.filter(
     (location) => location.Shelf === currentShelf
@@ -550,7 +566,7 @@ const TableLocation: React.FC = () => {
             }}
             className="scrollable-container"
           >
-            <div><img src={"../../../src/assets/zone-picking.png"} style={{marginLeft:"15px",width:"40px"}}/></div>
+            <div><img src={"../../../src/assets/zone-picking.png"} style={{ marginLeft: "15px", width: "40px" }} /></div>
             {Array.from({ length: maxZones }).map((_, zoneIndex) => {
               const zoneData = zone.find((z) => z.ID === zoneIndex + 1); // หาชื่อโซนที่ตรง
               return (
@@ -602,10 +618,10 @@ const TableLocation: React.FC = () => {
                         ? location.LocationStatusID === 1
                           ? "#ffebcc" // สีส้ม
                           : location.LocationStatusID === 2
-                          ? "#ffcccc" // สีแดง
-                          : location.LocationStatusID === 3
-                          ? "#ccffcc" // สีเขียว
-                          : "#e6f7ff" // สีเริ่มต้น
+                            ? "#ffcccc" // สีแดง
+                            : location.LocationStatusID === 3
+                              ? "#ccffcc" // สีเขียว
+                              : "#e6f7ff" // สีเริ่มต้น
                         : "#fff",
                       cursor: "pointer",
                       transition: "background-color 0.3s, transform 0.2s",
@@ -644,9 +660,9 @@ const TableLocation: React.FC = () => {
                           />
                           Product:{" "}
                           {location.ProductLocation &&
-                          location.ProductLocation.length > 0 &&
-                          location.ProductLocation[0].Product &&
-                          location.ProductLocation[0].Product.ProductName
+                            location.ProductLocation.length > 0 &&
+                            location.ProductLocation[0].Product &&
+                            location.ProductLocation[0].Product.ProductName
                             ? location.ProductLocation[0].Product.ProductName
                             : "None"}
                         </div>
@@ -668,7 +684,7 @@ const TableLocation: React.FC = () => {
                           />
                           Quantity :{" "}
                           {location.ProductLocation &&
-                          location.ProductLocation.length > 0
+                            location.ProductLocation.length > 0
                             ? location.ProductLocation[0].Quantity
                             : 0}
                         </div>
@@ -695,7 +711,7 @@ const TableLocation: React.FC = () => {
                         </div>
                       </>
                     ) : (
-                      <div className="font-4" style={{padding:"10px"}}>Empty</div>
+                      <div className="font-4" style={{ padding: "10px" }}>Empty</div>
                     )}
                   </div>
                 ))}
@@ -708,50 +724,48 @@ const TableLocation: React.FC = () => {
       <Modal
         title={
           modalType === "add"
-            ? `Add Location - Zone: ${
-                zone.find((zone) => zone.ID === valueLocation?.zone)
-                  ?.ZoneName || "Unknown"
-              } | Block: ${valueLocation?.block} | Shelf: ${currentShelf}`
-            : `Edit Location - Zone: ${
-                zone.find((zone) => zone.ID === valueLocation?.zone)
-                  ?.ZoneName || "Unknown"
-              } | Block: ${valueLocation?.block} | Shelf: ${currentShelf}`
+            ? `Add Location - Zone: ${zone.find((zone) => zone.ID === valueLocation?.zone)
+              ?.ZoneName || "Unknown"
+            } | Block: ${valueLocation?.block} | Shelf: ${currentShelf}`
+            : `Edit Location - Zone: ${zone.find((zone) => zone.ID === valueLocation?.zone)
+              ?.ZoneName || "Unknown"
+            } | Block: ${valueLocation?.block} | Shelf: ${currentShelf}`
         }
         open={isModalOpen}
         onCancel={() => setIsModalOpen(false)}
         footer={
           modalType === "edit"
             ? [
-                <Button key="delete" danger onClick={handleDeleteLocation}style={{ borderRadius: "8px"}} className="btn-1" >
-                  Delete
-                </Button>,
-                <Button key="cancel" onClick={() => setIsModalOpen(false)}style={{ borderRadius: "8px"}} className="btn-3">
-                  Cancel
-                </Button>,
-                <Button
-                  key="submit"
-                  type="primary"
-                  onClick={() => form.submit()}
-                  style={{ borderRadius: "8px" }}
-                  className="btn-2"
-                >
-                  Save Edit
-                </Button>,
-              ]
+              <Button key="delete" danger onClick={handleDeleteLocation} style={{ borderRadius: "8px" }} className="btn-1" >
+                Delete
+              </Button>,
+              <Button key="cancel" onClick={() => setIsModalOpen(false)} style={{ borderRadius: "8px" }} className="btn-3">
+                Cancel
+              </Button>,
+              <Button
+                key="submit"
+                type="primary"
+                onClick={() => form.submit()}
+                style={{ borderRadius: "8px" }}
+                className="btn-2"
+              >
+                Save Edit
+              </Button>,
+            ]
             : [
-                <Button key="cancel" onClick={() => setIsModalOpen(false)}style={{ borderRadius: "8px" }} className="btn-3" >
-                  Cancel
-                </Button>,
-                <Button
-                  key="submit"
-                  type="primary"
-                  onClick={() => form.submit()}
-                  style={{ borderRadius: "8px" }}
-                  className="btn-2"
-                >
-                  Add Location
-                </Button>,
-              ]
+              <Button key="cancel" onClick={() => setIsModalOpen(false)} style={{ borderRadius: "8px" }} className="btn-3" >
+                Cancel
+              </Button>,
+              <Button
+                key="submit"
+                type="primary"
+                onClick={() => form.submit()}
+                style={{ borderRadius: "8px" }}
+                className="btn-2"
+              >
+                Add Location
+              </Button>,
+            ]
         }
       >
         <Form
@@ -814,8 +828,6 @@ const TableLocation: React.FC = () => {
             ]}
           >
             <InputNumber
-              min={1}
-              max={1000000}
               disabled={isProductAndQuantityDisabled}
               style={{ width: "100%" }}
             />

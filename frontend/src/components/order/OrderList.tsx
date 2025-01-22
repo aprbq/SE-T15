@@ -247,7 +247,7 @@ export const OrderList: React.FC = () => {
     getOrder();
     getOrderStatus();
     getProductOrder();
-  }, [filters]); // เพิ่ม `filters` และ `order`
+  }, []); // เพิ่ม `filters` และ `order`
 
   return (
     <>

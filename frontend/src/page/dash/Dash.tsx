@@ -16,7 +16,7 @@ import {
   SupplierInterface,
 } from "../../interfaces/InterfaceFull";
 import "./Dash.css";
-import people_1 from "../../assets/ourteam.jpg";
+import people_1 from "../../assets/team15.jpg";
 import employ from "../../assets/teamwork.gif";
 import cus from "../../assets/customer-care.gif";
 import ware from "../../assets/fulfillment.gif";
