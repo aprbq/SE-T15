@@ -27,6 +27,7 @@ const Employee: React.FC = () => {
   const [selectedEmployee, setSelectedEmployee] = useState<EmployeeInterface | null>(null);
   const [isAddModalVisible, setIsAddModalVisible] = useState(false);
   const [isEditModalVisible, setIsEditModalVisible] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [form] = Form.useForm();
 
   const getEmployees = async () => {
@@ -88,21 +89,21 @@ const Employee: React.FC = () => {
   };
 
   const renderSearchBarAndDropdowns = () => (
-    <div className="search-bar-em">
+    <div className="employee-search-bar">
       <input
         type="text"
-        className="search-input-em"
-        placeholder=" Search Firstname and Lastname"
+        className="employee-search-input"
+        placeholder="Search Firstname and Lastname"
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
       />
-      <div className="tags-container-bar-em">
-        <div className="left-container-em">
+      <div className="employee-search-tags-container">
+        <div className="employee-search-left-container">
           <Select
             allowClear
             placeholder="Select Position"
             onChange={(value) => handleTagChange(value, 'positions')}
-            className="dropdown-em dropdown-position-em"
+            className="employee-search-dropdown employee-search-dropdown-position"
           >
             {positions.map((position) => (
               <Select.Option key={position.ID} value={position.Position}>
@@ -111,12 +112,12 @@ const Employee: React.FC = () => {
             ))}
           </Select>
         </div>
-        <div className="right-container-em">
+        <div className="employee-search-right-container">
           <Select
             allowClear
             placeholder="Select Warehouse"
             onChange={(value) => handleTagChange(value, 'warehouses')}
-            className="dropdown-em dropdown-warehouse-em"
+            className="employee-search-dropdown employee-search-dropdown-warehouse"
           >
             {warehouses.map((warehouse) => (
               <Select.Option key={warehouse.id} value={warehouse.warehouse_name}>
@@ -127,7 +128,7 @@ const Employee: React.FC = () => {
         </div>
       </div>
     </div>
-  );
+  );  
 
   useEffect(() => {
     const handleScroll = () => {
@@ -223,7 +224,7 @@ const Employee: React.FC = () => {
 
     const avatarUrl = fileList?.[0]?.thumbUrl || fileList?.[0]?.url;
     if (avatarUrl) {
-      values.Avatar = avatarUrl; 
+      values.Avatar = avatarUrl;
     } else {
       values.Avatar = selectedEmployee?.Avatar;
     }
@@ -381,7 +382,7 @@ const Employee: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter first name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input placeholder="Enter first name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Last Name"
@@ -394,14 +395,14 @@ const Employee: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Gender"
               name="GenderID"
               rules={[{ required: true, message: "Please select a gender!" }]}
             >
-              <Select allowClear placeholder="Select gender" style={{ width: "134%" }}>
+              <Select allowClear placeholder="Select gender" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}}>
                 {genders.map((item) => (
                   <Option value={item.ID} key={item.Gender}>
                     {item.Gender}
@@ -417,7 +418,7 @@ const Employee: React.FC = () => {
               <Select
                 allowClear
                 placeholder="Select position"
-                style={{ width: "134%" }}
+                style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }}
                 onChange={(value) => {
                   const selectedPosition = positions.find((item) => item.ID === value);
                   if (selectedPosition) {
@@ -437,7 +438,7 @@ const Employee: React.FC = () => {
               name="WarehouseID"
               rules={[{ required: true, message: "Please select a warehouse" }]}
             >
-              <Select allowClear placeholder="Select warehouse" style={{ width: "134%" }}>
+              <Select allowClear placeholder="Select warehouse" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }}>
                 {warehouses.map((item) => (
                   <Option key={item.ID} value={item.ID}>
                     {item.warehouse_name}
@@ -450,7 +451,7 @@ const Employee: React.FC = () => {
               name="StartDate"
               rules={[{ required: true, message: "Please select a start date" }]}
             >
-              <DatePicker style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <DatePicker style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Phone Number"
@@ -463,7 +464,7 @@ const Employee: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter phone number" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input placeholder="Enter phone number" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
             </Form.Item>
             <Form.Item
               label="Email"
@@ -472,7 +473,7 @@ const Employee: React.FC = () => {
                 { required: true, type: "email", message: "Please enter a valid email" },
               ]}
             >
-              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Password"
@@ -482,7 +483,7 @@ const Employee: React.FC = () => {
                 { min: 8, message: "Password must be at least 8 characters long" },
               ]}
             >
-              <Input.Password placeholder="Enter password" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input.Password placeholder="Enter password" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Address"
@@ -597,8 +598,12 @@ const Employee: React.FC = () => {
                 transition: "all 0.3s ease",
               }}
               onClick={() => {
-                form.setFieldsValue(selectedEmployee);
-                showEditModal();
+                setLoading(true);
+                setTimeout(() => {
+                  setLoading(false);
+                  form.setFieldsValue(selectedEmployee);
+                  showEditModal();
+                }, 1000);
               }}
             >
               EDIT
@@ -684,21 +689,21 @@ const Employee: React.FC = () => {
               name="E_FirstName"
               rules={[{ required: true, message: "Please enter first name" }]}
             >
-              <Input placeholder="Enter first name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input placeholder="Enter first name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
             </Form.Item>
             <Form.Item
               label="Last Name"
               name="E_LastName"
               rules={[{ required: true, message: "Please enter last name" }]}
             >
-              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
             </Form.Item>
             <Form.Item
               label="Gender"
               name="GenderID"
               rules={[{ required: true, message: "Please select a gender!" }]}
             >
-              <Select placeholder="Select gender" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }}>
+              <Select placeholder="Select gender" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}}>
                 {genders.map((item) => (
                   <Option key={item.ID} value={item.ID}>
                     {item.Gender}
@@ -714,11 +719,11 @@ const Employee: React.FC = () => {
               <Select
                 allowClear
                 placeholder="Select position"
-                style={{ width: "134%" }}
+                style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }}
                 onChange={(value) => {
                   const selectedPosition = positions.find((item) => item.ID === value);
                   if (selectedPosition) {
-                    form.setFieldsValue({ AccessLevel: selectedPosition.Position }); // ตั้งค่าของ AccessLevel โดยอัตโนมัติ
+                    form.setFieldsValue({ AccessLevel: selectedPosition.Position }); 
                   }
                 }}
               >
@@ -734,7 +739,7 @@ const Employee: React.FC = () => {
               name="WarehouseID"
               rules={[{ required: true, message: "Please select a warehouse" }]}
             >
-              <Select allowClear placeholder="Select warehouse" style={{ width: "134%" }}>
+              <Select allowClear placeholder="Select warehouse" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }}>
                 {warehouses.map((item) => (
                   <Option key={item.ID} value={item.ID}>
                     {item.warehouse_name}
@@ -752,14 +757,14 @@ const Employee: React.FC = () => {
               },
               ]}
             >
-              <Input placeholder="Enter phone number" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input placeholder="Enter phone number" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
             </Form.Item>
             <Form.Item
               label="Email"
               name="Email"
               rules={[{ required: true, type: "email", message: "Please enter a valid email!" }]}
             >
-              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
             </Form.Item>
             <Form.Item
               label="Address"
