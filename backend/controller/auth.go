@@ -1,4 +1,3 @@
-// SignUp SignIn
 package controller
 
 import (
@@ -63,4 +62,68 @@ func SignInEmployees(c *gin.Context) {
 		"e_firstname":  user.E_FirstName,
 		"e_lastname":   user.E_LastName,
 	})
+}
+
+func ChangePasswordEmployee(c *gin.Context) {
+	var request struct {
+		Email      string 
+		NewPassword string 
+	}
+
+	if err := c.ShouldBindJSON(&request); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "email and new password are required"})
+		return
+	}
+
+	var employee entity.Employee
+	if err := config.DB().Where("email = ?", request.Email).First(&employee).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "employee not found"})
+		return
+	}
+
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(request.NewPassword), bcrypt.DefaultCost)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to hash password"})
+		return
+	}
+
+	employee.Password = string(hashedPassword)
+	if err := config.DB().Save(&employee).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to update password"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "password updated successfully"})
+}
+
+func ChangePasswordCustomer(c *gin.Context) {
+	var request struct {
+		Email      string 
+		NewPassword string 
+	}
+
+	if err := c.ShouldBindJSON(&request); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "email and new password are required"})
+		return
+	}
+
+	var customer entity.Customer
+	if err := config.DB().Where("email = ?", request.Email).First(&customer).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "customer not found"})
+		return
+	}
+
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(request.NewPassword), bcrypt.DefaultCost)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to hash password"})
+		return
+	}
+
+	customer.Password = string(hashedPassword)
+	if err := config.DB().Save(&customer).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to update password"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "password updated successfully"})
 }

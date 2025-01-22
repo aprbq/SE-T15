@@ -1,4 +1,4 @@
-import { EmployeeInterface, CustomerInterface,LocationInterface, WarehousesInterface,ProductLocationInterface,SupplierInterface, OrderInterface, InventoryCountsInterface, OrderSaveInterface, ShipmentInterface,ProductInterface} from "../../interfaces/InterfaceFull";
+import { EmployeeInterface, CustomerInterface, LocationInterface, WarehousesInterface, ProductLocationInterface, SupplierInterface, OrderInterface, InventoryCountsInterface, OrderSaveInterface, ShipmentInterface, ProductInterface } from "../../interfaces/InterfaceFull";
 import { SignInInterface } from "../../interfaces/SignIn";
 import axios from "axios";
 
@@ -25,6 +25,44 @@ async function SignIn(data: SignInInterface) {
     .then((res) => res)
     .catch((e) => e.response);
 
+}
+
+async function ChangePasswordEmployee(email: string, newPassword: string) {
+  try {
+    const token = localStorage.getItem('token');
+    console.log(token);
+    const response = await axios.post(`${apiUrl}/employee/change-password`, {
+      Email: email,
+      NewPassword: newPassword,
+    }, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `${Bearer} ${Authorization}`,
+      }
+    });
+    return response.data;
+  } catch (error: any) {
+    return error.response ? error.response.data : { error: "An unknown error occurred" };
+  }
+}
+
+async function ChangePasswordCustomer(email: string, newPassword: string) {
+  try {
+    const token = localStorage.getItem('token');
+    console.log(token);
+    const response = await axios.post(`${apiUrl}/customer/change-password`, {
+      Email: email,
+      NewPassword: newPassword,
+    }, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `${Bearer} ${Authorization}`,
+      }
+    });
+    return response.data;
+  } catch (error: any) {
+    return error.response ? error.response.data : { error: "An unknown error occurred" };
+  }
 }
 
 //------------Shipment----------//
@@ -87,19 +125,13 @@ async function GetOrderWithNoShipment() {
 async function UpdateStatusByShipmentId(id: string, data: ShipmentInterface) {
   console.log("Payload sent to API: ", data);
   try {
-    // ทำการส่งคำขอ PUT ไปยัง API
     const res = await axios.put(`${apiUrl}/shipmentstatus/${id}`, data, requestOptions);
-
-    // ตรวจสอบผลลัพธ์เมื่อสำเร็จ
     return res;
   } catch (e: unknown) {
-    // ตรวจสอบว่า e เป็นประเภท AxiosError หรือไม่
     if (axios.isAxiosError(e)) {
-      // ข้อผิดพลาดจาก API (Axios)
       console.error("Error response from API:", e.response);
       return e.response;
     } else {
-      // ข้อผิดพลาดอื่น ๆ ที่ไม่ใช่จาก Axios
       console.error("Error:", e);
       throw new Error("An error occurred while updating the order status.");
     }
@@ -187,7 +219,7 @@ async function GetOrderStatus() {
 
 async function UpdateOrderItemByOrderId(id: string, data: OrderSaveInterface) {
   return await axios
-    .put(`${apiUrl}/orderitem/${id}`, data ,requestOptions)
+    .put(`${apiUrl}/orderitem/${id}`, data, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
@@ -195,19 +227,14 @@ async function UpdateOrderItemByOrderId(id: string, data: OrderSaveInterface) {
 async function UpdateStatusByOrderId(id: string, data: OrderInterface) {
   console.log("Payload sent to API: ", data);
   try {
-    // ทำการส่งคำขอ PUT ไปยัง API
-    const res = await axios.put(`${apiUrl}/orderstatus/${id}`, data, requestOptions);
 
-    // ตรวจสอบผลลัพธ์เมื่อสำเร็จ
+    const res = await axios.put(`${apiUrl}/orderstatus/${id}`, data, requestOptions);
     return res;
   } catch (e: unknown) {
-    // ตรวจสอบว่า e เป็นประเภท AxiosError หรือไม่
     if (axios.isAxiosError(e)) {
-      // ข้อผิดพลาดจาก API (Axios)
       console.error("Error response from API:", e.response);
       return e.response;
     } else {
-      // ข้อผิดพลาดอื่น ๆ ที่ไม่ใช่จาก Axios
       console.error("Error:", e);
       throw new Error("An error occurred while updating the order status.");
     }
@@ -292,14 +319,14 @@ async function CreateProductLocation(data: ProductLocationInterface) {
 
 async function UpdateLocationById(id: string, data: LocationInterface) {
   return await axios
-    .put(`${apiUrl}/location/${id}`, data ,requestOptions)
+    .put(`${apiUrl}/location/${id}`, data, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
 
 async function UpdateProductLocationByLocationId(id: string, data: ProductLocationInterface) {
   return await axios
-    .put(`${apiUrl}/productlocation/${id}`, data ,requestOptions)
+    .put(`${apiUrl}/productlocation/${id}`, data, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
@@ -361,7 +388,7 @@ async function CreateSupplier(data: SupplierInterface) {
 }
 async function UpdateSupplierById(id: string, data: SupplierInterface) {
   return await axios
-    .put(`${apiUrl}/supplier/${id}`, data ,requestOptions)
+    .put(`${apiUrl}/supplier/${id}`, data, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
@@ -409,49 +436,49 @@ async function DeleteProductById(id: string) {
 
 async function GetProvince() {
   return await axios
-    .get(`${apiUrl}/provinces`,requestOptions)
+    .get(`${apiUrl}/provinces`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
 
 async function GetWarehouseTypes() {
   return await axios
-    .get(`${apiUrl}/warehouseTypes`,requestOptions)
+    .get(`${apiUrl}/warehouseTypes`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
 
 async function GetWarehouseStatuses() {
   return await axios
-    .get(`${apiUrl}/warehouseStatuses`,requestOptions)
+    .get(`${apiUrl}/warehouseStatuses`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
 
 async function GetWarehouses() {
   return await axios
-    .get(`${apiUrl}/warehouses`,requestOptions)
+    .get(`${apiUrl}/warehouses`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
 
 async function GetWarehousesById(id: string) {
   return await axios
-    .get(`${apiUrl}/warehouse/${id}`,requestOptions)
+    .get(`${apiUrl}/warehouse/${id}`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
 
 async function UpdateWarehousesById(id: string, data: WarehousesInterface) {
   return await axios
-    .put(`${apiUrl}/warehouse/${id}`, data ,requestOptions)
+    .put(`${apiUrl}/warehouse/${id}`, data, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
 
 async function DeleteWarehousesById(id: string) {
   return await axios
-    .delete(`${apiUrl}/warehouse/${id}` ,requestOptions)
+    .delete(`${apiUrl}/warehouse/${id}`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
@@ -471,42 +498,42 @@ async function CreateInventoryCounts(data: InventoryCountsInterface) {
 }
 async function GetCounts() {
   return await axios
-    .get(`${apiUrl}/counts`,requestOptions)
+    .get(`${apiUrl}/counts`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
 
 async function GetCountsById(id: string) {
   return await axios
-    .get(`${apiUrl}/count/${id}`,requestOptions)
+    .get(`${apiUrl}/count/${id}`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
 
 async function UpdateCountsById(id: string, data: InventoryCountsInterface) {
   return await axios
-    .put(`${apiUrl}/count/${id}`, data ,requestOptions)
+    .put(`${apiUrl}/count/${id}`, data, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
 
 async function GetAvailableProducts() {
   return await axios
-    .get(`${apiUrl}/available-product`,requestOptions)
+    .get(`${apiUrl}/available-product`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
 
 async function GetAvailableWarehouses() {
   return await axios
-    .get(`${apiUrl}/available-warehouses`,requestOptions)
+    .get(`${apiUrl}/available-warehouses`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
 
 async function DeleteCountsById(id: string) {
   return await axios
-    .delete(`${apiUrl}/counts/${id}` ,requestOptions)
+    .delete(`${apiUrl}/counts/${id}`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
@@ -649,6 +676,8 @@ async function GetPositions() {
 export {
 
   SignIn,
+  ChangePasswordEmployee,
+  ChangePasswordCustomer,
   GetAllLocation,
   GetAllProductLocation,
   GetLocationById,
@@ -688,7 +717,7 @@ export {
   GetCountsById,
   UpdateCountsById,
   GetAvailableWarehouses,
-  
+
   GetAllOrder,
   GetOrderStatus,
   GetAllProductOrder,
@@ -699,7 +728,7 @@ export {
   UpdateOrderItemByOrderId,
   UpdateStatusByOrderId,
   DeleteOrderById,
-  
+
   GetAllShipment,
   GetShipmentStatus,
   GetShipmentLatest,

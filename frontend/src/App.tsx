@@ -28,6 +28,7 @@ import EmployeePage from "../src/page/employee/Employee";
 import CustomerPage from "../src/page/customer/Customer";
 import PrivateRoute from "./PrivateRoute";
 import NoEmploye from "./NoEployee";
+import Password from "../src/page/reset_password/resetpassword";
 
 const App: React.FC = () => {
   return (
@@ -40,6 +41,7 @@ const App: React.FC = () => {
           <Route path="manager" element={<PrivateRoute><ManagerPage /></PrivateRoute>} />
           <Route path="employee" element={<PrivateRoute><EmployeePage /></PrivateRoute>} />
           <Route path="customer" element={<PrivateRoute><CustomerPage /></PrivateRoute>} />
+          <Route path="resetpassword" element={<PrivateRoute><Password /></PrivateRoute>} />
           <Route path="count" element={<PrivateRoute><PageCount /></PrivateRoute>} />
           <Route path="count/create" element={<PrivateRoute><InventoryCountCreate /></PrivateRoute>} />
           <Route path="count/edit/:id" element={<PrivateRoute><InventoryCountEdit /></PrivateRoute>} />

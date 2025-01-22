@@ -1,8 +1,8 @@
-import React, { useState  } from "react";
+import React, { useState } from "react";
 import { FaLine, FaFacebook, FaEnvelope } from 'react-icons/fa';
 import { Link, Outlet, useNavigate } from "react-router-dom";
-import { Layout, Menu, Avatar, Button, Drawer } from "antd";
-import { UserOutlined} from "@ant-design/icons";
+import { Layout, Menu, Avatar, Button, Drawer, Modal, Input } from "antd";
+import { UserOutlined } from "@ant-design/icons";
 import "./Layout.css";
 import logoc from "../assets/Logocat.png";
 import logocW from "../assets/LogocatW.ico";
@@ -10,6 +10,9 @@ import logocW from "../assets/LogocatW.ico";
 const { Header, Content, Footer } = Layout;
 
 const SharedLayout: React.FC = () => {
+  const [isPasswordModalVisible, setIsPasswordModalVisible] = useState(false);
+  const [password, setPassword] = useState("");
+  const [passwordError, setPasswordError] = useState("");
   const [drawerVisible, setDrawerVisible] = useState(false);
   const avatar = localStorage.getItem("avatar");
   const firstName = localStorage.getItem("e_firstname");
@@ -26,6 +29,16 @@ const SharedLayout: React.FC = () => {
 
   const toggleDrawer = () => {
     setDrawerVisible(!drawerVisible);
+  };
+
+  const validatePassword = () => {
+    const storedPassword = "WAREHOUSE";
+    if (password === storedPassword) {
+      setIsPasswordModalVisible(false);
+      navigate("/resetpassword");
+    } else {
+      setPasswordError("รหัสผ่านไม่ถูกต้อง");
+    }
   };
 
   const menuItems = [
@@ -95,6 +108,16 @@ const SharedLayout: React.FC = () => {
       icon: <img src="../../src/assets/distribution.png" alt="Shipment" style={{ width: 24 }} />,
       visible: accessLevel === "Position_E",
     },
+    {
+      key: "12",
+      label: (
+        <Button style={{ width: 24, marginLeft: "33px", fontWeight: "bold", color: "#FF7236" }} type="link" onClick={() => setIsPasswordModalVisible(true)}>
+          Resetpassword
+        </Button>
+      ),
+      icon: <img src="../../src/assets/reset-password.png" alt="Resetpassword" style={{ width: 24 }} />,
+      visible: accessLevel === "Position_A",
+    },
 
   ];
 
@@ -106,9 +129,9 @@ const SharedLayout: React.FC = () => {
           <span className="logo-text">WAREHOUSE</span>
         </div>
         <img
-          src="../../src/assets/menu2.gif" 
+          src="../../src/assets/menu2.gif"
           alt="Menu Icon"
-          onClick={toggleDrawer} 
+          onClick={toggleDrawer}
           className="menu-toggle-gif"
         />
         <div className="avatar-section">
@@ -135,21 +158,21 @@ const SharedLayout: React.FC = () => {
         </div>
       </Header>
       <Drawer
-           title={<div className="ant-menu-title">Menu</div>}
-           placement="left"
-           onClose={toggleDrawer}
-           visible={drawerVisible}
-           className="drawer-menu"
-        >
-          <Menu mode="vertical">
-            {menuItems
-              .filter((item) => item.visible) 
-              .map((item) => (
-                <Menu.Item key={item.key} icon={item.icon}>
-                  {item.label}
-                </Menu.Item>
-              ))}
-          </Menu>
+        title={<div className="ant-menu-title">Menu</div>}
+        placement="left"
+        onClose={toggleDrawer}
+        visible={drawerVisible}
+        className="drawer-menu"
+      >
+        <Menu mode="vertical">
+          {menuItems
+            .filter((item) => item.visible)
+            .map((item) => (
+              <Menu.Item key={item.key} icon={item.icon}>
+                {item.label}
+              </Menu.Item>
+            ))}
+        </Menu>
       </Drawer>
       <Content className="content">
         <Outlet />
@@ -157,7 +180,7 @@ const SharedLayout: React.FC = () => {
       <Footer className="footer">
         <div className="footer-section">
           <div className="footer-logo">
-            <img src={logocW} alt="Cat Logo"/> 
+            <img src={logocW} alt="Cat Logo" />
             <h3>WAREHOUSE</h3>
             <p>
               a concept symbolizing a centralized place for storing, organizing, and managing resources efficiently. Its purpose is to streamline operations and enhance accessibility for all stakeholders.
@@ -200,6 +223,53 @@ const SharedLayout: React.FC = () => {
           </ul>
         </div>
       </Footer>
+
+      <Modal
+        title="Enter Password"
+        visible={isPasswordModalVisible}
+        onCancel={() => setIsPasswordModalVisible(false)}
+        footer={[
+          <Button key="cancel" onClick={() => setIsPasswordModalVisible(false)}
+            style={{
+              backgroundColor: "#ccc",
+              borderColor: "#ccc",
+              color: "#333",
+              borderRadius: "30px",
+              padding: "8px 20px",
+              fontSize: "16px",
+              fontWeight: "bold",
+              transition: "all 0.3s ease",
+            }}>
+            Cancel
+          </Button>,
+          <Button key="submit" type="primary" onClick={validatePassword}
+            style={{
+              backgroundColor: "#FF7236",
+              borderColor: "#FF7236",
+              color: "#fff",
+              borderRadius: "30px",
+              padding: "8px 20px",
+              fontSize: "16px",
+              fontWeight: "bold",
+              transition: "all 0.3s ease",
+            }}>
+            Submit
+          </Button>,
+        ]}
+        width={300}
+        style={{
+          maxWidth: '90%',
+          borderRadius: '10px',
+        }}
+      >
+        <Input.Password
+          placeholder="Enter your password"
+          value={password}
+          onPressEnter={validatePassword}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        {passwordError && <div style={{ color: 'red', marginTop: 10 }}>{passwordError}</div>}
+      </Modal>
     </Layout>
   );
 };
