@@ -87,7 +87,7 @@ const Employee: React.FC = () => {
       setSelectedTagsEmployee(value ? [value] : []);
     }
   };
-  
+
 
   const renderSearchBarAndDropdowns = () => (
     <div className="employee-search-bar">
@@ -570,21 +570,41 @@ const Employee: React.FC = () => {
           onCancel={closeModal}
           footer={[
             <Button
-              key="close"
+              type="link"
               style={{
-                backgroundColor: "#ccc",
-                borderColor: "#ccc",
-                color: "#333",
-                borderRadius: "30px",
-                padding: "8px 20px",
+                marginRight: "10px",
+                marginTop: "20px",
+                color: "#007bff",
+                textDecoration: "underline",
                 fontSize: "16px",
                 fontWeight: "bold",
-                transition: "all 0.3s ease",
+                padding: "0",
               }}
-              onClick={closeModal}
+              onClick={() => {
+                if (selectedEmployee) {
+                  const textData = `
+                    Name: ${selectedEmployee.E_FirstName} ${selectedEmployee.E_LastName}
+                    Gender: ${selectedEmployee.Gender?.Gender || "-"}
+                    Position: ${selectedEmployee.Position?.Position || "-"}
+                    Warehouse: ${selectedEmployee.Warehouse?.warehouse_name || "-"}
+                    Phone Number: ${selectedEmployee.Number || "-"}
+                    Email: ${selectedEmployee.Email || "-"}
+                    Address: ${selectedEmployee.Address || "-"}
+                    Start Date: ${dayjs(selectedEmployee.StartDate).format("DD/MM/YYYY")}
+                  `;
+                  const blob = new Blob([textData], { type: "text/plain" });
+                  const link = document.createElement("a");
+                  link.href = URL.createObjectURL(blob);
+                  link.download = `${selectedEmployee.E_FirstName}_${selectedEmployee.E_LastName}.txt`;
+                  link.click();
+                } else {
+                  console.error("No employee is selected.");
+                }
+              }}
             >
-              CLOSE
-            </Button>,
+              DOWNLOAD TXT
+            </Button>
+            ,
             <Button
               key="edit"
               type="primary"
@@ -606,9 +626,32 @@ const Employee: React.FC = () => {
                   showEditModal();
                 }, 1000);
               }}
-              loading={loading}  
+              loading={loading}
             >
-              {loading ? 'Loading...' : 'EDIT'} 
+              {loading ? 'Loading...' : 'EDIT'}
+            </Button>,
+            <Button
+              key="email"
+              type="default"
+              style={{
+                backgroundColor: "#4CAF50",
+                borderColor: "#4CAF50",
+                color: "#fff",
+                borderRadius: "30px",
+                padding: "8px 20px",
+                fontSize: "16px",
+                fontWeight: "bold",
+                transition: "all 0.3s ease",
+              }}
+              onClick={() => {
+                if (selectedEmployee && selectedEmployee.Email) {
+                  window.location.href = `mailto:${selectedEmployee.Email}`;
+                } else {
+                  console.error("Selected employee or email is missing.");
+                }
+              }}
+            >
+              SEND EMAIL
             </Button>
           ]}
           width={800}

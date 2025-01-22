@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Layout, Card, Input, Button, Row, Col, Modal, Form, message, Select, Upload, Space, Tag } from "antd";
-import { SearchOutlined, UpOutlined, PlusOutlined} from "@ant-design/icons";
+import { SearchOutlined, UpOutlined, PlusOutlined, DownloadOutlined } from "@ant-design/icons";
 import { CustomerInterface, GendersInterface } from "../../interfaces/InterfaceFull";
 import { GetAllCustomers, GetGender, CreateCustomer, UpdateCustomersById, DeleteCustomersById } from "../../services/https/index";
 import type { GetProp, UploadFile, UploadProps } from "antd";
@@ -150,24 +150,24 @@ const Customer: React.FC = () => {
   };
 
   const handleEditSubmit = async (values: CustomerInterface) => {
-  
+
     let avatarUrl = selectedCustomers?.Avatar;
-  
+
     if (fileList.length > 0) {
       const file = fileList[0];
       avatarUrl = file.thumbUrl || file.url;
-  
+
       if (!avatarUrl) {
         messageApi.error("ไม่สามารถอ่านไฟล์ที่อัปโหลดได้ โปรดลองใหม่อีกครั้ง");
         return;
       }
     }
-  
+
     values.Avatar = avatarUrl;
-  
+
     try {
       const res = await UpdateCustomersById(String(selectedCustomers?.ID || ''), values);
-  
+
       if (res && res.status === 200) {
         messageApi.success("อัปเดตข้อมูลลูกค้าเสร็จสมบูรณ์");
 
@@ -178,7 +178,7 @@ const Customer: React.FC = () => {
         }));
 
         await getcustomers();
-        closeEditModal();  
+        closeEditModal();
         setFileList([]);
       } else {
         const errorMessage = res?.data?.message || "ไม่สามารถอัปเดตข้อมูลลูกค้าได้";
@@ -188,7 +188,7 @@ const Customer: React.FC = () => {
       messageApi.error("เกิดข้อผิดพลาดในการอัปเดตข้อมูลลูกค้า โปรดลองใหม่อีกครั้ง");
     }
   };
-  
+
   const handleDeleteCustomer = () => {
     Modal.confirm({
       title: "Are you sure you want to delete this customer?",
@@ -197,7 +197,7 @@ const Customer: React.FC = () => {
       okType: "danger",
       cancelText: "Cancel",
       onOk: async () => {
-        const res = await DeleteCustomersById(String(selectedCustomers?.ID)); 
+        const res = await DeleteCustomersById(String(selectedCustomers?.ID));
         if (res && res.status === 200) {
           messageApi.success("Customer deleted successfully");
           await getcustomers();
@@ -465,20 +465,36 @@ const Customer: React.FC = () => {
           onCancel={closeModal}
           footer={[
             <Button
-              key="close"
+              type="link"
               style={{
-                backgroundColor: "#ccc",
-                borderColor: "#ccc",
-                color: "#333",
-                borderRadius: "30px",
-                padding: "8px 20px",
+                marginRight: "10px",
+                marginTop: "20px",
+                color: "#007bff", 
+                textDecoration: "underline", 
                 fontSize: "16px",
                 fontWeight: "bold",
-                transition: "all 0.3s ease",
+                padding: "0", 
               }}
-              onClick={closeModal}
+              onClick={() => {
+                if (selectedCustomers) {
+                  const textData = `
+                    Name: ${selectedCustomers.FirstName} ${selectedCustomers.LastName}
+                    Gender: ${selectedCustomers.Gender?.Gender || "-"}
+                    Phone Number: ${selectedCustomers.Number || "-"}
+                    Email: ${selectedCustomers.Email || "-"}
+                    Address: ${selectedCustomers.Address || "-"}
+                  `;
+                  const blob = new Blob([textData], { type: "text/plain" });
+                  const link = document.createElement("a");
+                  link.href = URL.createObjectURL(blob);
+                  link.download = `${selectedCustomers.FirstName}_${selectedCustomers.LastName}.txt`;
+                  link.click();
+                } else {
+                  console.error("No customer is selected.");
+                }
+              }}
             >
-              CLOSE
+              DOWNLOAD TXT
             </Button>,
             <Button
               key="edit"
@@ -504,6 +520,29 @@ const Customer: React.FC = () => {
               loading={loading}
             >
               {loading ? 'Loading...' : 'EDIT'}
+            </Button>,
+            <Button
+              key="email"
+              type="default"
+              style={{
+                backgroundColor: "#4CAF50",
+                borderColor: "#4CAF50",
+                color: "#fff",
+                borderRadius: "30px",
+                padding: "8px 20px",
+                fontSize: "16px",
+                fontWeight: "bold",
+                transition: "all 0.3s ease",
+              }}
+              onClick={() => {
+                if (selectedCustomers && selectedCustomers.Email) {
+                  window.location.href = `mailto:${selectedCustomers.Email}`;
+                } else {
+                  console.error("Selected employee or email is missing.");
+                }
+              }}
+            >
+              SEND EMAIL
             </Button>
           ]}
           width={800}

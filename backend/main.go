@@ -28,32 +28,25 @@ func main() {
 	r := gin.Default()
 	r.Use(CORSMiddleware())
 
-	// เสิร์ฟไฟล์ static สำหรับ avatar
-	r.Static("/uploads", "../backend/uploads")
-
-	// r.POST("/signup", controller.SignUpEmployees)
 	r.POST("/signin", controller.SignInEmployees)
 
 	router := r.Group("/")
 	{
 		router.Use(middleware.Authorizes())
-		//Employee
 		router.POST("/signup_employee", controller.SignUpEmployees)
 		router.PUT("/user/:id", controller.UpdateEmployees)
 		router.GET("/users", controller.GetListEmployees)
 		router.GET("/user/:id", controller.GetEmployees)
 		router.DELETE("/user/:id", controller.DeleteEmployees)
-		//Customer
+		router.POST("/employee/change-password", controller.ChangePasswordEmployee)
 		router.POST("/customer", controller.CreateCustomer)
 		router.PUT("/customer/:id", controller.UpdateCustomers)
 		router.GET("/customers", controller.GetListCustomers)
 		router.GET("/customer/:id", controller.GetCustomers)
 		router.DELETE("/customer/:id", controller.DeleteCustomers)
-		//Gender
+		router.POST("/customer/change-password", controller.ChangePasswordCustomer)
 		router.GET("/genders", controller.GetListGenders)
-		//Position
 		router.GET("/positions", controller.GetListPositions)
-		// Warehouse Route
 		router.PUT("/warehouse/:id", warehouse.UpdateWarehouse)
 		router.GET("/warehouses", warehouse.GetAllWarehouses)
 		router.GET("/warehouse/:id", warehouse.GetWarehouse)
@@ -63,13 +56,11 @@ func main() {
 		router.GET("/warehouseTypes", warehouse.GetAllWarehouseTypes)
 		router.GET("/warehouseStatuses", warehouse.GetAllWarehouseStatuses)
 		router.GET("/provinces", warehouse.GetAllProvinces)
-
 		router.POST("/count-create", count.CreateCount)
 		router.GET("/counts", count.GetAllCounts)
 		router.PUT("/count/:id", count.UpdateCount)
 		router.GET("/count/:id", count.GetCount)
 		router.GET("/available-product", count.GetAvailableProducts)
-
 		router.GET("/bill/:id", bill.GetBillByOrderID)
 		router.GET("/order", order.GetOrder)
 		router.PUT("/orderitem/:id", order.UpdateOrderitemByOrderId)
@@ -92,7 +83,6 @@ func main() {
 		router.POST("/createshipment", shipment.CreateShipment)
 		router.PUT("/shipmentstatus/:id", shipment.UpdateShipmentStatus)
 		router.DELETE("/shipment/:id", shipment.DeleteShipment)
-
 		router.GET("/location", location.GetAllLocation)
 		router.GET("/productlocation", location.GetAllProductLocation)
 		router.GET("/location/:id", location.GetLocation)
@@ -103,29 +93,26 @@ func main() {
 		router.PUT("/productlocation/:id", location.UpdateProductLocationByLocationId)
 		router.DELETE("/location/:id", location.DeleteLocation)
 		router.DELETE("/productlocation/:id", location.DeleteProductLocationByLocationId)
-
 		router.GET("/locationstatus", location.GetAllStatus)
 		router.GET("/zone", location.GetAllZone)
-
 		router.GET("/supplier", supplier.GetAllSupplier)
 		router.GET("/supplier/:id", supplier.GetSupplier)
 		router.POST("/supplier", supplier.CreateSupplier)
 		router.PUT("/supplier/:id", supplier.UpdateSupplier)
 		router.DELETE("/supplier/:id", supplier.DeleteSupplier)
+		router.GET("/category", controller.GetCategory)
+		router.GET("/product", controller.GetProduct)
+		router.GET("/product/:id", controller.GetProductByID)
+		router.POST("/product", controller.CreateProduct)
+		router.DELETE("/product/:id", controller.DeleteProduct)
+		router.PUT("/product/:id", controller.UpdateProduct)
+		router.DELETE("/product", controller.DeleteAllProducts)
+		router.GET("/transaction", transaction.GetAllTransaction)
+		router.POST("/transaction", transaction.CreateTransaction)
+		router.PUT("/transaction/:id", transaction.UpdateTransaction)
+		router.GET("/transactiontype", transaction.GetTransactionType)
+		router.GET("/transaction/:id", transaction.GetTransactionByID)
 	}
-	r.GET("/category", controller.GetCategory)
-	r.GET("/product", controller.GetProduct)
-	r.GET("/product/:id", controller.GetProductByID)
-	r.POST("/product", controller.CreateProduct)
-	r.DELETE("/product/:id", controller.DeleteProduct)
-	r.PUT("/product/:id", controller.UpdateProduct)
-	r.DELETE("/product", controller.DeleteAllProducts)
-
-	r.GET("/transaction", transaction.GetAllTransaction)
-	r.POST("/transaction", transaction.CreateTransaction)
-	r.PUT("/transaction/:id", transaction.UpdateTransaction)
-	r.GET("/transactiontype", transaction.GetTransactionType)
-	r.GET("/transaction/:id", transaction.GetTransactionByID)
 
 	r.GET("/", func(c *gin.Context) {
 

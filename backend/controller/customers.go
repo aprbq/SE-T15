@@ -91,29 +91,27 @@ func UpdateCustomers(c *gin.Context) {
 	db := config.DB()
 	var existingCustomer entity.Customer
 
-	// Find the existing customer
+
 	if err := db.First(&existingCustomer, customerID).Error; err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "Customer not found"})
 		return
 	}
 
 	var input entity.Customer
-	// Bind JSON payload to struct
+
 	if err := c.ShouldBindJSON(&input); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid input data"})
 		return
 	}
 
-	// Update the existing customer fields
 	existingCustomer.FirstName = input.FirstName
 	existingCustomer.LastName = input.LastName
 	existingCustomer.Email = input.Email
 	existingCustomer.Number = input.Number
 	existingCustomer.GenderID = input.GenderID
 	existingCustomer.Address = input.Address
-	existingCustomer.Avatar = input.Avatar // Ensure Avatar URL is stored
+	existingCustomer.Avatar = input.Avatar 
 
-	// Save updated customer in the database
 	if err := db.Save(&existingCustomer).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update customer"})
 		return
@@ -128,13 +126,12 @@ func DeleteCustomers(c *gin.Context) {
     db := config.DB()
     var customer entity.Customer
 
-    // ตรวจสอบว่าลูกค้ามีอยู่ในระบบหรือไม่
     result := db.Preload("Gender").First(&customer, ID)
     if result.Error != nil {
         c.JSON(http.StatusNotFound, gin.H{"error": "Customer not found"})
         return
     }
-    // ลบข้อมูลลูกค้า
+
     if tx := db.Delete(&customer); tx.RowsAffected == 0 {
         c.JSON(http.StatusBadRequest, gin.H{"error": "Failed to delete customer"})
         return
