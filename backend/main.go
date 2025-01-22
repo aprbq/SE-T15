@@ -59,7 +59,12 @@ func main() {
 		router.GET("/warehouse/:id", warehouse.GetWarehouse)
 		router.DELETE("/warehouse/:id", warehouse.DeleteWarehouse)
 		router.GET("/available-warehouses", warehouse.GetAvailableWarehouses)
+		router.POST("/warehouses-create", warehouse.CreateWarehouse)
+		router.GET("/warehouseTypes", warehouse.GetAllWarehouseTypes)
+		router.GET("/warehouseStatuses", warehouse.GetAllWarehouseStatuses)
+		router.GET("/provinces", warehouse.GetAllProvinces)
 
+		router.POST("/count-create", count.CreateCount)
 		router.GET("/counts", count.GetAllCounts)
 		router.PUT("/count/:id", count.UpdateCount)
 		router.GET("/count/:id", count.GetCount)
@@ -116,19 +121,12 @@ func main() {
 	r.PUT("/product/:id", controller.UpdateProduct)
 	r.DELETE("/product", controller.DeleteAllProducts)
 
-
 	r.GET("/transaction", transaction.GetAllTransaction)
 	r.POST("/transaction", transaction.CreateTransaction)
 	r.PUT("/transaction/:id", transaction.UpdateTransaction)
 	r.GET("/transactiontype", transaction.GetTransactionType)
 	r.GET("/transaction/:id", transaction.GetTransactionByID)
 
-	r.POST("/count-create", count.CreateCount)
-
-	r.POST("/warehouses-create", warehouse.CreateWarehouse)
-	r.GET("/warehouseTypes", warehouse.GetAllWarehouseTypes)
-	r.GET("/warehouseStatuses", warehouse.GetAllWarehouseStatuses)
-	r.GET("/provinces", warehouse.GetAllProvinces)
 	r.GET("/", func(c *gin.Context) {
 
 		c.String(http.StatusOK, "API RUNNING... PORT: %s", PORT)
