@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Plus, Minus } from 'lucide-react';
 import { message } from 'antd';
 import { ProductOrderInterface } from '../../../interfaces/InterfaceFull';
-import axios from 'axios';
+import { GetAllTransaction } from '../../../services/https/index';
 
 interface ProductCardProps {
   product: ProductOrderInterface;
@@ -30,7 +30,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
   const fetchTransactions = async () => {
     try {
-      const response = await axios.get("http://localhost:8000/transaction");
+      const response = await GetAllTransaction();
       setTransactions(response.data);
     } catch (error) {
       messageApi.error("Failed to fetch transactions");
