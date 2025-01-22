@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { Table, Button, message, Modal, Form, Input, Select, Layout, Typography, Row, Col, Space } from "antd";
+import { Table, Button, message, Modal, Form, Input, Select, Layout, Typography, Row, Col, Space, Card } from "antd";
 import { CategoryInterface } from "../../interfaces/Category";
 import { EmployeeInterface, SupplierInterface } from "../../interfaces/InterfaceFull";
-import { GetAllSupplier } from "../../services/https/index";
+import { CreateProduct, GetAllProduct, GetAllSupplier, GetCategory } from "../../services/https/index";
 import { GetAllEmployees } from "../../services/https/index";
 import '../Product/product.css';
 import w1 from "../../assets/w1.png";
-import { AppstoreOutlined, SearchOutlined, PlusCircleOutlined, EditTwoTone } from "@ant-design/icons";
+import { AppstoreOutlined, SearchOutlined, PlusCircleOutlined, EditTwoTone, InboxOutlined, DollarOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 
 
@@ -41,7 +41,7 @@ const ProductTable = () => {
   const fetchProducts = async () => {
     setLoading(true);
     try {
-      const response = await axios.get("http://localhost:8000/product");
+      const response = await GetAllProduct();
       setProducts(response.data);
       setFilteredProducts(response.data); // Initialize filtered products with all products
     } catch (error) {
@@ -53,10 +53,14 @@ const ProductTable = () => {
 
   const fetchCategories = async () => {
     try {
-      const response = await axios.get("http://localhost:8000/category");
-      setCategories(response.data);
+      let res = await GetCategory();
+      if (res.status === 200) {
+        setCategories(res.data);
+      } else {
+        message.error(res.data.error);
+      }
     } catch (error) {
-      message.error("Failed to load categories");
+      message.error("Failed to load category.");
     }
   };
 
@@ -115,24 +119,34 @@ const ProductTable = () => {
     setIsModalVisible(false);
     form.resetFields();
   };
-
-  const handleSubmit = async (values: { ProductName: string; ProductPrice: string; CategoryID: number; SupplierID: number; EmployeeID: number}) => {
+  
+  const handleSubmit = async (values: { 
+    ProductName: string; 
+    ProductPrice: string; 
+    CategoryID: number; 
+    SupplierID: number; 
+    EmployeeID: number 
+  }) => {
     setLoading(true);
     try {
-      const response = await axios.post("http://localhost:8000/product", {
+      const response = await CreateProduct({
         ProductName: values.ProductName,
         ProductPrice: parseFloat(values.ProductPrice),
         CategoryID: values.CategoryID,
         SupplierID: values.SupplierID,
         EmployeeID,
       });
-
-      message.success(`Product created successfully: ${response.data.data.ProductName}`);
+  
+      const newProduct = response.data.data;
+  
+      message.success(`Product created successfully: ${newProduct.ProductName}`);
       form.resetFields();
       setIsModalVisible(false);
-
-      setProducts(prevProducts => [response.data.data, ...prevProducts]);
-
+  
+      // เพิ่มสินค้าที่สร้างใหม่ไปอยู่บนสุดของรายการ
+      setProducts(prevProducts => [newProduct, ...prevProducts]);
+      setFilteredProducts(prevFilteredProducts => [newProduct, ...prevFilteredProducts]);
+  
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
         message.error(`Error: ${error.response?.data.error || "Unknown error"}`);
@@ -143,6 +157,7 @@ const ProductTable = () => {
       setLoading(false);
     }
   };
+  
 
   const columns = [
     {
@@ -152,14 +167,24 @@ const ProductTable = () => {
       sorter: (a: ProductInterface, b: ProductInterface) => a.ID - b.ID,
     },
     {
-      title: "ProductName",
+      title: (
+        <>
+          <InboxOutlined style={{ fontSize: '24px', color: 'rgb(255, 255, 255)', marginRight: '8px' }} />
+          Product Name
+        </>
+      ),
       dataIndex: "ProductName",
       key: "ProductName",
       sorter: (a: ProductInterface, b: ProductInterface) =>
       a.ProductName.localeCompare(b.ProductName),
     },
     {
-      title: "Price",
+      title: (
+        <>
+          <DollarOutlined style={{ fontSize: '24px', color: 'rgb(255, 255, 255)', marginRight: '8px' }} />
+          Price
+        </>
+      ),
       dataIndex: "ProductPrice",
       key: "ProductPrice",
       render: (price: number) => `${price.toLocaleString()} ฿`,
@@ -199,7 +224,7 @@ const ProductTable = () => {
       render: (record: ProductInterface) => (
         <Space size="middle">
           <Button onClick={() => navigate(`/productEdit/${record.ID}`)}>
-            <EditTwoTone twoToneColor="#10515F" />
+            <EditTwoTone twoToneColor="#FF7F50" />
           </Button>
         </Space>
       ),
@@ -298,18 +323,36 @@ const ProductTable = () => {
               <PlusCircleOutlined style={{ fontSize: '25px' }} />
             </Button>
           </div>
-
-          <Table
+        <Card>
+        <Table
             columns={columns}
             dataSource={filteredProducts}
             rowKey="ID"
             loading={loading}
             pagination={{ pageSize: 10 }}
+            style={{background: '#FFFFFF'}}
+                components={{
+                  header: {
+                    cell: (props: any) => (
+                      <th
+                        {...props}
+                        style={{
+                          ...props.style,
+                          backgroundColor: '#10515F',
+                          color: 'white',
+                          fontWeight: '700',
+                          padding: '16px 8px',
+                        }}
+                      />
+                    ),
+                  },
+                }}
           />
+        </Card>
+          
         </div>
       </Layout>
-
-      {/* Modal for Adding Product */}
+      
       <Modal
       
         title={<div style={{ textAlign: "center", fontSize: "24px", fontWeight: "bold",color: '#000000' }}>Add New Product</div>}

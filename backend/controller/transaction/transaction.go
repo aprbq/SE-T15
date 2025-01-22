@@ -76,28 +76,6 @@ func CreateTransaction(c *gin.Context) {
 	c.JSON(http.StatusCreated, gin.H{"message": "Created success", "data": t})
 }
 
-// func UpdateTrasaction(c *gin.Context) {
-//     var transaction entity.Transaction
-//     transactionID := c.Param("id")
-//     db := config.DB()
-
-//     result := db.First(&transaction, transactionID)
-//     if result.Error != nil {
-//         c.JSON(http.StatusNotFound, gin.H{"error": "id not found"})
-//         return
-//     }
-//     if err := c.ShouldBindJSON(&transaction); err != nil {
-//         c.JSON(http.StatusBadRequest, gin.H{"error": "Bad request, unable to map payload"})
-//         return
-//     }
-//     result = db.Save(&transaction)
-//     if result.Error != nil {
-//         c.JSON(http.StatusBadRequest, gin.H{"error": "Bad request"})
-//         return
-//     }
-//     c.JSON(http.StatusOK, gin.H{"message": "Updated successful"})
-// }
-
 func UpdateTransaction(c *gin.Context) {
 	var existingTransaction entity.Transaction
 	transactionID := c.Param("id")

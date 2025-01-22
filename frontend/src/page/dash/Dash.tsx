@@ -1,8 +1,20 @@
 import React, { useEffect, useState } from "react";
 import { Layout, Carousel, Row, Col, message, Button } from "antd";
 import { UpOutlined } from "@ant-design/icons";
-import { GetWarehouses,GetAllCustomers,GetAllEmployees,GetAllProduct,GetAllSupplier } from "../../services/https/index";
-import { WarehousesInterface,CustomerInterface,EmployeeInterface,ProductInterface,SupplierInterface } from "../../interfaces/InterfaceFull";
+import {
+  GetWarehouses,
+  GetAllCustomers,
+  GetAllEmployees,
+  GetAllProduct,
+  GetAllSupplier,
+} from "../../services/https/index";
+import {
+  WarehousesInterface,
+  CustomerInterface,
+  EmployeeInterface,
+  ProductInterface,
+  SupplierInterface,
+} from "../../interfaces/InterfaceFull";
 import "./Dash.css";
 import people_1 from "../../assets/ourteam.jpg";
 import employ from "../../assets/teamwork.gif";
@@ -10,7 +22,6 @@ import cus from "../../assets/customer-care.gif";
 import ware from "../../assets/fulfillment.gif";
 import prod from "../../assets/recommendation.gif";
 import suppl from "../../assets/management-consulting.gif";
-
 
 const { Header, Content } = Layout;
 
@@ -22,7 +33,7 @@ const HomePage: React.FC = () => {
   const [employees, setEmployees] = useState<EmployeeInterface[]>([]);
   const [supplier, setSupplier] = useState<SupplierInterface[]>([]);
   const [showScrollToTop, setShowScrollToTop] = useState(false);
-  
+
   const WarehousesLengt = warehouses.length;
   const CustomersLengt = customers.length;
   const EmployeesLengt = employees.length;
@@ -30,7 +41,7 @@ const HomePage: React.FC = () => {
   const SupplierLengt = supplier.length;
 
   const carouselContent = [
-    { 
+    {
       image: people_1,
       name: "พิมพ์พิศา พึ่งพัฒน์",
       id: "B6513566",
@@ -65,39 +76,44 @@ const HomePage: React.FC = () => {
       Sprint_1: "ระบบจัดการคำสั่งซื้อ",
       Sprint_2: "ระบบจัดการการขนส่ง",
     },
-  ];  
+  ];
 
   const sections = [
     {
       image: employ,
       description: EmployeesLengt,
-      label: "จำนวนพนักงาน", 
+      label: "จำนวนพนักงาน",
+      name: "จำนวนพนักงาน",
     },
     {
       image: cus,
       description: CustomersLengt,
-      label: "จำนวนลูกค้า", 
+      label: "จำนวนลูกค้า",
+      name: "จำนวนลูกค้า",
     },
     {
       image: ware,
       description: WarehousesLengt,
       label: "จำนวนคลังสินค้า",
+      name: "จำนวนคลังสินค้า",
     },
     {
       image: prod,
       description: ProductsLengt,
-      label: "จำนวนผลิตภัณฑ์", 
+      label: "จำนวนผลิตภัณฑ์",
+      name: "จำนวนผลิตภัณฑ์",
     },
     {
       image: suppl,
       description: SupplierLengt,
       label: "จำนวนผู้จัดหา",
+      name: "จำนวนผู้จัดหา",
     },
-  ]; 
+  ];
 
   const getWarehouses = async () => {
     let res = await GetWarehouses();
-   
+
     if (res.status == 200) {
       setWarehouses(res.data);
     } else {
@@ -111,7 +127,7 @@ const HomePage: React.FC = () => {
 
   const getAllProduct = async () => {
     let res = await GetAllProduct();
-   
+
     if (res.status == 200) {
       setProducts(res.data);
     } else {
@@ -153,7 +169,7 @@ const HomePage: React.FC = () => {
     } catch (error) {
       messageApi.error("Failed to load suppliers.");
     }
-  };    
+  };
 
   useEffect(() => {
     getWarehouses();
@@ -161,41 +177,86 @@ const HomePage: React.FC = () => {
     getEmployees();
     getAllProduct();
     getSupplier();
-    const handleScroll = () => { 
+    const handleScroll = () => {
       setShowScrollToTop(window.scrollY > 200);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+  }, []);
 
   return (
     <Layout className="home-layout">
       <Header className="home-header">
-      <Carousel autoplay>
-        {carouselContent.map((item, index) => (
-          <div key={index} className="home-carousel-slide">
-            <div className="carousel-content-container">
-              <div className="carousel-image">
-                <img src={item.image} alt={item.name} />
-              </div>
-              <div className="carousel-description">
-                <h2>{item.name}</h2>
-                <p>รหัสนักศึกษา: {item.id}</p>
-                <p>Sprint 1: {item.Sprint_1}</p>
-                <p>Sprint 2: {item.Sprint_2}</p>
+        <Carousel autoplay>
+          {carouselContent.map((item, index) => (
+            <div key={index} className="home-carousel-slide">
+              <div className="carousel-content-container">
+                <div className="carousel-image">
+                  <img src={item.image} alt={item.name} />
+                </div>
+                <div className="carousel-description">
+                  <h2>{item.name}</h2>
+                  <p>รหัสนักศึกษา: {item.id}</p>
+                  <p>Sprint 1: {item.Sprint_1}</p>
+                  <p>Sprint 2: {item.Sprint_2}</p>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
-      </Carousel>
+          ))}
+        </Carousel>
+
+        {/* ปุ่ม Scroll */}
+        <div
+          className="scroll-buttons"
+          style={{ display: "flex", backgroundColor: "#10515f" }}
+        >
+          {sections.map((section, index) => (
+            <h1
+              key={index}
+              onClick={() =>
+                document
+                  .getElementById(`section-${index}`)
+                  ?.scrollIntoView({ behavior: "smooth" })
+                  
+              }
+              style={{
+                cursor: "pointer",
+                color: "white",
+                fontSize: "12px",
+                paddingLeft: "50px",
+                paddingRight: "50px",
+                display: "flex",
+              }}
+            >
+              <img
+                src={section.image}
+                alt={`${section.name} icon`}
+                style={{
+                  width: "40px",
+                  height: "40px",
+                  marginBottom: "5px",
+                  objectFit: "cover",
+                  borderRadius: "50%",
+                  margin: "10px",
+                }}
+              />
+              {sections[index].name}
+            </h1>
+          ))}
+        </div>
       </Header>
+
       <Content className="home-content">
         {sections.map((section, index) => (
           <>
             <Row
+              id={`section-${index}`} // เพิ่ม ID
               key={index}
               className="home-section"
-              style={{ flexDirection: index % 2 === 0 ? "row" : "row-reverse" }}
+              style={{
+                flexDirection: index % 2 === 0 ? "row" : "row-reverse",
+                paddingTop: "100px",
+              }}
             >
               <Col xs={24} md={12}>
                 <div className="home-section-image">
@@ -214,13 +275,14 @@ const HomePage: React.FC = () => {
         ))}
       </Content>
       {showScrollToTop && (
-          <Button
-            type="primary"
-            shape="circle"
-            icon={<UpOutlined />}
-            onClick={scrollToTop}
-            className="scroll-to-top-btn-cus"
-          />
+        <Button
+          type="primary"
+          shape="circle"
+          icon={<UpOutlined />}
+          onClick={scrollToTop}
+          className="scroll-to-top-btn-cus"
+          size="large"
+        ></Button>
       )}
     </Layout>
   );

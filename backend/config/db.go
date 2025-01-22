@@ -425,45 +425,40 @@ func SetupDatabase() {
 			ProductName: product.ProductName,
 		})
 	}
-
-	Date, _ := time.Parse("2006-01-02 15:04:05", time.Now().Format("2006-01-02 15:04:05"))
-
-
-
 	//-----------Transaction--------------
 	transaction := []entity.Transaction{
 		{
-			TransactionDate:   Date,
+			TransactionDate:   time.Now(),
 			ProductID:         1,
 			TransactionTypeID: 1,
 			Quantity:          100,
 		},
 		{
-			TransactionDate:   Date,
+			TransactionDate:   time.Now(),
 			ProductID:         2,
 			TransactionTypeID: 1,
 			Quantity:          100,
 		},
 		{
-			TransactionDate:   Date,
+			TransactionDate:   time.Now(),
 			ProductID:         3,
 			TransactionTypeID: 1,
 			Quantity:          100,
 		},
 		{
-			TransactionDate:   Date,
+			TransactionDate:   time.Now(),
 			ProductID:         4,
 			TransactionTypeID: 1,
 			Quantity:          100,
 		},
 		{
-			TransactionDate:   Date,
+			TransactionDate:   time.Now(),
 			ProductID:         5,
 			TransactionTypeID: 1,
 			Quantity:          200,
 		},
 		{
-			TransactionDate:   Date,
+			TransactionDate:   time.Now(),
 			ProductID:         6,
 			TransactionTypeID: 1,
 			Quantity:          200,
