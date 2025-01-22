@@ -322,83 +322,38 @@ func SetupDatabase() {
 		},
 		{
 			WarehouseName:     "Warehouse B",
-			WarehouseTypeID:   1,
+			WarehouseTypeID:   2,
 			Capacity:          1000,
-			WarehouseStatusID: 1,
+			WarehouseStatusID: 2,
 			Address:           "567/2 Silom Road, Silom, Bang Rak",
 			Zipcode:           "10200",
 			ProvinceID:        3,
 		},
 		{
 			WarehouseName:     "Warehouse C",
-			WarehouseTypeID:   4,
+			WarehouseTypeID:   3,
 			Capacity:          2000,
-			WarehouseStatusID: 4,
+			WarehouseStatusID: 3,
 			Address:           "890/3 Asoke-Dindaeng Road, Din Daeng, Din Daeng",
 			Zipcode:           "10300",
 			ProvinceID:        3,
 		},
 		{
 			WarehouseName:     "Warehouse D",
-			WarehouseTypeID:   3,
+			WarehouseTypeID:   4,
 			Capacity:          3000,
-			WarehouseStatusID: 3,
+			WarehouseStatusID: 4,
 			Address:           "123/4 Ratchadaphisek Road, Huai Khwang, Huai Khwang",
 			Zipcode:           "10400",
 			ProvinceID:        3,
 		},
 		{
 			WarehouseName:     "Warehouse E",
-			WarehouseTypeID:   4,
+			WarehouseTypeID:   1,
 			Capacity:          4000,
-			WarehouseStatusID: 4,
+			WarehouseStatusID: 1,
 			Address:           "456/5 Phetchaburi Road, Makkasan, Ratchathewi",
 			Zipcode:           "10500",
-			ProvinceID:        3,
-		},
-		{
-			WarehouseName:     "Warehouse F",
-			WarehouseTypeID:   1,
-			Capacity:          5000,
-			WarehouseStatusID: 1,
-			Address:           "789/6 Lat Phrao Road, Chom Phon, Chatuchak",
-			Zipcode:           "10600",
-			ProvinceID:        3,
-		},
-		{
-			WarehouseName:     "Warehouse G",
-			WarehouseTypeID:   2,
-			Capacity:          6000,
-			WarehouseStatusID: 2,
-			Address:           "321/7 Sukhumvit 71, Phra Khanong Nuea, Watthana",
-			Zipcode:           "10700",
-			ProvinceID:        3,
-		},
-		{
-			WarehouseName:     "Warehouse H",
-			WarehouseTypeID:   3,
-			Capacity:          7000,
-			WarehouseStatusID: 3,
-			Address:           "654/8 Ramkhamhaeng Road, Hua Mak, Bang Kapi",
-			Zipcode:           "10800",
-			ProvinceID:        3,
-		},
-		{
-			WarehouseName:     "Warehouse I",
-			WarehouseTypeID:   4,
-			Capacity:          8000,
-			WarehouseStatusID: 4,
-			Address:           "987/9 Chaeng Watthana Road, Thung Song Hong, Lak Si",
-			Zipcode:           "10900",
-			ProvinceID:        3,
-		},
-		{
-			WarehouseName:     "Warehouse J",
-			WarehouseTypeID:   1,
-			Capacity:          9000,
-			WarehouseStatusID: 1,
-			Address:           "321/10 Rama IX Road, Bang Kapi, Huai Khwang",
-			Zipcode:           "10110",
 			ProvinceID:        3,
 		},
 	}
@@ -445,9 +400,23 @@ func SetupDatabase() {
 		{
 			ProductName:  "Guitar",
 			ProductPrice: 3000,
-			CategoryID:   1,
+			CategoryID:   2,
 			EmployeeID:   3,
 			SupplierID:   1,
+		},
+		{
+			ProductName:  "T-shirt",
+			ProductPrice: 299,
+			CategoryID:   1,
+			EmployeeID:   3,
+			SupplierID:   2,
+		},
+		{
+			ProductName:  "Notebook",
+			ProductPrice: 29000,
+			CategoryID:   3,
+			EmployeeID:   3,
+			SupplierID:   2,
 		},
 	}
 
@@ -457,7 +426,9 @@ func SetupDatabase() {
 		})
 	}
 
-	Date, _ := time.Parse("2006-01-02", "1988-11-12")
+	Date, _ := time.Parse("2006-01-02 15:04:05", time.Now().Format("2006-01-02 15:04:05"))
+
+
 
 	//-----------Transaction--------------
 	transaction := []entity.Transaction{
@@ -484,6 +455,18 @@ func SetupDatabase() {
 			ProductID:         4,
 			TransactionTypeID: 1,
 			Quantity:          100,
+		},
+		{
+			TransactionDate:   Date,
+			ProductID:         5,
+			TransactionTypeID: 1,
+			Quantity:          200,
+		},
+		{
+			TransactionDate:   Date,
+			ProductID:         6,
+			TransactionTypeID: 1,
+			Quantity:          200,
 		},
 	}
 
