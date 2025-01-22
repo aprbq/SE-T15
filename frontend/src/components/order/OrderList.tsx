@@ -56,8 +56,6 @@ export const OrderList: React.FC = () => {
     null
   );
 
-  console.log("selectedStatus: ", selectedStatus);
-
   const filteredOrders = useMemo(() => {
     return order.filter((order) => {
       const matchesSearch =
@@ -198,8 +196,6 @@ export const OrderList: React.FC = () => {
     }
   };
 
-  console.log("selectedorder: ", selectedStatus);
-
   const updateOrderStatus = async (
     orderId: string,
     newStatusId: string,
@@ -213,7 +209,6 @@ export const OrderList: React.FC = () => {
       OrderStatusID: id,
       OrderStatus: orderStatus[id - 1],
     };
-    console.log("payload status update: ", payload);
 
     try {
       const res = await UpdateStatusByOrderId(orderId, payload); // Assuming UpdateOrderStatus is defined in your API services
@@ -253,9 +248,6 @@ export const OrderList: React.FC = () => {
     getOrderStatus();
     getProductOrder();
   }, [filters]); // เพิ่ม `filters` และ `order`
-
-  console.log("order status: ", orderStatus);
-  console.log("order : ", order);
 
   return (
     <>
@@ -502,13 +494,6 @@ export const OrderList: React.FC = () => {
             <p style={{ textAlign: "center" }}>
               ใบเสร็จรับเงิน/ใบกำกับภาษีอย่างย่อ
             </p>
-            {/* <p>
-          <strong>Order Number:</strong> {selectedReceipt.Number}
-        </p>
-        <p>
-          <strong>Customer:</strong> {selectedReceipt.Customer.FirstName}{" "}
-          {selectedReceipt.Customer.LastName}
-        </p> */}
             <div>
               {/* <p>รายการสินค้า:</p> */}
               {selectedReceipt.OrderItem.map((item, index) => (

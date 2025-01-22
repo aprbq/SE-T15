@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { FilePenLine , ArrowLeft } from "lucide-react";
+import { FilePenLine, ArrowLeft } from "lucide-react";
 import { message } from "antd";
 import { ProductCard } from "./ProductCardEdit";
 import { OrderSummary } from "../create/OrderSummary";
@@ -70,9 +70,6 @@ export default function EditOrder() {
     getOrderItems(); // ดึงข้อมูล OrderItem เมื่อโหลดหน้า
   }, []);
 
-  console.log("order edit: ", order);
-  console.log("selectedProducts: ", selectedProducts);
-
   const handleAddProduct = (productId: number) => {
     setSelectedProducts((prev) => {
       const existingProduct = prev.find((item) => item.ProductID === productId);
@@ -106,12 +103,12 @@ export default function EditOrder() {
       message.error("Order data is not loaded!");
       return;
     }
-  
+
     if (selectedProducts.length === 0) {
       message.error("Please select at least one product!");
       return;
     }
-  
+
     const payload: OrderSaveInterface = {
       ID: order?.ID || 0,
       Number: order?.Number || "",
@@ -131,9 +128,7 @@ export default function EditOrder() {
         };
       }),
     };
-  
-    console.log("payload: ", payload);
-  
+
     try {
       const res = await UpdateOrderItemByOrderId(id!, payload); // Update the order with the new data
       if (res.status === 200) {
@@ -146,7 +141,7 @@ export default function EditOrder() {
       message.error("Failed to update order");
     }
   };
-  
+
 
   return (
     <div className="min-h-screen bg-white text-primary-dark">
@@ -163,22 +158,22 @@ export default function EditOrder() {
           <div className="lg:col-span-2 space-y-4">
             <h2 className="text-lg font-medium text-gray-900 mb-4">Available Products</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
-                {products
-                  .filter((product) =>
-                    selectedProducts.some((item) => item.ProductID === product.ID) // กรองเฉพาะสินค้าที่มีใน selectedProducts
-                  )
-                  .map((product) => (
-                    <ProductCard
-                      key={product.ID}
-                      product={product}
-                      quantity={
-                        selectedProducts.find((item) => item.ProductID === product.ID)?.Quantity || 0
-                      }
-                      onAdd={() => handleAddProduct(product.ID)}
-                      onRemove={() => handleRemoveProduct(product.ID)}
-                    />
-                  ))}
-              </div>
+              {products
+                .filter((product) =>
+                  selectedProducts.some((item) => item.ProductID === product.ID) // กรองเฉพาะสินค้าที่มีใน selectedProducts
+                )
+                .map((product) => (
+                  <ProductCard
+                    key={product.ID}
+                    product={product}
+                    quantity={
+                      selectedProducts.find((item) => item.ProductID === product.ID)?.Quantity || 0
+                    }
+                    onAdd={() => handleAddProduct(product.ID)}
+                    onRemove={() => handleRemoveProduct(product.ID)}
+                  />
+                ))}
+            </div>
           </div>
 
           <div className="space-y-4">
