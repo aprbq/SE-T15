@@ -201,6 +201,7 @@ const DashboardLocation: React.FC = () => {
             placeholder="Search Product by ProductID"
             value={searchTerm}
             onChange={handleSearch}
+            onPressEnter={showModal}
             style={{ width: "300px", marginBottom: "20px",zIndex:"1",borderRadius:"6px",background:"#e0e0e0"}}
           />
           <Button

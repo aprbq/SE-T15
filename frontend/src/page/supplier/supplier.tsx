@@ -144,6 +144,7 @@ const Supplier: React.FC = () => {
                 <Input
                   placeholder="Search by ID or Name"
                   value={searchTerm}
+                  onPressEnter={handleSearch}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   style={{
                     width: "300px",
