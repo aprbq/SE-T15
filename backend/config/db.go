@@ -400,9 +400,23 @@ func SetupDatabase() {
 		{
 			ProductName:  "Guitar",
 			ProductPrice: 3000,
-			CategoryID:   1,
+			CategoryID:   2,
 			EmployeeID:   3,
 			SupplierID:   1,
+		},
+		{
+			ProductName:  "T-shirt",
+			ProductPrice: 299,
+			CategoryID:   1,
+			EmployeeID:   3,
+			SupplierID:   2,
+		},
+		{
+			ProductName:  "Notebook",
+			ProductPrice: 29000,
+			CategoryID:   3,
+			EmployeeID:   3,
+			SupplierID:   2,
 		},
 	}
 
@@ -412,7 +426,9 @@ func SetupDatabase() {
 		})
 	}
 
-	Date, _ := time.Parse("2006-01-02", "1988-11-12")
+	Date, _ := time.Parse("2006-01-02 15:04:05", time.Now().Format("2006-01-02 15:04:05"))
+
+
 
 	//-----------Transaction--------------
 	transaction := []entity.Transaction{
@@ -439,6 +455,18 @@ func SetupDatabase() {
 			ProductID:         4,
 			TransactionTypeID: 1,
 			Quantity:          100,
+		},
+		{
+			TransactionDate:   Date,
+			ProductID:         5,
+			TransactionTypeID: 1,
+			Quantity:          200,
+		},
+		{
+			TransactionDate:   Date,
+			ProductID:         6,
+			TransactionTypeID: 1,
+			Quantity:          200,
 		},
 	}
 
