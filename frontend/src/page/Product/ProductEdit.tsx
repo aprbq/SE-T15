@@ -2,8 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Button, Form, Input, message, Select } from "antd";
 import { useNavigate, useParams } from "react-router-dom";
 import { ProductInterface, SupplierInterface, CategoryInterface } from "../../interfaces/InterfaceFull";
-import { GetAllSupplier, UpdateProduct } from "../../services/https/index";
-import axios from "axios";
+import { GetAllSupplier, GetCategory, GetProductByID, UpdateProduct } from "../../services/https/index";
 import '../Product/product.css';
 
 const ProductEdit: React.FC = () => {
@@ -16,7 +15,7 @@ const ProductEdit: React.FC = () => {
 
   const getProductById = async (id: string) => {
     try {
-      const res = await axios.get(`http://localhost:8000/product/${id}`);
+      const res = await GetProductByID(id);
       if (res.status === 200) {
         form.setFieldsValue({
           ProductName: res.data.ProductName,
@@ -53,7 +52,7 @@ const ProductEdit: React.FC = () => {
 
     const fetchCategory = async () => {
       try {
-        const res = await axios.get("http://localhost:8000/category");
+        const res = await GetCategory();
         setCategory(res.data);
       } catch (error) {
         message.error("Failed to load categories");
