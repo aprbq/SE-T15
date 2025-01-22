@@ -25,8 +25,8 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
   onReset
 }) => {
   const printRef = useRef<HTMLDivElement>(null);
-  
-  const [order, setOrder] = useState<OrderInterface[]>([]); 
+
+  const [order, setOrder] = useState<OrderInterface[]>([]);
   const lenght = order.length
   const [loading, setLoading] = useState(true);
   const country = "Thailand";
@@ -49,15 +49,15 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
       alert('Pop-up ถูกบล็อกโดยเบราว์เซอร์ กรุณาอนุญาต pop-ups');
       return;
     }
-  
-    const selectedOrder = order[lenght-1];
+
+    const selectedOrder = order[lenght - 1];
     if (!selectedOrder || !selectedOrder.Number) return;
 
-  const orderNumber = selectedOrder.Number; // Access the order number from the selected order
+    const orderNumber = selectedOrder.Number; // Access the order number from the selected order
 
-  const currentDate = formatDate(new Date());
+    const currentDate = formatDate(new Date());
 
-  const printContent = `
+    const printContent = `
     <html>
       <head>
         <title>Order Confirmation #${orderNumber}</title>
@@ -194,9 +194,9 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
             </thead>
             <tbody>
               ${selectedProducts.map(item => {
-                const product = products.find(p => p.ID === item.ProductID);
-                if (!product || item.Quantity === 0) return '';
-                return `
+      const product = products.find(p => p.ID === item.ProductID);
+      if (!product || item.Quantity === 0) return '';
+      return `
                   <tr>
                     <td>${product.ProductName}</td>
                     <td>${item.Quantity}</td>
@@ -204,7 +204,7 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
                     <td>${(product.ProductPrice * item.Quantity).toFixed(2)}</td>
                   </tr>
                 `;
-              }).join('')}
+    }).join('')}
             </tbody>
           </table>
 
@@ -213,9 +213,9 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
               <div class="total-row final">
                 <span>Total Amount:</span>
                 <span>฿${selectedProducts.reduce((sum, item) => {
-                  const product = products.find(p => p.ID === item.ProductID);
-                  return sum + (product?.ProductPrice || 0) * item.Quantity;
-                }, 0).toFixed(2)}</span>
+      const product = products.find(p => p.ID === item.ProductID);
+      return sum + (product?.ProductPrice || 0) * item.Quantity;
+    }, 0).toFixed(2)}</span>
               </div>
             </div>
           </div>
@@ -229,13 +229,13 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
     </html>
   `;
 
-  printWindow.document.open();
-  printWindow.document.write(printContent);
-  printWindow.document.close();
-  printWindow.print();
-};
+    printWindow.document.open();
+    printWindow.document.write(printContent);
+    printWindow.document.close();
+    printWindow.print();
+  };
 
-  
+
   const total = selectedProducts.reduce((sum, item) => {
     const product = products.find(p => p.ID === item.ProductID);
     return sum + (product?.ProductPrice || 0) * item.Quantity;
@@ -243,10 +243,10 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
 
   const getOrder = async () => {
     setLoading(true); // ตั้ง loading เป็น true ก่อนเริ่มโหลดข้อมูล
-  
+
     try {
       const res = await GetAllOrder(); // เรียก API
-  
+
       if (res.status === 200) {
         // Map ข้อมูลและเปลี่ยนชื่อฟิลด์
         const updatedOrders = res.data.map((order: any) => ({
@@ -275,28 +275,26 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
       setLoading(false); // ปิด loading ในทุกกรณี
     }
   };
-  
 
   const navigate = useNavigate();
   const handleHomeClick = () => {
     onReset();  // Reset selected products and customer data
     onClose();  // Close the modal
     navigate("/order");
-};
+  };
 
 
   useEffect(() => {
     getOrder();
   }, []);
-  console.log("orderlatest detail: ",order);
-  
+
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
       <div className="p-6">
         {/* Modal content */}
         <div ref={printRef}>
           <div className="space-y-2">
-          <h3 className="font-medium mb-2 text-xl text-blue-600">Order Details</h3>
+            <h3 className="font-medium mb-2 text-xl text-blue-600">Order Details</h3>
             <div className="bg-gray-50 px-4 rounded-lg">
               <h3 className="font-medium mb-2">Customer Details</h3>
               <div className="space-y-1">
