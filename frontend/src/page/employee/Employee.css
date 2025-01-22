@@ -162,12 +162,13 @@
   }
 }
 
-.search-bar-em {
+/* CSS updated with specific names to avoid conflicts */
+.employee-search-bar {
   margin-bottom: 20px;
   text-align: center;
 }
 
-.search-input-em {
+.employee-search-input {
   max-width: 500px;
   width: 100%;
   padding: 10px 16px;
@@ -179,36 +180,36 @@
   transition: all 0.3s ease;
 }
 
-.search-input-em:focus {
+.employee-search-input:focus {
   border-color: #FF7236;
   box-shadow: 0 0 8px rgba(255, 114, 54, 0.6);
 }
 
-.tags-container-bar-em {
+.employee-search-tags-container {
   display: flex;
   justify-content: center;
   gap: 20px;
   margin-top: 20px;
 }
 
-.left-container-em,
-.right-container-em {
+.employee-search-left-container,
+.employee-search-right-container {
   display: flex;
   justify-content: center;
   width: 17%;
 }
 
-.dropdown-em {
+.employee-search-dropdown {
   width: 100%;
   height: 45px;
 }
 
-.dropdown-position-em,
-.dropdown-warehouse-em {
+.employee-search-dropdown-position,
+.employee-search-dropdown-warehouse {
   text-align: center;
 }
 
-.ant-select-dropdown-em .ant-select-selection-item {
+.employee-search-dropdown .ant-select-selection-item {
   background-color: #10515F;
   color: #FFFFFF;
   border-radius: 20px;
@@ -216,27 +217,30 @@
   text-align: center;
 }
 
-.ant-select-dropdown-em .ant-select-selection-item-remove {
+.employee-search-dropdown .ant-select-selection-item-remove {
   color: #FFFFFF;
 }
 
-.ant-select-dropdown-em .ant-select-selection-item:hover {
+.employee-search-dropdown .ant-select-selection-item:hover {
   background-color: #FF7236 !important;
 }
 
-.ant-select-dropdown-em {
-  .ant-select-selection-placeholder {
-    font-style: italic;
-    color: #10515F;
-  }
+.employee-search-dropdown .ant-select-selection-placeholder {
+  color: #10515F;
 }
 
-.ant-select-single .ant-select-selector {
+.employee-search-dropdown .ant-select-selector {
   border-radius: 30px;
   padding: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   transition: box-shadow 0.3s;
 }
+
+.employee-search-dropdown .ant-select-selector:focus {
+  border-color: #FF7236;
+  box-shadow: 0 0 8px rgba(255, 114, 54, 0.6);
+}
+
 
 .tag-divider-em {
   width: 100%;

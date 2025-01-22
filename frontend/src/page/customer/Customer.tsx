@@ -318,7 +318,7 @@ const Customer: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter first name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input placeholder="Enter first name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Last Name"
@@ -330,14 +330,14 @@ const Customer: React.FC = () => {
                   message: "Last name can only contain letters",
                 },]}
             >
-              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
             </Form.Item>
             <Form.Item
               label="Gender"
               name="GenderID"
               rules={[{ required: true, message: "Please select a gender!" }]}
             >
-              <Select allowClear placeholder="Select gender" style={{ width: "134%" }}>
+              <Select allowClear placeholder="Select gender" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }}>
                 {genders.map((item) => (
                   <Option value={item.ID} key={item.Gender}>
                     {item.Gender}
@@ -356,7 +356,7 @@ const Customer: React.FC = () => {
                 },
               ]}
             >
-              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
             </Form.Item>
             <Form.Item
               label="Email"
@@ -365,7 +365,7 @@ const Customer: React.FC = () => {
                 { required: true, type: "email", message: "Please enter a valid email!" },
               ]}
             >
-              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
             </Form.Item>
             <Form.Item
               label="Password"
@@ -375,7 +375,7 @@ const Customer: React.FC = () => {
                 { min: 8, message: "Password must be at least 8 characters long" },
               ]}
             >
-              <Input.Password placeholder="Enter password" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input.Password placeholder="Enter password" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
             </Form.Item>
             <Form.Item
               label="Address"
@@ -568,21 +568,21 @@ const Customer: React.FC = () => {
               name="FirstName"
               rules={[{ required: true, message: "Please enter first name" }]}
             >
-              <Input placeholder="Enter first name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input placeholder="Enter first name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Last Name"
               name="LastName"
               rules={[{ required: true, message: "Please enter last name" }]}
             >
-              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input placeholder="Enter last name" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Gender"
               name="GenderID"
               rules={[{ required: true, message: "Please select a gender!" }]}
             >
-              <Select placeholder="Select gender" style={{ width: "134%" }}>
+              <Select placeholder="Select gender" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }}>
                 {genders.map((item) => (
                   <Option key={item.ID} value={item.ID}>
                     {item.Gender}
@@ -599,14 +599,14 @@ const Customer: React.FC = () => {
               },
               ]}
             >
-              <Input placeholder="Enter phone number" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input placeholder="Enter phone number" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
             </Form.Item>
             <Form.Item
               label="Email"
               name="Email"
               rules={[{ required: true, type: "email", message: "Please enter a valid email!" }]}
             >
-              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", borderRadius: "20px" }} />
+              <Input placeholder="Enter email" style={{ width: "134%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"}} />
             </Form.Item>
             <Form.Item
               label="Address"
