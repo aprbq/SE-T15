@@ -1,21 +1,110 @@
 
-.ant-table-thead > tr > th {
-  background-color: #f0f8ff; /* สีพื้นหลังของ Header */
-  color: #333; /* สีของข้อความใน Header */
-  font-weight: bold; /* ทำให้ข้อความใน Header หนากว่า */
+
+.product-create-container { /* เปลี่ยนเป็น product-create-container */
+  padding: 40px;
+  background-color: rgba(16, 81, 95, 0.9);
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin: 20px auto;
+  max-width: 500px;
 }
 
-/* เปลี่ยนสีพื้นหลังของแถว (Row) คู่ */
-.ant-table-tbody > tr:nth-child(odd) {
-  background-color: #fafafa; /* สีพื้นหลังของแถวที่เป็นเลขคี่ */
+/* Header styles */
+.product-create-container h1 { /* เปลี่ยนชื่อเป็น product-create-container */
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  margin-top: -10px;
+  color: #333;
 }
 
-/* เปลี่ยนสีพื้นหลังของแถว (Row) คี่ */
-.ant-table-tbody > tr:nth-child(even) {
-  background-color: #fff; /* สีพื้นหลังของแถวที่เป็นเลขคู่ */
+/* Form styles (specific to product-create-container) */
+.product-create-container .ant-form { /* เปลี่ยนชื่อเป็น product-create-container */
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* เปลี่ยนสีพื้นหลังเมื่อ Hover แถว */
-.ant-table-tbody > tr:hover {
-  background-color: #e6f7ff; /* สีพื้นหลังเมื่อ hover */
+/* Form item label */
+.product-create-container .ant-form-item-label > label { /* เปลี่ยนชื่อเป็น product-create-container */
+  font-weight: 600;
+  color: #555;
+}
+
+/* Add spacing between form items */
+.product-create-container .ant-form-item { /* เปลี่ยนชื่อเป็น product-create-container */
+  margin-bottom: 16px;
+}
+
+/* Input field styles */
+.product-create-container .input-field { /* เปลี่ยนชื่อเป็น product-create-container */
+  border-radius: 4px;
+  padding: 8px;
+  font-size: 14px;
+}
+
+/* Button styles */
+.product-create-container .btn-1 { /* เปลี่ยนชื่อเป็น product-create-container */
+  width: 100%;
+  border-radius: 8px;
+  font-weight: bold;
+  background-color: #ff7236;
+  color: #fff;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.product-create-container .btn-1:hover { /* เปลี่ยนชื่อเป็น product-create-container */
+  background-color: #d65f2a;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 500px) {
+  .product-create-container { /* เปลี่ยนชื่อเป็น product-create-container */
+      padding: 20px;
+  }
+
+  .product-create-container h1 { /* เปลี่ยนชื่อเป็น product-create-container */
+      font-size: 1.5rem;
+  }
+}
+
+/* ทำให้ขอบตารางคมชัดและเพิ่มระยะห่างของแต่ละเซลล์ */
+.table-1 .ant-table {
+  border: 1px solid #ddd; /* เพิ่มขอบที่คมชัด */
+  border-collapse: collapse; /* รวมขอบตารางให้ชิดกัน */
+}
+
+.table-1 .ant-table-thead > tr > th,
+.table-1 .ant-table-tbody > tr > td {
+  border: 1px solid #ccc; /* เพิ่มเส้นขอบที่ชัดเจน */
+  padding: 12px; /* เพิ่มการเว้นระยะห่างระหว่างเนื้อหากับขอบเซลล์ */
+  text-align: center;
+}
+
+.table-1 .ant-table-thead > tr > th {
+  background-color: #16A085; /* ใช้สีที่เหมาะสมสำหรับแถบหัวตาราง */
+  color: #fff; /* ทำให้ข้อความในหัวตารางชัดเจน */
+  font-weight: bold;
+}
+
+.table-1 .ant-table-tbody > tr:hover > td {
+  background-color: #f5f5f5; /* เปลี่ยนสีเมื่อมีการเลื่อนเมาส์ไปเหนือแถว */
+}
+
+.table-1 .ant-table-tbody > tr > td {
+  background-color: #fff;
+  color: #333; /* สีข้อความในแถว */
+}
+
+.table-1 .ant-pagination-item {
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.table-1 .ant-pagination-item-active {
+  background-color: #FF7236; /* เพิ่มสีที่เด่นชัดเมื่อเลือกหน้าปัจจุบัน */
+  border-color: #FF7236;
 }
