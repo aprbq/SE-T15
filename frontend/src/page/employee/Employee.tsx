@@ -66,10 +66,6 @@ const Employee: React.FC = () => {
     getWarehouses();
   }, []);
 
-  const onChange: UploadProps["onChange"] = ({ fileList: newFileList }) => {
-    setFileList(newFileList);
-  };
-
   const filteredEmployees = employees.filter((employee) => {
     const matchesSearch = employee.E_FirstName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
       employee.E_LastName?.toLowerCase().includes(searchQuery.toLowerCase());
@@ -85,8 +81,13 @@ const Employee: React.FC = () => {
   const displayedEmployees = filteredEmployees;
 
   const handleTagChange = (value: string, type: 'positions' | 'warehouses') => {
-    setSelectedTagsEmployee(value ? [value] : []);
+    if (type === 'positions') {
+      setSelectedTagsEmployee(value ? [value] : []);
+    } else if (type === 'warehouses') {
+      setSelectedTagsEmployee(value ? [value] : []);
+    }
   };
+  
 
   const renderSearchBarAndDropdowns = () => (
     <div className="employee-search-bar">
@@ -242,6 +243,7 @@ const Employee: React.FC = () => {
         }));
         await getEmployees();
         closeEditModal();
+        setFileList([]);
       } else {
         const errorMessage = res?.data?.message || "เกิดข้อผิดพลาดในการอัปเดตข้อมูล";
         messageApi.error(errorMessage);
@@ -251,7 +253,6 @@ const Employee: React.FC = () => {
       console.error(error);
     }
   };
-
 
   const handleDeleteEmployee = () => {
     Modal.confirm({

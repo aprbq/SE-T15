@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Layout, Card, Input, Button, Row, Col, Modal, Form, message, Select, Upload, Space, Tag } from "antd";
-import { SearchOutlined, UpOutlined, PlusOutlined, UploadOutlined } from "@ant-design/icons";
+import { SearchOutlined, UpOutlined, PlusOutlined} from "@ant-design/icons";
 import { CustomerInterface, GendersInterface } from "../../interfaces/InterfaceFull";
 import { GetAllCustomers, GetGender, CreateCustomer, UpdateCustomersById, DeleteCustomersById } from "../../services/https/index";
 import type { GetProp, UploadFile, UploadProps } from "antd";
@@ -45,10 +45,6 @@ const Customer: React.FC = () => {
     getcustomers();
     getGender();
   }, []);
-
-  const onChange: UploadProps["onChange"] = ({ fileList: newFileList }) => {
-    setFileList(newFileList);
-  };
 
   const onPreview = async (file: UploadFile) => {
     let src = file.url as string;
@@ -154,7 +150,6 @@ const Customer: React.FC = () => {
   };
 
   const handleEditSubmit = async (values: CustomerInterface) => {
-    messageApi.info("กำลังอัปเดตข้อมูลลูกค้า...");
   
     let avatarUrl = selectedCustomers?.Avatar;
   
@@ -184,6 +179,7 @@ const Customer: React.FC = () => {
 
         await getcustomers();
         closeEditModal();  
+        setFileList([]);
       } else {
         const errorMessage = res?.data?.message || "ไม่สามารถอัปเดตข้อมูลลูกค้าได้";
         messageApi.error(errorMessage);
@@ -201,7 +197,7 @@ const Customer: React.FC = () => {
       okType: "danger",
       cancelText: "Cancel",
       onOk: async () => {
-        const res = await DeleteCustomersById(String(selectedCustomers?.ID)); // Call API to delete customer
+        const res = await DeleteCustomersById(String(selectedCustomers?.ID)); 
         if (res && res.status === 200) {
           messageApi.success("Customer deleted successfully");
           await getcustomers();
@@ -564,6 +560,7 @@ const Customer: React.FC = () => {
             </div>
           )}
         </Modal>
+        {contextHolder}
         <Modal
           title={
             <div style={{ textAlign: "center", fontSize: "24px", fontWeight: "bold" }}>
