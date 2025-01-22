@@ -18,7 +18,7 @@ import (
 	"github.com/sut67/team15/middleware"
 )
 
-const PORT = "8000"
+
 
 func main() {
 
@@ -116,10 +116,10 @@ func main() {
 
 	r.GET("/", func(c *gin.Context) {
 
-		c.String(http.StatusOK, "API RUNNING... PORT: %s", PORT)
+		c.String(http.StatusOK, "API RUNNING...")
 
 	})
-	r.Run("localhost:" + PORT)
+	r.Run()
 
 }
 

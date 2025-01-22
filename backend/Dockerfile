@@ -1,8 +1,13 @@
-FROM golang:1.23-alpine
-WORKDIR /go/src/github.com/sut67/team15
-COPY backend .
-RUN apk add build-base
-RUN go mod tidy
-RUN go build -o main .
-EXPOSE 8000
-CMD ["./main"]
+# Use a multi-stage build to reduce the final image size 
+FROM golang:1.23-alpine AS builder 
+WORKDIR /app 
+COPY backend . 
+RUN apk add --no-cache build-base 
+RUN go mod tidy 
+RUN go build -o main . 
+# Use a minimal base image for the final stage 
+FROM alpine:latest 
+WORKDIR /app 
+COPY --from=builder /app/main . 
+EXPOSE 8080 
+CMD ["./main"] 
