@@ -235,9 +235,26 @@ export interface ProductInterface {
 	ProductPrice?: number;
 	EmployeeID?: number;
 	CategoryID?: number;
-	Supplier?: SupplierInterface;
+	SupplierID?: number;
+	Supplier?: {
+		SupplierName?: string; 
+	};
+
   }
 
+//=====================transaction==================//
+export interface TransactionType {
+    ID?: number;
+    TransactionTypeName?: string;
+}
+
+export interface TransactionInterface {
+	ID?: number;
+	Quantity?: number;
+	TransactionDate?: string;
+	ProductID?: number;
+	TransactionTypeID?: number;
+}
 //=====================warehouse==================//
 
 export interface ProvinceInterface {

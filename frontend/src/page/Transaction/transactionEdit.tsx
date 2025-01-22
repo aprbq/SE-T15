@@ -1,17 +1,16 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { Form, Input, Select, Button, Layout, Typography, message } from "antd";
+import { Form, Input, Select, Button, Layout, message } from "antd";
 import dayjs from "dayjs";
 import { TransactionType } from "../../interfaces/transactionType";
 import { ProductInterface } from "../../interfaces/InterfaceFull";
-import { GetAllProduct } from "../../services/https/index";
-import '../Product/product.css'; // Import your CSS styles for custom styling
+import { GetAllProduct, GetTransactionByID, GetTransactionType, UpdateTransaction } from "../../services/https/index";
+import '../Product/product.css';
 
-const {  } = Typography;
 
 const TransactionEdit = () => {
-  const { id } = useParams();
+  const { id } = useParams<{ id: any }>();
   const navigate = useNavigate();
 
   const [transaction, setTransaction] = useState(null);
@@ -26,9 +25,9 @@ const TransactionEdit = () => {
     setTimeout(() => {
       setLoading(false)
     }, 500)
-    const fetchTransaction = async () => {
+    const fetchTransaction = async (id: string) => {
       try {
-        const response = await axios.get(`http://localhost:8000/transaction/${id}`);
+        const response = await GetTransactionByID(id);
         const transactionData = {
           ...response.data,
           TransactionDate: dayjs(response.data.TransactionDate).format("YYYY-MM-DDTHH:mm"),
@@ -42,7 +41,7 @@ const TransactionEdit = () => {
 
     const fetchTransactionTypes = async () => {
       try {
-        const response = await axios.get("http://localhost:8000/transactiontype");
+        const response = await GetTransactionType();
         setTransactionTypes(response.data);
       } catch (error) {
         message.error("Failed to load transaction types");
@@ -58,7 +57,7 @@ const TransactionEdit = () => {
       }
     };
 
-    fetchTransaction();
+    fetchTransaction(id);
     fetchTransactionTypes();
     fetchProducts();
   }, [id, form]);
@@ -72,7 +71,7 @@ const TransactionEdit = () => {
     };
 
     try {
-      await axios.put(`http://localhost:8000/transaction/${id}`, payload);
+      await UpdateTransaction(id,payload);
       message.success("Transaction updated successfully");
       navigate("/transaction");
     } catch (error) {

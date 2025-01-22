@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { Table, Button, message, Modal, Form, Input, Select, Layout, Typography, Row, Col, Space, Tag } from "antd";
+import { Table, Button, message, Modal, Form, Input, Select, Layout, Typography, Row, Col, Space, Tag, Card, DatePicker } from "antd";
 import { InboxOutlined, SearchOutlined, PlusCircleOutlined, EditTwoTone, BookOutlined, CalendarOutlined } from "@ant-design/icons";
-import { TransactionType } from "../../interfaces/transactionType";
-import { ProductInterface } from "../../interfaces/InterfaceFull";
-import { GetAllProduct } from "../../services/https/index";
+import { ProductInterface,TransactionInterface,TransactionType} from "../../interfaces/InterfaceFull";
+import { CreateTransaction, GetAllProduct, GetAllTransaction, GetTransactionType } from "../../services/https/index";
 import dayjs from "dayjs";
 import { useNavigate } from "react-router-dom";
 import w1 from "../../assets/w1.png";
@@ -12,14 +11,6 @@ import w1 from "../../assets/w1.png";
 
 const { Header } = Layout;
 const { Title, Text } = Typography;
-
-interface TransactionInterface {
-  ID: number;
-  Quantity: number;
-  TransactionDate: string;
-  ProductID: number;
-  TransactionTypeID: number;
-}
 
 const TransactionTable = () => {
   const [transactions, setTransactions] = useState<TransactionInterface[]>([]); 
@@ -39,7 +30,7 @@ const TransactionTable = () => {
   const fetchTransactions = async () => {
     setLoading(true);
     try {
-      const response = await axios.get("http://localhost:8000/transaction");
+      const response = await GetAllTransaction();
       setTransactions(response.data);
       setFilteredTransactions(response.data);  // Initially set filtered data as the full transaction list
     } catch (error) {
@@ -51,7 +42,7 @@ const TransactionTable = () => {
 
   const fetchTransactionTypes = async () => {
     try {
-      const response = await axios.get("http://localhost:8000/transactiontype");
+      const response = await GetTransactionType();
       setTransactionTypes(response.data);
     } catch (error) {
       message.error("Failed to load transaction types");
@@ -106,7 +97,7 @@ const TransactionTable = () => {
     try {
       const formattedDate = new Date(values.TransactionDate).toISOString();
 
-      const response = await axios.post("http://localhost:8000/transaction", {
+      const response = await CreateTransaction({
         Quantity: parseInt(values.Quantity),
         ProductID: values.ProductID,
         TransactionTypeID: values.TransactionTypeID,
@@ -139,7 +130,7 @@ const TransactionTable = () => {
     {
       title: (
         <>
-          <CalendarOutlined style={{ fontSize: '24px', color: 'rgba(0, 0, 0, 0.65)', marginRight: '8px' }} />
+          <CalendarOutlined style={{ fontSize: '24px', color: 'rgb(255, 255, 255)', marginRight: '8px' }} />
           Transaction Date
         </>
       ),
@@ -150,7 +141,7 @@ const TransactionTable = () => {
     {
       title: (
         <>
-          <InboxOutlined style={{ fontSize: '24px', color: 'rgba(0, 0, 0, 0.65)', marginRight: '8px' }} />
+          <InboxOutlined style={{ fontSize: '24px', color: 'rgb(255, 255, 255)', marginRight: '8px' }} />
           Product Name
         </>
       ),
@@ -199,7 +190,7 @@ const TransactionTable = () => {
       render: (record: TransactionInterface) => (
         <Space size="middle">
           <Button onClick={() => navigate(`/transactionEdit/${record.ID}`)}>
-            <EditTwoTone twoToneColor="#10515F" />
+            <EditTwoTone twoToneColor="#FF7F50" />
           </Button>
         </Space>
       ),
@@ -237,8 +228,31 @@ const TransactionTable = () => {
               Add Transaction <PlusCircleOutlined style={{ fontSize: '25px', color: '#ffffff' }} />
             </Button>
           </div>
-
-          <Table columns={columns} dataSource={filteredTransactions} rowKey="ID" loading={loading} pagination={{ pageSize: 10 }} />
+        <Card>
+          <Table 
+            columns={columns} 
+            dataSource={filteredTransactions} 
+            rowKey="ID" loading={loading} 
+            pagination={{ pageSize: 10 }} 
+            style={{background: '#FFFFFF'}}
+                components={{
+                  header: {
+                    cell: (props: any) => (
+                      <th
+                        {...props}
+                        style={{
+                          ...props.style,
+                          backgroundColor: '#10515F',
+                          color: 'white',
+                          fontWeight: '700',
+                          padding: '16px 8px',
+                        }}
+                      />
+                    ),
+                  },
+                }}
+          />
+        </Card>
         </div>
       </Layout>
 
@@ -268,13 +282,22 @@ const TransactionTable = () => {
                 ))}
               </Select>
             </Form.Item>
-
-            <Form.Item label="Transaction Date" name="TransactionDate" rules={[{ required: true, message: 'Please select the transaction date' }]}>
-              <Input type="datetime-local" />
+            
+            <Form.Item
+              label="Transaction Date"
+              name="TransactionDate"
+              rules={[{ required: true, message: 'Please select the transaction date' }]}
+            >
+              <DatePicker 
+                showTime={{ format: 'HH:mm' }} 
+                format="YYYY-MM-DD HH:mm" 
+                style={{ width: '100%' }}
+                defaultValue={dayjs()}
+              />
             </Form.Item>
 
             <Form.Item>
-              <Button type="primary" htmlType="submit" loading={loading} block>
+              <Button type="primary" htmlType="submit" loading={loading} block style={{backgroundColor: '#FF7236'}}>
                 Add Transaction
               </Button>
             </Form.Item>
