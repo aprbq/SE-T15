@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Search, Plus } from "lucide-react";
 import { ShipmentCard } from "../shipment/ShipmentCard";
 import { ShipmentStats } from "../shipment/ShipmentStats";
+import loadinggif from "../../../src/assets/loading.gif";
 import { StatusSelect } from "./StatusSelect"; // Import the StatusSelect component
 import {
   ShipmentInterface,
@@ -244,10 +245,9 @@ const ShipmentList = () => {
 
   return (
     <>
-      {" "}
       {loading ? (
         <div className="loading-overlay">
-          <img src={"../../../src/assets/loading.gif"} alt="Loading..." />
+          <img src={loadinggif} alt="Loading..." />
         </div>
       ) : (
         <div className="min-h-screen bg-white">
@@ -263,26 +263,27 @@ const ShipmentList = () => {
                 className="mt-4 md:mt-0 flex items-center space-x-2 bg-blue-700 hover:text-zinc-300 text-white px-4 py-2 rounded-lg transition-colors duration-200"
               >
                 <Plus className="w-5 h-5" />
-                <span>New Shipment</span>
+                <span >New Shipment</span>
               </button>
             </div>
 
             <ShipmentStats shipments={shipments} />
 
-            <div className="mt-12 mb-8">
+            <div className="mt-12 mb-8 px-4 md:px-0">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center space-y-4 md:space-y-0">
-                <div className="relative flex-1 max-w-md">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black w-5 h-5" />
+                <div className="relative flex-1 max-w-md w-full">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 w-5 h-5" />
                   <input
                     type="text"
                     placeholder="Search shipments..."
                     value={searchQuery}
                     onChange={handleSearchChange}
-                    className="w-full pl-10 pr-4 py-2 bg-white border border-black rounded-lg text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   />
                 </div>
               </div>
             </div>
+
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredShipments.map((shipment) => (
