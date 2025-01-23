@@ -274,12 +274,13 @@ const TransactionTable = () => {
       <Modal title={<div style={{ textAlign: "center", fontSize: "24px", fontWeight: "bold", color: '#000000' }}>Add New Transaction</div>} visible={isModalVisible} onCancel={handleCancel} footer={null}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
           <Form form={form} onFinish={handleSubmit} layout="vertical">
+
             <Form.Item label="Quantity" name="Quantity" rules={[{ required: true, message: 'Please enter the quantity' }]}>
-              <Input placeholder="Quantity" />
+              <Input placeholder="Quantity" id={"Quantity"}/>
             </Form.Item>
 
             <Form.Item label="Product" name="ProductID" rules={[{ required: true, message: 'Please select the product' }]}>
-              <Select placeholder="Select Product">
+              <Select placeholder="Select Product" id={"ProductID"}>
                 {products.map((pro: ProductInterface) => (
                   <Select.Option key={pro.ID} value={pro.ID}>
                     {pro.ProductName} - {pro.Supplier ? pro.Supplier.SupplierName : "No Supplier"}
@@ -289,7 +290,7 @@ const TransactionTable = () => {
             </Form.Item>
 
             <Form.Item label="Transaction Type" name="TransactionTypeID" rules={[{ required: true, message: 'Please select the transaction type' }]}>
-              <Select placeholder="Select Transaction Type">
+              <Select placeholder="Select Transaction Type" id={"TransactionTypeID"}>
                 {transactionTypes.map((type: TransactionType) => (
                   <Select.Option key={type.ID} value={type.ID}>
                     {type.TransactionTypeName}
@@ -305,6 +306,7 @@ const TransactionTable = () => {
               initialValue={dayjs()}
             >
               <DatePicker 
+                id={"TransactionDate"}
                 showTime={{ format: 'HH:mm' }} 
                 format="YYYY-MM-DD HH:mm" 
                 style={{ width: '100%' }}
