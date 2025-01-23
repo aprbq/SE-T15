@@ -1,4 +1,4 @@
-import { EmployeeInterface, CustomerInterface,LocationInterface, WarehousesInterface,ProductLocationInterface,SupplierInterface, OrderInterface, InventoryCountsInterface, OrderSaveInterface, ShipmentInterface,ProductInterface, TransactionInterface} from "../../interfaces/InterfaceFull";
+import { EmployeeInterface, CustomerInterface, LocationInterface, WarehousesInterface, ProductLocationInterface, SupplierInterface, OrderInterface, InventoryCountsInterface, OrderSaveInterface, ShipmentInterface, ProductInterface, TransactionInterface } from "../../interfaces/InterfaceFull";
 
 import { SignInInterface } from "../../interfaces/SignIn";
 import axios from "axios";
@@ -429,14 +429,14 @@ async function GetAllProduct() {
 }
 async function UpdateProduct(id: string, data: ProductInterface) {
   return await axios
-    .put(`${apiUrl}/product/${id}`, data,requestOptions)
+    .put(`${apiUrl}/product/${id}`, data, requestOptions)
     .then((res) => res)
     .catch((err) => err.response);
 }
 
 async function GetProductByID(id: string) {
   return await axios
-    .get(`${apiUrl}/product/${id}`,requestOptions)
+    .get(`${apiUrl}/product/${id}`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
@@ -444,6 +444,13 @@ async function GetProductByID(id: string) {
 async function CreateProduct(data: ProductInterface) {
   return await axios
     .post(`${apiUrl}/product`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function DeleteProductById(id: string) {
+  return await axios
+    .delete(`${apiUrl}/product/${id}`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
@@ -475,14 +482,14 @@ async function CreateTransaction(data: TransactionInterface) {
 
 async function GetTransactionByID(id: string) {
   return await axios
-    .get(`${apiUrl}/transaction/${id}`,requestOptions)
+    .get(`${apiUrl}/transaction/${id}`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
 
 async function UpdateTransaction(id: string, data: TransactionInterface) {
   return await axios
-    .put(`${apiUrl}/transaction/${id}`, data ,requestOptions)
+    .put(`${apiUrl}/transaction/${id}`, data, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
@@ -756,6 +763,7 @@ export {
   UpdateProduct,
   GetProductByID,
   CreateProduct,
+  DeleteProductById,
 
   GetTransactionType,
   GetAllTransaction,

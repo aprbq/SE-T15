@@ -60,8 +60,6 @@
     text-align: center;
     padding: 20px;
     overflow: hidden; /* ซ่อนส่วนเกินของ pseudo-element */
-    background: 
-        url('../../../../../team15/frontend/src/assets/banner_location.jpg');
     background-size: cover;
     background-position: center;
 }

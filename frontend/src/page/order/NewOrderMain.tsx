@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { NewOrder } from "../../components/order/create/NewOrder"
 //import Loading from "../../components/Loading";
+import loadinggif from "../../../src/assets/loading.gif"
 
 const NewOrderMain = () =>  {
 
@@ -18,7 +19,7 @@ const NewOrderMain = () =>  {
             {
                 loading ? 
                 <div className="loading-overlay">
-                    <img src={"../../../src/assets/loading.gif"} alt="Loading..." />
+                    <img src={loadinggif} alt="Loading..." />
                 </div>
                 : <NewOrder />
             }

@@ -7,8 +7,10 @@ import {
   Trash2,
   ChevronRight,
   ChevronLeft,
+  Banknote,
 } from "lucide-react";
 import { message, Modal } from "antd";
+import loadinggif from "../../../src/assets/loading.gif";
 import {
   GetAllOrder,
   GetOrderStatus,
@@ -55,7 +57,8 @@ export const OrderList: React.FC = () => {
   const [selectedStatus, setSelectedStatus] = useState<OrderInterface | null>(
     null
   );
-
+  console.log("order", order);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const filteredOrders = useMemo(() => {
     return order.filter((order) => {
       const matchesSearch =
@@ -238,8 +241,80 @@ export const OrderList: React.FC = () => {
   const handleStatusChange = (value: string) => {
     setSelectedStatusId(value); // Update the selected status
   };
+  const renderOrderCard = (order: OrderInterface) => {
+    return (
+      <div
+        key={order.ID}
+        className="bg-white shadow-lg rounded-lg p-6 mb-6 border border-gray-300 hover:shadow-xl transition-shadow duration-300"
+      >
+        <div className="flex justify-between items-center mb-4">
+          <Link to={`/order/edit/${order.ID}`} className="text-blue-600 hover:underline">
+            <span className="font-bold text-lg">
+              #{order.Number}
+            </span>
+          </Link>
+
+          {order.OrderStatus.OrderName !== "completed" ? (
+            <button
+              onClick={() => showStatus(order)}
+              className="cursor-pointer focus:outline-none"
+            >
+              <StatusBadge
+                status={order.OrderStatus.OrderName || "Unknown"}
+              />
+            </button>
+          ) : (
+            <StatusBadge
+              status={order.OrderStatus.OrderName || "Unknown"}
+            />
+          )}
+        </div>
+
+        <div className="text-gray-700 mb-4">
+          <div className="flex items-center space-x-2 text-sm">
+            <Banknote className="h-4 w-4 text-gray-500" /> {" : "}
+            <span>฿{order.Price.toFixed(2)}</span>
+          </div>
+          <div className="flex items-center space-x-2 text-sm">
+            <Send className="h-4 w-4 " />{" : "}
+            {order.Customer.FirstName} {order.Customer.LastName}
+          </div>
+        </div>
+
+        <div className="flex justify-between items-center">
+          <div className="flex space-x-4">
+            <button
+              onClick={() => showOrderDetails(order)}
+              className="text-blue-500 hover:text-blue-700 transition duration-200"
+              title="View Details"
+            >
+              <FileText className="h-6 w-6" />
+            </button>
+            <button
+              onClick={() => showReceipt(order)}
+              className="text-green-500 hover:text-green-700 transition duration-200"
+              title="View Receipt"
+            >
+              <Receipt className="h-6 w-6" />
+            </button>
+            <button
+              onClick={() => showDeleteConfirm(order.ID?.toString() || "", order)}
+              className="text-red-500 hover:text-red-700 transition duration-200"
+              title="Delete Order"
+            >
+              <Trash2 className="h-6 w-6" />
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
 
   useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
@@ -247,6 +322,8 @@ export const OrderList: React.FC = () => {
     getOrder();
     getOrderStatus();
     getProductOrder();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []); // เพิ่ม `filters` และ `order`
 
   return (
@@ -254,7 +331,7 @@ export const OrderList: React.FC = () => {
       {" "}
       {loading ? (
         <div className="loading-overlay">
-          <img src={"../../../src/assets/loading.gif"} alt="Loading..." />
+          <img src={loadinggif} alt="Loading..." />
         </div>
       ) : (
         <div className="min-h-screen bg-white text-primary-dark">
@@ -273,161 +350,172 @@ export const OrderList: React.FC = () => {
                   className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg transition-colors hover:bg-blue-700"
                 >
                   <Plus className="h-5 w-5" />
-                  New Order
+                  {!isMobile && "New Order"}
                 </Link>
               </div>
 
               {/* Filters */}
-              <div className="grid grid-cols-3 gap-4 mb-8">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                 <SearchBar
                   value={filters.search}
                   onChange={(value) =>
                     setFilters((prev) => ({ ...prev, search: value }))
                   }
-                />
-                <select
-                  value={filters.status}
-                  onChange={(e) =>
-                    setFilters((prev) => ({ ...prev, status: e.target.value }))
-                  }
-                  className="bg-white border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 backdrop-blur-sm"
-                >
-                  <option value="">All Status</option>
-                  {orderStatus.map((item) => (
-                    <option value={item.OrderName} key={item.ID}>
-                      {item.OrderName}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Orders Table */}
-              <div className="bg-white/5 border border-gray-700 rounded-2xl backdrop-blur-sm overflow-hidden">
-                <table className="w-full">
-                  <thead>
-                    <tr className="border-b border-gray-700 bg-gray">
-                      <th className="text-left p-4 text-gray-400 font-medium">
-                        #
-                      </th>
-                      <th className="text-left p-4 text-gray-400 font-medium">
-                        Order Number
-                      </th>
-                      <th className="text-left p-4 text-gray-400 font-medium">
-                        Price (Bath)
-                      </th>
-                      <th className="text-left p-4 text-gray-400 font-medium">
-                        Status
-                      </th>
-                      <th className="text-left p-4 text-gray-400 font-medium">
-                        Created By
-                      </th>
-                      <th className="text-left p-4 text-gray-400 font-medium">
-                        Details
-                      </th>
-                      <th className="text-left p-4 text-gray-400 font-medium">
-                        Receipt
-                      </th>
-                      <th className="text-left p-4 text-gray-400 font-medium">
-                        Delete
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {paginatedOrders.map((order, index) => (
-                      <tr
-                        key={order.ID}
-                        className="border-b border-gray-700/50 hover:bg-zinc-300 transition-colors"
-                      >
-                        {/* Order ID */}
-                        <td className="p-4 font-mono text-sm">
-                          #{(currentPage - 1) * itemsPerPage + index + 1}
-                        </td>
-
-                        {/* Order Number */}
-                        <td className="p-4">
-                          <Link
-                            to={`/order/edit/${order.ID}`}
-                            className="font-medium text-blue-700 hover:text-blue-400"
-                          >
-                            #{order.Number}
-                          </Link>
-                          <div className="text-sm text-gray-400 flex items-center space-x-2">
-                            <Send className="h-4 w-4 text-red-500" />
-                            <span>
-                              {order.Customer.FirstName}{" "}
-                              {order.Customer.LastName}
-                            </span>
-                          </div>
-                        </td>
-
-                        {/* Price */}
-                        <td className="p-4">
-                          <span className="font-semibold">
-                            ฿{order.Price.toFixed(2)}
-                          </span>
-                        </td>
-
-                        {/* Status */}
-                        <td className="p-4">
-                          {order.OrderStatus.OrderName !== "completed" ? (
-                            <button onClick={() => showStatus(order)}>
-                              <StatusBadge
-                                status={
-                                  order.OrderStatus.OrderName || "Unknown"
-                                }
-                              />
-                            </button>
-                          ) : (
-                            <StatusBadge
-                              status={order.OrderStatus.OrderName || "Unknown"}
-                            />
-                          )}
-                        </td>
-
-                        {/* Created By */}
-                        <td className="p-4">
-                          {order.Employee.E_FirstName}{" "}
-                          {order.Employee.E_LastName}
-                        </td>
-
-                        {/* Details */}
-                        <td className="p-4">
-                          <button
-                            onClick={() => showOrderDetails(order)}
-                            className="flex items-center text-blue-500 hover:text-blue-700 transform transition-all duration-200 hover:scale-110"
-                          >
-                            <FileText />
-                          </button>
-                        </td>
-
-                        {/* Receipt */}
-                        <td className="p-4">
-                          <button
-                            onClick={() => showReceipt(order)}
-                            className="flex items-center text-blue-500 hover:text-blue-700 transform transition-all duration-200 hover:scale-110"
-                          >
-                            <Receipt />
-                          </button>
-                        </td>
-
-                        <td className="p-4">
-                          <button
-                            onClick={() =>
-                              showDeleteConfirm(
-                                order.ID?.toString() || "",
-                                order
-                              )
-                            }
-                            className="flex items-center text-red-500 hover:text-red-700 transform transition-all duration-200 hover:scale-110"
-                          >
-                            <Trash2 />
-                          </button>
-                        </td>
-                      </tr>
+                /> {!isMobile && (
+                  <select
+                    value={filters.status}
+                    onChange={(e) =>
+                      setFilters((prev) => ({ ...prev, status: e.target.value }))
+                    }
+                    className="bg-white border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 backdrop-blur-sm"
+                  >
+                    <option value="">All Status</option>
+                    {orderStatus.map((item) => (
+                      <option value={item.OrderName} key={item.ID}>
+                        {item.OrderName}
+                      </option>
                     ))}
-                  </tbody>
-                </table>
+                  </select>
+                )}
               </div>
+              {/* Mobile or Desktop Rendering */}
+              {isMobile ? (
+                <div>
+                  {paginatedOrders.map((order) => renderOrderCard(order,))}
+                </div>
+              ) : (
+
+                <div className="bg-white/5 border border-gray-700 rounded-2xl backdrop-blur-sm overflow-hidden">
+                  <table className="w-full">
+                    <thead>
+                      <tr className="border-b border-gray-700 bg-gray">
+                        <th className="text-left p-4 text-gray-400 font-medium">
+                          #
+                        </th>
+                        <th className="text-left p-4 text-gray-400 font-medium">
+                          Order Number
+                        </th>
+                        <th className="text-left p-4 text-gray-400 font-medium">
+                          Price (Bath)
+                        </th>
+                        <th className="text-left p-4 text-gray-400 font-medium">
+                          Status
+                        </th>
+                        <th className="text-left p-4 text-gray-400 font-medium">
+                          Created By
+                        </th>
+                        <th className="text-left p-4 text-gray-400 font-medium">
+                          Details
+                        </th>
+                        <th className="text-left p-4 text-gray-400 font-medium">
+                          Receipt
+                        </th>
+                        <th className="text-left p-4 text-gray-400 font-medium">
+                          Delete
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {paginatedOrders.map((order, index) => (
+                        <tr
+                          key={order.ID}
+                          className="border-b border-gray-700/50 hover:bg-zinc-300 transition-colors"
+                        >
+                          {/* Order ID */}
+                          <td className="p-4 font-mono text-sm">
+                            #{(currentPage - 1) * itemsPerPage + index + 1}
+                          </td>
+
+                          {/* Order Number */}
+                          <td className="p-4">
+                            {order.OrderStatus.OrderName !== "completed" ? (
+                              <Link
+                                to={`/order/edit/${order.ID}`}
+                                className="font-medium text-blue-700 hover:text-blue-400"
+                              >
+                                #{order.Number}
+                              </Link>
+                            ) : (
+                              <span className="font-medium text-blue-700">#{order.Number}</span>
+                            )}
+                            <div className="text-sm text-gray-400 flex items-center space-x-2">
+                              <Send className="h-4 w-4 text-red-500" />
+                              <span>
+                                {order.Customer.FirstName}{" "}
+                                {order.Customer.LastName}
+                              </span>
+                            </div>
+                          </td>
+
+                          {/* Price */}
+                          <td className="p-4">
+                            <span className="font-semibold">
+                              ฿{order.Price.toFixed(2)}
+                            </span>
+                          </td>
+
+                          {/* Status */}
+                          <td className="p-4">
+                            {order.OrderStatus.OrderName !== "completed" ? (
+                              <button onClick={() => showStatus(order)}>
+                                <StatusBadge
+                                  status={
+                                    order.OrderStatus.OrderName || "Unknown"
+                                  }
+                                />
+                              </button>
+                            ) : (
+                              <StatusBadge
+                                status={order.OrderStatus.OrderName || "Unknown"}
+                              />
+                            )}
+                          </td>
+
+                          {/* Created By */}
+                          <td className="p-4">
+                            {order.Employee.E_FirstName}{" "}
+                            {order.Employee.E_LastName}
+                          </td>
+
+                          {/* Details */}
+                          <td className="p-4">
+                            <button
+                              onClick={() => showOrderDetails(order)}
+                              className="flex items-center text-blue-500 hover:text-blue-700 transform transition-all duration-200 hover:scale-110"
+                            >
+                              <FileText />
+                            </button>
+                          </td>
+
+                          {/* Receipt */}
+                          <td className="p-4">
+                            <button
+                              onClick={() => showReceipt(order)}
+                              className="flex items-center text-blue-500 hover:text-blue-700 transform transition-all duration-200 hover:scale-110"
+                            >
+                              <Receipt />
+                            </button>
+                          </td>
+
+                          <td className="p-4">
+                            <button
+                              onClick={() =>
+                                showDeleteConfirm(
+                                  order.ID?.toString() || "",
+                                  order
+                                )
+                              }
+                              className="flex items-center text-red-500 hover:text-red-700 transform transition-all duration-200 hover:scale-110"
+                            >
+                              <Trash2 />
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
               <div className="flex justify-center mt-4 space-x-2">
                 <button
                   onClick={() => handlePageChange(currentPage - 1)}

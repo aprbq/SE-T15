@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { PackageSearch, List, Badge } from "lucide-react";
 import { useParams, Link } from "react-router-dom";
+import zoneImge from "../../../src/assets/zone-picking.png";
+import load from "../../../src/assets/loading.gif";
 import {
   Button,
   message,
@@ -545,7 +547,7 @@ const TableLocation: React.FC = () => {
       {contextHolder}
       {loading ? (
         <div className="loading-overlay">
-          <img src={"../../../src/assets/loading.gif"} alt="Loading..." />
+          <img src={load} alt="Loading..." />
         </div>
       ) : (
         <div style={{ padding: "0px", background: "" }}>
@@ -600,7 +602,7 @@ const TableLocation: React.FC = () => {
             }}
             className="scrollable-container"
           >
-            <div><img src={"../../../src/assets/zone-picking.png"} style={{ marginLeft: "15px", width: "40px" }} /></div>
+            <div><img src={zoneImge} style={{ marginLeft: "15px", width: "40px" }} /></div>
             {Array.from({ length: maxZones }).map((_, zoneIndex) => {
               const zoneData = zone.find((z) => z.ID === zoneIndex + 1); // หาชื่อโซนที่ตรง
               return (
