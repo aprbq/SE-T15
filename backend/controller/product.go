@@ -112,12 +112,17 @@ func DeleteProduct(c *gin.Context) { //ลบข้อมูลตาม id
 		c.JSON(http.StatusBadRequest, gin.H{"error": "id not found"})
 		return
 	}
+
+	if tx := db.Exec("DELETE FROM inventory_counts WHERE product_id = ?", id); tx.RowsAffected == 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "id not found56566"})
+		return
+	}
+
 	c.JSON(http.StatusOK, gin.H{"message": "Deleted successful"})
 }
 
 func DeleteAllProducts(c *gin.Context) {
 	db := config.DB()
-
 	// ลบข้อมูลทั้งหมดในตาราง Product
 	if err := db.Exec("DELETE FROM products").Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
