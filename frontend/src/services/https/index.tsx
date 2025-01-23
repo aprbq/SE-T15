@@ -446,6 +446,13 @@ async function CreateProduct(data: ProductInterface) {
     .then((res) => res)
     .catch((e) => e.response);
 }
+
+async function DeleteProductById(id: string) {
+  return await axios
+    .delete(`${apiUrl}/product/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
 //------------Trasaction----------//
 async function GetAllTransaction() {
 
@@ -755,6 +762,7 @@ export {
   UpdateProduct,
   GetProductByID,
   CreateProduct,
+  DeleteProductById,
 
   GetTransactionType,
   GetAllTransaction,

@@ -3,11 +3,11 @@ import axios from "axios";
 import { Table, Button, message, Modal, Form, Input, Select, Layout, Typography, Row, Col, Space, Card } from "antd";
 import { CategoryInterface } from "../../interfaces/Category";
 import { EmployeeInterface, SupplierInterface } from "../../interfaces/InterfaceFull";
-import { CreateProduct, GetAllProduct, GetAllSupplier, GetCategory } from "../../services/https/index";
+import { CreateProduct, DeleteProductById, GetAllProduct, GetAllSupplier, GetCategory } from "../../services/https/index";
 import { GetAllEmployees } from "../../services/https/index";
 import '../Product/product.css';
 import w1 from "../../assets/w1.png";
-import { AppstoreOutlined, SearchOutlined, PlusCircleOutlined, EditTwoTone, InboxOutlined, DollarOutlined } from "@ant-design/icons";
+import { AppstoreOutlined, SearchOutlined, PlusCircleOutlined, EditTwoTone, InboxOutlined, DollarOutlined, DeleteTwoTone } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 
 
@@ -34,7 +34,7 @@ const ProductTable = () => {
   const [, setSearchKeyword] = useState<string>('');
   const EmployeeID = Number(localStorage.getItem("id"));
   const navigate = useNavigate();
-  const [, contextHolder] = message.useMessage();
+  const [messageApi, contextHolder] = message.useMessage();
 
   const [form] = Form.useForm();
 
@@ -109,7 +109,28 @@ const ProductTable = () => {
     setFilteredProducts(filteredData);
   };
   
-  
+  const handleDelete = (id: string) => {
+    Modal.confirm({
+      title: "Are you sure you want to delete this Product?",
+      content: "This action cannot be undone.",
+      okText: "Yes, Delete",
+      okType: "danger",
+      cancelText: "Cancel",
+      onOk: async () => {
+        try {
+          const res = await DeleteProductById(id);
+          if (res.status === 200) {
+            messageApi.success("Product deleted successfully.");
+            fetchProducts(); // Refresh the product list
+          } else {
+            messageApi.error(res.data.error);
+          }
+        } catch (error) {
+          messageApi.error("Failed to delete Product.");
+        }
+      },
+    });
+  };
 
   const showModal = () => {
     setIsModalVisible(true);
@@ -224,7 +245,10 @@ const ProductTable = () => {
       render: (record: ProductInterface) => (
         <Space size="middle">
           <Button onClick={() => navigate(`/productEdit/${record.ID}`)}>
-            <EditTwoTone twoToneColor="#FF7F50" />
+            <EditTwoTone twoToneColor="#10515F" />
+          </Button>
+          <Button onClick={() => handleDelete(record.ID?.toString() || "")}>
+            <DeleteTwoTone twoToneColor="#FF7236" />
           </Button>
         </Space>
       ),
@@ -325,29 +349,45 @@ const ProductTable = () => {
           </div>
         <Card>
         <Table
-            columns={columns}
-            dataSource={filteredProducts}
-            rowKey="ID"
-            loading={loading}
-            pagination={{ pageSize: 10 }}
-            style={{background: '#FFFFFF'}}
-                components={{
-                  header: {
-                    cell: (props: any) => (
-                      <th
-                        {...props}
-                        style={{
-                          ...props.style,
-                          backgroundColor: '#10515F',
-                          color: 'white',
-                          fontWeight: '700',
-                          padding: '16px 8px',
-                        }}
-                      />
-                    ),
-                  },
-                }}
-          />
+          columns={columns}
+          dataSource={filteredProducts}
+          rowKey="ID"
+          loading={loading}
+          pagination={{ pageSize: 10 }}
+          style={{ background: '#FFFFFF' }}
+          components={{
+            header: {
+              cell: (props: any) => (
+                <th
+                  {...props}
+                  style={{
+                    ...props.style,
+                    backgroundColor: '#10515F',
+                    color: 'white',
+                    fontWeight: '750',
+                    padding: '16px 8px',
+                    textAlign: 'center',  // จัดตัวหนังสือหัวตารางกึ่งกลาง
+                    fontSize: '16px',
+                  }}
+                />
+              ),
+            },
+            body: {
+              cell: (props: any) => (
+                <td
+                  {...props}
+                  style={{
+                    ...props.style,
+                    textAlign: 'center',  // จัดตัวหนังสือข้อมูลกึ่งกลาง
+                    verticalAlign: 'middle',
+                    fontSize: '16px',
+                  }}
+                />
+              ),
+            },
+          }}
+        />
+
         </Card>
           
         </div>
