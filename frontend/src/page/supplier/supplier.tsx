@@ -5,6 +5,8 @@ import { SearchOutlined, EditTwoTone, DeleteTwoTone } from "@ant-design/icons";
 import { SupplierInterface } from "../../interfaces/InterfaceFull";
 import { GetAllSupplier, DeleteSupplierById } from "../../services/https/index";
 import { ArrowUpFromLine } from 'lucide-react';
+import load from "../../../src/assets/loading.gif";
+import banner2 from "../../../src/assets/banner_supplier.jpeg";
 
 import "./supplier.css";
 
@@ -125,11 +127,11 @@ const Supplier: React.FC = () => {
       {contextHolder}
       {loading ? (
         <div className="loading-overlay">
-          <img src={"../../../src/assets/loading.gif"} alt="Loading..." />
+          <img src={load} alt="Loading..." />
         </div>
       ) : (
         <div>
-          <div style={{ padding: "20px", height: "200px" }} className="banner-2">
+          <div style={{ padding: "20px", height: "200px",backgroundImage: `url(${banner2})` }} className="banner-2">
             <h1>SUPPLIER</h1>
           </div>
           <div style={{ width: "100%" }}>

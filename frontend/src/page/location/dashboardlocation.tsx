@@ -3,6 +3,8 @@ import { Row, Col, message, Input, Modal, Table,Button } from "antd";
 import { House  } from "lucide-react";
 import { SearchOutlined } from '@ant-design/icons';
 import { useNavigate } from "react-router-dom";
+import load from "../../../src/assets/loading.gif";
+import banner from "../../../src/assets/banner_location.jpg"
 import {
   LocationInterface,
   WarehousesInterface,
@@ -191,10 +193,10 @@ const DashboardLocation: React.FC = () => {
       {contextHolder}
       {loading ? (
         <div className="loading-overlay">
-          <img src={"../../../src/assets/loading.gif"} alt="Loading..." />
+          <img src={load} alt="Loading..." />
         </div>
       ) : (
-        <div style={{ padding: "20px", height: "200px" }} className="banner">
+        <div style={{ padding: "20px", height: "200px",backgroundImage: `url(${banner})`}} className="banner" >
           <h1>LOCATIONS</h1>
           <Input
             className="front-1"
