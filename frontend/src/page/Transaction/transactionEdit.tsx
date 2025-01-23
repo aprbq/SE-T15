@@ -112,7 +112,7 @@ const TransactionEdit = () => {
             name="Quantity"
             rules={[{ required: true, message: "Please enter the quantity" }]}
           >
-            <Input type="number" min={1} placeholder="Enter quantity" />
+            <Input type="number" min={1} placeholder="Enter quantity" id={"Quantity"} />
           </Form.Item>
 
           <Form.Item
@@ -120,7 +120,7 @@ const TransactionEdit = () => {
             name="ProductID"
             rules={[{ required: true, message: 'Please select the product' }]}
           >
-            <Select placeholder="Select Product">
+            <Select placeholder="Select Product" id={"ProductID"}>
               {products.map((pro: any) => (
                 <Select.Option key={pro.ID} value={pro.ID}>
                   {pro.ProductName} - {pro.Supplier ? pro.Supplier.SupplierName : "No Supplier"}
@@ -134,7 +134,7 @@ const TransactionEdit = () => {
             name="TransactionTypeID"
             rules={[{ required: true, message: "Please select a transaction type" }]}
           >
-            <Select placeholder="Select Transaction Type">
+            <Select placeholder="Select Transaction Type" id={"TransactionTypeID"}>
               {transactionTypes.map((type) => (
                 <Select.Option key={type.ID} value={type.ID}>
                   {type.TransactionTypeName}
@@ -148,7 +148,7 @@ const TransactionEdit = () => {
             name="TransactionDate"
             rules={[{ required: true, message: "Please select a transaction date" }]}
           >
-            <Input type="datetime-local"/>
+            <Input type="datetime-local" id={"TransactionDate"} />
           </Form.Item>
 
           <Form.Item>

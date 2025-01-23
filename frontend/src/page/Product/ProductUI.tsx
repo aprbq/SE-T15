@@ -420,15 +420,15 @@ const ProductTable = () => {
             style={{ width: '100%', maxWidth: '300px' }}
           >
             <Form.Item label="ProductName" name="ProductName" rules={[{ required: true, message: 'Please Enter Product Name' }]}>
-              <Input placeholder="ProductName" />
+              <Input id={"ProductName"} placeholder="ProductName" />
             </Form.Item>
 
             <Form.Item label="Price" name="ProductPrice" rules={[{ required: true, message: 'Please Enter Product Price' }]}>
-              <Input type="number" placeholder="Price" />
+              <Input type="number" placeholder="Price" id={"ProductPrice"} />
             </Form.Item>
 
             <Form.Item label="Category" name="CategoryID" rules={[{ required: true, message: 'Please Select Category' }]}>
-              <Select placeholder="Select Category">
+              <Select placeholder="Select Category" id={"CategoryID"}>
                 {categories.map((category) => (
                   <Select.Option key={category.ID} value={category.ID}>
                     {category.NameCategory}
@@ -438,7 +438,7 @@ const ProductTable = () => {
             </Form.Item>
 
             <Form.Item label="Supplier" name="SupplierID" rules={[{ required: true, message: 'Please Select Supplier' }]}>
-              <Select placeholder="Select Supplier">
+              <Select placeholder="Select Supplier " id={"SupplierID"}>
                 {supplier.map((supplier) => (
                   <Select.Option key={supplier.ID} value={supplier.ID}>
                     {supplier.SupplierName}
