@@ -127,6 +127,7 @@ function PageWarehouseCreate() {
             style={{ width: "100%" }} // เพิ่มความกว้างเต็มของ Form.Item
           >
             <Input
+            id={"warehouse_name"}
               placeholder="Enter warehouse name"
               style={{
                 borderRadius: "8px",
@@ -150,6 +151,7 @@ function PageWarehouseCreate() {
                 style={{ width: "100%" }} 
               >
                 <Select
+                id={"warehouse_type_id"}
                   placeholder="Select Type"
                   style={{
                     borderRadius: "8px",
@@ -177,6 +179,7 @@ function PageWarehouseCreate() {
                 initialValue={4} 
               >
                 <Select
+                id={"warehouse_status_id"}
                   placeholder="Select Status"
                   style={{
                     borderRadius: "8px",
@@ -219,6 +222,7 @@ function PageWarehouseCreate() {
             style={{ width: "100%" }}             
           >
             <InputNumber
+            id={"capacity"}
               min={0}
               max={10000}
               //defaultValue={0}
@@ -243,6 +247,7 @@ function PageWarehouseCreate() {
             style={{ width: "100%" }} 
           >
             <Input
+            id={"address"}
               style={{
                 width: "100%",
                 borderRadius: "8px",
@@ -267,6 +272,7 @@ function PageWarehouseCreate() {
                 style={{ width: "100%" }} 
               >
                 <Select
+                id={"province_id"}
                   placeholder="Select Province"
                   style={{
                     borderRadius: "8px",
@@ -299,6 +305,7 @@ function PageWarehouseCreate() {
                 style={{ width: "100%" }} 
               >
                 <Input
+                id={"zipcode"}
                   placeholder="Enter 5-digit zipcode"
                   type="text"
                   style={{

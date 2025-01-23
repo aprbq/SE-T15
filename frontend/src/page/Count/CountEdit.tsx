@@ -161,6 +161,7 @@ function InventoryCountEdit() {
             style={{ width: "100%" }}
           >
             <Select
+            id={"ProductID"}
               placeholder="Select product"
               style={{ width: "100%" }}
               disabled={true}
@@ -186,6 +187,7 @@ function InventoryCountEdit() {
             style={{ width: "100%" }}
           >
             <Select
+            id={"WarehouseID"}
               placeholder="Select warehouse"
               style={{ width: "100%" }}
             >
@@ -209,6 +211,7 @@ function InventoryCountEdit() {
             style={{ width: "100%" }}
           >
             <InputNumber
+            id={"counted_quantity"}
               min={0}
               placeholder="Enter quantity"
               style={{ width: "100%" }}
@@ -226,6 +229,7 @@ function InventoryCountEdit() {
             style={{ width: "100%" }}
           >
             <TextArea
+            id={"remark"}
               rows={4}
               placeholder="Enter remarks (if any)"
               style={{ borderRadius: "8px" }}

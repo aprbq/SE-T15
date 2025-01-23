@@ -153,6 +153,7 @@ function PageWarehouseEdit() {
 
         >
           <Input 
+          id={"warehouse_name"}
             placeholder="Enter warehouse name" 
             style={{ 
               borderRadius: '8px',
@@ -180,6 +181,7 @@ function PageWarehouseEdit() {
 
             >
               <Select 
+              id={"warehouse_type_id"}
                 placeholder="Select Type" 
                 style={{ 
                   width: '100%',
@@ -212,6 +214,7 @@ function PageWarehouseEdit() {
               style={{ width: "100%" }}             
             >
               <Select 
+              id={"warehouse_status_id"}
                 placeholder="Select Status" 
                 style={{ 
                   width: '100%',
@@ -253,6 +256,7 @@ function PageWarehouseEdit() {
           style={{ width: "100%" }}             
         >
           <InputNumber 
+          id={"capacity"}
             min={0} 
             defaultValue={0} 
             style={{ 
@@ -278,6 +282,7 @@ function PageWarehouseEdit() {
           style={{ width: "100%" }}             
         >
           <Input 
+          id={"address"}
             style={{ 
               borderRadius: '8px',
               boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
@@ -305,6 +310,7 @@ function PageWarehouseEdit() {
 
             >
               <Select 
+              id={"province_id"}
                 placeholder="Select Province" 
                 style={{ 
                   borderRadius: '8px'
@@ -343,6 +349,7 @@ function PageWarehouseEdit() {
               style={{ width: "100%" }}             
             >
               <Input 
+              id={"zipcode"}
                 placeholder="Enter 5-digit zipcode" 
                 type="text" 
                 style={{ 
