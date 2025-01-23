@@ -6,6 +6,20 @@ import { UserOutlined } from "@ant-design/icons";
 import "./Layout.css";
 import logoc from "../assets/Logocat.png";
 import logocW from "../assets/LogocatW.ico";
+import logout_14 from "../../src/assets/close.png";
+import menu_0 from "../../src/assets/menu2.gif";
+import home_1 from "../../src/assets/building.png";
+import lay_1 from "../../src/assets/employees.png";
+import lay_2 from "../../src/assets/public-relation.png";
+import lay_3 from "../../src/assets/warehouse_menu.png";
+import lay_4 from "../../src/assets/calculator.png";
+import lay_5 from "../../src/assets/box.png";
+import lay_6 from "../../src/assets/transaction.png";
+import lay_7 from "../../src/assets/supplier.png";
+import lay_8 from "../../src/assets/zone-picking.png";
+import lay_9 from "../../src/assets/completed-task.png";
+import lay_10 from "../../src/assets/distribution.png";
+import lay_11 from "../../src/assets/reset-password.png";
 
 const { Header, Content, Footer } = Layout;
 
@@ -44,68 +58,68 @@ const SharedLayout: React.FC = () => {
   const menuItems = [
     {
       key: "1",
-      label: <Link to="/manager">Home</Link>,
-      icon: <img src="../../src/assets/building.png" alt="Home" style={{ width: 24 }} />,
+      label: <Link to="/home">Home</Link>,
+      icon: <img src={home_1} alt="Home" style={{ width: 24 }} />,
       visible: accessLevel === "Position_A" || accessLevel === "Position_B" || accessLevel === "Position_C" || accessLevel === "Position_D" || accessLevel === "Position_E",
     },
     {
       key: "2",
       label: <Link to="/employee">Employee</Link>,
-      icon: <img src="../../src/assets/employees.png" alt="Employee" style={{ width: 24 }} />,
+      icon: <img src={lay_1} alt="Employee" style={{ width: 24 }} />,
       visible: accessLevel === "Position_A",
     },
     {
       key: "3",
       label: <Link to="/customer">Customer</Link>,
-      icon: <img src="../../src/assets/public-relation.png" alt="Customer" style={{ width: 24 }} />,
+      icon: <img src={lay_2} alt="Customer" style={{ width: 24 }} />,
       visible: accessLevel === "Position_A",
     },
     {
       key: "4",
       label: <Link to="/warehouse">Warehouse</Link>,
-      icon: <img src="../../src/assets/warehouse_menu.png" alt="Warehouse" style={{ width: 24 }} />,
+      icon: <img src={lay_3} alt="Warehouse" style={{ width: 24 }} />,
       visible: accessLevel === "Position_B",
     },
     {
       key: "5",
       label: <Link to="/count">Count</Link>,
-      icon: <img src="../../src/assets/calculator.png" alt="Count" style={{ width: 24 }} />,
+      icon: <img src={lay_4} alt="Count" style={{ width: 24 }} />,
       visible: accessLevel === "Position_B",
     },
     {
       key: "6",
       label: <Link to="/product">Products</Link>,
-      icon: <img src="../../src/assets/box.png" alt="Products" style={{ width: 24 }} />,
+      icon: <img src={lay_5} alt="Products" style={{ width: 24 }} />,
       visible: accessLevel === "Position_C",
     },
     {
       key: "7",
       label: <Link to="/transaction">Transaction</Link>,
-      icon: <img src="../../src/assets/transaction.png" alt="Transaction" style={{ width: 24 }} />,
+      icon: <img src={lay_6} alt="Transaction" style={{ width: 24 }} />,
       visible: accessLevel === "Position_C",
     },
     {
       key: "8",
       label: <Link to="/Supplier">Supplier</Link>,
-      icon: <img src="../../src/assets/supplier.png" alt="Supplier" style={{ width: 24 }} />,
+      icon: <img src={lay_7} alt="Supplier" style={{ width: 24 }} />,
       visible: accessLevel === "Position_D",
     },
     {
       key: "9",
       label: <Link to="/DashboardLocation">Location</Link>,
-      icon: <img src="../../src/assets/zone-picking.png" alt="Location" style={{ width: 24 }} />,
+      icon: <img src={lay_8} alt="Location" style={{ width: 24 }} />,
       visible: accessLevel === "Position_D",
     },
     {
       key: "10",
       label: <Link to="/order">Order</Link>,
-      icon: <img src="../../src/assets/completed-task.png" alt="Order" style={{ width: 24 }} />,
+      icon: <img src={lay_9} alt="Order" style={{ width: 24 }} />,
       visible: accessLevel === "Position_E",
     },
     {
       key: "11",
       label: <Link to="/shipment">Shipment</Link>,
-      icon: <img src="../../src/assets/distribution.png" alt="Shipment" style={{ width: 24 }} />,
+      icon: <img src={lay_10} alt="Shipment" style={{ width: 24 }} />,
       visible: accessLevel === "Position_E",
     },
     {
@@ -115,7 +129,7 @@ const SharedLayout: React.FC = () => {
           Resetpassword
         </Button>
       ),
-      icon: <img src="../../src/assets/reset-password.png" alt="Resetpassword" style={{ width: 24 }} />,
+      icon: <img src={lay_11} alt="Resetpassword" style={{ width: 24 }} />,
       visible: accessLevel === "Position_A",
     },
 
@@ -129,7 +143,7 @@ const SharedLayout: React.FC = () => {
           <span className="logo-text">WAREHOUSE</span>
         </div>
         <img
-          src="../../src/assets/menu2.gif"
+          src={menu_0}
           alt="Menu Icon"
           onClick={toggleDrawer}
           className="menu-toggle-gif"
@@ -150,7 +164,7 @@ const SharedLayout: React.FC = () => {
             style={{ color: "white" }}
           >
             <img
-              src="../../src/assets/close.png"
+              src={logout_14}
               alt="Logout"
               className="logout-icon"
             />
@@ -173,6 +187,7 @@ const SharedLayout: React.FC = () => {
               </Menu.Item>
             ))}
         </Menu>
+
       </Drawer>
       <Content className="content">
         <Outlet />
