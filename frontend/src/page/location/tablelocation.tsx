@@ -822,7 +822,7 @@ const TableLocation: React.FC = () => {
             label="Status"
             rules={[{ required: true, message: "Please select a status" }]}
           >
-            <Select allowClear placeholder="Select status">
+            <Select allowClear placeholder="Select status" id={"LocationStatusID"}>
               {locationstatus.map((item) => (
                 <Option value={item.ID} key={item.ID}>
                   {item.StatusName}
@@ -845,6 +845,7 @@ const TableLocation: React.FC = () => {
               allowClear
               placeholder="Select product"
               disabled={isProductAndQuantityDisabled}
+              id = {"ProductID"}
             >
               {product.map((item) => (
                 <Option value={item.ID} key={item.ID}>
@@ -866,6 +867,7 @@ const TableLocation: React.FC = () => {
             <InputNumber
               disabled={isProductAndQuantityDisabled}
               style={{ width: "100%" }}
+              id={"Quantity"}
             />
           </Form.Item>
         </Form>
