@@ -78,12 +78,13 @@ function WarehouseLogin() {
           <div className="title-image">
             <img src={title_e} alt="title" />
           </div>
-          <div className="span"></div>
-          <Form className="login-form" layout="vertical" onFinish={onFinish}>
+          <div className="span" style={{margin:"auto"}}></div>
+          <Form className="login-form" layout="vertical" onFinish={onFinish} style={{ width: "100%" }}>
             <Form.Item
               label="Email"
               name="email"
               rules={[{ required: true, message: "Please input your email!" }]}
+              style={{width:"100%",paddingRight:"30px"}}
             >
               <Input placeholder="Enter your email" />
             </Form.Item>
@@ -91,11 +92,12 @@ function WarehouseLogin() {
               label="Password"
               name="password"
               rules={[{ required: true, message: "Please input your password!" }]}
+              style={{width:"100%",paddingRight:"30px"}}
             >
               <Input.Password placeholder="Enter your password" />
             </Form.Item>
-            <Form.Item>
-              <Button type="primary" htmlType="submit" className="login-button" disabled={loading}>
+            <Form.Item style={{width:"100%",paddingRight:"30px"}}>
+              <Button type="primary" htmlType="submit" className="login-button" disabled={loading} style={{width:"100%"}}>
                 LOGIN 
               </Button>
             </Form.Item>
