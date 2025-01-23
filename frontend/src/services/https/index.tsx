@@ -3,7 +3,7 @@ import { EmployeeInterface, CustomerInterface,LocationInterface, WarehousesInter
 import { SignInInterface } from "../../interfaces/SignIn";
 import axios from "axios";
 
-const apiUrl = "https://api.clung.online";
+const apiUrl = "http://localhost:8080";
 const Authorization = localStorage.getItem("token");
 const Bearer = localStorage.getItem("token_type");
 
