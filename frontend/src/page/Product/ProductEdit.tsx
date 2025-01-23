@@ -91,34 +91,22 @@ const ProductEdit: React.FC = () => {
           name="ProductName"
           rules={[{ required: true, message: "Please enter the product name" }]}
         >
-          <Input placeholder="Enter product name" />
+          <Input placeholder="Enter product name" id={"ProductName"} />
         </Form.Item>
         <Form.Item
           label="Product Price"
           name="ProductPrice"
           rules={[{ required: true, message: "Please enter the product price" }]}
         >
-          <Input type="number" step="0.01" placeholder="Enter product price" />
+          <Input type="number" step="0.01" placeholder="Enter product price" id={"ProductPrice"} />
         </Form.Item>
-        <Form.Item
-          label="Supplier"
-          name="SupplierID"
-          rules={[{ required: true, message: "Please select a supplier" }]}
-        >
-          <Select placeholder="Select Supplier">
-            {supplier.map((sup) => (
-              <Select.Option key={sup.ID} value={sup.ID}>
-                {sup.SupplierName}
-              </Select.Option>
-            ))}
-          </Select>
-        </Form.Item>
+
         <Form.Item
           label="Category"
           name="CategoryID"
           rules={[{ required: true, message: "Please select a category" }]}
         >
-          <Select placeholder="Select Category">
+          <Select placeholder="Select Category" id={"CategoryID"}>
             {category.map((cat) => (
               <Select.Option key={cat.ID} value={cat.ID}>
                 {cat.NameCategory}
@@ -126,6 +114,21 @@ const ProductEdit: React.FC = () => {
             ))}
           </Select>
         </Form.Item>
+        
+        <Form.Item
+          label="Supplier"
+          name="SupplierID"
+          rules={[{ required: true, message: "Please select a supplier" }]}
+        >
+          <Select placeholder="Select Supplier" id={"SupplierID"}>
+            {supplier.map((sup) => (
+              <Select.Option key={sup.ID} value={sup.ID}>
+                {sup.SupplierName}
+              </Select.Option>
+            ))}
+          </Select>
+        </Form.Item>
+        
         <Form.Item>
           <Button type="primary" htmlType="submit" style={{ width: "100%", borderRadius: "8px" , backgroundColor: '#FF7236' }}>
             Edit Product
