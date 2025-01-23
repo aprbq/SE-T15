@@ -1,9 +1,9 @@
-import { EmployeeInterface, CustomerInterface,LocationInterface, WarehousesInterface,ProductLocationInterface,SupplierInterface, OrderInterface, InventoryCountsInterface, OrderSaveInterface, ShipmentInterface,ProductInterface, TransactionInterface} from "../../interfaces/InterfaceFull";
+import { EmployeeInterface, CustomerInterface, LocationInterface, WarehousesInterface, ProductLocationInterface, SupplierInterface, OrderInterface, InventoryCountsInterface, OrderSaveInterface, ShipmentInterface, ProductInterface, TransactionInterface } from "../../interfaces/InterfaceFull";
 
 import { SignInInterface } from "../../interfaces/SignIn";
 import axios from "axios";
 
-const apiUrl = "https://api.clung.online";
+const apiUrl = "http://localhost:8080";
 const Authorization = localStorage.getItem("token");
 const Bearer = localStorage.getItem("token_type");
 
@@ -428,14 +428,14 @@ async function GetAllProduct() {
 }
 async function UpdateProduct(id: string, data: ProductInterface) {
   return await axios
-    .put(`${apiUrl}/product/${id}`, data,requestOptions)
+    .put(`${apiUrl}/product/${id}`, data, requestOptions)
     .then((res) => res)
     .catch((err) => err.response);
 }
 
 async function GetProductByID(id: string) {
   return await axios
-    .get(`${apiUrl}/product/${id}`,requestOptions)
+    .get(`${apiUrl}/product/${id}`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
@@ -474,14 +474,14 @@ async function CreateTransaction(data: TransactionInterface) {
 
 async function GetTransactionByID(id: string) {
   return await axios
-    .get(`${apiUrl}/transaction/${id}`,requestOptions)
+    .get(`${apiUrl}/transaction/${id}`, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
 
 async function UpdateTransaction(id: string, data: TransactionInterface) {
   return await axios
-    .put(`${apiUrl}/transaction/${id}`, data ,requestOptions)
+    .put(`${apiUrl}/transaction/${id}`, data, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }

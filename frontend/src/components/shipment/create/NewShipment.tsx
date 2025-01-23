@@ -3,6 +3,7 @@ import { Search, ArrowRight, ArrowLeft } from 'lucide-react';
 import { OrderInterface, ShipmentInterface } from "../../../interfaces/InterfaceFull";
 import { PurchaseOrderList } from '../PurchaseOrderList';
 import { Link, useNavigate } from 'react-router-dom';
+import loadinggif from "../../../../src/assets/loading.gif";
 import { SelectedOrdersList } from '../SelectedOrdersList';
 import axios from 'axios';
 //import { mockOrders } from '../../../data/mockData';
@@ -143,23 +144,25 @@ const NewShipment: React.FC = () => {
   return (
     <> {loading ?
       <div className="loading-overlay">
-        <img src={"../../../src/assets/loading.gif"} alt="Loading..." />
+        <img src={loadinggif} alt="Loading..." />
       </div> :
       <div className="min-h-screen bg-white">
         <div className="container mx-auto px-4 py-8">
-          <div className="flex items-center gap-3 mb-8">
+          {/* Header */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-8">
             <Link to="/shipment" className="p-2 hover:bg-gray rounded-lg transition-colors">
               <ArrowLeft className="h-6 w-6" />
             </Link>
-            <h1 className="text-3xl font-bold text-blue-600 mb-2">Create New Shipment</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold text-blue-600">Create New Shipment</h1>
           </div>
 
+          {/* Content */}
           <div className="grid grid-cols-1 lg:grid-cols-[2.5fr_1fr] gap-8">
             {/* Available Orders */}
             <div>
-              <div className="mb-4 mx-14">
-                <h2 className="text-xl font-semibold text-blue-500 mb-4 ">Available Orders</h2>
-                <div className="relative max-w-md mb-6">
+              <div className="mb-4 mx-4 lg:mx-14">
+                <h2 className="text-lg sm:text-xl font-semibold text-blue-500 mb-4">Available Orders</h2>
+                <div className="relative max-w-full sm:max-w-md mb-6">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black w-5 h-5" />
                   <input
                     type="text"
@@ -169,7 +172,7 @@ const NewShipment: React.FC = () => {
                     className="w-full pl-10 pr-4 py-2 bg-white border border-black rounded-lg text-red-500 placeholder-stone-600 focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
-                <div className="rounded-xl p-4">
+                <div className="rounded-xl p-4 overflow-auto max-h-[60vh]">
                   <PurchaseOrderList
                     orders={filteredOrders}
                     onOrderAction={handleAddOrder}
@@ -182,8 +185,8 @@ const NewShipment: React.FC = () => {
 
             {/* Selected Orders */}
             <div>
-              <h2 className="text-xl font-semibold text-blue-500 mb-4">Selected Orders</h2>
-              <div className="bg-zinc-100 rounded-xl p-4">
+              <h2 className="text-lg sm:text-xl font-semibold text-blue-500 mb-4">Selected Orders</h2>
+              <div className="bg-zinc-100 rounded-xl p-4 overflow-auto max-h-[60vh]">
                 <SelectedOrdersList
                   orders={selectedOrders}
                   onRemoveOrder={handleRemoveOrder}
@@ -193,12 +196,13 @@ const NewShipment: React.FC = () => {
             </div>
           </div>
 
-          <div className="fixed bottom-8 right-8">
+          {/* Floating Action Button */}
+          <div className="absolute bottom-8 right-8 left-8 sm:left-auto sm:right-8 sm:flex sm:justify-end sm:bottom-4">
             <button
               onClick={handleCreateShipment}
               disabled={selectedOrders.length === 0}
               className={`flex items-center space-x-2 px-6 py-3 rounded-lg text-black transition-all duration-200
-                ${selectedOrders.length > 0
+      ${selectedOrders.length > 0
                   ? 'bg-blue-500 text-white hover:bg-blue-600'
                   : 'bg-gray-500 cursor-not-allowed'}`}
             >
@@ -206,6 +210,7 @@ const NewShipment: React.FC = () => {
               <ArrowRight className="w-5 h-5" />
             </button>
           </div>
+
         </div>
       </div>
     }
