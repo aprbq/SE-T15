@@ -111,6 +111,7 @@ function InventoryCountCreate() {
           style={{ width: "100%" }}             
           >
             <Select
+            id={"ProductID"}
               placeholder="Select product"
               style={{ width: "100%" }}
               >
@@ -135,6 +136,7 @@ function InventoryCountCreate() {
           style={{ width: "100%" }}             
           >
             <Select
+            id={"WarehouseID"}
               placeholder="Select warehouse"
               style={{ width: "100%" }}
               >
@@ -172,6 +174,7 @@ function InventoryCountCreate() {
 
           >
             <InputNumber
+            id={"counted_quantity"}
               min={0}
               max={20000}
               //defaultValue={0}
@@ -193,6 +196,7 @@ function InventoryCountCreate() {
 
           >
             <TextArea
+            id={"remark"}
               rows={4}
               placeholder="Enter remarks (if any)"
               style={{ borderRadius: "8px" }}
