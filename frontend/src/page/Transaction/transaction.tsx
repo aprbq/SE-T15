@@ -190,7 +190,7 @@ const TransactionTable = () => {
       render: (record: TransactionInterface) => (
         <Space size="middle">
           <Button onClick={() => navigate(`/transactionEdit/${record.ID}`)}>
-            <EditTwoTone twoToneColor="#FF7F50" />
+            <EditTwoTone twoToneColor="#10515F" />
           </Button>
         </Space>
       ),
@@ -246,6 +246,21 @@ const TransactionTable = () => {
                           color: 'white',
                           fontWeight: '700',
                           padding: '16px 8px',
+                          textAlign: 'center',
+                          fontSize: '16px',
+                        }}
+                      />
+                    ),
+                  },
+                  body: {
+                    cell: (props: any) => (
+                      <td
+                        {...props}
+                        style={{
+                          ...props.style,
+                          textAlign: 'center',
+                          verticalAlign: 'middle',
+                          fontSize: '16px',
                         }}
                       />
                     ),
@@ -287,12 +302,12 @@ const TransactionTable = () => {
               label="Transaction Date"
               name="TransactionDate"
               rules={[{ required: true, message: 'Please select the transaction date' }]}
+              initialValue={dayjs()}
             >
               <DatePicker 
                 showTime={{ format: 'HH:mm' }} 
                 format="YYYY-MM-DD HH:mm" 
                 style={{ width: '100%' }}
-                defaultValue={dayjs()}
               />
             </Form.Item>
 

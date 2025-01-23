@@ -7,6 +7,7 @@ import { TransactionType } from "../../interfaces/transactionType";
 import { ProductInterface } from "../../interfaces/InterfaceFull";
 import { GetAllProduct, GetTransactionByID, GetTransactionType, UpdateTransaction } from "../../services/https/index";
 import '../Product/product.css';
+import Load from "../../../src/assets/loading.gif";
 
 
 const TransactionEdit = () => {
@@ -90,7 +91,7 @@ const TransactionEdit = () => {
       
       {loading ? (
       <div className="loading-overlay">
-        <img src={"../../../src/assets/loading.gif"} alt="Loading..." />
+        <img src={Load} alt="Loading..." />
       </div>
     ) : transaction ? (
       <div className="product-create-container"> 
@@ -147,7 +148,7 @@ const TransactionEdit = () => {
             name="TransactionDate"
             rules={[{ required: true, message: "Please select a transaction date" }]}
           >
-            <Input type="datetime-local" />
+            <Input type="datetime-local"/>
           </Form.Item>
 
           <Form.Item>
