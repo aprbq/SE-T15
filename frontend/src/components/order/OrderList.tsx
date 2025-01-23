@@ -428,12 +428,16 @@ export const OrderList: React.FC = () => {
 
                           {/* Order Number */}
                           <td className="p-4">
-                            <Link
-                              to={`/order/edit/${order.ID}`}
-                              className="font-medium text-blue-700 hover:text-blue-400"
-                            >
-                              #{order.Number}
-                            </Link>
+                            {order.OrderStatus.OrderName !== "completed" ? (
+                              <Link
+                                to={`/order/edit/${order.ID}`}
+                                className="font-medium text-blue-700 hover:text-blue-400"
+                              >
+                                #{order.Number}
+                              </Link>
+                            ) : (
+                              <span className="font-medium text-blue-700">#{order.Number}</span>
+                            )}
                             <div className="text-sm text-gray-400 flex items-center space-x-2">
                               <Send className="h-4 w-4 text-red-500" />
                               <span>
