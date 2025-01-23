@@ -35,33 +35,175 @@ const App: React.FC = () => {
     <Router>
       <Routes>
         <Route path="/" element={<LoginPage />} />
-        <Route path="/noemployee" element={<PrivateRoute><NoEmploye /></PrivateRoute>} />
+        <Route path="/noemployee" element={<NoEmploye />} />
         <Route path="/" element={<Layout />}>
-          <Route path="home" element={<PrivateRoute><ManagerPage /></PrivateRoute>} />
-          <Route path="manager" element={<PrivateRoute><ManagerPage /></PrivateRoute>} />
-          <Route path="employee" element={<PrivateRoute><EmployeePage /></PrivateRoute>} />
-          <Route path="customer" element={<PrivateRoute><CustomerPage /></PrivateRoute>} />
-          <Route path="resetpassword" element={<PrivateRoute><Password /></PrivateRoute>} />
-          <Route path="count" element={<PrivateRoute><PageCount /></PrivateRoute>} />
-          <Route path="count/create" element={<PrivateRoute><InventoryCountCreate /></PrivateRoute>} />
-          <Route path="count/edit/:id" element={<PrivateRoute><InventoryCountEdit /></PrivateRoute>} />
-          <Route path="DashboardLocation" element={<PrivateRoute><DashboardLocation /></PrivateRoute>} />
-          <Route path="TableLocation/:warehouseID" element={<PrivateRoute><TableLocation /></PrivateRoute>} />
-          <Route path="Supplier" element={<PrivateRoute><Supplier /></PrivateRoute>} />
-          <Route path="SupplierCreate" element={<PrivateRoute><SupplierCreate /></PrivateRoute>} />
-          <Route path="SupplierEdit/:id" element={<PrivateRoute><SupplierEdit /></PrivateRoute>} />
-          <Route path="warehouse" element={<PrivateRoute><Warehouse /></PrivateRoute>} />
-          <Route path="warehouse/create" element={<PrivateRoute><PageWarehouseCreate /></PrivateRoute>} />
-          <Route path="warehouse/edit/:id" element={<PrivateRoute><PageWarehouseEdit /></PrivateRoute>} />
-          <Route path="order" element={<PrivateRoute><OrderMain /></PrivateRoute>} />
-          <Route path="shipment" element={<PrivateRoute><ShipmentMain /></PrivateRoute>} />
-          <Route path="shipment/newshipment" element={<PrivateRoute><NewShipment /></PrivateRoute>} />
-          <Route path="order/neworder" element={<PrivateRoute><NewOrderMain /></PrivateRoute>} />
-          <Route path="order/edit/:id" element={<PrivateRoute><EditOrder /></PrivateRoute>} />
-          <Route path="product" element={<PrivateRoute><Product /></PrivateRoute>} />
-          <Route path="productEdit/:id" element={<PrivateRoute><ProductEdit /></PrivateRoute>} />
-          <Route path="transaction" element={<PrivateRoute><Transaction /></PrivateRoute>} />
-          <Route path="transactionEdit/:id" element={<PrivateRoute><TransactionEdit /></PrivateRoute>} />
+          <Route
+            path="home"
+            element={
+              <PrivateRoute allowedRoles={["Position_A", "Position_B", "Position_C", "Position_D", "Position_E"]}>
+                <ManagerPage />
+              </PrivateRoute>
+            } />
+          <Route
+            path="employee"
+            element={
+              <PrivateRoute allowedRoles={["Position_A"]}>
+                <EmployeePage />
+              </PrivateRoute>
+            } />
+          <Route
+            path="customer"
+            element={<PrivateRoute allowedRoles={["Position_A"]}>
+              <CustomerPage />
+            </PrivateRoute>
+            } />
+          <Route
+            path="resetpassword"
+            element={
+              <PrivateRoute allowedRoles={["Position_A"]}>
+                <Password />
+              </PrivateRoute>
+            } />
+          <Route
+            path="count"
+            element={
+              <PrivateRoute allowedRoles={["Position_B"]}>
+                <PageCount />
+              </PrivateRoute>
+            } />
+          <Route
+            path="count/create"
+            element={
+              <PrivateRoute allowedRoles={["Position_B"]}>
+                <InventoryCountCreate />
+              </PrivateRoute>
+            } />
+          <Route
+            path="count/edit/:id"
+            element={
+              <PrivateRoute allowedRoles={["Position_B"]}>
+                <InventoryCountEdit />
+              </PrivateRoute>
+            } />
+          <Route
+            path="DashboardLocation"
+            element={
+              <PrivateRoute allowedRoles={["Position_D"]}>
+                <DashboardLocation />
+              </PrivateRoute>
+            } />
+          <Route
+            path="TableLocation/:warehouseID"
+            element={
+              <PrivateRoute allowedRoles={["Position_D"]}>
+                <TableLocation />
+              </PrivateRoute>
+            } />
+          <Route
+            path="Supplier"
+            element={
+              <PrivateRoute allowedRoles={["Position_D"]}>
+                <Supplier />
+              </PrivateRoute>
+            } />
+          <Route
+            path="SupplierCreate"
+            element={
+              <PrivateRoute allowedRoles={["Position_D"]}>
+                <SupplierCreate />
+              </PrivateRoute>
+            } />
+          <Route
+            path="SupplierEdit/:id"
+            element={
+              <PrivateRoute allowedRoles={["Position_D"]}>
+                <SupplierEdit />
+              </PrivateRoute>
+            } />
+          <Route
+            path="warehouse"
+            element={
+              <PrivateRoute allowedRoles={["Position_B"]}>
+                <Warehouse />
+              </PrivateRoute>
+            } />
+          <Route
+            path="warehouse/create"
+            element={
+              <PrivateRoute allowedRoles={["Position_B"]}>
+                <PageWarehouseCreate />
+              </PrivateRoute>
+            } />
+          <Route
+            path="warehouse/edit/:id"
+            element={
+              <PrivateRoute allowedRoles={["Position_B"]}>
+                <PageWarehouseEdit />
+              </PrivateRoute>
+            } />
+          <Route
+            path="order"
+            element={
+              <PrivateRoute allowedRoles={["Position_E"]}>
+                <OrderMain />
+              </PrivateRoute>
+            } />
+          <Route
+            path="shipment"
+            element={
+              <PrivateRoute allowedRoles={["Position_E"]}>
+                <ShipmentMain />
+              </PrivateRoute>
+            } />
+          <Route
+            path="shipment/newshipment"
+            element={
+              <PrivateRoute allowedRoles={["Position_E"]}>
+                <NewShipment />
+              </PrivateRoute>
+            } />
+          <Route
+            path="order/neworder"
+            element={
+              <PrivateRoute allowedRoles={["Position_E"]}>
+                <NewOrderMain />
+              </PrivateRoute>
+            } />
+          <Route
+            path="order/edit/:id"
+            element={
+              <PrivateRoute allowedRoles={["Position_E"]}>
+                <EditOrder />
+              </PrivateRoute>
+            } />
+          <Route
+            path="product"
+            element={
+              <PrivateRoute allowedRoles={["Position_C"]}>
+                <Product />
+              </PrivateRoute>
+            } />
+          <Route
+            path="productEdit/:id"
+            element={
+              <PrivateRoute allowedRoles={["Position_C"]}>
+                <ProductEdit />
+              </PrivateRoute>
+            } />
+          <Route
+            path="transaction"
+            element={
+              <PrivateRoute allowedRoles={["Position_C"]}>
+                <Transaction />
+              </PrivateRoute>
+            } />
+          <Route
+            path="transactionEdit/:id"
+            element={
+              <PrivateRoute allowedRoles={["Position_C"]}>
+                <TransactionEdit />
+              </PrivateRoute>
+            } />
         </Route>
       </Routes>
     </Router>

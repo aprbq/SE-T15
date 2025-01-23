@@ -7,6 +7,7 @@ import title_e from "../../assets/title.png";
 import people_m from "../../assets/peoplemanage.png";
 import { SignIn } from "../../services/https/index"; 
 import { SignInInterface } from '../../interfaces/SignIn';
+import load from "../../../src/assets/loading.gif";
 
 function WarehouseLogin() {
   const navigate = useNavigate();
@@ -34,24 +35,17 @@ function WarehouseLogin() {
       setTimeout(() => {
         switch (access_level) {
           case "Position_A":
-            navigate("/home");
-            break;
           case "Position_B":
-            navigate("/home");
-            break;
           case "Position_C":
-            navigate("/home");
-            break;
           case "Position_D":
-            navigate("/home");
-            break;
           case "Position_E":
             navigate("/home");
+            window.location.reload(); 
             break;
           default:
             navigate("/noemployee");
         }
-      }, 5000); 
+      }, 3000);
     } else {
       const errorMessage = res.data.error || "ไม่สามารถเข้าสู่ระบบได้";
       if (errorMessage === "password is incorrect") {
@@ -110,7 +104,7 @@ function WarehouseLogin() {
       </div>
       {loading && (
         <div className="loading-overlay">
-          <img src={"../../../src/assets/loading.gif"} alt="Loading..." />
+          <img src={load} alt="Loading..." />
         </div>
       )}
     </div>
