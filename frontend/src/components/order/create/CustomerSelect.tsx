@@ -20,7 +20,8 @@ export const CustomerSelect: React.FC<CustomerSelectProps> = ({
         <User className="w-5 h-5 text-blue-600" />
         <h2 className="font-medium">Select Customer</h2>
       </div>
-      <select
+      <select 
+        id={"customer"}
         value={selectedCustomerId || ""}  // Ensure it defaults to an empty string if null
         onChange={(e) => onSelectCustomer(e.target.value)}  // Pass string value
         className="w-full p-2 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 hover:bg-slate-200"
