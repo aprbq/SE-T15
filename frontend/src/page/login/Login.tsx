@@ -1,21 +1,21 @@
 import { useState } from "react";
-import {  Button, Input, Form, message} from "antd";
+import { Button, Input, Form, message } from "antd";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
 import wareh from "../../assets/warehouse.jpg";
 import title_e from "../../assets/title.png";
 import people_m from "../../assets/peoplemanage.png";
-import { SignIn } from "../../services/https/index"; 
+import { SignIn } from "../../services/https/index";
 import { SignInInterface } from '../../interfaces/SignIn';
 import load from "../../../src/assets/loading.gif";
 
 function WarehouseLogin() {
   const navigate = useNavigate();
   const [messageApi, contextHolder] = message.useMessage();
-  const [loading, setLoading] = useState(false);  
+  const [loading, setLoading] = useState(false);
 
   const onFinish = async (values: SignInInterface) => {
-    setLoading(true);  
+    setLoading(true);
     let res = await SignIn(values);
 
     if (res.status === 200) {
@@ -40,7 +40,7 @@ function WarehouseLogin() {
           case "Position_D":
           case "Position_E":
             navigate("/home");
-            window.location.reload(); 
+            window.location.reload();
             break;
           default:
             navigate("/noemployee");
@@ -53,7 +53,7 @@ function WarehouseLogin() {
       } else {
         messageApi.error(errorMessage);
       }
-      setLoading(false); 
+      setLoading(false);
     }
   };
 
@@ -86,7 +86,7 @@ function WarehouseLogin() {
               rules={[{ required: true, message: "Please input your email!" }]}
               style={{width:"100%",paddingRight:"30px"}}
             >
-              <Input placeholder="Enter your email" />
+              <Input placeholder="Enter your email" id={"email"} />
             </Form.Item>
             <Form.Item
               label="Password"
@@ -94,7 +94,7 @@ function WarehouseLogin() {
               rules={[{ required: true, message: "Please input your password!" }]}
               style={{width:"100%",paddingRight:"30px"}}
             >
-              <Input.Password placeholder="Enter your password" />
+              <Input.Password placeholder="Enter your password" id={"password"} />
             </Form.Item>
             <Form.Item style={{width:"100%",paddingRight:"30px"}}>
               <Button type="primary" htmlType="submit" className="login-button" disabled={loading} style={{width:"100%"}}>
