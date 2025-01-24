@@ -1,0 +1,496 @@
+{
+  "id": "3d8644b3-aed3-45f7-819d-0a6077df9797",
+  "version": "2.0",
+  "name": "OrderUAT_Test",
+  "url": "https://www.clung.online/order",
+  "tests": [{
+    "id": "400b86a1-918a-403e-b3e1-b8f2ea8cd233",
+    "name": "Product not select",
+    "commands": [{
+      "id": "dfaf56d1-3da1-4e7b-8a86-745ba1824341",
+      "comment": "",
+      "command": "open",
+      "target": "https://www.clung.online/order/neworder",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "adc2de1b-46c6-44ce-9ec1-9e49013bbaf2",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1058x761",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "35527d78-2a7e-4023-b803-8db82be669e1",
+      "comment": "",
+      "command": "click",
+      "target": "id=customer",
+      "targets": [
+        ["id=customer", "id"],
+        ["css=#customer", "css:finder"],
+        ["xpath=//select[@id='customer']", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/main/div/div/div[2]/div[2]/div/select", "xpath:idRelative"],
+        ["xpath=//select", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "48bb61d4-bf8e-4e81-9318-142109266520",
+      "comment": "",
+      "command": "select",
+      "target": "id=customer",
+      "targets": [],
+      "value": "label=Alice Johnson"
+    }, {
+      "id": "780191a3-735b-4ec2-bfbb-0142ee5b2187",
+      "comment": "",
+      "command": "click",
+      "target": "css=.py-2",
+      "targets": [
+        ["css=.py-2", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div/div[2]/div[2]/div[2]/button", "xpath:idRelative"],
+        ["xpath=//div[2]/div[2]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Complete Order')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "0cba478e-73bb-4b51-947e-500a4fde1c45",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//body/div[2]/div/div/div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Please select at least one product!')]", "xpath:innerText"]
+      ],
+      "value": "Please select at least one product!"
+    }]
+  }, {
+    "id": "95829c50-c3eb-445c-89ec-ed8530152f65",
+    "name": "Customer not select",
+    "commands": [{
+      "id": "d5f84a1c-6d0a-4c49-a2ca-0f0340af4a34",
+      "comment": "",
+      "command": "open",
+      "target": "https://www.clung.online/order/neworder",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "1de0ea0b-51c6-479e-b97e-ac6d6fa5bdd8",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1058x761",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "e370a4fc-5fd2-488c-bf0f-4d05161eef79",
+      "comment": "",
+      "command": "click",
+      "target": "css=.flex:nth-child(1) .p-1:nth-child(3) > .lucide",
+      "targets": [
+        ["css=.flex:nth-child(1) .p-1:nth-child(3) > .lucide", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "e7613bf6-cb5d-4072-a0e3-5b72a257091e",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "css=.flex:nth-child(1) .p-1:nth-child(3) > .lucide",
+      "targets": [
+        ["css=.flex:nth-child(1) .p-1:nth-child(3) > .lucide", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "ef82da12-beda-4a71-8fed-05f5ef90fe17",
+      "comment": "",
+      "command": "click",
+      "target": "css=.flex:nth-child(1) .p-1:nth-child(3) > .lucide",
+      "targets": [
+        ["css=.flex:nth-child(1) .p-1:nth-child(3) > .lucide", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "3ffca477-8ffb-4ae7-afad-0722cc83a2b3",
+      "comment": "",
+      "command": "doubleClick",
+      "target": "css=.flex:nth-child(1) .p-1:nth-child(3) > .lucide",
+      "targets": [
+        ["css=.flex:nth-child(1) .p-1:nth-child(3) > .lucide", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "31ee481d-cc48-474f-b54d-bfc5ca1f5ea0",
+      "comment": "",
+      "command": "mouseOut",
+      "target": "css=.flex:nth-child(1) .p-1:nth-child(3) > .lucide",
+      "targets": [
+        ["css=.flex:nth-child(1) .p-1:nth-child(3) > .lucide", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "8a968266-00be-4159-966e-ace7cbe91c41",
+      "comment": "",
+      "command": "click",
+      "target": "css=.flex:nth-child(2) > .flex-1 .p-1:nth-child(3) > .lucide",
+      "targets": [
+        ["css=.flex:nth-child(2) > .flex-1 .p-1:nth-child(3) > .lucide", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "e92b4364-f1eb-4217-89f9-ad2ff25a4f37",
+      "comment": "",
+      "command": "click",
+      "target": "css=.flex:nth-child(2) > .flex-1 .p-1:nth-child(3) > .lucide",
+      "targets": [
+        ["css=.flex:nth-child(2) > .flex-1 .p-1:nth-child(3) > .lucide", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "9863f7fe-7285-4d16-983e-bcb25753cd1e",
+      "comment": "",
+      "command": "doubleClick",
+      "target": "css=.flex:nth-child(2) > .flex-1 .p-1:nth-child(3) > .lucide",
+      "targets": [
+        ["css=.flex:nth-child(2) > .flex-1 .p-1:nth-child(3) > .lucide", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "9342d6fd-9078-4413-b952-c1f1a136bccf",
+      "comment": "",
+      "command": "click",
+      "target": "css=.py-2",
+      "targets": [
+        ["css=.py-2", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div/div[2]/div[2]/div[2]/button", "xpath:idRelative"],
+        ["xpath=//div[2]/div[2]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Complete Order')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "53f0030f-6b84-4f06-9185-247b80564287",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//body/div[2]/div/div/div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Please select a customer!')]", "xpath:innerText"]
+      ],
+      "value": "Please select a customer!"
+    }]
+  }, {
+    "id": "eed40126-8e61-4ee5-9752-2c885cae3417",
+    "name": "Create Successfully",
+    "commands": [{
+      "id": "7a54d150-0aef-4e96-9923-5b7490163818",
+      "comment": "",
+      "command": "open",
+      "target": "https://www.clung.online/order/neworder",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "64ec862a-9e44-4040-89d7-e18c96de954a",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1058x761",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "386f1df0-322b-4cc7-ab54-49009bbdef5a",
+      "comment": "",
+      "command": "click",
+      "target": "css=.flex:nth-child(2) > .flex-1 .p-1:nth-child(3) path:nth-child(1)",
+      "targets": [
+        ["css=.flex:nth-child(2) > .flex-1 .p-1:nth-child(3) path:nth-child(1)", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "d5a6e7c5-a898-4749-9c14-3dbd3fa0fa72",
+      "comment": "",
+      "command": "click",
+      "target": "css=.flex:nth-child(2) > .flex-1 .p-1:nth-child(3) path:nth-child(1)",
+      "targets": [
+        ["css=.flex:nth-child(2) > .flex-1 .p-1:nth-child(3) path:nth-child(1)", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "fcf96e7d-320b-4772-99bc-0d03f0a238e6",
+      "comment": "",
+      "command": "doubleClick",
+      "target": "css=.flex:nth-child(2) > .flex-1 .p-1:nth-child(3) path:nth-child(1)",
+      "targets": [
+        ["css=.flex:nth-child(2) > .flex-1 .p-1:nth-child(3) path:nth-child(1)", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "a9df85fc-7950-45fb-9955-c926c645bb55",
+      "comment": "",
+      "command": "click",
+      "target": "css=.flex:nth-child(2) > .flex-1 .p-1:nth-child(3) path:nth-child(1)",
+      "targets": [
+        ["css=.flex:nth-child(2) > .flex-1 .p-1:nth-child(3) path:nth-child(1)", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "b1df0d51-2a0c-427d-ad68-2a0436531f55",
+      "comment": "",
+      "command": "click",
+      "target": "css=.flex:nth-child(3) > .flex-1 .p-1:nth-child(3) > .lucide",
+      "targets": [
+        ["css=.flex:nth-child(3) > .flex-1 .p-1:nth-child(3) > .lucide", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "2d2a522c-7202-464b-8864-dae80a8d73a2",
+      "comment": "",
+      "command": "click",
+      "target": "css=.flex:nth-child(3) > .flex-1 .p-1:nth-child(3) > .lucide",
+      "targets": [
+        ["css=.flex:nth-child(3) > .flex-1 .p-1:nth-child(3) > .lucide", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "708f605d-d2cb-4ac4-a777-91b05425ad96",
+      "comment": "",
+      "command": "doubleClick",
+      "target": "css=.flex:nth-child(3) > .flex-1 .p-1:nth-child(3) > .lucide",
+      "targets": [
+        ["css=.flex:nth-child(3) > .flex-1 .p-1:nth-child(3) > .lucide", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "e3f085b1-a19e-4540-8ad1-31fcfb513741",
+      "comment": "",
+      "command": "click",
+      "target": "id=customer",
+      "targets": [
+        ["id=customer", "id"],
+        ["css=#customer", "css:finder"],
+        ["xpath=//select[@id='customer']", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/main/div/div/div[2]/div[2]/div/select", "xpath:idRelative"],
+        ["xpath=//select", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "5b117b58-f699-4025-a0aa-4bbbb2d74869",
+      "comment": "",
+      "command": "select",
+      "target": "id=customer",
+      "targets": [],
+      "value": "label=Bob Brown"
+    }, {
+      "id": "825cb386-de74-4c52-a3c3-53572aa2ef1b",
+      "comment": "",
+      "command": "click",
+      "target": "css=.py-2",
+      "targets": [
+        ["css=.py-2", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div/div[2]/div[2]/div[2]/button", "xpath:idRelative"],
+        ["xpath=//div[2]/div[2]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Complete Order')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "8e0d51c6-0b59-45d0-b5aa-4ba9bdca5237",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//body/div[2]/div/div/div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Create order successfully')]", "xpath:innerText"]
+      ],
+      "value": "Create order successfully"
+    }, {
+      "id": "e854fd4b-3fc6-4cbc-8c08-81b6179b4e20",
+      "comment": "",
+      "command": "click",
+      "target": "css=.lucide-x",
+      "targets": [
+        ["css=.lucide-x", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "8f3184b0-ff78-4bf1-aa65-d89560bad33c",
+      "comment": "",
+      "command": "click",
+      "target": "css=.lucide-arrow-left",
+      "targets": [
+        ["css=.lucide-arrow-left", "css:finder"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "5f527b13-b394-48d0-9d9c-fab183b5675a",
+    "name": "Edit Successfully",
+    "commands": [{
+      "id": "1a6fc1c6-f4de-46ce-9f0f-760ad6f2dcbc",
+      "comment": "",
+      "command": "open",
+      "target": "https://www.clung.online/order/edit/4",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "fefb7f27-fae3-4f7d-864d-f1e3c148aa8c",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1058x761",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "e695b73c-d56c-4c0c-8854-7350e9e695f4",
+      "comment": "",
+      "command": "click",
+      "target": "css=.flex:nth-child(1) .p-1:nth-child(3) > .lucide",
+      "targets": [
+        ["css=.flex:nth-child(1) .p-1:nth-child(3) > .lucide", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "416b5e5e-098a-4a91-8a43-566008c25c97",
+      "comment": "",
+      "command": "click",
+      "target": "css=.flex:nth-child(1) .p-1:nth-child(3) > .lucide",
+      "targets": [
+        ["css=.flex:nth-child(1) .p-1:nth-child(3) > .lucide", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "6ebd46a0-b1df-41ba-bf33-23d82ac274e7",
+      "comment": "",
+      "command": "doubleClick",
+      "target": "css=.flex:nth-child(1) .p-1:nth-child(3) > .lucide",
+      "targets": [
+        ["css=.flex:nth-child(1) .p-1:nth-child(3) > .lucide", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "abff0e5a-7581-4057-a435-c18a307dce6a",
+      "comment": "",
+      "command": "click",
+      "target": "css=.flex:nth-child(2) > .flex-1 path:nth-child(2)",
+      "targets": [
+        ["css=.flex:nth-child(2) > .flex-1 path:nth-child(2)", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "14749f00-2226-462a-b258-91ca5269b03b",
+      "comment": "",
+      "command": "click",
+      "target": "css=.flex:nth-child(2) > .flex-1 path:nth-child(2)",
+      "targets": [
+        ["css=.flex:nth-child(2) > .flex-1 path:nth-child(2)", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "257adc5f-2bd8-465a-8480-bca98502a506",
+      "comment": "",
+      "command": "doubleClick",
+      "target": "css=.flex:nth-child(2) > .flex-1 path:nth-child(2)",
+      "targets": [
+        ["css=.flex:nth-child(2) > .flex-1 path:nth-child(2)", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "8120ff7e-e362-4378-989a-54fae3b5374f",
+      "comment": "",
+      "command": "click",
+      "target": "css=.w-full",
+      "targets": [
+        ["css=.w-full", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div/div[2]/div[2]/div/button", "xpath:idRelative"],
+        ["xpath=//div[2]/div[2]/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Complete Order')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "5ec5a1d6-fe0b-4142-ad94-656d6f12432d",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//body/div[2]/div/div/div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Order updated successfully')]", "xpath:innerText"]
+      ],
+      "value": "Order updated successfully"
+    }]
+  }, {
+    "id": "43eddce4-a721-4790-8d9f-588de0971e52",
+    "name": "Edit Status Successfully",
+    "commands": [{
+      "id": "cf97408d-3201-4fe4-b7ad-cfcc4372c5c7",
+      "comment": "",
+      "command": "open",
+      "target": "https://www.clung.online/order",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "33b94a53-cc7d-4737-bc8c-713c0e612ac5",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1058x761",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b6cb670f-fe27-4f6b-9737-501a4e3f8b6c",
+      "comment": "",
+      "command": "click",
+      "target": "css=.border-b:nth-child(4) .px-3",
+      "targets": [
+        ["css=.border-b:nth-child(4) .px-3", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div/div/div[3]/table/tbody/tr[4]/td[4]/button/span", "xpath:idRelative"],
+        ["xpath=//tr[4]/td[4]/button/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "7debde6c-8862-4356-8436-70faa128eb93",
+      "comment": "",
+      "command": "click",
+      "target": "css=.p-2",
+      "targets": [
+        ["css=.p-2", "css:finder"],
+        ["xpath=//div/div/div/div/div/select", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "96483996-8ad2-4f09-9b6e-ef3e6c35e813",
+      "comment": "",
+      "command": "select",
+      "target": "css=.p-2",
+      "targets": [],
+      "value": "label=processing"
+    }, {
+      "id": "ab85d70a-c646-4f75-9429-c01d46d9c499",
+      "comment": "",
+      "command": "click",
+      "target": "css=.justify-end > .bg-blue-600",
+      "targets": [
+        ["css=.justify-end > .bg-blue-600", "css:finder"],
+        ["xpath=//div[2]/button[2]", "xpath:position"],
+        ["xpath=//button[contains(.,'บันทึก')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "fc813ebb-01ab-4648-80c6-a5b50621a34c",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Order status updated successfully')]", "xpath:innerText"]
+      ],
+      "value": "Order status updated successfully"
+    }]
+  }],
+  "suites": [{
+    "id": "36f0c498-e2c4-4b43-bb87-362963934723",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["400b86a1-918a-403e-b3e1-b8f2ea8cd233"]
+  }],
+  "urls": ["https://www.clung.online/order/neworder", "https://www.clung.online/order/edit/4", "https://www.clung.online/order"],
+  "plugins": []
+}
