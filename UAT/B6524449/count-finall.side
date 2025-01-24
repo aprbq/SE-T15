@@ -1,0 +1,649 @@
+{
+  "id": "dc17ce2a-38f1-478c-a3dc-d4d03a480ac0",
+  "version": "2.0",
+  "name": "count-finall",
+  "url": "https://www.clung.online",
+  "tests": [{
+    "id": "6f6d43c0-d513-4856-bdbf-98815c155a4d",
+    "name": "product null",
+    "commands": [{
+      "id": "8b3b6f77-2234-42b5-9fad-7fd569af3797",
+      "comment": "",
+      "command": "open",
+      "target": "/count/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "64f9e63f-10a0-4ede-aae9-1fbe0fe83b0d",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "709x775",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "2b7c78ab-a339-4140-acb5-053c13adfba1",
+      "comment": "",
+      "command": "click",
+      "target": "id=WarehouseID",
+      "targets": [
+        ["id=WarehouseID", "id"],
+        ["css=#WarehouseID", "css:finder"],
+        ["xpath=//input[@id='WarehouseID']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[2]/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div[2]/div/div/div/div/span/span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "8059067d-4a2a-4792-82c3-6bf784b8be9c",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "f6c7e72c-1352-41b7-8906-7e8a6ad22b7c",
+      "comment": "",
+      "command": "click",
+      "target": "id=counted_quantity",
+      "targets": [
+        ["id=counted_quantity", "id"],
+        ["css=#counted_quantity", "css:finder"],
+        ["xpath=//input[@id='counted_quantity']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "c73ceb89-bf2d-4a9e-80d8-f348f3a1a586",
+      "comment": "",
+      "command": "type",
+      "target": "id=counted_quantity",
+      "targets": [
+        ["id=counted_quantity", "id"],
+        ["css=#counted_quantity", "css:finder"],
+        ["xpath=//input[@id='counted_quantity']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "200"
+    }, {
+      "id": "67a48a41-a99d-4bed-b968-072efa030580",
+      "comment": "",
+      "command": "click",
+      "target": "id=remark",
+      "targets": [
+        ["id=remark", "id"],
+        ["css=#remark", "css:finder"],
+        ["xpath=//textarea[@id='remark']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[4]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "adda8840-f147-420a-9a87-a3ad34ece81b",
+      "comment": "",
+      "command": "type",
+      "target": "id=remark",
+      "targets": [
+        ["id=remark", "id"],
+        ["css=#remark", "css:finder"],
+        ["xpath=//textarea[@id='remark']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[4]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": "รับเข้า"
+    }, {
+      "id": "0c6fa1c2-1f60-49e0-9deb-f880eec65fd9",
+      "comment": "",
+      "command": "click",
+      "target": "css=.anticon-save > svg",
+      "targets": [
+        ["css=.anticon-save > svg", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "8295b051-23d9-4cfe-88fe-801eb1b2c883",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-card",
+      "targets": [
+        ["css=.ant-card", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div", "xpath:idRelative"],
+        ["xpath=//main/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "6f0f884c-cff7-4d07-bae6-4dbb0a1ec473",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-form-item-explain-error",
+      "targets": [
+        ["css=.ant-form-item-explain-error", "css:finder"],
+        ["xpath=//div[@id='inventoryCount_ProductID_help']/div", "xpath:idRelative"],
+        ["xpath=//div[2]/div[2]/div/div", "xpath:position"]
+      ],
+      "value": "Please select a product!"
+    }]
+  }, {
+    "id": "fa7841c0-0475-4c2b-b12a-a73eb8a18a79",
+    "name": "warehouse null",
+    "commands": [{
+      "id": "e5dfc765-e126-4866-b2e8-a352a3f2b933",
+      "comment": "",
+      "command": "open",
+      "target": "/count/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "257f856b-ccaf-4311-ae01-f956f3f5c39d",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "709x775",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "e82d62fb-02a9-407e-a80e-00aa64d99ac1",
+      "comment": "",
+      "command": "click",
+      "target": "id=ProductID",
+      "targets": [
+        ["id=ProductID", "id"],
+        ["css=#ProductID", "css:finder"],
+        ["xpath=//input[@id='ProductID']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "34bf08a7-98f9-4bb9-a043-65f21b16c949",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "98e5a3d2-8952-4db5-b332-9830117a2089",
+      "comment": "",
+      "command": "click",
+      "target": "id=counted_quantity",
+      "targets": [
+        ["id=counted_quantity", "id"],
+        ["css=#counted_quantity", "css:finder"],
+        ["xpath=//input[@id='counted_quantity']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "5830ee08-b74e-4e1d-81d4-abf56b479759",
+      "comment": "",
+      "command": "type",
+      "target": "id=counted_quantity",
+      "targets": [
+        ["id=counted_quantity", "id"],
+        ["css=#counted_quantity", "css:finder"],
+        ["xpath=//input[@id='counted_quantity']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "200"
+    }, {
+      "id": "c0e1c15c-66c5-4a59-9e80-d68cb03737d0",
+      "comment": "",
+      "command": "click",
+      "target": "id=remark",
+      "targets": [
+        ["id=remark", "id"],
+        ["css=#remark", "css:finder"],
+        ["xpath=//textarea[@id='remark']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[4]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "3e514642-3a60-49d8-87cc-306d64a566ae",
+      "comment": "",
+      "command": "type",
+      "target": "id=remark",
+      "targets": [
+        ["id=remark", "id"],
+        ["css=#remark", "css:finder"],
+        ["xpath=//textarea[@id='remark']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[4]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": "รับเข้า"
+    }, {
+      "id": "8585693f-a86f-4a06-8469-c667bd0b03ee",
+      "comment": "",
+      "command": "click",
+      "target": "css=.anticon-save path",
+      "targets": [
+        ["css=.anticon-save path", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "f2fa7cbc-1c70-4a36-a783-b4bbbd0509eb",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-card",
+      "targets": [
+        ["css=.ant-card", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div", "xpath:idRelative"],
+        ["xpath=//main/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "704173ab-5015-4e06-8037-da4f5d0c4dd9",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-form-item-explain-error",
+      "targets": [
+        ["css=.ant-form-item-explain-error", "css:finder"],
+        ["xpath=//div[@id='inventoryCount_WarehouseID_help']/div", "xpath:idRelative"],
+        ["xpath=//div[2]/div[2]/div/div", "xpath:position"]
+      ],
+      "value": "Please select a warehouse!"
+    }]
+  }, {
+    "id": "0cd11966-3b68-40e1-8aa1-34a5b9522f1c",
+    "name": "quantity null",
+    "commands": [{
+      "id": "d1edb30b-293b-42e9-9d28-89bdbeea1804",
+      "comment": "",
+      "command": "open",
+      "target": "/count/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "47870f27-512f-4b7c-8341-9757a0cc131a",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "709x775",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "da2ae599-e12e-409c-a083-4c6ac8f5c018",
+      "comment": "",
+      "command": "click",
+      "target": "id=ProductID",
+      "targets": [
+        ["id=ProductID", "id"],
+        ["css=#ProductID", "css:finder"],
+        ["xpath=//input[@id='ProductID']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "8652c70d-b912-4962-b483-2fc2b3c7fce0",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "1e90fe9f-b790-4844-b19c-b465d94ddde4",
+      "comment": "",
+      "command": "click",
+      "target": "id=WarehouseID",
+      "targets": [
+        ["id=WarehouseID", "id"],
+        ["css=#WarehouseID", "css:finder"],
+        ["xpath=//input[@id='WarehouseID']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[2]/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div[2]/div/div/div/div/span/span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "c575df1f-7abf-4396-aa24-99d6d58e2f7c",
+      "comment": "",
+      "command": "click",
+      "target": "css=div:nth-child(5) .ant-select-item:nth-child(1) > .ant-select-item-option-content",
+      "targets": [
+        ["css=div:nth-child(5) .ant-select-item:nth-child(1) > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "90f81aec-f48c-407b-9c3f-a110db0a2457",
+      "comment": "",
+      "command": "click",
+      "target": "id=remark",
+      "targets": [
+        ["id=remark", "id"],
+        ["css=#remark", "css:finder"],
+        ["xpath=//textarea[@id='remark']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[4]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "857c31c2-5a50-4c30-9897-3dd510b20c14",
+      "comment": "",
+      "command": "type",
+      "target": "id=remark",
+      "targets": [
+        ["id=remark", "id"],
+        ["css=#remark", "css:finder"],
+        ["xpath=//textarea[@id='remark']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[4]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": "รับเข้า"
+    }, {
+      "id": "e317961b-27fa-41da-95ff-9fa29bc2ef52",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn-primary",
+      "targets": [
+        ["css=.ant-btn-primary", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[5]/div[2]/button", "xpath:idRelative"],
+        ["xpath=//div[5]/div[2]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Save')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "6eac31dc-0665-47ff-9c4d-ab971be1ec99",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-card",
+      "targets": [
+        ["css=.ant-card", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div", "xpath:idRelative"],
+        ["xpath=//main/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "c869e1b6-3ad1-4dca-9745-176d29b6684d",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-form-item-explain-error",
+      "targets": [
+        ["css=.ant-form-item-explain-error", "css:finder"],
+        ["xpath=//div[@id='inventoryCount_counted_quantity_help']/div", "xpath:idRelative"],
+        ["xpath=//div[2]/div[2]/div/div", "xpath:position"]
+      ],
+      "value": "Please enter the counted quantity!"
+    }]
+  }, {
+    "id": "c1c58fad-0db4-4f50-9e25-aa165d8b8cd9",
+    "name": "quantity must be positive",
+    "commands": [{
+      "id": "07f1c444-268f-416c-adb4-963b5fc27a0b",
+      "comment": "",
+      "command": "open",
+      "target": "/count/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "c70449ac-58a8-44be-a6d8-fc4841d00352",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "709x775",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "cb426947-5bb6-4f75-8049-c9302038dac8",
+      "comment": "",
+      "command": "click",
+      "target": "id=ProductID",
+      "targets": [
+        ["id=ProductID", "id"],
+        ["css=#ProductID", "css:finder"],
+        ["xpath=//input[@id='ProductID']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "8dbdcc48-a82a-42d7-b6aa-0afd640b6d40",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "1a7dd5f4-65ab-4263-a4e1-ec24a19e5d1e",
+      "comment": "",
+      "command": "click",
+      "target": "id=WarehouseID",
+      "targets": [
+        ["id=WarehouseID", "id"],
+        ["css=#WarehouseID", "css:finder"],
+        ["xpath=//input[@id='WarehouseID']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[2]/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div[2]/div/div/div/div/span/span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "fcd4e1c3-00a3-4b48-a7c7-b650721622da",
+      "comment": "",
+      "command": "click",
+      "target": "css=div:nth-child(5) .ant-select-item:nth-child(1) > .ant-select-item-option-content",
+      "targets": [
+        ["css=div:nth-child(5) .ant-select-item:nth-child(1) > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "7293a6a7-48a4-4626-ba73-7967e8d00c89",
+      "comment": "",
+      "command": "click",
+      "target": "id=counted_quantity",
+      "targets": [
+        ["id=counted_quantity", "id"],
+        ["css=#counted_quantity", "css:finder"],
+        ["xpath=//input[@id='counted_quantity']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "9949d54d-c609-4c79-8798-7d9e182cad44",
+      "comment": "",
+      "command": "type",
+      "target": "id=counted_quantity",
+      "targets": [
+        ["id=counted_quantity", "id"],
+        ["css=#counted_quantity", "css:finder"],
+        ["xpath=//input[@id='counted_quantity']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "200"
+    }, {
+      "id": "e030a0d8-ce6f-498e-bfdc-dfdac9e8f08b",
+      "comment": "",
+      "command": "click",
+      "target": "id=remark",
+      "targets": [
+        ["id=remark", "id"],
+        ["css=#remark", "css:finder"],
+        ["xpath=//textarea[@id='remark']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[4]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2c5438fd-7b40-45c7-8447-ffe2386eab80",
+      "comment": "",
+      "command": "type",
+      "target": "id=remark",
+      "targets": [
+        ["id=remark", "id"],
+        ["css=#remark", "css:finder"],
+        ["xpath=//textarea[@id='remark']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[4]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": "รับเข้า"
+    }]
+  }, {
+    "id": "cdbbe8c0-106c-494b-97fb-7bf24cec256c",
+    "name": "create success",
+    "commands": [{
+      "id": "fd4f7239-13a1-4fec-8451-b923a057d5f8",
+      "comment": "",
+      "command": "open",
+      "target": "/count/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "9bbc6609-7218-45b8-bb8f-96bc7f94a306",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "709x775",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "f13d39d4-0078-46f3-a858-0df144fbaae9",
+      "comment": "",
+      "command": "click",
+      "target": "id=ProductID",
+      "targets": [
+        ["id=ProductID", "id"],
+        ["css=#ProductID", "css:finder"],
+        ["xpath=//input[@id='ProductID']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "4238b594-4a7f-472a-8f74-cbc107eb59c2",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "c8b3804a-3669-4fb0-96ae-28f3b7d18457",
+      "comment": "",
+      "command": "click",
+      "target": "id=WarehouseID",
+      "targets": [
+        ["id=WarehouseID", "id"],
+        ["css=#WarehouseID", "css:finder"],
+        ["xpath=//input[@id='WarehouseID']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[2]/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div[2]/div/div/div/div/span/span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "fd8a982b-3413-475b-9372-fe71e115c79c",
+      "comment": "",
+      "command": "click",
+      "target": "css=div:nth-child(5) .ant-select-item:nth-child(1) > .ant-select-item-option-content",
+      "targets": [
+        ["css=div:nth-child(5) .ant-select-item:nth-child(1) > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "939568f5-71c6-4f0c-b639-e1c7b1c90d4e",
+      "comment": "",
+      "command": "click",
+      "target": "id=counted_quantity",
+      "targets": [
+        ["id=counted_quantity", "id"],
+        ["css=#counted_quantity", "css:finder"],
+        ["xpath=//input[@id='counted_quantity']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "3557a1a3-080d-474e-a37f-c6fcd0b10dd7",
+      "comment": "",
+      "command": "type",
+      "target": "id=counted_quantity",
+      "targets": [
+        ["id=counted_quantity", "id"],
+        ["css=#counted_quantity", "css:finder"],
+        ["xpath=//input[@id='counted_quantity']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "200"
+    }, {
+      "id": "25f5e32c-5a56-4f7b-b421-d2585cbe75a5",
+      "comment": "",
+      "command": "click",
+      "target": "id=remark",
+      "targets": [
+        ["id=remark", "id"],
+        ["css=#remark", "css:finder"],
+        ["xpath=//textarea[@id='remark']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[4]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "46bf646f-b39d-4dd3-8f47-c278b355b5ff",
+      "comment": "",
+      "command": "type",
+      "target": "id=remark",
+      "targets": [
+        ["id=remark", "id"],
+        ["css=#remark", "css:finder"],
+        ["xpath=//textarea[@id='remark']", "xpath:attributes"],
+        ["xpath=//form[@id='inventoryCount']/div[4]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": "รับเข้า"
+    }, {
+      "id": "cedf4e1a-1981-47f0-9ba2-7834b0253ccc",
+      "comment": "",
+      "command": "click",
+      "target": "css=.anticon-save > svg",
+      "targets": [
+        ["css=.anticon-save > svg", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "28988219-aade-4120-8b7a-24f13a1a9346",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-card",
+      "targets": [
+        ["css=.ant-card", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div", "xpath:idRelative"],
+        ["xpath=//main/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "94fdee6e-2524-462d-9587-1ef5d2032de1",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [],
+      "value": "Count created successfully"
+    }]
+  }],
+  "suites": [{
+    "id": "8432ff59-3d7a-4a6a-9e02-1c7bd66fcdcf",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["6f6d43c0-d513-4856-bdbf-98815c155a4d"]
+  }],
+  "urls": ["https://www.clung.online/"],
+  "plugins": []
+}
