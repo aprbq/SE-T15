@@ -162,18 +162,32 @@ export function NewOrder() {
       const res = await CreateOrder(payload as any);
 
       if (res.status === 201) {
-        message.success("Create order successfully");
+        message.success("Order created successfully");
         setTimeout(() => {
           setIsConfirmationOpen(true);
         }, 500);
       } else {
-        message.error("Create order Error");
+        // Check for duplicate order number error
+        if (res.data?.error?.includes("UNIQUE constraint failed: orders.number")) {
+          message.error("Duplicate Order Number");
+        } else {
+          message.error("Order creation failed");
+          console.log(res.status, res.data);
+        }
       }
-    } catch (error) {
-      messageApi.open({
-        type: "error",
-        content: "Create order Error",
-      });
+    } catch (error: any) {
+      // Check for duplicate order number error in catch block
+      if (error?.response?.data?.error?.includes("UNIQUE constraint failed: orders.number")) {
+        messageApi.open({
+          type: "error",
+          content: "Duplicate Order Number",
+        });
+      } else {
+        messageApi.open({
+          type: "error",
+          content: "Order creation failed",
+        });
+      }
     }
   };
 
