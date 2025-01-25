@@ -1,0 +1,187 @@
+{
+  "id": "afe4b7c4-0348-4ca9-8774-d15c2e087847",
+  "version": "2.0",
+  "name": "Shipment_UAT",
+  "url": "https://www.clung.online/shipment",
+  "tests": [{
+    "id": "c730d475-a56f-4802-89f4-bb21e34de380",
+    "name": "Create Successfully",
+    "commands": [{
+      "id": "36e5e717-1502-483c-9b38-b1219740dace",
+      "comment": "",
+      "command": "open",
+      "target": "https://www.clung.online/shipment",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "87e2f971-031f-4989-8f4f-470fd93e387c",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1058x941",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "5f2b0bf7-a3f6-4b72-bffd-b43028b88e3a",
+      "comment": "",
+      "command": "click",
+      "target": "css=.lucide-plus",
+      "targets": [
+        ["css=.lucide-plus", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "97ffb93a-387c-4778-bd6f-406273280b06",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "css=.top-2",
+      "targets": [
+        ["css=.top-2", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div/div[2]/div/div/div[2]/div/div[2]/button", "xpath:idRelative"],
+        ["xpath=//div/div[2]/button", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "4b4dd3f7-222e-48e2-8e99-ac4b0e952d8c",
+      "comment": "",
+      "command": "click",
+      "target": "css=.lucide-plus",
+      "targets": [
+        ["css=.lucide-plus", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "4c0b1a7d-9437-4dcf-9239-bdb74b4e744d",
+      "comment": "",
+      "command": "click",
+      "target": "css=.px-6 > span",
+      "targets": [
+        ["css=.px-6 > span", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div/div[3]/button/span", "xpath:idRelative"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Create Shipment')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "787b6f74-f1fb-47a4-84c2-a59fa043dba7",
+      "comment": "",
+      "command": "runScript",
+      "target": "window.scrollTo(0,0)",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "119a979e-c8fc-4e1e-b256-c9f35fba8fa4",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Create shipment successfully')]", "xpath:innerText"]
+      ],
+      "value": "Create shipment successfully"
+    }]
+  }, {
+    "id": "f4615131-542d-4fea-8e97-050aa275d57b",
+    "name": "Edit Status Successfully",
+    "commands": [{
+      "id": "4c255a91-28c4-4b35-989d-95919583be1b",
+      "comment": "",
+      "command": "open",
+      "target": "https://www.clung.online/shipment",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "06a6a825-0353-4c6f-b8ad-0bde3829cd72",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1058x941",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "a2b6cfd2-95ae-41d9-ac65-0153b79df25e",
+      "comment": "",
+      "command": "click",
+      "target": "css=.relative:nth-child(1) .px-3",
+      "targets": [
+        ["css=.relative:nth-child(1) .px-3", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div/div[4]/div/div/button/span", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div/button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Pending')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "4fd0adda-bbf3-4efc-9358-6928e88f7737",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "css=.relative:nth-child(1) .px-3",
+      "targets": [
+        ["css=.relative:nth-child(1) .px-3", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div/div[4]/div/div/button/span", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div/button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Pending')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "a87a231d-d58c-451d-b1cd-d562f103a760",
+      "comment": "",
+      "command": "mouseOut",
+      "target": "css=.relative:nth-child(1) .px-3",
+      "targets": [
+        ["css=.relative:nth-child(1) .px-3", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div/div[4]/div/div/button/span", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div/button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Pending')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "23180612-11f2-47e0-9b2a-decda51c576e",
+      "comment": "",
+      "command": "click",
+      "target": "css=.border-gray-200",
+      "targets": [
+        ["css=.border-gray-200", "css:finder"],
+        ["xpath=//select", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "7ae3bb4e-e45c-4522-a2e8-94aaa12a493b",
+      "comment": "",
+      "command": "select",
+      "target": "css=.border-gray-200",
+      "targets": [],
+      "value": "label=in-transit"
+    }, {
+      "id": "9fa912e0-cd3c-4e43-bcd3-baf0b92938b6",
+      "comment": "",
+      "command": "click",
+      "target": "css=.bg-blue-600:nth-child(2)",
+      "targets": [
+        ["css=.bg-blue-600:nth-child(2)", "css:finder"],
+        ["xpath=//button[2]", "xpath:position"],
+        ["xpath=//button[contains(.,'บันทึก')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "6dc32ea9-3e5a-4526-81a3-439e597f5038",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Shipment status updated successfully')]", "xpath:innerText"]
+      ],
+      "value": "Shipment status updated successfully"
+    }]
+  }],
+  "suites": [{
+    "id": "3375e18c-b654-4c31-9cd9-265e4ee41567",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["c730d475-a56f-4802-89f4-bb21e34de380"]
+  }],
+  "urls": ["https://www.clung.online/shipment"],
+  "plugins": []
+}
