@@ -1,0 +1,1422 @@
+{
+  "id": "f1c549d7-05a8-4831-9e08-09746f8f8940",
+  "version": "2.0",
+  "name": "warehouse-finall",
+  "url": "https://www.clung.online",
+  "tests": [{
+    "id": "b01e350c-abae-45ab-83b4-baf50237277b",
+    "name": "name null",
+    "commands": [{
+      "id": "e3d4d6af-b8cf-48ee-ab13-22f9f92a3282",
+      "comment": "",
+      "command": "open",
+      "target": "/warehouse/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b69d1cea-fba3-45b1-beb0-3aa3b30aa488",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "709x775",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8b94e3b3-a537-4a36-b3fc-f3b6f7a6ece5",
+      "comment": "",
+      "command": "click",
+      "target": "id=warehouse_type_id",
+      "targets": [
+        ["id=warehouse_type_id", "id"],
+        ["css=#warehouse_type_id", "css:finder"],
+        ["xpath=//input[@id='warehouse_type_id']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[2]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "26d00ad8-371a-42e4-8f91-595ba9da852f",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "15aab919-708d-4d39-bab9-12e24147141a",
+      "comment": "",
+      "command": "click",
+      "target": "id=capacity",
+      "targets": [
+        ["id=capacity", "id"],
+        ["css=#capacity", "css:finder"],
+        ["xpath=//input[@id='capacity']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "cfe9b5f3-1b4d-428e-a8e9-b25c2ca34706",
+      "comment": "",
+      "command": "type",
+      "target": "id=capacity",
+      "targets": [
+        ["id=capacity", "id"],
+        ["css=#capacity", "css:finder"],
+        ["xpath=//input[@id='capacity']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "2000"
+    }, {
+      "id": "9e639c69-22b9-4e4b-b149-8d72a6139fad",
+      "comment": "",
+      "command": "click",
+      "target": "id=address",
+      "targets": [
+        ["id=address", "id"],
+        ["css=#address", "css:finder"],
+        ["xpath=//input[@id='address']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "1b8ded8c-01e1-4646-9322-1f0d9fcbc417",
+      "comment": "",
+      "command": "type",
+      "target": "id=address",
+      "targets": [
+        ["id=address", "id"],
+        ["css=#address", "css:finder"],
+        ["xpath=//input[@id='address']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "sssss"
+    }, {
+      "id": "b3548edd-172b-4df1-a481-f657518f1030",
+      "comment": "",
+      "command": "click",
+      "target": "id=province_id",
+      "targets": [
+        ["id=province_id", "id"],
+        ["css=#province_id", "css:finder"],
+        ["xpath=//input[@id='province_id']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//div[5]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "66829039-17f5-4105-b255-f99d041a0c12",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active:nth-child(3) > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active:nth-child(3) > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/div/div[3]/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "38af5ed3-7394-4d5a-99f1-e4e6e658fa20",
+      "comment": "",
+      "command": "click",
+      "target": "id=zipcode",
+      "targets": [
+        ["id=zipcode", "id"],
+        ["css=#zipcode", "css:finder"],
+        ["xpath=//input[@id='zipcode']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div[2]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2d4c782e-d7fe-4ff3-8a28-665a3a4696c2",
+      "comment": "",
+      "command": "type",
+      "target": "id=zipcode",
+      "targets": [
+        ["id=zipcode", "id"],
+        ["css=#zipcode", "css:finder"],
+        ["xpath=//input[@id='zipcode']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div[2]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "11111"
+    }, {
+      "id": "546d8736-feea-49ed-bb86-a379a84fd0ce",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn-primary > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-btn-primary > span:nth-child(2)", "css:finder"],
+        ["xpath=//form[@id='basic']/div[6]/div[2]/button/span[2]", "xpath:idRelative"],
+        ["xpath=//div[2]/button/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Save')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "dd2c2556-c37a-4ec2-b914-878eeb532669",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-card",
+      "targets": [
+        ["css=.ant-card", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div", "xpath:idRelative"],
+        ["xpath=//main/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "442868ac-b97c-46d2-bc47-be5e5aa0d134",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-form-item-explain-error",
+      "targets": [
+        ["css=.ant-form-item-explain-error", "css:finder"],
+        ["xpath=//div[@id='basic_warehouse_name_help']/div", "xpath:idRelative"],
+        ["xpath=//div[2]/div[2]/div/div", "xpath:position"]
+      ],
+      "value": "Please input the warehouse name!"
+    }]
+  }, {
+    "id": "55d67eb4-15c4-4606-a4ae-730d3939f426",
+    "name": "create success",
+    "commands": [{
+      "id": "ed51c971-de82-4a02-b9d7-0696c5d5697e",
+      "comment": "",
+      "command": "open",
+      "target": "/warehouse/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "c51777c9-5a9b-4a95-b0e8-efdec6124b73",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "709x775",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "640de0ed-1ac5-4192-b620-c9f238e3e693",
+      "comment": "",
+      "command": "click",
+      "target": "id=warehouse_name",
+      "targets": [
+        ["id=warehouse_name", "id"],
+        ["css=#warehouse_name", "css:finder"],
+        ["xpath=//input[@id='warehouse_name']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "0769e995-fc8d-419d-acf3-5d8d84e99957",
+      "comment": "",
+      "command": "type",
+      "target": "id=warehouse_name",
+      "targets": [
+        ["id=warehouse_name", "id"],
+        ["css=#warehouse_name", "css:finder"],
+        ["xpath=//input[@id='warehouse_name']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "Warehouse H"
+    }, {
+      "id": "a5bc36b3-ddde-44e6-ad06-b4c42dd34288",
+      "comment": "",
+      "command": "click",
+      "target": "id=warehouse_type_id",
+      "targets": [
+        ["id=warehouse_type_id", "id"],
+        ["css=#warehouse_type_id", "css:finder"],
+        ["xpath=//input[@id='warehouse_type_id']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[2]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "9774fddb-a792-42fb-ae81-ddac4435b1fb",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "37cd8636-6193-4d39-ad5c-ab61fb765571",
+      "comment": "",
+      "command": "click",
+      "target": "id=capacity",
+      "targets": [
+        ["id=capacity", "id"],
+        ["css=#capacity", "css:finder"],
+        ["xpath=//input[@id='capacity']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "22e03c22-6c59-45af-8668-f71dbe5a960a",
+      "comment": "",
+      "command": "type",
+      "target": "id=capacity",
+      "targets": [
+        ["id=capacity", "id"],
+        ["css=#capacity", "css:finder"],
+        ["xpath=//input[@id='capacity']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "2000"
+    }, {
+      "id": "348408ec-e61f-47a1-a7d5-d9456944099b",
+      "comment": "",
+      "command": "click",
+      "target": "id=address",
+      "targets": [
+        ["id=address", "id"],
+        ["css=#address", "css:finder"],
+        ["xpath=//input[@id='address']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2a097d1e-eb87-43f5-8be4-a393420e50cc",
+      "comment": "",
+      "command": "type",
+      "target": "id=address",
+      "targets": [
+        ["id=address", "id"],
+        ["css=#address", "css:finder"],
+        ["xpath=//input[@id='address']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "sssss"
+    }, {
+      "id": "91367641-9489-4b25-a3e7-f69eb4280d7d",
+      "comment": "",
+      "command": "click",
+      "target": "id=province_id",
+      "targets": [
+        ["id=province_id", "id"],
+        ["css=#province_id", "css:finder"],
+        ["xpath=//input[@id='province_id']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//div[5]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "21af4491-088e-4161-a47f-69a227567099",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active:nth-child(3) > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active:nth-child(3) > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/div/div[3]/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "6dcb9fdf-f40a-4d8e-a52b-ee52830f84db",
+      "comment": "",
+      "command": "click",
+      "target": "id=zipcode",
+      "targets": [
+        ["id=zipcode", "id"],
+        ["css=#zipcode", "css:finder"],
+        ["xpath=//input[@id='zipcode']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div[2]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "abaeae63-9378-4fe0-b494-bc85a15e1a91",
+      "comment": "",
+      "command": "type",
+      "target": "id=zipcode",
+      "targets": [
+        ["id=zipcode", "id"],
+        ["css=#zipcode", "css:finder"],
+        ["xpath=//input[@id='zipcode']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div[2]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "11110"
+    }, {
+      "id": "8be15dc5-d469-4c51-b3c2-d17db2e2918e",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn-primary > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-btn-primary > span:nth-child(2)", "css:finder"],
+        ["xpath=//form[@id='basic']/div[6]/div[2]/button/span[2]", "xpath:idRelative"],
+        ["xpath=//div[2]/button/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Save')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "3221da46-1dcc-49a8-a462-99321effa966",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-card",
+      "targets": [
+        ["css=.ant-card", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div", "xpath:idRelative"],
+        ["xpath=//main/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "bdba5ac2-3b1c-4b07-b599-87cfd33bb18d",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-form-item-explain-error", "css:finder"],
+        ["xpath=//div[@id='basic_warehouse_name_help']/div", "xpath:idRelative"],
+        ["xpath=//div[2]/div[2]/div/div", "xpath:position"]
+      ],
+      "value": "Warehouse created successfully"
+    }]
+  }, {
+    "id": "1d0a5fc7-ab0c-4830-9e2f-eece3767923f",
+    "name": "name exists",
+    "commands": [{
+      "id": "61691a9e-ee09-4065-ba10-6b3e0ca52cf3",
+      "comment": "",
+      "command": "open",
+      "target": "/warehouse/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "55e4754e-28cd-42c6-8083-b1ed10f23225",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "709x775",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "2a097cf8-a66c-42a6-9dfd-2c7f3024296e",
+      "comment": "",
+      "command": "click",
+      "target": "id=warehouse_name",
+      "targets": [
+        ["id=warehouse_name", "id"],
+        ["css=#warehouse_name", "css:finder"],
+        ["xpath=//input[@id='warehouse_name']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2f27ae7e-2ae3-4fad-8236-66ec61a5a6f7",
+      "comment": "",
+      "command": "type",
+      "target": "id=warehouse_name",
+      "targets": [
+        ["id=warehouse_name", "id"],
+        ["css=#warehouse_name", "css:finder"],
+        ["xpath=//input[@id='warehouse_name']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "Warehouse H"
+    }, {
+      "id": "b27e0c44-01ee-4727-b189-93b6957cbaf3",
+      "comment": "",
+      "command": "click",
+      "target": "id=warehouse_type_id",
+      "targets": [
+        ["id=warehouse_type_id", "id"],
+        ["css=#warehouse_type_id", "css:finder"],
+        ["xpath=//input[@id='warehouse_type_id']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[2]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2cafc89a-aac5-4c5b-971f-ae4e48e391e9",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "10796226-3232-4f61-b893-64cc0a6745e1",
+      "comment": "",
+      "command": "click",
+      "target": "id=capacity",
+      "targets": [
+        ["id=capacity", "id"],
+        ["css=#capacity", "css:finder"],
+        ["xpath=//input[@id='capacity']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2b9ede1c-c9bf-4a6a-8a1f-d7a6dbdf6b9d",
+      "comment": "",
+      "command": "type",
+      "target": "id=capacity",
+      "targets": [
+        ["id=capacity", "id"],
+        ["css=#capacity", "css:finder"],
+        ["xpath=//input[@id='capacity']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "2000"
+    }, {
+      "id": "c6d67ade-b04c-40f2-a06b-7441ff12cee9",
+      "comment": "",
+      "command": "click",
+      "target": "id=address",
+      "targets": [
+        ["id=address", "id"],
+        ["css=#address", "css:finder"],
+        ["xpath=//input[@id='address']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "d85131fb-314c-4c5c-b910-b52f554a6361",
+      "comment": "",
+      "command": "type",
+      "target": "id=address",
+      "targets": [
+        ["id=address", "id"],
+        ["css=#address", "css:finder"],
+        ["xpath=//input[@id='address']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "sssss"
+    }, {
+      "id": "6eed8cd6-807f-460f-ae26-f4e03fbb7cdd",
+      "comment": "",
+      "command": "click",
+      "target": "id=province_id",
+      "targets": [
+        ["id=province_id", "id"],
+        ["css=#province_id", "css:finder"],
+        ["xpath=//input[@id='province_id']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//div[5]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "1fc3f162-30cd-49f4-8138-44fe07808b88",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active:nth-child(3) > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active:nth-child(3) > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/div/div[3]/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "226f161b-9ebc-4546-8cd2-e7781ca4720b",
+      "comment": "",
+      "command": "click",
+      "target": "id=zipcode",
+      "targets": [
+        ["id=zipcode", "id"],
+        ["css=#zipcode", "css:finder"],
+        ["xpath=//input[@id='zipcode']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div[2]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "3a44c2d7-a0a5-4cf8-8bc0-8a6c0b94f410",
+      "comment": "",
+      "command": "type",
+      "target": "id=zipcode",
+      "targets": [
+        ["id=zipcode", "id"],
+        ["css=#zipcode", "css:finder"],
+        ["xpath=//input[@id='zipcode']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div[2]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "11110"
+    }, {
+      "id": "d4194f01-16b0-4d79-bf46-3c81ba59f0f0",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn-primary > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-btn-primary > span:nth-child(2)", "css:finder"],
+        ["xpath=//form[@id='basic']/div[6]/div[2]/button/span[2]", "xpath:idRelative"],
+        ["xpath=//div[2]/button/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Save')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "a8a00be3-18f6-44ce-b529-f0a2c1005502",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-card",
+      "targets": [
+        ["css=.ant-card", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div", "xpath:idRelative"],
+        ["xpath=//main/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "d6c8a819-0e2d-463d-a08b-b6acd8ffcdd5",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//div[5]/div/div/div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Warehouse name already exists')]", "xpath:innerText"]
+      ],
+      "value": "Warehouse name already exists"
+    }]
+  }, {
+    "id": "189ef5a3-11b6-4c65-9ab4-1b4465e9de01",
+    "name": "capacity null",
+    "commands": [{
+      "id": "6610f61d-cb7f-4cf8-abe3-8e9e839d540d",
+      "comment": "",
+      "command": "open",
+      "target": "/warehouse/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "d58013e2-2943-4927-9fa5-58ac899986bf",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "709x775",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "bdc3b5b1-766d-46cf-ae99-f85a61c7619c",
+      "comment": "",
+      "command": "click",
+      "target": "id=warehouse_name",
+      "targets": [
+        ["id=warehouse_name", "id"],
+        ["css=#warehouse_name", "css:finder"],
+        ["xpath=//input[@id='warehouse_name']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ea0f80fb-c10e-483e-ab16-86442023885c",
+      "comment": "",
+      "command": "type",
+      "target": "id=warehouse_name",
+      "targets": [
+        ["id=warehouse_name", "id"],
+        ["css=#warehouse_name", "css:finder"],
+        ["xpath=//input[@id='warehouse_name']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "Warehouse H"
+    }, {
+      "id": "4ca1cc60-6767-4988-a562-525c9a5b891b",
+      "comment": "",
+      "command": "click",
+      "target": "id=warehouse_type_id",
+      "targets": [
+        ["id=warehouse_type_id", "id"],
+        ["css=#warehouse_type_id", "css:finder"],
+        ["xpath=//input[@id='warehouse_type_id']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[2]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "72001d6b-248b-4fe3-9b1e-f3923be21b30",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "6426b6e1-cbdc-4df5-ab68-ef36356f4af8",
+      "comment": "",
+      "command": "click",
+      "target": "id=address",
+      "targets": [
+        ["id=address", "id"],
+        ["css=#address", "css:finder"],
+        ["xpath=//input[@id='address']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "9e1e4d70-4672-4915-a56c-3990a4f1d455",
+      "comment": "",
+      "command": "type",
+      "target": "id=address",
+      "targets": [
+        ["id=address", "id"],
+        ["css=#address", "css:finder"],
+        ["xpath=//input[@id='address']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "sssss"
+    }, {
+      "id": "ecef80b9-2059-4fed-88bc-18348b881d80",
+      "comment": "",
+      "command": "click",
+      "target": "id=province_id",
+      "targets": [
+        ["id=province_id", "id"],
+        ["css=#province_id", "css:finder"],
+        ["xpath=//input[@id='province_id']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//div[5]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "27306fe9-cec6-44ab-af3b-70a73f5508f7",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active:nth-child(3) > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active:nth-child(3) > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/div/div[3]/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "340553ad-502e-4f12-ae1a-2f98b300e49f",
+      "comment": "",
+      "command": "click",
+      "target": "id=zipcode",
+      "targets": [
+        ["id=zipcode", "id"],
+        ["css=#zipcode", "css:finder"],
+        ["xpath=//input[@id='zipcode']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div[2]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "f619dee2-d286-415a-a06c-1646c9883af4",
+      "comment": "",
+      "command": "type",
+      "target": "id=zipcode",
+      "targets": [
+        ["id=zipcode", "id"],
+        ["css=#zipcode", "css:finder"],
+        ["xpath=//input[@id='zipcode']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div[2]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "11110"
+    }, {
+      "id": "b0c38569-e7c5-46a7-971c-c3c54677ed95",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn-primary",
+      "targets": [
+        ["css=.ant-btn-primary", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[6]/div[2]/button", "xpath:idRelative"],
+        ["xpath=//div[6]/div[2]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Save')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "0164b842-9f42-4647-b04b-0b0d16000f16",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-card",
+      "targets": [
+        ["css=.ant-card", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div", "xpath:idRelative"],
+        ["xpath=//main/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "d23aba6d-0099-4e25-aa52-b39eee11a886",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-form-item-explain-error",
+      "targets": [
+        ["css=.ant-form-item-explain-error", "css:finder"],
+        ["xpath=//div[@id='basic_capacity_help']/div", "xpath:idRelative"],
+        ["xpath=//div/div[2]/div[2]/div/div", "xpath:position"]
+      ],
+      "value": "Please input the warehouse capacity!"
+    }]
+  }, {
+    "id": "edf8b784-49a6-47d4-9e16-50ded181b973",
+    "name": "capacity must be positive!",
+    "commands": [{
+      "id": "4968feab-3a65-462a-a3f9-610efba0290e",
+      "comment": "",
+      "command": "open",
+      "target": "/warehouse/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "ceeca61c-5cfa-4165-9a42-78e158e98c1f",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "709x775",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8d5391b2-9e44-4448-9602-2a809bce7097",
+      "comment": "",
+      "command": "click",
+      "target": "id=warehouse_name",
+      "targets": [
+        ["id=warehouse_name", "id"],
+        ["css=#warehouse_name", "css:finder"],
+        ["xpath=//input[@id='warehouse_name']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "a6b1a10a-6836-4a68-bb3e-bc8eba9d99fc",
+      "comment": "",
+      "command": "type",
+      "target": "id=warehouse_name",
+      "targets": [
+        ["id=warehouse_name", "id"],
+        ["css=#warehouse_name", "css:finder"],
+        ["xpath=//input[@id='warehouse_name']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "Warehouse H"
+    }, {
+      "id": "50966a56-090f-427b-8974-a6cf1fb0bbb1",
+      "comment": "",
+      "command": "click",
+      "target": "id=warehouse_type_id",
+      "targets": [
+        ["id=warehouse_type_id", "id"],
+        ["css=#warehouse_type_id", "css:finder"],
+        ["xpath=//input[@id='warehouse_type_id']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[2]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "a72c69a1-7751-4917-8f26-172c490c6174",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "5768995c-0d68-4387-9bb4-34279d74ae52",
+      "comment": "",
+      "command": "click",
+      "target": "id=capacity",
+      "targets": [
+        ["id=capacity", "id"],
+        ["css=#capacity", "css:finder"],
+        ["xpath=//input[@id='capacity']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "fb9c99cd-5bc0-4c2a-872b-9e55c779c697",
+      "comment": "",
+      "command": "type",
+      "target": "id=capacity",
+      "targets": [
+        ["id=capacity", "id"],
+        ["css=#capacity", "css:finder"],
+        ["xpath=//input[@id='capacity']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "-90"
+    }, {
+      "id": "af3574a9-4736-48e3-a66f-f6463ae61e30",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-card",
+      "targets": [
+        ["css=.ant-card", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div", "xpath:idRelative"],
+        ["xpath=//main/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "237b9db0-31d4-49b3-aebb-f6677550a892",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-form-item-explain-error",
+      "targets": [
+        ["css=.ant-form-item-explain-error", "css:finder"],
+        ["xpath=//div[@id='basic_capacity_help']/div", "xpath:idRelative"],
+        ["xpath=//div/div[2]/div[2]/div/div", "xpath:position"]
+      ],
+      "value": "Capacity must be a positive number!"
+    }]
+  }, {
+    "id": "fd2b0f00-a129-49a0-aeca-03828f1bef27",
+    "name": "address null",
+    "commands": [{
+      "id": "1a1ff42e-dd85-457e-8e54-1b35cf936d94",
+      "comment": "",
+      "command": "open",
+      "target": "/warehouse/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "3574272f-1b89-49d8-8932-d80fa99a82f8",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "709x775",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "14d537a6-40e6-47a6-9987-d3b534059561",
+      "comment": "",
+      "command": "click",
+      "target": "id=warehouse_name",
+      "targets": [
+        ["id=warehouse_name", "id"],
+        ["css=#warehouse_name", "css:finder"],
+        ["xpath=//input[@id='warehouse_name']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "7ca1e7bc-fbb1-4c35-9f9f-aa2f90cdd463",
+      "comment": "",
+      "command": "type",
+      "target": "id=warehouse_name",
+      "targets": [
+        ["id=warehouse_name", "id"],
+        ["css=#warehouse_name", "css:finder"],
+        ["xpath=//input[@id='warehouse_name']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "Warehouse H"
+    }, {
+      "id": "e45c5642-6e0e-4918-a060-c20c19c49bd0",
+      "comment": "",
+      "command": "click",
+      "target": "id=warehouse_type_id",
+      "targets": [
+        ["id=warehouse_type_id", "id"],
+        ["css=#warehouse_type_id", "css:finder"],
+        ["xpath=//input[@id='warehouse_type_id']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[2]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "174e9d66-d156-4782-ad81-3af5531a953b",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "a3b519fd-72f1-4935-a887-1352fd82a4d8",
+      "comment": "",
+      "command": "click",
+      "target": "id=capacity",
+      "targets": [
+        ["id=capacity", "id"],
+        ["css=#capacity", "css:finder"],
+        ["xpath=//input[@id='capacity']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "aed5b9af-6b50-48ef-9759-991f7cf9ca56",
+      "comment": "",
+      "command": "type",
+      "target": "id=capacity",
+      "targets": [
+        ["id=capacity", "id"],
+        ["css=#capacity", "css:finder"],
+        ["xpath=//input[@id='capacity']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "2000"
+    }, {
+      "id": "b0c775a1-82c6-413a-806f-0a7e0cbe3c8d",
+      "comment": "",
+      "command": "click",
+      "target": "id=province_id",
+      "targets": [
+        ["id=province_id", "id"],
+        ["css=#province_id", "css:finder"],
+        ["xpath=//input[@id='province_id']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//div[5]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "e3ac196a-b745-44da-9331-2c5d05e3cd95",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active:nth-child(3) > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active:nth-child(3) > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/div/div[3]/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "632ea686-8efc-402e-b99e-5836e76ed4c9",
+      "comment": "",
+      "command": "click",
+      "target": "id=zipcode",
+      "targets": [
+        ["id=zipcode", "id"],
+        ["css=#zipcode", "css:finder"],
+        ["xpath=//input[@id='zipcode']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div[2]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "0f4df4ca-c0a3-4a63-8138-e00c058e64c4",
+      "comment": "",
+      "command": "type",
+      "target": "id=zipcode",
+      "targets": [
+        ["id=zipcode", "id"],
+        ["css=#zipcode", "css:finder"],
+        ["xpath=//input[@id='zipcode']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div[2]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "11110"
+    }, {
+      "id": "2399590c-dfa3-4ea8-9578-4e65996ad6a3",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn-primary > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-btn-primary > span:nth-child(2)", "css:finder"],
+        ["xpath=//form[@id='basic']/div[6]/div[2]/button/span[2]", "xpath:idRelative"],
+        ["xpath=//div[2]/button/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Save')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "6bb559a0-80bb-4d96-a912-a2c092b69c26",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-card",
+      "targets": [
+        ["css=.ant-card", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div", "xpath:idRelative"],
+        ["xpath=//main/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "53c0f128-7a27-4432-822f-a32679aaa553",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-form-item-explain-error",
+      "targets": [
+        ["css=.ant-form-item-explain-error", "css:finder"],
+        ["xpath=//div[@id='basic_address_help']/div", "xpath:idRelative"],
+        ["xpath=//div/div[2]/div[2]/div/div", "xpath:position"]
+      ],
+      "value": "Please input the warehouse address!"
+    }]
+  }, {
+    "id": "5f0d4ade-c5da-478d-960d-c656ffe3864f",
+    "name": "province null",
+    "commands": [{
+      "id": "19e96bd8-37c6-45c2-a961-2ad7655b4371",
+      "comment": "",
+      "command": "open",
+      "target": "/warehouse/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "d0f8016b-75b2-4736-9b49-059fdb23f8f6",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "709x775",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b2af14d6-eead-4a12-8a46-ded844b8c438",
+      "comment": "",
+      "command": "click",
+      "target": "id=warehouse_name",
+      "targets": [
+        ["id=warehouse_name", "id"],
+        ["css=#warehouse_name", "css:finder"],
+        ["xpath=//input[@id='warehouse_name']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "43c7f160-ceb8-4718-89a2-4f4948ef8212",
+      "comment": "",
+      "command": "type",
+      "target": "id=warehouse_name",
+      "targets": [
+        ["id=warehouse_name", "id"],
+        ["css=#warehouse_name", "css:finder"],
+        ["xpath=//input[@id='warehouse_name']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "Warehouse H"
+    }, {
+      "id": "46bdc7ac-076a-4e8c-9107-2bfd7afe5c06",
+      "comment": "",
+      "command": "click",
+      "target": "id=warehouse_type_id",
+      "targets": [
+        ["id=warehouse_type_id", "id"],
+        ["css=#warehouse_type_id", "css:finder"],
+        ["xpath=//input[@id='warehouse_type_id']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[2]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "43185c5e-8131-47dd-9a19-0f25b181d3db",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "e3d142fa-2cbc-4b3c-8cbc-a586d98bf94f",
+      "comment": "",
+      "command": "click",
+      "target": "id=capacity",
+      "targets": [
+        ["id=capacity", "id"],
+        ["css=#capacity", "css:finder"],
+        ["xpath=//input[@id='capacity']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "e7351c97-dbc6-4040-9fc0-b8d90ef6fe04",
+      "comment": "",
+      "command": "type",
+      "target": "id=capacity",
+      "targets": [
+        ["id=capacity", "id"],
+        ["css=#capacity", "css:finder"],
+        ["xpath=//input[@id='capacity']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "2000"
+    }, {
+      "id": "4498942e-719b-4b37-9dd3-e65a18350125",
+      "comment": "",
+      "command": "click",
+      "target": "id=address",
+      "targets": [
+        ["id=address", "id"],
+        ["css=#address", "css:finder"],
+        ["xpath=//input[@id='address']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "f9cc0ac7-238b-4e16-9b23-7b96e77bb32c",
+      "comment": "",
+      "command": "type",
+      "target": "id=address",
+      "targets": [
+        ["id=address", "id"],
+        ["css=#address", "css:finder"],
+        ["xpath=//input[@id='address']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "sssss"
+    }, {
+      "id": "ad4cd5ee-eaa2-4f56-9c9b-e6f6fce7d5aa",
+      "comment": "",
+      "command": "click",
+      "target": "id=zipcode",
+      "targets": [
+        ["id=zipcode", "id"],
+        ["css=#zipcode", "css:finder"],
+        ["xpath=//input[@id='zipcode']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div[2]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "84b7c8e3-c9a4-4638-ad08-76f0a47ea022",
+      "comment": "",
+      "command": "type",
+      "target": "id=zipcode",
+      "targets": [
+        ["id=zipcode", "id"],
+        ["css=#zipcode", "css:finder"],
+        ["xpath=//input[@id='zipcode']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div[2]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "11110"
+    }, {
+      "id": "32b784a5-a8e2-43c6-8f06-561079b21952",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn-primary",
+      "targets": [
+        ["css=.ant-btn-primary", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[6]/div[2]/button", "xpath:idRelative"],
+        ["xpath=//div[6]/div[2]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Save')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "efc820a0-d8cb-4a2d-9944-ede70c162841",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-card",
+      "targets": [
+        ["css=.ant-card", "css:finder"],
+        ["xpath=//div[@id='root']/div/main/div/div", "xpath:idRelative"],
+        ["xpath=//main/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "9ad70442-84b3-4a4f-ae89-8372d282c4c1",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-form-item-explain-error",
+      "targets": [
+        ["css=.ant-form-item-explain-error", "css:finder"],
+        ["xpath=//div[@id='basic_province_id_help']/div", "xpath:idRelative"],
+        ["xpath=//div/div[2]/div[2]/div/div", "xpath:position"]
+      ],
+      "value": "Please select the province!"
+    }]
+  }, {
+    "id": "56b5ea70-a910-40cd-a47e-f7c1b4730d60",
+    "name": "zipcode null",
+    "commands": [{
+      "id": "249b93db-0166-406a-86b2-4d26fd85d1c9",
+      "comment": "",
+      "command": "open",
+      "target": "/warehouse/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "2a8d7299-5384-49ea-88d5-ecd2ec7525e2",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "709x775",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "0f16bd3a-ed25-47c9-9a0c-da18cdee4491",
+      "comment": "",
+      "command": "click",
+      "target": "id=warehouse_name",
+      "targets": [
+        ["id=warehouse_name", "id"],
+        ["css=#warehouse_name", "css:finder"],
+        ["xpath=//input[@id='warehouse_name']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "f4abf021-4c7c-455e-90fd-63f0a8dbb6e4",
+      "comment": "",
+      "command": "type",
+      "target": "id=warehouse_name",
+      "targets": [
+        ["id=warehouse_name", "id"],
+        ["css=#warehouse_name", "css:finder"],
+        ["xpath=//input[@id='warehouse_name']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "Warehouse H"
+    }, {
+      "id": "e0f9c06a-1e36-43bd-9586-46be72b1379f",
+      "comment": "",
+      "command": "click",
+      "target": "id=warehouse_type_id",
+      "targets": [
+        ["id=warehouse_type_id", "id"],
+        ["css=#warehouse_type_id", "css:finder"],
+        ["xpath=//input[@id='warehouse_type_id']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[2]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "770e426b-6ce1-4a1c-95d7-1f78c60e7485",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "c82c470e-949e-41fe-bb2c-7b7e338ea160",
+      "comment": "",
+      "command": "click",
+      "target": "id=capacity",
+      "targets": [
+        ["id=capacity", "id"],
+        ["css=#capacity", "css:finder"],
+        ["xpath=//input[@id='capacity']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "076a8889-4787-4169-a8a5-4e8c2b638533",
+      "comment": "",
+      "command": "type",
+      "target": "id=capacity",
+      "targets": [
+        ["id=capacity", "id"],
+        ["css=#capacity", "css:finder"],
+        ["xpath=//input[@id='capacity']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[3]/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "2000"
+    }, {
+      "id": "e8c3d58c-b262-4694-a8be-6974a4956dbe",
+      "comment": "",
+      "command": "click",
+      "target": "id=address",
+      "targets": [
+        ["id=address", "id"],
+        ["css=#address", "css:finder"],
+        ["xpath=//input[@id='address']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "7393e37a-1606-400c-8ca7-9b14e0ac8b93",
+      "comment": "",
+      "command": "type",
+      "target": "id=address",
+      "targets": [
+        ["id=address", "id"],
+        ["css=#address", "css:finder"],
+        ["xpath=//input[@id='address']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "sssss"
+    }, {
+      "id": "b4fd3b69-a8bf-495e-bee0-d22c8ded8d4a",
+      "comment": "",
+      "command": "click",
+      "target": "id=province_id",
+      "targets": [
+        ["id=province_id", "id"],
+        ["css=#province_id", "css:finder"],
+        ["xpath=//input[@id='province_id']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[5]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//div[5]/div/div/div/div[2]/div/div/div/div/span/span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "d2256e20-93fa-41c1-9024-8f43ea583a45",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active:nth-child(3) > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active:nth-child(3) > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/div/div[3]/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ec3d6df4-6459-4713-b685-45eb73ccab5c",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn-primary",
+      "targets": [
+        ["css=.ant-btn-primary", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[6]/div[2]/button", "xpath:idRelative"],
+        ["xpath=//div[6]/div[2]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Save')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "9b9acbaa-0603-4459-a7f0-027497492cb6",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-row:nth-child(5) > .ant-col:nth-child(2)",
+      "targets": [
+        ["css=.ant-row:nth-child(5) > .ant-col:nth-child(2)", "css:finder"],
+        ["xpath=//form[@id='basic']/div[5]/div[2]", "xpath:idRelative"],
+        ["xpath=//div[5]/div[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ebe80e0e-879d-41ac-9cbc-aabb215978ca",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-form-item-explain-error",
+      "targets": [
+        ["css=.ant-form-item-explain-error", "css:finder"],
+        ["xpath=//div[@id='basic_zipcode_help']/div", "xpath:idRelative"],
+        ["xpath=//div/div[2]/div[2]/div/div", "xpath:position"]
+      ],
+      "value": "Please input the zipcode!"
+    }]
+  }],
+  "suites": [{
+    "id": "620be120-aefb-455b-b4ab-58f5e6a5138c",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["b01e350c-abae-45ab-83b4-baf50237277b"]
+  }],
+  "urls": ["https://www.clung.online/"],
+  "plugins": []
+}

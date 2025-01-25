@@ -1,0 +1,921 @@
+{
+  "id": "b92d5e03-bed7-4185-8860-a4e8883eb9f8",
+  "version": "2.0",
+  "name": "Mind-UAT11",
+  "url": "https://www.clung.online/SupplierCreate",
+  "tests": [{
+    "id": "d1ea70ba-0591-40c6-ac5c-0a5c6e7c4643",
+    "name": "Create Successfully",
+    "commands": [{
+      "id": "5ff119fd-b78c-49b6-8d76-f409034b6472",
+      "comment": "",
+      "command": "open",
+      "target": "https://www.clung.online/SupplierCreate",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "269c7d23-573c-4baf-809a-62160f82ae3e",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1058x761",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b7814478-22f1-4041-bc3e-8f0b4f18f20a",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierName",
+      "targets": [
+        ["id=SupplierName", "id"],
+        ["css=#SupplierName", "css:finder"],
+        ["xpath=//input[@id='SupplierName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ff46800a-5862-4c11-a539-a68f6e4d9b21",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierName",
+      "targets": [
+        ["id=SupplierName", "id"],
+        ["css=#SupplierName", "css:finder"],
+        ["xpath=//input[@id='SupplierName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "Test1"
+    }, {
+      "id": "bc2fbb54-cd9a-4901-b83e-f77499bedcf2",
+      "comment": "",
+      "command": "type",
+      "target": "id=ContactName",
+      "targets": [
+        ["id=ContactName", "id"],
+        ["css=#ContactName", "css:finder"],
+        ["xpath=//input[@id='ContactName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[2]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "Test1"
+    }, {
+      "id": "7cd267cb-6f9c-434b-9081-097f9f455c65",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierEmail",
+      "targets": [
+        ["id=SupplierEmail", "id"],
+        ["css=#SupplierEmail", "css:finder"],
+        ["xpath=//input[@id='SupplierEmail']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[3]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "eab79618-d7ba-42a3-adbe-ba47e84eb580",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierEmail",
+      "targets": [
+        ["id=SupplierEmail", "id"],
+        ["css=#SupplierEmail", "css:finder"],
+        ["xpath=//input[@id='SupplierEmail']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[3]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "Test1@gmail.com"
+    }, {
+      "id": "4415bd0b-b771-4eb2-91c1-54a7f84e0422",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierTel",
+      "targets": [
+        ["id=SupplierTel", "id"],
+        ["css=#SupplierTel", "css:finder"],
+        ["xpath=//input[@id='SupplierTel']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "12fa7510-347e-4d34-94b2-0bfb056e00b4",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierTel",
+      "targets": [
+        ["id=SupplierTel", "id"],
+        ["css=#SupplierTel", "css:finder"],
+        ["xpath=//input[@id='SupplierTel']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "0369852456"
+    }, {
+      "id": "89bad310-6101-4a8a-99b4-d922934f6238",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierAddress",
+      "targets": [
+        ["id=SupplierAddress", "id"],
+        ["css=#SupplierAddress", "css:finder"],
+        ["xpath=//textarea[@id='SupplierAddress']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[5]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "95422a55-0a30-4c32-9454-c38b8364189d",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierAddress",
+      "targets": [
+        ["id=SupplierAddress", "id"],
+        ["css=#SupplierAddress", "css:finder"],
+        ["xpath=//textarea[@id='SupplierAddress']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[5]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": "korat"
+    }, {
+      "id": "2f89e4b4-9c76-4a0b-b649-d4c1124a188a",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-form-item-control-input-content > .ant-btn",
+      "targets": [
+        ["css=.ant-form-item-control-input-content > .ant-btn", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[6]/div/div/div/div/button", "xpath:idRelative"],
+        ["xpath=//div/div/div/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Create Supplier')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "e6bea113-03e2-472c-bb7e-484ab1de0440",
+      "comment": "",
+      "command": "runScript",
+      "target": "window.scrollTo(0,0)",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "0e308084-2491-440a-a0bf-82afefa6a0a9",
+      "comment": "",
+      "command": "click",
+      "target": "id=ContactName",
+      "targets": [
+        ["id=ContactName", "id"],
+        ["css=#ContactName", "css:finder"],
+        ["xpath=//input[@id='ContactName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[2]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "27445d24-0d67-409b-9dcc-9cceb2c72cfd",
+    "name": "Edit Successfully",
+    "commands": [{
+      "id": "0ef501dc-56aa-40bb-b451-0f1c284acb3b",
+      "comment": "",
+      "command": "open",
+      "target": "https://www.clung.online/SupplierEdit/4",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "66022823-5eb5-45d4-8028-e7f80b76e5df",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1058x761",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "288e8f2b-b59e-4974-9295-1da40eee6971",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierName",
+      "targets": [
+        ["id=SupplierName", "id"],
+        ["css=#SupplierName", "css:finder"],
+        ["xpath=//input[@id='SupplierName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "598b3a6f-75b1-4a80-9589-797782439be9",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierName",
+      "targets": [
+        ["id=SupplierName", "id"],
+        ["css=#SupplierName", "css:finder"],
+        ["xpath=//input[@id='SupplierName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "Test2"
+    }, {
+      "id": "66c0b1ce-6c57-441e-b245-9766b4eb788c",
+      "comment": "",
+      "command": "click",
+      "target": "id=ContactName",
+      "targets": [
+        ["id=ContactName", "id"],
+        ["css=#ContactName", "css:finder"],
+        ["xpath=//input[@id='ContactName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[2]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2cbabbeb-a5cc-45e4-88cb-4f15a6ac6cef",
+      "comment": "",
+      "command": "type",
+      "target": "id=ContactName",
+      "targets": [
+        ["id=ContactName", "id"],
+        ["css=#ContactName", "css:finder"],
+        ["xpath=//input[@id='ContactName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[2]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "Test3"
+    }, {
+      "id": "2dc0cc59-e768-4961-b167-41950a76eb59",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierEmail",
+      "targets": [
+        ["id=SupplierEmail", "id"],
+        ["css=#SupplierEmail", "css:finder"],
+        ["xpath=//input[@id='SupplierEmail']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[3]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "df949aa5-66d6-44ce-92c2-84509171b828",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierEmail",
+      "targets": [
+        ["id=SupplierEmail", "id"],
+        ["css=#SupplierEmail", "css:finder"],
+        ["xpath=//input[@id='SupplierEmail']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[3]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2392dae2-0cbe-48d3-ac1e-83512e864cd2",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierEmail",
+      "targets": [
+        ["id=SupplierEmail", "id"],
+        ["css=#SupplierEmail", "css:finder"],
+        ["xpath=//input[@id='SupplierEmail']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[3]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "Test3@gmail.com"
+    }, {
+      "id": "6c1699af-7042-47fa-a596-b744c265ce3a",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierTel",
+      "targets": [
+        ["id=SupplierTel", "id"],
+        ["css=#SupplierTel", "css:finder"],
+        ["xpath=//input[@id='SupplierTel']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "954f9a15-c223-4667-9a29-3f5cdd728d9c",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierAddress",
+      "targets": [
+        ["id=SupplierAddress", "id"],
+        ["css=#SupplierAddress", "css:finder"],
+        ["xpath=//textarea[@id='SupplierAddress']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[5]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "a744cc54-58d1-4135-8f1e-67df418d6475",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierAddress",
+      "targets": [
+        ["id=SupplierAddress", "id"],
+        ["css=#SupplierAddress", "css:finder"],
+        ["xpath=//textarea[@id='SupplierAddress']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[5]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": "korat baneng"
+    }, {
+      "id": "affe284a-1f7c-4945-ae3a-bc9c19fa9b30",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-form-item-control-input-content > .ant-btn",
+      "targets": [
+        ["css=.ant-form-item-control-input-content > .ant-btn", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[6]/div/div/div/div/button", "xpath:idRelative"],
+        ["xpath=//div/div/div/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Edit Supplier')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "b82eee7d-5026-4d66-8a74-274f9bba8694",
+      "comment": "",
+      "command": "runScript",
+      "target": "window.scrollTo(0,0)",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "d129ce8e-56be-4b53-9dd1-812f55b9f8a4",
+    "name": "Duplicate Supplier Name ",
+    "commands": [{
+      "id": "f047a658-3dc4-4643-b695-7e2b83277af9",
+      "comment": "",
+      "command": "open",
+      "target": "https://www.clung.online/SupplierCreate",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "5bd94671-fd78-439f-a709-789f09e59f5a",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1058x761",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "4d1cd16a-02f6-449c-9214-5f80a71c1c0b",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierName",
+      "targets": [
+        ["id=SupplierName", "id"],
+        ["css=#SupplierName", "css:finder"],
+        ["xpath=//input[@id='SupplierName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "3e1e8475-e304-4d61-b1b0-243c07fbf872",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierName",
+      "targets": [
+        ["id=SupplierName", "id"],
+        ["css=#SupplierName", "css:finder"],
+        ["xpath=//input[@id='SupplierName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "Test2"
+    }, {
+      "id": "0b7f9d3d-c0db-4de4-a0ff-d081dddd77ea",
+      "comment": "",
+      "command": "click",
+      "target": "id=ContactName",
+      "targets": [
+        ["id=ContactName", "id"],
+        ["css=#ContactName", "css:finder"],
+        ["xpath=//input[@id='ContactName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[2]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2ae7aa09-750d-4055-bda8-16674ccba89c",
+      "comment": "",
+      "command": "type",
+      "target": "id=ContactName",
+      "targets": [
+        ["id=ContactName", "id"],
+        ["css=#ContactName", "css:finder"],
+        ["xpath=//input[@id='ContactName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[2]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "mind"
+    }, {
+      "id": "a16f6d7c-4f8e-4383-bf20-435392c35a97",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierEmail",
+      "targets": [
+        ["id=SupplierEmail", "id"],
+        ["css=#SupplierEmail", "css:finder"],
+        ["xpath=//input[@id='SupplierEmail']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[3]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "545a1f56-926f-4988-823e-88a1e542856b",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierEmail",
+      "targets": [
+        ["id=SupplierEmail", "id"],
+        ["css=#SupplierEmail", "css:finder"],
+        ["xpath=//input[@id='SupplierEmail']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[3]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "mind@gmail.com"
+    }, {
+      "id": "9aa00d33-30d6-48bb-9f50-9f00031058c7",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierTel",
+      "targets": [
+        ["id=SupplierTel", "id"],
+        ["css=#SupplierTel", "css:finder"],
+        ["xpath=//input[@id='SupplierTel']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "a7511f06-d8eb-4f1b-be7c-4737e7464f75",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierTel",
+      "targets": [
+        ["id=SupplierTel", "id"],
+        ["css=#SupplierTel", "css:finder"],
+        ["xpath=//input[@id='SupplierTel']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "0325489652"
+    }, {
+      "id": "a655876f-2b55-4d85-95e8-10297a15466b",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierAddress",
+      "targets": [
+        ["id=SupplierAddress", "id"],
+        ["css=#SupplierAddress", "css:finder"],
+        ["xpath=//textarea[@id='SupplierAddress']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[5]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "7006464a-9b66-431e-92bb-12adf0cbe830",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierAddress",
+      "targets": [
+        ["id=SupplierAddress", "id"],
+        ["css=#SupplierAddress", "css:finder"],
+        ["xpath=//textarea[@id='SupplierAddress']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[5]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": "5642 korat"
+    }, {
+      "id": "bed26578-d861-4eed-b245-dad70ac33c44",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-form-item-control-input-content > .ant-btn",
+      "targets": [
+        ["css=.ant-form-item-control-input-content > .ant-btn", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[6]/div/div/div/div/button", "xpath:idRelative"],
+        ["xpath=//div/div/div/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Create Supplier')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "a5b62090-1117-4e88-b8eb-e6115e9617d8",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'UNIQUE constraint failed: suppliers.supplier_name')]", "xpath:innerText"]
+      ],
+      "value": "UNIQUE constraint failed: suppliers.supplier_name"
+    }]
+  }, {
+    "id": "49516e0c-f901-462f-a89f-058855b24bd7",
+    "name": "Duplicate Email",
+    "commands": [{
+      "id": "fa3bc3ea-6f23-4ad3-bd65-f0689bee3430",
+      "comment": "",
+      "command": "open",
+      "target": "https://www.clung.online/SupplierCreate",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "de00f894-6a0a-47b3-b5c0-92bf5930b302",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1058x761",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "890bc9ba-4e1c-4ef6-bc9a-631f50135c60",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierName",
+      "targets": [
+        ["id=SupplierName", "id"],
+        ["css=#SupplierName", "css:finder"],
+        ["xpath=//input[@id='SupplierName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "d1257dca-f3d6-4d84-92df-521921089d86",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierName",
+      "targets": [
+        ["id=SupplierName", "id"],
+        ["css=#SupplierName", "css:finder"],
+        ["xpath=//input[@id='SupplierName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "abc"
+    }, {
+      "id": "074830c4-2f05-4aec-9e83-f2c681c8d42b",
+      "comment": "",
+      "command": "click",
+      "target": "id=ContactName",
+      "targets": [
+        ["id=ContactName", "id"],
+        ["css=#ContactName", "css:finder"],
+        ["xpath=//input[@id='ContactName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[2]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "29f25b0f-3917-4875-b39c-25a9c7b9e786",
+      "comment": "",
+      "command": "type",
+      "target": "id=ContactName",
+      "targets": [
+        ["id=ContactName", "id"],
+        ["css=#ContactName", "css:finder"],
+        ["xpath=//input[@id='ContactName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[2]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "mind"
+    }, {
+      "id": "88f4d8fc-a2d2-4cc3-8091-18113f3cffdc",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierEmail",
+      "targets": [
+        ["id=SupplierEmail", "id"],
+        ["css=#SupplierEmail", "css:finder"],
+        ["xpath=//input[@id='SupplierEmail']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[3]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "3904e8d3-1b9b-4c07-96a2-bc59be77407a",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierEmail",
+      "targets": [
+        ["id=SupplierEmail", "id"],
+        ["css=#SupplierEmail", "css:finder"],
+        ["xpath=//input[@id='SupplierEmail']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[3]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "abc@gmail.com"
+    }, {
+      "id": "9a42e48f-2e7d-437c-b880-3019f75c5edf",
+      "comment": "",
+      "command": "click",
+      "target": "id=supplier-create-form",
+      "targets": [
+        ["id=supplier-create-form", "id"],
+        ["css=#supplier-create-form", "css:finder"],
+        ["xpath=//form[@id='supplier-create-form']", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/main/div/div[2]/form", "xpath:idRelative"],
+        ["xpath=//form", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "62169ae4-26ce-48a5-912b-94538eaa775c",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierEmail",
+      "targets": [
+        ["id=SupplierEmail", "id"],
+        ["css=#SupplierEmail", "css:finder"],
+        ["xpath=//input[@id='SupplierEmail']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[3]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "Test3@gmail.com"
+    }, {
+      "id": "9bf1d06f-79d7-4675-af51-4ed97abaedd0",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierTel",
+      "targets": [
+        ["id=SupplierTel", "id"],
+        ["css=#SupplierTel", "css:finder"],
+        ["xpath=//input[@id='SupplierTel']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "5e12f2b1-3e5d-4180-8567-481254e3e724",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierTel",
+      "targets": [
+        ["id=SupplierTel", "id"],
+        ["css=#SupplierTel", "css:finder"],
+        ["xpath=//input[@id='SupplierTel']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "0659874532"
+    }, {
+      "id": "658a1e19-15f0-4bf8-bde2-eceff82f94b5",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierAddress",
+      "targets": [
+        ["id=SupplierAddress", "id"],
+        ["css=#SupplierAddress", "css:finder"],
+        ["xpath=//textarea[@id='SupplierAddress']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[5]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "87a765e5-f095-4159-9bb7-c25e3176be80",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierAddress",
+      "targets": [
+        ["id=SupplierAddress", "id"],
+        ["css=#SupplierAddress", "css:finder"],
+        ["xpath=//textarea[@id='SupplierAddress']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[5]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": "654 korat"
+    }, {
+      "id": "e44a0aad-6298-4bf3-9ea9-68c4a211206f",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-form-item-control-input-content > .ant-btn",
+      "targets": [
+        ["css=.ant-form-item-control-input-content > .ant-btn", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[6]/div/div/div/div/button", "xpath:idRelative"],
+        ["xpath=//div/div/div/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Create Supplier')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "1fbe6cd8-8794-4d5c-acc0-25054a133db5",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'UNIQUE constraint failed: suppliers.supplier_email')]", "xpath:innerText"]
+      ],
+      "value": "UNIQUE constraint failed: suppliers.supplier_email"
+    }]
+  }, {
+    "id": "20641220-48db-4dde-870d-4613ab59cd16",
+    "name": "Duplicate Number ",
+    "commands": [{
+      "id": "eb9a37e9-f129-43bc-8424-b6f12f00bd53",
+      "comment": "",
+      "command": "open",
+      "target": "https://www.clung.online/SupplierCreate",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "084ddb48-423f-49a8-a7a3-0b726cde9f23",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1058x761",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "d972f22b-09e6-48aa-bca9-8919ca249f3d",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierName",
+      "targets": [
+        ["id=SupplierName", "id"],
+        ["css=#SupplierName", "css:finder"],
+        ["xpath=//input[@id='SupplierName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "dbf32bba-8bf8-4a59-98d3-97a2a9732814",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierName",
+      "targets": [
+        ["id=SupplierName", "id"],
+        ["css=#SupplierName", "css:finder"],
+        ["xpath=//input[@id='SupplierName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "abc"
+    }, {
+      "id": "8c22e6f4-33d9-45c1-8f75-c0097100442a",
+      "comment": "",
+      "command": "click",
+      "target": "id=ContactName",
+      "targets": [
+        ["id=ContactName", "id"],
+        ["css=#ContactName", "css:finder"],
+        ["xpath=//input[@id='ContactName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[2]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "c5482e2f-46bc-4de0-a1b1-b30dff6bf462",
+      "comment": "",
+      "command": "type",
+      "target": "id=ContactName",
+      "targets": [
+        ["id=ContactName", "id"],
+        ["css=#ContactName", "css:finder"],
+        ["xpath=//input[@id='ContactName']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[2]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "mind"
+    }, {
+      "id": "0af45131-31c7-454d-b659-18d65b2cf436",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierEmail",
+      "targets": [
+        ["id=SupplierEmail", "id"],
+        ["css=#SupplierEmail", "css:finder"],
+        ["xpath=//input[@id='SupplierEmail']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[3]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "01fedcce-224b-4ed0-9758-dd3525005680",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierEmail",
+      "targets": [
+        ["id=SupplierEmail", "id"],
+        ["css=#SupplierEmail", "css:finder"],
+        ["xpath=//input[@id='SupplierEmail']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[3]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "mind@gmail.com"
+    }, {
+      "id": "71052422-ff03-4f5f-a0fe-30c39e1bbf58",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierTel",
+      "targets": [
+        ["id=SupplierTel", "id"],
+        ["css=#SupplierTel", "css:finder"],
+        ["xpath=//input[@id='SupplierTel']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "d932038f-587b-4daf-9f1c-11a4e3793bc1",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierTel",
+      "targets": [
+        ["id=SupplierTel", "id"],
+        ["css=#SupplierTel", "css:finder"],
+        ["xpath=//input[@id='SupplierTel']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[4]/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "0898765432"
+    }, {
+      "id": "ae0704da-960a-4961-80ba-f313c7c0d3c3",
+      "comment": "",
+      "command": "click",
+      "target": "id=SupplierAddress",
+      "targets": [
+        ["id=SupplierAddress", "id"],
+        ["css=#SupplierAddress", "css:finder"],
+        ["xpath=//textarea[@id='SupplierAddress']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[5]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2d06f7fd-919e-4836-b3e5-5d9e0ba77189",
+      "comment": "",
+      "command": "type",
+      "target": "id=SupplierAddress",
+      "targets": [
+        ["id=SupplierAddress", "id"],
+        ["css=#SupplierAddress", "css:finder"],
+        ["xpath=//textarea[@id='SupplierAddress']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[5]/div/div[2]/div/div/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": "985 korat"
+    }, {
+      "id": "b05f06b9-f43a-49d5-bc24-a8f97cb76c1e",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-form-item-control-input-content > .ant-btn",
+      "targets": [
+        ["css=.ant-form-item-control-input-content > .ant-btn", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[6]/div/div/div/div/button", "xpath:idRelative"],
+        ["xpath=//div/div/div/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Create Supplier')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "4f206e97-5640-496e-a7ef-cc343273662c",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "css=.ant-form-item-control-input-content > .ant-btn",
+      "targets": [
+        ["css=.ant-form-item-control-input-content > .ant-btn", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[6]/div/div/div/div/button", "xpath:idRelative"],
+        ["xpath=//div/div/div/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Create Supplier')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "4b811e46-341c-4788-a562-2b48bca1a3b7",
+      "comment": "",
+      "command": "mouseOut",
+      "target": "css=.ant-form-item-control-input-content > .ant-btn",
+      "targets": [
+        ["css=.ant-form-item-control-input-content > .ant-btn", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='supplier-create-form']/div[6]/div/div/div/div/button", "xpath:idRelative"],
+        ["xpath=//div/div/div/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Create Supplier')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "5a5b9d9f-b948-4a93-b712-1aea17ad45bd",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'UNIQUE constraint failed: suppliers.supplier_tel')]", "xpath:innerText"]
+      ],
+      "value": "UNIQUE constraint failed: suppliers.supplier_tel"
+    }]
+  }],
+  "suites": [{
+    "id": "c1373611-97f8-4f85-a4e8-02a127e77739",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["d1ea70ba-0591-40c6-ac5c-0a5c6e7c4643"]
+  }],
+  "urls": ["https://www.clung.online/SupplierCreate", "https://www.clung.online/SupplierEdit/4"],
+  "plugins": []
+}
